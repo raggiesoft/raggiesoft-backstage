@@ -121,7 +121,7 @@ const storyArcsSnapshotPath = path.join(projectRoot, 'src', 'data', 'story-arcs-
  * screens, and the Service Worker cache name (`raggiesoft-backstage-v...`) in `/sw.js`.
  * Bumping this string invalidates stale browser & Service Worker caches atomically.
  */
-const ASSET_VERSION = '20261121e';
+const ASSET_VERSION = '20261129b';
 
 /**
  * External CDN roots:
@@ -4370,7 +4370,7 @@ ${splashLinksHtml}
     <link rel="stylesheet" href="https://kit.fontawesome.com/${FA_PRO_KIT_CODE}.css" crossorigin="anonymous" />
 
     <link rel="stylesheet" href="/assets/backstage.css?v=${ASSET_VERSION}" />
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261121e" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=${ASSET_VERSION}" />
 
     <!-- Google Analytics 4 (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
@@ -4663,7 +4663,7 @@ ${splashLinksHtml}
     </wa-dialog>
 
     <script src="/assets/backstage-client.js?v=${ASSET_VERSION}" defer></script>
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261121e" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=${ASSET_VERSION}" defer></script>
   </body>
 </html>`;
 }
