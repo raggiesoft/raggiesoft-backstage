@@ -90,18 +90,23 @@
     }
 
     var root = document.documentElement;
-    var pwaSuffix =
-      root.getAttribute('data-pwa') === 'standalone' ||
-      root.classList.contains('is-pwa-standalone')
-        ? ' is-pwa-standalone'
-        : '';
-    root.className =
-      'wa-theme-' +
-      theme +
-      ' wa-palette-' +
-      palette +
-      (resolved === 'dark' ? ' wa-dark' : '') +
-      pwaSuffix;
+    // Remove only previous wa-theme-*, wa-palette-*, and wa-dark classes via classList
+    // so seasonal classes (rs-holiday-season, rs-snow-paused, rs-snow-force-play, is-pwa-standalone) stay intact!
+    var existingClasses = Array.prototype.slice.call(root.classList);
+    for (var ci = 0; ci < existingClasses.length; ci++) {
+      var cn = existingClasses[ci];
+      if (cn.indexOf('wa-theme-') === 0 || cn.indexOf('wa-palette-') === 0 || cn === 'wa-dark') {
+        root.classList.remove(cn);
+      }
+    }
+    root.classList.add('wa-theme-' + theme);
+    root.classList.add('wa-palette-' + palette);
+    if (resolved === 'dark') {
+      root.classList.add('wa-dark');
+    }
+    if (root.getAttribute('data-pwa') === 'standalone') {
+      root.classList.add('is-pwa-standalone');
+    }
     root.setAttribute('data-theme', resolved);
 
     if (systemHint) {

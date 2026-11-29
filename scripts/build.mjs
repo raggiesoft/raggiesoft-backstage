@@ -3427,18 +3427,23 @@ function buildBackstageClientJs() {
     }
 
     var root = document.documentElement;
-    var pwaSuffix =
-      root.getAttribute('data-pwa') === 'standalone' ||
-      root.classList.contains('is-pwa-standalone')
-        ? ' is-pwa-standalone'
-        : '';
-    root.className =
-      'wa-theme-' +
-      theme +
-      ' wa-palette-' +
-      palette +
-      (resolved === 'dark' ? ' wa-dark' : '') +
-      pwaSuffix;
+    // Remove only previous wa-theme-*, wa-palette-*, and wa-dark classes via classList
+    // so seasonal classes (rs-holiday-season, rs-snow-paused, rs-snow-force-play, is-pwa-standalone) stay intact!
+    var existingClasses = Array.prototype.slice.call(root.classList);
+    for (var ci = 0; ci < existingClasses.length; ci++) {
+      var cn = existingClasses[ci];
+      if (cn.indexOf('wa-theme-') === 0 || cn.indexOf('wa-palette-') === 0 || cn === 'wa-dark') {
+        root.classList.remove(cn);
+      }
+    }
+    root.classList.add('wa-theme-' + theme);
+    root.classList.add('wa-palette-' + palette);
+    if (resolved === 'dark') {
+      root.classList.add('wa-dark');
+    }
+    if (root.getAttribute('data-pwa') === 'standalone') {
+      root.classList.add('is-pwa-standalone');
+    }
     root.setAttribute('data-theme', resolved);
 
     if (systemHint) {
@@ -4591,6 +4596,18 @@ ${splashLinksHtml}
           <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
           <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
         </wa-radio-group>
+
+        <div data-rs-holiday-only="true" style="padding-top: 0.75rem; border-top: 1px solid var(--wa-color-neutral-border-quiet);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <strong style="display: block; font-size: 0.9rem;">Holiday Snowfall</strong>
+              <span style="font-size: 0.8rem; opacity: 0.8;">Pause or resume gentle falling snow</span>
+            </div>
+            <button type="button" class="rs-holiday-snow-btn" data-rs-snow-toggle="true" aria-pressed="false">
+              <span aria-hidden="true">⏸</span><span>Pause Snow</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div slot="footer" class="bs-card-actions">
