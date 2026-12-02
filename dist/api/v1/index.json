@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-02T04:08:07.029Z",
+  "generatedAt": "2026-12-02T22:21:12.942Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 68,
+  "totalItems": 69,
   "counts": {
-    "rachel": 11,
-    "rachelDossiers": 10,
+    "rachel": 12,
+    "rachelDossiers": 11,
     "katie": 28,
     "katieDossiers": 27,
     "casey": 7,
@@ -15,7 +15,7 @@
     "aubrieCorrespondence": 10,
     "lore": 9,
     "hubs": 4,
-    "total": 68,
+    "total": 69,
     "storyArcs": 13
   },
   "items": {
@@ -52,7 +52,7 @@
     "books/rachel": {
       "slug": "books/rachel",
       "title": "The Rachel Narrative: Bonus Features & Behind-the-Scenes Archive",
-      "subtitle": "Ten Archival Dossiers Revealing What Happened Outside Michael's First-Person Point of View (1995–2026)",
+      "subtitle": "Eleven Archival Dossiers Revealing What Happened Outside Michael's First-Person Point of View (1995–2026)",
       "category": "The Rachel Narrative — Behind the Scenes",
       "date": "2026-10-02",
       "time": "",
@@ -483,6 +483,21 @@
       "summary": "Chronicles Jessica Ragsdale's Pacific Northwest ascent from Northwest Pacific University scholarship winner to Building 35 executive at Quantum Corporation: dominating the Quantum OS XN Service Pack 2 war room, earning the PROGMAN.EXE moniker, CEO William Keswick blessing the framed photos of Michael and Rachel, and delivering The Clarity Ultimatum.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/the-quantum-dossier-jessica-progman-and-william-keswick",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/the-quantum-dossier-jessica-progman-and-william-keswick.json"
+    },
+    "books/rachel/building-35-perimeter-alert-and-the-kent-extraction": {
+      "slug": "books/rachel/building-35-perimeter-alert-and-the-kent-extraction",
+      "title": "Building 35 Perimeter Alert: Guardian Rank, The Five-Foot-Seven Hoodie Tripwire, & The Kent Extraction",
+      "subtitle": "November 2004 – December 2006 — Behind Jessica Ragsdale's Three Holiday Crossroads Protocols Across Portsmouth, Rhode Island, & Kent",
+      "category": "The Rachel Narrative — Story Crossroads Dossier",
+      "date": "2006-11-15",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b017/jessica-office-sofa.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-collection-og.jpg",
+      "summary": "Inside Jessica Ragsdale's unseen Building 35 contingency engineering across all four RaggieSoft Story Crossroads signposts in The Rachel Narrative—from Thanksgiving 2004 guardian authority in Portsmouth and the canceled Christmas 2004 solo flight to the 2005 five-foot-seven Rachel hoodie-size SMS tripwire in Rhode Island and the 2006 full-blast Kent shower and three-zone rail transfer.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/building-35-perimeter-alert-and-the-kent-extraction",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/building-35-perimeter-alert-and-the-kent-extraction.json"
     },
     "books/rachel/canadian-arch-sanctuary-anchor-rotation-and-lynnhaven-seondu": {
       "slug": "books/rachel/canadian-arch-sanctuary-anchor-rotation-and-lynnhaven-seondu",
