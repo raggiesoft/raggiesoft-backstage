@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en" class="wa-theme-default wa-palette-default" data-fa-kit-code="ec060982d4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        var t = localStorage.getItem('bs-wa-theme') || 'default';
+        var p = localStorage.getItem('bs-wa-palette') || 'default';
+        var vt = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
+        var vp = ['default', 'elegant', 'natural', 'vogue'];
+        if (vt.indexOf(t) === -1) t = 'default';
+        if (vp.indexOf(p) === -1) p = 'default';
+        document.querySelector('meta[name="color-scheme"]').content =
+          (s === 'light' || s === 'dark') ? s : 'light dark';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = (s === 'light' || s === 'dark') ? (s === 'dark') : sysDark;
+        var isPwa =
+          window.navigator.standalone === true ||
+          (window.matchMedia &&
+            window.matchMedia(
+              '(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)'
+            ).matches);
+        var ua = navigator.userAgent || '';
+        var isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var root = document.documentElement;
+        root.className =
+          'wa-theme-' +
+          t +
+          ' wa-palette-' +
+          p +
+          (isDark ? ' wa-dark' : '') +
+          (isPwa ? ' is-pwa-standalone' : '');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
+        if (isIOS) root.setAttribute('data-os', 'ios');
+      } catch (e) {}
+    </script>
+
+    <!-- Resource Hints for Early TLS Handshakes -->
+    <link rel="preconnect" href="https://assets.raggiesoft.com" crossorigin />
+    <link rel="preconnect" href="https://ka-p.webawesome.com" crossorigin />
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
+
+    <!-- Progressive Web App Manifest, Adaptive Theme Colors, Icons & 92 iOS Splash Screens -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#861f41" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Backstage" />
+    <link rel="icon" href="/favicon.ico?v=20261129b" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20261129b" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261129b" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261129b" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261129b" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261129b" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2732-2048.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2064-2752.jpg?v=20261129b" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2752-2064.jpg?v=20261129b" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2064-2752.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2752-2064.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2420.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2420-1668.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2420.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2420-1668.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2388.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2388-1668.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2388.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2388-1668.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2224.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2224-1668.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2224.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2224-1668.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1536-2048.jpg?v=20261129b" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-1536.jpg?v=20261129b" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1536-2048.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-1536.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1640-2360.jpg?v=20261129b" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2360-1640.jpg?v=20261129b" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1640-2360.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2360-1640.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1620-2160.jpg?v=20261129b" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2160-1620.jpg?v=20261129b" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1620-2160.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2160-1620.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1488-2266.jpg?v=20261129b" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2266-1488.jpg?v=20261129b" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1488-2266.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2266-1488.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1320-2868.jpg?v=20261129b" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2868-1320.jpg?v=20261129b" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1320-2868.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2868-1320.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1206-2622.jpg?v=20261129b" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2622-1206.jpg?v=20261129b" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1206-2622.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2622-1206.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1260-2736.jpg?v=20261129b" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2736-1260.jpg?v=20261129b" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1260-2736.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2736-1260.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1290-2796.jpg?v=20261129b" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2796-1290.jpg?v=20261129b" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1290-2796.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2796-1290.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1179-2556.jpg?v=20261129b" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2556-1179.jpg?v=20261129b" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1179-2556.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2556-1179.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1170-2532.jpg?v=20261129b" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2532-1170.jpg?v=20261129b" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1170-2532.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2532-1170.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1284-2778.jpg?v=20261129b" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2778-1284.jpg?v=20261129b" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1284-2778.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2778-1284.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1080-2340.jpg?v=20261129b" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2340-1080.jpg?v=20261129b" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1080-2340.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2340-1080.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2688.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2688-1242.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2688.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2688-1242.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1125-2436.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2436-1125.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1125-2436.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2436-1125.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-828-1792.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1792-828.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-828-1792.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1792-828.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2208.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2208-1242.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2208.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2208-1242.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-750-1334.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1334-750.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-750-1334.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1334-750.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-640-1136.jpg?v=20261129b" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1136-640.jpg?v=20261129b" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-640-1136.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1136-640.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+
+    <!-- Primary SEO & Complete 1200x630 OpenGraph / Twitter Card Metadata -->
+    <title>Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty…</title>
+    <meta name="description" content="Experience every cross-border milestone uniting New England and the Eastern Townships of Québec: straddling the 45th Parallel on Rue Canusa, smuggling…" />
+    <link rel="canonical" href="https://backstage.raggiesoft.com/arcs/alex-chloe-two-beanies-and-a-toque-cross-border-saga" />
+    <meta property="og:title" content="Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty…" />
+    <meta property="og:description" content="Experience every cross-border milestone uniting New England and the Eastern Townships of Québec: straddling the 45th Parallel on Rue Canusa, smuggling…" />
+    <meta property="og:url" content="https://backstage.raggiesoft.com/arcs/alex-chloe-two-beanies-and-a-toque-cross-border-saga" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RaggieSoft Backstage" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg" />
+    <meta property="og:image:secure_url" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty Years of Rivalry — Beyond Words Story Arc Playlist" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty…" />
+    <meta name="twitter:description" content="Experience every cross-border milestone uniting New England and the Eastern Townships of Québec: straddling the 45th Parallel on Rue Canusa, smuggling…" />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg" />
+    <meta name="twitter:image:alt" content="Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty Years of Rivalry — Beyond Words Story Arc Playlist" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},{"@type":"WebSite","@id":"https://backstage.raggiesoft.com/#website","url":"https://backstage.raggiesoft.com","name":"RaggieSoft Backstage — Bonus Features \u0026 Story Companion Archive","publisher":{"@id":"https://raggiesoft.com/#organization"}},{"@type":"WebApplication","@id":"https://backstage.raggiesoft.com/#webapp","name":"RaggieSoft Backstage","url":"https://backstage.raggiesoft.com","applicationCategory":"EntertainmentApplication","operatingSystem":"Web, macOS, Windows, Linux, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebPage","@id":"https://backstage.raggiesoft.com/arcs/alex-chloe-two-beanies-and-a-toque-cross-border-saga#webpage","url":"https://backstage.raggiesoft.com/arcs/alex-chloe-two-beanies-and-a-toque-cross-border-saga","name":"Two Beanies and a Toque: Rue Canusa, Stanstead \u0026 Sixty…","description":"Experience every cross-border milestone uniting New England and the Eastern Townships of Québec: straddling the 45th Parallel on Rue Canusa, smuggling…","isPartOf":{"@id":"https://backstage.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg","width":1200,"height":630},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <!-- Web Awesome Pro 3.13.0 Themes, Color Palettes, Utilities & Autoloader -->
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/awesome.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/glossy.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/mellow.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/premium.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/elegant.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/natural.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/vogue.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/utilities.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/native.css" />
+    <script type="module" src="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/webawesome.loader.js"></script>
+
+    <!-- Font Awesome Pro+ Kit (ec060982d4) -->
+    <link rel="stylesheet" href="https://kit.fontawesome.com/ec060982d4.css" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="/assets/backstage.css?v=20261129b" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261129b" />
+
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-P9RG9JVYB6');
+    </script>
+  </head>
+  <body>
+    <a href="#content" class="skip-link">Skip to Backstage main content</a>
+
+    <!-- Place .rs-network-bar directly inside body ABOVE wa-page (z-index 1055 > 1)
+         so .rs-network-bar and .rs-memoriam-bar stack 100% full-width top-to-bottom AND
+         open dropdown menus (Ocean View, Engine Room, Portfolio) paint cleanly above wa-page's sticky header! -->
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem">
+      <div class="rs-network-bar-inner">
+        <span class="rs-network-label">✦ RaggieSoft Network:</span>
+        <ul class="rs-network-links">
+          <li><a href="https://raggiesoft.com">🌐 Hub</a></li>
+          <li><a href="https://nebulae.raggiesoft.com">🌌 Nebulae</a></li>
+          <li><a href="https://books.raggiesoft.com">📚 Books</a></li>
+          <li><a href="https://crossroads.raggiesoft.com">🧭 Story Crossroads</a></li>
+          <li><a href="https://cedarrun.raggiesoft.com">🌲 Cedar Run</a></li>
+          <li><a href="https://backstage.raggiesoft.com" aria-current="page" class="is-active">🎬 Backstage</a></li>
+          <li><a href="https://music.raggiesoft.com">🎧 Music</a></li>
+          <li><a href="https://stardust.raggiesoft.com">🚀 Stardust</a></li>
+          <li><a href="https://engineroom.raggiesoft.com">⚙️ Engine Room</a></li>
+          <li><a href="https://corporate.raggiesoft.com">🏢 Corporate</a></li>
+          <li><a href="https://storetrainer.raggiesoft.com">💾 StoreTrainer</a></li>
+          <li><a href="https://waystation.raggiesoft.com">🔮 Waystation</a></li>
+          <li><a href="https://michaelpragsdale.com">👔 Portfolio &amp; Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
+
+      <div slot="header" class="bs-header">
+        <div class="bs-container bs-header-inner">
+          <a href="/" class="bs-brand">
+            <img src="/icons/icon-192.png?v=20261129b" alt="" width="29" height="29" class="bs-brand-icon" />
+            <span><span class="bs-brand-prefix">RaggieSoft </span>Backstage</span>
+          </a>
+
+          <div class="bs-nav-row">
+            <nav class="bs-desktop-nav" aria-label="Backstage collections">
+              <ul class="bs-nav">
+                <li><a href="/" class="bs-nav-link"><wa-icon family="duotone" name="clapperboard-play" swap-opacity aria-hidden="true"></wa-icon><span>Hub</span></a></li>
+                <li><a href="/arcs" class="bs-nav-link" aria-current="page"><wa-icon family="duotone" name="timeline" swap-opacity aria-hidden="true"></wa-icon><span>Story Arcs (16)</span></a></li>
+                <li><a href="/universal" class="bs-nav-link"><wa-icon family="duotone" name="globe" swap-opacity aria-hidden="true"></wa-icon><span>Universal (2)</span></a></li>
+                <li><a href="/books/rachel" class="bs-nav-link"><wa-icon family="duotone" name="shield-heart" swap-opacity aria-hidden="true"></wa-icon><span>Rachel (13)</span></a></li>
+                <li><a href="/books/katie" class="bs-nav-link"><wa-icon family="duotone" name="wheelchair-move" swap-opacity aria-hidden="true"></wa-icon><span>Katie &amp; Nathaniel (27)</span></a></li>
+                <li><a href="/books/quantum-directive-3-casey" class="bs-nav-link"><wa-icon family="duotone" name="microchip" swap-opacity aria-hidden="true"></wa-icon><span>The Caretakers (6)</span></a></li>
+                <li><a href="/books/aubrie" class="bs-nav-link"><wa-icon family="duotone" name="book-open" swap-opacity aria-hidden="true"></wa-icon><span>Eleventh Child (12)</span></a></li>
+              </ul>
+            </nav>
+
+            <wa-dropdown id="bs-collections-dropdown" placement="bottom-end">
+              <wa-button slot="trigger" variant="neutral" appearance="outlined" size="small" with-caret>
+                <wa-icon slot="start" family="duotone" name="compass" swap-opacity aria-hidden="true"></wa-icon>
+                <span class="bs-dropdown-mobile-label">Browse</span><span class="bs-dropdown-desktop-label">More</span>
+              </wa-button>
+              <wa-dropdown-item value="/">
+                <wa-icon slot="icon" family="duotone" name="clapperboard-play" aria-hidden="true"></wa-icon>
+                Backstage Hub (80 Records)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/arcs">
+                <wa-icon slot="icon" family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+                Story Arc Playlists (16 Arcs)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/universal">
+                <wa-icon slot="icon" family="duotone" name="globe" aria-hidden="true"></wa-icon>
+                Universal World-Building (2 Guides)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/rachel">
+                <wa-icon slot="icon" family="duotone" name="shield-heart" aria-hidden="true"></wa-icon>
+                The Rachel Narrative (13 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/katie">
+                <wa-icon slot="icon" family="duotone" name="wheelchair-move" aria-hidden="true"></wa-icon>
+                Katie &amp; Nathaniel (27 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/quantum-directive-3-casey">
+                <wa-icon slot="icon" family="duotone" name="microchip" aria-hidden="true"></wa-icon>
+                The Quantum Directive: The Caretakers (6 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/aubrie">
+                <wa-icon slot="icon" family="duotone" name="book-open" aria-hidden="true"></wa-icon>
+                The Eleventh Child (12 Files)
+              </wa-dropdown-item>
+              <wa-divider></wa-divider>
+              <wa-dropdown-item value="/locations/cpi">
+                <wa-icon slot="icon" family="duotone" name="building-columns" aria-hidden="true"></wa-icon>
+                Commonwealth Polytechnic Institute (CPI)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/music/stardust-engine-origins">
+                <wa-icon slot="icon" family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
+                The Stardust Engine: 1986 Origins
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/corporations/vectron-question-the-rules">
+                <wa-icon slot="icon" family="duotone" name="scale-balanced" aria-hidden="true"></wa-icon>
+                Vectron Energy Corp. Archive
+              </wa-dropdown-item>
+              <wa-divider></wa-divider>
+              <wa-dropdown-item value="https://books.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                Open RaggieSoft Book Reader ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://crossroads.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="signs-post" aria-hidden="true"></wa-icon>
+                Open Story Crossroads ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://cedarrun.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="trees" aria-hidden="true"></wa-icon>
+                Open Cedar Run ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://music.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
+                Open The Listening Room ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://waystation.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="compass-drafting" aria-hidden="true"></wa-icon>
+                Open The Uncharted Waystation ↗
+              </wa-dropdown-item>
+            </wa-dropdown>
+
+            <wa-tooltip for="bs-install-app">Install RaggieSoft Backstage to your home screen or desktop</wa-tooltip>
+            <wa-button id="bs-install-app" hidden variant="brand" appearance="filled-outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="arrow-down-to-bracket" swap-opacity aria-hidden="true"></wa-icon>
+              <span class="bs-install-label">Install App</span>
+            </wa-button>
+
+            <wa-tooltip for="bs-open-appearance">Customize lighting, visual style, and color palette</wa-tooltip>
+            <wa-button id="bs-open-appearance" variant="neutral" appearance="filled-outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="sliders" swap-opacity aria-hidden="true"></wa-icon>
+              <span class="bs-appearance-label">Appearance</span>
+            </wa-button>
+
+            <button
+              type="button"
+              class="rs-mobile-header-toggle"
+              data-rs-mobile-toggle
+              data-open-label="Open RaggieSoft menu"
+              data-close-label="Close RaggieSoft menu"
+              aria-expanded="false"
+              aria-controls="header-navigation-panel"
+              aria-label="Open RaggieSoft menu"
+            >
+              <svg class="rs-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <svg class="rs-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div id="header-navigation-panel" data-rs-collapsible="true" class="bs-mobile-network-drawer"></div>
+        </div>
+      </div>
+
+      
+      <div slot="subheader" class="bs-subheader">
+        <div class="bs-container bs-subheader-inner">
+          <wa-breadcrumb label="Backstage Archive Path">
+            <wa-breadcrumb-item href="/">
+              <wa-icon slot="start" family="duotone" name="clapperboard-play" aria-hidden="true"></wa-icon>
+              RaggieSoft Backstage
+            </wa-breadcrumb-item>
+            <wa-breadcrumb-item href="/arcs">Story Arcs (16)</wa-breadcrumb-item>
+            <wa-breadcrumb-item>Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty Years of Rivalry</wa-breadcrumb-item>
+          </wa-breadcrumb>
+        </div>
+      </div>
+
+      <div id="content" class="bs-container" tabindex="-1">
+        
+    <div class="bs-hero">
+      <div class="bs-badge-strip">
+        <wa-badge variant="brand" appearance="filled" pill>
+          <wa-icon family="duotone" name="timeline" aria-hidden="true"></wa-icon>&nbsp;Beyond Words • Story Arc
+        </wa-badge>
+        <wa-tag size="small" pill>19 Chapters • 1 Bonus Scenes • ~3.5 hours</wa-tag>
+      </div>
+      <h1 class="bs-title">Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty Years of Rivalry</h1>
+      <p class="bs-subtitle">2000–2060s • Split-Nation Library, Golden Goal 2010, Stanstead Wedding, Brawlers Payback &amp; Eternity</p>
+      <p class="bs-section-lead" style="margin-block: 0.5rem 1.1rem;">Experience every cross-border milestone uniting New England and the Eastern Townships of Québec: straddling the 45th Parallel on Rue Canusa, smuggling Koko-Kapsels stories, losing the 2010 overtime hockey bet at Montréal-Trudeau Preclearance, dancing eye-to-eye at Le Manoir Massawippi, dressing Chloé in black-and-gold for Boston&#39;s 2011 victory parade, and settling &#39;beanie versus toque&#39; in eternity.</p>
+      <div class="bs-action-row">
+        <wa-button variant="brand" href="https://books.raggiesoft.com/alex-chloe/fresh-meat/one-town-two-countries/part-1-the-adventure-becomes-real-one-street-two-countries?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+          <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+          Start Story Arc in Book Reader ↗
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" href="https://books.raggiesoft.com/alex-chloe" target="_blank" rel="noopener">
+          <wa-icon slot="start" family="duotone" name="books" aria-hidden="true"></wa-icon>
+          Full Beyond Words Overview ↗
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" href="/arcs">
+          <wa-icon slot="start" family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+          All 16 Story Arcs
+        </wa-button>
+      </div>
+    </div>
+
+    <figure class="bs-dossier-hero">
+      <img
+        src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/the_golden_goal_bet.jpg"
+        alt="Two Beanies and a Toque: Rue Canusa, Stanstead &amp; Sixty Years of Rivalry"
+        width="1408"
+        height="768"
+        fetchpriority="high"
+        class="bs-dossier-hero-img"
+      />
+    </figure>
+
+    <section aria-labelledby="arc-stops-heading">
+      <div class="bs-section-head">
+        <h2 id="arc-stops-heading" class="bs-section-title">
+          <wa-icon family="duotone" name="list-tree" swap-opacity aria-hidden="true"></wa-icon>
+          Complete Story Arc Playlist (20 Stops)
+        </h2>
+        <p class="bs-section-lead">
+          Opening any chapter stop launches <strong>RaggieSoft Book Reader</strong> directly in <em>Story Arc Playlist Mode</em> so the Next button steps straight through this storyline.
+        </p>
+      </div>
+      <div class="bs-arc-stop-stack">
+        
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">1</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2000-07-15</wa-tag>
+                <wa-tag size="small" pill>~15 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 1: The Adventure Becomes Real &amp; One Street, Two Countries</h3>
+              <div class="bs-card-subtitle">One Town, Two Countries • Fresh Meat</div>
+              <p class="bs-arc-stop-excerpt">Weeks after the barbecue where the idea of a grand summer road trip had been born, a palpable sense of anticipation hung over Lisa Court. Passport photos had been taken, and applications had been submitted. Now…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/fresh-meat/one-town-two-countries/part-1-the-adventure-becomes-real-one-street-two-countries?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">2</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2000-07-16</wa-tag>
+                <wa-tag size="small" pill>~15 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 2: A Day of Two Nations &amp; A Lesson in Chocolate and Law</h3>
+              <div class="bs-card-subtitle">One Town, Two Countries • Fresh Meat</div>
+              <p class="bs-arc-stop-excerpt">After sharing lemonade and stories on the Pattersons&#39; Vermont deck, it was time to move on. The two families said their goodbyes, promising to see them again before heading back to Virginia, and all six of them…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/fresh-meat/one-town-two-countries/part-2-a-day-of-two-nations-a-lesson-in-chocolate-and-law?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">3</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2000-07-17</wa-tag>
+                <wa-tag size="small" pill>~12 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">A Québécois Welcome &amp; The Last Farewell</h3>
+              <div class="bs-card-subtitle">La Famille • Fresh Meat</div>
+              <p class="bs-arc-stop-excerpt">Thomas turned the minivan onto a quiet, tree-lined street in Stanstead and pulled up to a cheerful-looking house with a wide front porch and a big backyard, from which the sounds of music and lively chatter…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/fresh-meat/la-famille/a-qu-b-cois-welcome-the-last-farewell?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">4</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2003-12-24</wa-tag>
+                <wa-tag size="small" pill>~15 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 2: Le Réveillon on Lisa Court &amp; A Rivalry is Born</h3>
+              <div class="bs-card-subtitle">Winter Break Decisions • Separate Coast, Separate Lives</div>
+              <p class="bs-arc-stop-excerpt">The Mason house on Lisa Court had been completely transformed. It was no longer a quiet suburban home; it was a bustling, fragrant outpost of Québec, filled with the boisterous, happy sounds of a family…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/separate-coast-separate-lives/winter-break-decisions/part-2-le-r-veillon-on-lisa-court-a-rivalry-is-born?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">5</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2006-07-22</wa-tag>
+                <wa-tag size="small" pill>~14 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 1: The Launch &amp; A Sweet Discovery</h3>
+              <div class="bs-card-subtitle">The Northern Road • Young Adults, New Worlds</div>
+              <p class="bs-arc-stop-excerpt">The late July morning on Lisa Court was a study in organized chaos. The brand-new, accessible Holt Wayfarer minivan stood in the Miller driveway, its sliding door open like a welcoming mouth, ready to be filled…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/young-adults-new-worlds/the-northern-road/part-1-the-launch-a-sweet-discovery?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">6</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2006-07-23</wa-tag>
+                <wa-tag size="small" pill>~14 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 2: A Walk Through a Changed Town &amp; Tensions at the Deli</h3>
+              <div class="bs-card-subtitle">The Northern Road • Young Adults, New Worlds</div>
+              <p class="bs-arc-stop-excerpt">After finishing their Koko-Bons on the park bench, a sense of satisfaction settled over the three of them. &quot;So,&quot; Chloé said, checking the time. &quot;Still four and a half hours to kill before we can check in. What&#39;s…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/young-adults-new-worlds/the-northern-road/part-2-a-walk-through-a-changed-town-tensions-at-the-deli?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">7</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2006-07-26</wa-tag>
+                <wa-tag size="small" pill>~14 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 3: A Quiet Day of Decompression &amp; A New Dream on the Boardwalk</h3>
+              <div class="bs-card-subtitle">The Northern Road • Young Adults, New Worlds</div>
+              <p class="bs-arc-stop-excerpt">The morning after their second trip to Montréal, a profound quiet settled in their Stanstead hotel room. The previous two days of city noise, bustling crowds, and the intense social energy of the deli had been…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/young-adults-new-worlds/the-northern-road/part-3-a-quiet-day-of-decompression-a-new-dream-on-the-boardwalk?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">8</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2010-02-26</wa-tag>
+                <wa-tag size="small" pill>~13 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 1: The Matchup is Set &amp; The Spoils of Victory</h3>
+              <div class="bs-card-subtitle">A House Divided • Winter Ice &amp; Gold</div>
+              <p class="bs-arc-stop-excerpt">The living room of the Leclerc house in Stanstead was a sanctuary of nervous, hopeful energy. It was Megan Carter&#39;s second trip to Canada, and she was getting a full immersion into the most sacred of Québécois…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/winter-ice-gold/a-house-divided/part-1-the-matchup-is-set-the-spoils-of-victory?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">9</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2010-03-01</wa-tag>
+                <wa-tag size="small" pill>~8 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 2: The Uniform of Defeat &amp; The Preclearance Predicament</h3>
+              <div class="bs-card-subtitle">A House Divided • Winter Ice &amp; Gold</div>
+              <p class="bs-arc-stop-excerpt">The morning after the overtime golden goal, Alex Miller and Megan Carter woke in their Stanstead hotel room to the sight of two bright red piles of fleece and polyester lying on two chairs. Their sentences. With…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/winter-ice-gold/a-house-divided/part-2-the-uniform-of-defeat-the-preclearance-predicament?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">10</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2010-06-19</wa-tag>
+                <wa-tag size="small" pill>~5 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">The Peace Arch Crossing &amp; The Peak of the City</h3>
+              <div class="bs-card-subtitle">The Northern Annex • No Boundaries</div>
+              <p class="bs-arc-stop-excerpt">The early Saturday morning air was cool and misty as the three of them loaded their weekend bags into their Holt Wayfarer. This trip felt different. Their last journey to Canada had been a high-stakes, emotional…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/no-boundaries/the-northern-annex/the-peace-arch-crossing-the-peak-of-the-city?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">11</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2010-10-05</wa-tag>
+                <wa-tag size="small" pill>~10 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">The Journey East &amp; The Journey North</h3>
+              <div class="bs-card-subtitle">The Homecoming • Our Real Beginning</div>
+              <p class="bs-arc-stop-excerpt">The journey to their own wedding began on a grey, drizzly Seattle morning. The Lynnwood apartment was quiet, their bags packed and waiting by the door. The three of them—Alex, Chloé, and Megan—took one last look…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/our-real-beginning/the-homecoming/the-journey-east-the-journey-north?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">12</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2010-10-08</wa-tag>
+                <wa-tag size="small" pill>~16 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 1: Les Préparatifs &amp; Special Dances</h3>
+              <div class="bs-card-subtitle">Le Grand Jour (The Big Day) • Our Real Beginning</div>
+              <p class="bs-arc-stop-excerpt">The day of their wedding dawned bright and clear over the Eastern Townships, the surface of Lake Massawippi a glittering sheet of glass. At Le Manoir Massawippi, the atmosphere was a quiet hum of joyful, nervous…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/our-real-beginning/le-grand-jour-the-big-day/part-1-les-pr-paratifs-special-dances?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">13</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2010-10-08</wa-tag>
+                <wa-tag size="small" pill>~14 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 2: L&#39;Unité Inséparable &amp; La Fin de la Soirée</h3>
+              <div class="bs-card-subtitle">Le Grand Jour (The Big Day) • Our Real Beginning</div>
+              <p class="bs-arc-stop-excerpt">Fifteen minutes later, the door to the small, quiet safe room opened. Alex emerged, Chloé on one side and Megan on the other, their presence a silent, unwavering fortress of support. He was calm, the last of the…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/our-real-beginning/le-grand-jour-the-big-day/part-2-l-unit-ins-parable-la-fin-de-la-soir-e?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">14</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2010-10-09</wa-tag>
+                <wa-tag size="small" pill>~11 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">The Morning After &amp; The Departure</h3>
+              <div class="bs-card-subtitle">A Day in the Townships • Our Real Beginning</div>
+              <p class="bs-arc-stop-excerpt">The morning after their wedding was a picture of quiet, blissful domesticity. The three of them woke up slowly, tangled together in the massive, comfortable king-sized bed at the Leclerc house, the morning sun…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/our-real-beginning/a-day-in-the-townships/the-morning-after-the-departure?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">15</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2011-10-15</wa-tag>
+                <wa-tag size="small" pill>~11 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">The Boston Showdown &amp; Breakfast with the Enemy</h3>
+              <div class="bs-card-subtitle">The Revenge of the Brawlers • Black, Gold &amp; Beanies</div>
+              <p class="bs-arc-stop-excerpt">The trip to Southern New England in the fall of 2011 was a nostalgic journey. The week culminated in the ultimate pilgrimage, a high-stakes event that had the entire family buzzing: a trip to the arena in Boston…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/black-gold-beanies/the-revenge-of-the-brawlers/the-boston-showdown-breakfast-with-the-enemy?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-backstage">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">16</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="warning" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="film" aria-hidden="true"></wa-icon>&nbsp;Behind-the-Scenes Bonus Scene
+                </wa-badge>
+                <wa-tag size="small" pill>2011-06-17</wa-tag>
+                <wa-tag size="small" pill>~3 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Two Beanies and a Toque: Rue Canusa, NEXUS Preclearance &amp; Sixty Years of Cross-Border Family Lore</h3>
+              <div class="bs-card-subtitle">From the Black Boundary Line Across the Library Floor and Banned Koko-Kapsels to the 2010 Overtime Golden Goal, Boston&#39;s 2011 Black-and-Gold Payback Parade, and Lake Memphremagog</div>
+              <p class="bs-arc-stop-excerpt">Why do two knit &#39;beanies&#39; and one Montréal Voyageurs &#39;toque&#39; sit beside three urns overlooking Lake Memphremagog at the end of Beyond Words? Explore the sixty-year cross-border tapestry uniting Rhode Island, Vermont, and the Eastern Townships of Québec—from Rue Canusa&#39;s split-nation library to the legendary 2010 and 2011 championship hockey bets.</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" size="small" href="/books/alex-chloe/the-two-beanies-and-a-toque-cross-border-field-guide">
+                    <wa-icon slot="start" family="duotone" name="folder-open" aria-hidden="true"></wa-icon>
+                    Read Bonus Scene
+                  </wa-button>
+                  <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="books/alex-chloe/the-two-beanies-and-a-toque-cross-border-field-guide">
+                          <wa-icon slot="start" family="duotone" name="expand" aria-hidden="true"></wa-icon>
+                          Quick View
+                        </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">17</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2022-12-10</wa-tag>
+                <wa-tag size="small" pill>~14 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">A Much-Needed Breather &amp; Return to Lynnwood</h3>
+              <div class="bs-card-subtitle">A Winter Homecoming • A Dream Built</div>
+              <p class="bs-arc-stop-excerpt">The weeks after submitting the grant application were a unique form of torture. The intense, focused work had been replaced by an agonizing, nerve-shredding quiet. The burnout from the preceding months was…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/a-dream-built/a-winter-homecoming/a-much-needed-breather-return-to-lynnwood?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">18</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2030-08-20</wa-tag>
+                <wa-tag size="small" pill>~3 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">A Quiet Question</h3>
+              <div class="bs-card-subtitle">A Future in the Townships • The Long Quiet</div>
+              <p class="bs-arc-stop-excerpt">The late summer of 2030 found Alex, Chloé, and Megan, now in their mid-forties, taking a rare and much-needed vacation. They were back in the Eastern Townships of Québec, staying with Chloé&#39;s cousins, Mathieu…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/the-long-quiet/a-future-in-the-townships/a-quiet-question?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">19</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2057-01-24</wa-tag>
+                <wa-tag size="small" pill>~10 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 1: A Conscious Goodbye &amp; The Last Guardian</h3>
+              <div class="bs-card-subtitle">Forever Yours • The Final Chapter</div>
+              <p class="bs-arc-stop-excerpt">The winter of 2057 settled over the Eastern Townships of Québec like a soft, white blanket. In their quiet, accessible home in the small town of Magog, overlooking the frozen expanse of Lake Memphremagog, Alex…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/the-final-chapter/forever-yours/part-1-a-conscious-goodbye-the-last-guardian?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-arc-stop-card is-part">
+          <div class="bs-arc-stop-main">
+            <span class="bs-arc-stop-num">20</span>
+            <div class="bs-arc-stop-body">
+              <div class="bs-card-meta" style="margin-block-end: 0.2rem;">
+                <wa-badge variant="brand" appearance="filled-outlined" pill>
+                  <wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>&nbsp;Book Chapter
+                </wa-badge>
+                <wa-tag size="small" pill>2057-02-03</wa-tag>
+                <wa-tag size="small" pill>~7 min</wa-tag>
+              </div>
+              <h3 class="bs-arc-stop-title">Part 2: A Service for Three</h3>
+              <div class="bs-card-subtitle">Forever Yours • The Final Chapter</div>
+              <p class="bs-arc-stop-excerpt">The large, sunlit multipurpose room of Le Centre de Découverte et de Soin des Cantons-de-l’Est was filled to capacity. Through the large windows, the snow-covered shores of Lake Memphremagog sparkled, a…</p>
+            </div>
+          </div>
+          <div class="bs-arc-stop-actions">
+            <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/alex-chloe/the-final-chapter/forever-yours/part-2-a-service-for-three?arc=two-beanies-and-a-toque-cross-border-saga" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read in Story Arc ↗
+                  </wa-button>
+          </div>
+        </article>
+      </div>
+    </section>
+  
+      </div>
+
+      
+
+      <div slot="footer" class="bs-footer">
+        <div class="bs-container">
+          <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
+            <strong>Fictitious Persons, Universities, Bands &amp; Entities Disclaimer:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Mana Canvas, The Arctic Symphony Project, and Teller County), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, Eleanor Bennett Commonwealth Hall, Callahan Hall, Kincaid Commons, and Morrison Middle School), academies and theme parks (including Tidewater Tumblers, Lynnhaven Academy of Seondu, Seonduwon, and Brewster Gardens), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (Transit Authority of the Puget Sound / TAPS, Apple Capital Transit, Coastal Virginia Transit Authority / CVTA, ShoreLine Transit, Blue Ridge Transit, Bluewater Transit, Roanoke Valley Transit, Radford Transit, and Mountain Valley Transit), in-universe administrative correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name (including <em>Engine Room Records, LLC</em>, <em>The O'Connell Family, LLC</em>, <em>Artists First Management, LLC</em>, <em>Stardust Properties, LLC</em>, <em>Stardust Blacksburg, LLC</em>, <em>Stardust Strategic Assets, LLC</em>, <em>Pacific Rim Properties, LLC</em>, <em>Jessica Miller Center, LLC</em>, and <em>Aethelgard Holdings, LLC</em>) are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons (living or dead), universities, businesses, institutions, or events is purely coincidental. In real life, there is only <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), the real-world creative brand under which <strong>Michael P. Ragsdale</strong> distributes his music.
+          </div>
+          <div class="bs-footer-bar">
+            <p>
+              &copy; 2026 Michael P. Ragsdale / RaggieSoft. Code licensed under the
+              <a href="https://opensource.org/licenses/MIT" class="bs-link" target="_blank" rel="noopener noreferrer">MIT License</a>.
+              Creative content licensed under
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="bs-link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            </p>
+            <div class="bs-footer-links">
+              <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> RaggieSoft Book Reader</a>
+              <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
+              <a href="https://cedarrun.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="trees" aria-hidden="true"></wa-icon> Cedar Run</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://waystation.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="compass-drafting" aria-hidden="true"></wa-icon> The Waystation</a>
+              <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
+              <a href="https://raggiesoft.com/about/privacy" class="bs-link">Privacy Policy</a>
+              <a href="https://raggiesoft.com/about/terms" class="bs-link">Terms of Service</a>
+              <a href="https://raggiesoft.com/about/ai-disclaimer" class="bs-link">AI &amp; Creative Process | RaggieSoft Governance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </wa-page>
+
+    <!-- Progressive Disclosure Appearance & Theme Studio (<wa-drawer>) -->
+    <wa-drawer id="bs-appearance-drawer" label="Reading Appearance Studio" placement="end" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Tailor lighting, visual style, and editorial color tones for comfortable reading day or night. Your choices stay saved on this device.
+        </p>
+
+        <wa-radio-group id="bs-scheme-radios" label="Lighting" orientation="horizontal" value="system">
+          <wa-radio appearance="button" value="system">
+            Match Device <span id="bs-system-hint">(Auto)</span>
+          </wa-radio>
+          <wa-radio appearance="button" value="light">Light</wa-radio>
+          <wa-radio appearance="button" value="dark">Dark</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-theme-radios" label="Visual Style" value="default">
+          <wa-radio value="default">Default — Crisp Archival</wa-radio>
+          <wa-radio value="awesome">Awesome — Expressive Playbill</wa-radio>
+          <wa-radio value="glossy">Glossy — Screening Room</wa-radio>
+          <wa-radio value="mellow">Mellow — Warm Reading Lamp</wa-radio>
+          <wa-radio value="premium">Premium — Editorial Press</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-palette-radios" label="Color Palette" value="default">
+          <wa-radio value="default">Default — Slate &amp; Crimson</wa-radio>
+          <wa-radio value="elegant">Elegant — Ivory &amp; Charcoal</wa-radio>
+          <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
+          <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
+        </wa-radio-group>
+
+        <div data-rs-holiday-only="true" style="padding-top: 0.75rem; border-top: 1px solid var(--wa-color-neutral-border-quiet);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <strong style="display: block; font-size: 0.9rem;">Holiday Snowfall</strong>
+              <span style="font-size: 0.8rem; opacity: 0.8;">Pause or resume gentle falling snow</span>
+            </div>
+            <button type="button" class="rs-holiday-snow-btn" data-rs-snow-toggle="true" aria-pressed="false">
+              <span aria-hidden="true">⏸</span><span>Pause Snow</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">
+          <wa-icon slot="start" family="duotone" name="rotate-left" aria-hidden="true"></wa-icon>
+          Reset to Defaults
+        </wa-button>
+        <wa-button id="bs-close-appearance" variant="brand" size="small">
+          Done
+        </wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- iOS / iPadOS Add-to-Home-Screen Guide (<wa-dialog>) -->
+    <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
+      <div class="bs-install-steps">
+        <p class="bs-studio-note">
+          Add <strong>RaggieSoft Backstage</strong> to your phone or tablet Home Screen for full-screen reading, custom launch splash screens, and instant offline access alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>:
+        </p>
+        <wa-callout variant="brand">
+          <wa-icon slot="icon" family="duotone" name="arrow-up-from-bracket" aria-hidden="true"></wa-icon>
+          <strong>Step 1:</strong> Tap the <strong>Share</strong> button in your Safari toolbar.
+        </wa-callout>
+        <wa-callout variant="neutral">
+          <wa-icon slot="icon" family="duotone" name="square-plus" aria-hidden="true"></wa-icon>
+          <strong>Step 2:</strong> Scroll down and choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.
+        </wa-callout>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-ios-install" variant="brand" size="small">Got It</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Quick View Dossier Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-preview-dialog" class="bs-dialog-width" label="Backstage Quick View" light-dismiss>
+      <div id="bs-preview-meta" class="bs-dialog-meta"></div>
+      <div id="bs-preview-body"></div>
+      <div slot="footer" class="bs-footer-bar">
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button id="bs-preview-copy" value="https://backstage.raggiesoft.com/" copy-label="Copy link to this dossier" success-label="Copied!"></wa-copy-button>
+        </span>
+        <div class="bs-card-actions">
+          <wa-button id="bs-preview-close" variant="neutral" appearance="outlined" size="small">
+            Close
+          </wa-button>
+          <wa-button id="bs-preview-full-link" variant="brand" size="small" href="/">
+            <wa-icon slot="end" family="classic" variant="solid" name="arrow-up-right-from-square" aria-hidden="true"></wa-icon>
+            Open Full Dossier Page
+          </wa-button>
+        </div>
+      </div>
+    </wa-dialog>
+
+    <script src="/assets/backstage-client.js?v=20261129b" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261129b" defer></script>
+  </body>
+</html>
