@@ -10,10 +10,10 @@
     "description": "Follow the foundational years of Alex Miller, older cousin Megan Carter, and next-door neighbor Chloé Mason—from kindergarten recess under the oak tree and their 1999 Summer of Discovery in Virginia Beach to Mrs. DeMarco's multilingual cafeteria justice, senior-year college Crossroads, and Fall 2003 turning points across Virginia and Puget Sound.",
     "image": "/raggiesoft-books/images/scenes/alex-chloe/1999_lisa_court_backyard_ramp_welcome.jpg",
     "start_url": "/alex-chloe/alex-s-childhood/the-carter-house/the-first-meeting?arc=alex-megan-chloe-foundations-and-sanctuary",
-    "part_count": 21,
+    "part_count": 22,
     "backstage_count": 1,
-    "stop_count": 22,
-    "word_count": 55356,
+    "stop_count": 23,
+    "word_count": 55435,
     "reading_minutes": 222,
     "reading_hours": 3.7,
     "stops": [
@@ -270,7 +270,7 @@
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
         "file_path": "e008/c001/p002.md",
-        "title": "Part 2: How I Met Her Mother & The Presentation and the Aftermath",
+        "title": "Part 2: How I Met Her Mother & A Lifeline Offered",
         "subtitle": "A Community College Beginning • Separate Coast, Separate Lives",
         "era_title": "Separate Coast, Separate Lives",
         "chap_title": "A Community College Beginning",
@@ -278,13 +278,32 @@
         "location": "Portsmouth, Lisa Court & CCHR Library, Virginia",
         "excerpt": "Alex, still caught in the confusing swirl of new physical intimacy and the underlying guilt about Chloé, looked at Vera. Meet her mother? The thought sent a fresh wave of nervousness through him. This was all…",
         "image": "/raggiesoft-books/images/scenes/alex-chloe/1999_lisa_court_backyard_ramp_welcome.jpg",
-        "url": "/alex-chloe/separate-coast-separate-lives/a-community-college-beginning/part-2-how-i-met-her-mother-the-presentation-and-the-aftermath",
-        "arc_url": "/alex-chloe/separate-coast-separate-lives/a-community-college-beginning/part-2-how-i-met-her-mother-the-presentation-and-the-aftermath?arc=alex-megan-chloe-foundations-and-sanctuary",
-        "word_count": 1862,
-        "reading_minutes": 8
+        "url": "/alex-chloe/separate-coast-separate-lives/a-community-college-beginning/part-2-how-i-met-her-mother-a-lifeline-offered",
+        "arc_url": "/alex-chloe/separate-coast-separate-lives/a-community-college-beginning/part-2-how-i-met-her-mother-a-lifeline-offered?arc=alex-megan-chloe-foundations-and-sanctuary",
+        "word_count": 1393,
+        "reading_minutes": 6
       },
       {
         "stop_num": 15,
+        "kind": "part",
+        "series_slug": "alex-chloe",
+        "series_title": "Beyond Words",
+        "file_path": "e008/c001/p003.md",
+        "title": "Part 3: The Presentation and the Friday Invitation",
+        "subtitle": "A Community College Beginning • Separate Coast, Separate Lives",
+        "era_title": "Separate Coast, Separate Lives",
+        "chap_title": "A Community College Beginning",
+        "date": "2003-09-19",
+        "location": "CCHR Virginia Beach, Virginia",
+        "excerpt": "Conditioned caution won out over relief. Gathering his books from the library carrel, Alex typed quickly on his Quantum Communicator XT: I have to go. Vera is waiting for me. As he said his goodbyes and wheeled…",
+        "image": "/raggiesoft-books/images/scenes/alex-chloe/1999_lisa_court_backyard_ramp_welcome.jpg",
+        "url": "/alex-chloe/separate-coast-separate-lives/a-community-college-beginning/part-3-the-presentation-and-the-friday-invitation",
+        "arc_url": "/alex-chloe/separate-coast-separate-lives/a-community-college-beginning/part-3-the-presentation-and-the-friday-invitation?arc=alex-megan-chloe-foundations-and-sanctuary",
+        "word_count": 548,
+        "reading_minutes": 3
+      },
+      {
+        "stop_num": 16,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -303,7 +322,7 @@
         "reading_minutes": 13
       },
       {
-        "stop_num": 16,
+        "stop_num": 17,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -322,7 +341,7 @@
         "reading_minutes": 10
       },
       {
-        "stop_num": 17,
+        "stop_num": 18,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -341,7 +360,7 @@
         "reading_minutes": 13
       },
       {
-        "stop_num": 18,
+        "stop_num": 19,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -360,7 +379,7 @@
         "reading_minutes": 11
       },
       {
-        "stop_num": 19,
+        "stop_num": 20,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -379,7 +398,7 @@
         "reading_minutes": 13
       },
       {
-        "stop_num": 20,
+        "stop_num": 21,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -398,7 +417,7 @@
         "reading_minutes": 10
       },
       {
-        "stop_num": 21,
+        "stop_num": 22,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -417,7 +436,7 @@
         "reading_minutes": 16
       },
       {
-        "stop_num": 22,
+        "stop_num": 23,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -889,8 +908,8 @@
     "part_count": 20,
     "backstage_count": 1,
     "stop_count": 21,
-    "word_count": 40897,
-    "reading_minutes": 164,
+    "word_count": 41071,
+    "reading_minutes": 165,
     "reading_hours": 2.7,
     "stops": [
       {
@@ -1270,7 +1289,7 @@
         "image": "/raggiesoft-books/images/scenes/alex-chloe/2006_delivery_day_first_standing_hug.jpg",
         "url": "/alex-chloe/a-dream-built/bridges-of-understanding/an-unexpected-encounter-the-directors-work",
         "arc_url": "/alex-chloe/a-dream-built/bridges-of-understanding/an-unexpected-encounter-the-directors-work?arc=standing-tall-and-echo-bridge-axon",
-        "word_count": 2523,
+        "word_count": 2697,
         "reading_minutes": 11
       },
       {
@@ -4661,8 +4680,8 @@
     "part_count": 15,
     "backstage_count": 4,
     "stop_count": 19,
-    "word_count": 28496,
-    "reading_minutes": 114,
+    "word_count": 28736,
+    "reading_minutes": 115,
     "reading_hours": 1.9,
     "stops": [
       {
@@ -4814,8 +4833,8 @@
         "image": "/raggiesoft-books/images/covers/2x3/rachel.jpg",
         "url": "/rachel/a-few-small-repairs/christmas-on-the-fm-dial/the-bargain-aisle-broadcast-the-christmas-truce",
         "arc_url": "/rachel/a-few-small-repairs/christmas-on-the-fm-dial/the-bargain-aisle-broadcast-the-christmas-truce?arc=bear-and-bug-to-code-susquehanna",
-        "word_count": 1190,
-        "reading_minutes": 5
+        "word_count": 1281,
+        "reading_minutes": 6
       },
       {
         "stop_num": 9,
@@ -4890,8 +4909,8 @@
         "image": "/raggiesoft-books/images/scenes/rachel/b023/march_2024_crying_in_rachels_arms_secret_pact.jpg",
         "url": "/rachel/code-susquehanna/the-wall-behind-the-desk-spring-2024-fall-2025/part-2-6-25-pm-crying-in-rachel-s-arms-the-secret-pact",
         "arc_url": "/rachel/code-susquehanna/the-wall-behind-the-desk-spring-2024-fall-2025/part-2-6-25-pm-crying-in-rachel-s-arms-the-secret-pact?arc=bear-and-bug-to-code-susquehanna",
-        "word_count": 1169,
-        "reading_minutes": 5
+        "word_count": 1318,
+        "reading_minutes": 6
       },
       {
         "stop_num": 13,
@@ -5042,8 +5061,8 @@
     "part_count": 15,
     "backstage_count": 0,
     "stop_count": 15,
-    "word_count": 20626,
-    "reading_minutes": 83,
+    "word_count": 20952,
+    "reading_minutes": 84,
     "reading_hours": 1.4,
     "stops": [
       {
@@ -5062,8 +5081,8 @@
         "image": "/raggiesoft-books/images/scenes/rachel/b021/feb_2016_saacurc_cpi_steep_hill_rachel_struggling_push.jpg",
         "url": "/rachel/the-mountain-conference-saacurc-2016/the-bear-the-bug-and-the-forger/part-1-friday-arrival-struggling-up-the-steep-hills-of-cpi-two-queen-beds-at-the-hotel-at-poly",
         "arc_url": "/rachel/the-mountain-conference-saacurc-2016/the-bear-the-bug-and-the-forger/part-1-friday-arrival-struggling-up-the-steep-hills-of-cpi-two-queen-beds-at-the-hotel-at-poly?arc=open-roads-and-mountain-conferences",
-        "word_count": 2296,
-        "reading_minutes": 10
+        "word_count": 2622,
+        "reading_minutes": 11
       },
       {
         "stop_num": 2,
