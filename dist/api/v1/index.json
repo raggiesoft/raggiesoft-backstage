@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-03T11:03:15.373Z",
+  "generatedAt": "2026-12-03T12:28:27.353Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 80,
+  "totalItems": 78,
   "counts": {
     "universal": 3,
     "universalDossiers": 2,
@@ -15,9 +15,9 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 15,
+    "lore": 13,
     "hubs": 5,
-    "total": 80,
+    "total": 78,
     "storyArcs": 16
   },
   "items": {
@@ -455,36 +455,6 @@
       "summary": "What happens at 5:10 PM on Saturday, October 11, 2003 if Luna Porter loses every ounce of patience when Delores grabs Leo's forearms during their hijacked Columbus Day Sibling Weekend and screams 'GET OUT!'? Follow how Stella enforces her plenary guardianship on the spot, reclaims the weekend for a brother and his two sisters, prevents the four-day $99 Pathfinder bus ordeal to Kent, Washington, and sends a direct cross-book ripple three years forward into January 2007 of Jack & Sarah—where Delores is the exact same woman.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend.json"
-    },
-    "books/alex-chloe/what-if-megan-intercepted-vera-at-lisa-court-october-2003": {
-      "slug": "books/alex-chloe/what-if-megan-intercepted-vera-at-lisa-court-october-2003",
-      "title": "Alternate 'What If' Dossier: What If Megan Met Vera Kowalski at Lisa Court Before the Cross-Country Bus Nightmare?",
-      "subtitle": "How an Unannounced Friday Takeout Drop From Norfolk Exposes Vera's Isolation Play in October 2003—Sparing Alex the Pathfinder Ordeal to Kent While Keeping the Trio's Future Intact",
-      "category": "Beyond Words — Story Crossroads 'What If' Archive",
-      "date": "2003-10-17",
-      "time": "18:15 EDT",
-      "sender": "RaggieSoft Backstage Alternate Timeline Dossier",
-      "subject": "",
-      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2003_what_if_megan_lisa_court_driveway.jpg",
-      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
-      "summary": "In mainline Era 8, eighteen-year-old Alex hides his mounting unease about classmate Vera Kowalski until she lures him onto a grueling cross-country Pathfinder bus to Kent, Washington. Explore what unfolds if VDU senior Megan Carter drives over from Norfolk with Friday takeout right as Vera pulls into the Lisa Court driveway—spotting every red flag on the spot and dismantling Vera's scheme before Alex ever leaves Virginia.",
-      "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe/what-if-megan-intercepted-vera-at-lisa-court-october-2003",
-      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe/what-if-megan-intercepted-vera-at-lisa-court-october-2003.json"
-    },
-    "books/alex-chloe/what-if-alex-and-megan-moved-west-to-lynnwood-in-january-2004": {
-      "slug": "books/alex-chloe/what-if-alex-and-megan-moved-west-to-lynnwood-in-january-2004",
-      "title": "Alternate 'What If' Dossier: What If Alex & Megan Moved West to Lynnwood in 2004 Instead of Chloé Leaving NPU?",
-      "subtitle": "What Unfolds on Thanksgiving Eve 2003 If the Millers Refuse to Send Alex Back Near Portsmouth—Keeping Chloé at North Pacific University and Accelerating Their Cascadia Dream by Three Years",
-      "category": "Beyond Words — Story Crossroads 'What If' Archive",
-      "date": "2003-11-26",
-      "time": "16:30 PST",
-      "sender": "RaggieSoft Backstage Alternate Timeline Dossier",
-      "subject": "",
-      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2003_lynnwood_thanksgiving_eve_videocall.jpg",
-      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
-      "summary": "On Thanksgiving Eve 2003, hours after rescuing Alex from Kent, Washington, Chloé reveals she has already registered to transfer back to Virginia so they will never be separated again. Explore the alternate Crossroads branch where James, Emily, and Megan insist Chloé keep her North Pacific University scholarship while Alex stays safely in Lynnwood—bringing the trio permanently to Puget Sound in Spring 2004 instead of 2007.",
-      "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe/what-if-alex-and-megan-moved-west-to-lynnwood-in-january-2004",
-      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe/what-if-alex-and-megan-moved-west-to-lynnwood-in-january-2004.json"
     },
     "books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file": {
       "slug": "books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file",
@@ -1208,8 +1178,8 @@
     },
     "books/alex-chloe": {
       "slug": "books/alex-chloe",
-      "title": "Beyond Words: Bonus Features, 'What If?' Divergences & Cross-Border Archive",
-      "subtitle": "Five Companion Dossiers Exploring the Creative Origin, Assistive Voice Evolution, Rue Canusa Border Lore, and Alternate Timelines of Alex Miller, Chloé Mason & Megan Carter (1990–2060s)",
+      "title": "Beyond Words: Behind the Archive, Assistive Voice Lore & Cross-Border Field Guides",
+      "subtitle": "Companion Dossiers Exploring the Creative Origin, Assistive Technology Evolution, Rue Canusa Border Lore, and Playable Story Crossroads Signposts of Alex Miller, Chloé Mason & Megan Carter (1990–2057)",
       "category": "Beyond Words — Behind the Scenes",
       "date": "2030-08-27",
       "time": "",
@@ -1217,7 +1187,7 @@
       "subject": "",
       "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2011_stanstead_manoir_standing_first_dance.jpg",
       "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
-      "summary": "Explore the official RaggieSoft Backstage companion archive for Beyond Words—chronicling how an early 'What If?' question in Luna & Leo blossomed into a standalone sixty-year family epic, tracing Alex's assistive voice evolution from his childhood CommuniMate to Echo Bridge Axon, mapping the Derby Line–Stanstead border and the sixty-year 'beanie versus toque' rivalry, and stepping into two full 'What If?' divergences from Fall 2003.",
+      "summary": "Explore the official RaggieSoft Backstage companion archive for Beyond Words—chronicling how an early question in Luna & Leo blossomed into a standalone sixty-year Story Crossroads interactive novel, tracing Alex's assistive voice evolution to Echo Bridge Axon, and mapping the Derby Line–Stanstead border and 'beanie versus toque' rivalry.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe.json"
     }
