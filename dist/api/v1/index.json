@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:28:27.353Z",
+  "generatedAt": "2026-12-03T12:39:01.421Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
   "totalItems": 78,
@@ -729,7 +729,7 @@
     "universal/regional-public-transit-and-multi-agency-passes": {
       "slug": "universal/regional-public-transit-and-multi-agency-passes",
       "title": "Regional Public Transit Networks & Multi-Agency Pass Corridors",
-      "subtitle": "From Cassandra Vance's Olympia-to-Camano Pass Wallet on Puget Sound to Coastal Virginia's CVTA & Blacksburg's Poly Pass",
+      "subtitle": "From Cassandra & Casey Vance's Multi-State Smart-Card Wallet and Pierce County's Route 212A Rule to Rhode Island's Three-Pass Grid & Coastal Virginia's CVTA",
       "category": "Universal World-Building — Transit & Accessibility",
       "date": "2014-03-15",
       "time": "",
@@ -737,7 +737,7 @@
       "subject": "",
       "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/katie/b005/sep_2008_cvta_route_15_bus_mayoral_loop_interview_scott_tanner.jpg",
       "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/casey-collection-og.jpg",
-      "summary": "How wheelchair users and non-driving families across the RaggieSoft universe traverse hundreds of miles on public transit—including Quantum CEO Cassandra Vance and Casey Vance's multi-agency pass collection from Olympia to Camano Island, TAPS regional liveries, CVTA's Chesapeake Bay Bridge-Tunnel cross-honoring, and CPI's Poly Pass.",
+      "summary": "Complete cross-series guide to public transit agencies, accessible vehicles, and multi-agency pass combinations across the RaggieSoft universe—from Cassandra and Casey Vance's multi-state card wallet and Lakewood's Route 212A vs. 214 rule to Rhode Island's three separate agency passes (BTA, OSTA, BSTA), CVTA & ShoreLine Transit in Northampton and Accomack Counties, and CPI's Poly Pass.",
       "canonicalUrl": "https://backstage.raggiesoft.com/universal/regional-public-transit-and-multi-agency-passes",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/universal/regional-public-transit-and-multi-agency-passes.json"
     },
