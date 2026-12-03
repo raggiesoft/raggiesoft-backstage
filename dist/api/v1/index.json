@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T00:13:00.796Z",
+  "generatedAt": "2026-12-03T01:06:00.534Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 69,
+  "totalItems": 70,
   "counts": {
-    "rachel": 12,
-    "rachelDossiers": 11,
+    "rachel": 13,
+    "rachelDossiers": 12,
     "katie": 28,
     "katieDossiers": 27,
     "casey": 7,
@@ -15,7 +15,7 @@
     "aubrieCorrespondence": 10,
     "lore": 9,
     "hubs": 4,
-    "total": 69,
+    "total": 70,
     "storyArcs": 13
   },
   "items": {
@@ -52,7 +52,7 @@
     "books/rachel": {
       "slug": "books/rachel",
       "title": "The Rachel Narrative: Bonus Features & Behind-the-Scenes Archive",
-      "subtitle": "Eleven Archival Dossiers Revealing What Happened Outside Michael's First-Person Point of View (1995–2026)",
+      "subtitle": "Twelve Archival Dossiers Revealing What Happened Outside Michael's First-Person Point of View & Behind the Artwork (1995–2026)",
       "category": "The Rachel Narrative — Behind the Scenes",
       "date": "2026-10-02",
       "time": "",
@@ -498,6 +498,21 @@
       "summary": "Inside Jessica Ragsdale's unseen Building 35 contingency engineering across all four RaggieSoft Story Crossroads signposts in The Rachel Narrative—from Thanksgiving 2004 guardian authority in Portsmouth and the canceled Christmas 2004 solo flight to the 2005 five-foot-seven Rachel hoodie-size SMS tripwire in Rhode Island and the 2006 full-blast Kent shower and three-zone rail transfer.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/building-35-perimeter-alert-and-the-kent-extraction",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/building-35-perimeter-alert-and-the-kent-extraction.json"
+    },
+    "books/rachel/the-evolution-of-kristins-safe-hug": {
+      "slug": "books/rachel/the-evolution-of-kristins-safe-hug",
+      "title": "The Evolution of Kristin's Safe Hug: From Summer Concept Art to the Renton Sanctuary",
+      "subtitle": "November 17, 2006 — Preserving the Original University Place Draft and Rebuilding Michael's First Non-Sister Embrace in Renton",
+      "category": "The Rachel Narrative — Visual Art & Behind the Scenes",
+      "date": "2006-11-17",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b015/renton_kristin_first_safe_embrace_2006.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b015/renton_kristin_first_safe_embrace_2006.jpg",
+      "summary": "Side-by-side visual evolution of one of the most important trauma-recovery milestones in The Rachel Narrative—tracing how the original Gemini-on-the-Web summer concept set alone in University Place evolved into the canonical November 17, 2006 Renton living-room embrace witnessed by both Rachel and Jessica.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/the-evolution-of-kristins-safe-hug",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/the-evolution-of-kristins-safe-hug.json"
     },
     "books/rachel/canadian-arch-sanctuary-anchor-rotation-and-lynnhaven-seondu": {
       "slug": "books/rachel/canadian-arch-sanctuary-anchor-rotation-and-lynnhaven-seondu",
