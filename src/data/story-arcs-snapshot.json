@@ -7,15 +7,15 @@
     "backstage_playlist_url": "https://backstage.raggiesoft.com/arcs/alex-chloe-alex-megan-chloe-foundations-and-sanctuary/",
     "title": "The Three Musketeers: Childhood, Summer of 1999 & Surviving the Storm",
     "subtitle": "1990–2005 • 'He's My Cuz,' Lisa Court, Northwood High, Story Crossroads & Coming Home",
-    "description": "Follow the foundational years of Alex Miller, older cousin Megan Carter, and next-door neighbor Chloé Mason—from kindergarten recess under the oak tree and their 1999 Summer of Discovery in Virginia Beach to Mrs. DeMarco's multilingual cafeteria justice, senior-year college Crossroads, and Fall 2003 turning points across Virginia and Puget Sound.",
+    "description": "Follow the foundational years of Alex Miller, older cousin Megan Carter, and next-door neighbor Chloé Mason—from kindergarten recess under the oak tree, late-shift sleepovers at Aunt Karen's house, and their 1999 Summer of Discovery in Virginia Beach to Mrs. DeMarco's multilingual cafeteria justice, senior-year 4-Way college Crossroads, and Fall 2003 turning points across Virginia and Puget Sound.",
     "image": "/raggiesoft-books/images/scenes/alex-chloe/1999_lisa_court_backyard_ramp_welcome.jpg",
     "start_url": "/alex-chloe/alex-s-childhood/the-carter-house/the-first-meeting?arc=alex-megan-chloe-foundations-and-sanctuary",
-    "part_count": 22,
+    "part_count": 23,
     "backstage_count": 1,
-    "stop_count": 23,
-    "word_count": 55435,
-    "reading_minutes": 222,
-    "reading_hours": 3.7,
+    "stop_count": 24,
+    "word_count": 56815,
+    "reading_minutes": 228,
+    "reading_hours": 3.8,
     "stops": [
       {
         "stop_num": 1,
@@ -28,7 +28,7 @@
         "era_title": "Alex’s Childhood",
         "chap_title": "The Carter House",
         "date": "1987-07-13",
-        "location": "Carter Residence, Middletown, Rhode Island",
+        "location": "Carter Residence, Virginia Beach, Virginia",
         "excerpt": "The summer of 1987 was a time of immense change for the Miller and Carter families. James and Emily, with their two-year-old son, Alex, had just completed the long, exhausting move from Newport, Rhode Island, to…",
         "image": "/raggiesoft-books/images/scenes/alex-chloe/1999_lisa_court_backyard_ramp_welcome.jpg",
         "url": "/alex-chloe/alex-s-childhood/the-carter-house/the-first-meeting",
@@ -47,7 +47,7 @@
         "era_title": "Alex’s Childhood",
         "chap_title": "Elementary School",
         "date": "1990-09-04",
-        "location": "Elementary School & Carter Residence, Middletown, Rhode Island",
+        "location": "Elementary School & Carter Residence, Virginia Beach, Virginia",
         "excerpt": "The first day of kindergarten was a sensory assault. The room was a riot of primary colors, the air thick with the unfamiliar smells of chalk dust, paste, and the slightly sweet scent of dozens of nervous…",
         "image": "/raggiesoft-books/images/scenes/alex-chloe/1990_oak_tree_recess_sanctuary.jpg",
         "url": "/alex-chloe/alex-s-childhood/elementary-school/part-1-the-first-day-of-kindergarten-the-nickname",
@@ -57,6 +57,25 @@
       },
       {
         "stop_num": 3,
+        "kind": "part",
+        "series_slug": "alex-chloe",
+        "series_title": "Beyond Words",
+        "file_path": "e001/c002/p002.md",
+        "title": "Part 2: A Quiet Place in the Chaos & Late Shifts at Aunt Karen's",
+        "subtitle": "Elementary School • Alex’s Childhood",
+        "era_title": "Alex’s Childhood",
+        "chap_title": "Elementary School",
+        "date": "1992-11-12",
+        "location": "Carter Residence, Virginia Beach, Virginia",
+        "excerpt": "The Carter house after school was a symphony of cheerful, chaotic energy. The front door would burst open, and in would tumble a cascade of backpacks, lunchboxes, and three lively sisters—Jessica, Megan, and…",
+        "image": "/raggiesoft-books/images/scenes/alex-chloe/1992_carter_house_late_shift_sleepover.jpg",
+        "url": "/alex-chloe/alex-s-childhood/elementary-school/part-2-a-quiet-place-in-the-chaos-late-shifts-at-aunt-karen-s",
+        "arc_url": "/alex-chloe/alex-s-childhood/elementary-school/part-2-a-quiet-place-in-the-chaos-late-shifts-at-aunt-karen-s?arc=alex-megan-chloe-foundations-and-sanctuary",
+        "word_count": 1360,
+        "reading_minutes": 6
+      },
+      {
+        "stop_num": 4,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -75,7 +94,7 @@
         "reading_minutes": 11
       },
       {
-        "stop_num": 4,
+        "stop_num": 5,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -94,7 +113,7 @@
         "reading_minutes": 10
       },
       {
-        "stop_num": 5,
+        "stop_num": 6,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -113,7 +132,7 @@
         "reading_minutes": 11
       },
       {
-        "stop_num": 6,
+        "stop_num": 7,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -132,7 +151,7 @@
         "reading_minutes": 15
       },
       {
-        "stop_num": 7,
+        "stop_num": 8,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -151,7 +170,7 @@
         "reading_minutes": 10
       },
       {
-        "stop_num": 8,
+        "stop_num": 9,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -170,7 +189,7 @@
         "reading_minutes": 13
       },
       {
-        "stop_num": 9,
+        "stop_num": 10,
         "kind": "backstage",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -189,7 +208,7 @@
         "reading_minutes": 3
       },
       {
-        "stop_num": 10,
+        "stop_num": 11,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -208,7 +227,7 @@
         "reading_minutes": 15
       },
       {
-        "stop_num": 11,
+        "stop_num": 12,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -223,11 +242,11 @@
         "image": "/raggiesoft-books/images/scenes/alex-chloe/1999_lisa_court_backyard_ramp_welcome.jpg",
         "url": "/alex-chloe/seniors-rule-the-school/the-fork-in-the-road/the-what-s-next-meeting",
         "arc_url": "/alex-chloe/seniors-rule-the-school/the-fork-in-the-road/the-what-s-next-meeting?arc=alex-megan-chloe-foundations-and-sanctuary",
-        "word_count": 706,
+        "word_count": 726,
         "reading_minutes": 3
       },
       {
-        "stop_num": 12,
+        "stop_num": 13,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -246,7 +265,7 @@
         "reading_minutes": 12
       },
       {
-        "stop_num": 13,
+        "stop_num": 14,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -265,7 +284,7 @@
         "reading_minutes": 11
       },
       {
-        "stop_num": 14,
+        "stop_num": 15,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -284,7 +303,7 @@
         "reading_minutes": 6
       },
       {
-        "stop_num": 15,
+        "stop_num": 16,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -303,7 +322,7 @@
         "reading_minutes": 3
       },
       {
-        "stop_num": 16,
+        "stop_num": 17,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -322,7 +341,7 @@
         "reading_minutes": 13
       },
       {
-        "stop_num": 17,
+        "stop_num": 18,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -341,7 +360,7 @@
         "reading_minutes": 10
       },
       {
-        "stop_num": 18,
+        "stop_num": 19,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -360,7 +379,7 @@
         "reading_minutes": 13
       },
       {
-        "stop_num": 19,
+        "stop_num": 20,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -379,7 +398,7 @@
         "reading_minutes": 11
       },
       {
-        "stop_num": 20,
+        "stop_num": 21,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -398,7 +417,7 @@
         "reading_minutes": 13
       },
       {
-        "stop_num": 21,
+        "stop_num": 22,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -417,7 +436,7 @@
         "reading_minutes": 10
       },
       {
-        "stop_num": 22,
+        "stop_num": 23,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
@@ -436,7 +455,7 @@
         "reading_minutes": 16
       },
       {
-        "stop_num": 23,
+        "stop_num": 24,
         "kind": "part",
         "series_slug": "alex-chloe",
         "series_title": "Beyond Words",
