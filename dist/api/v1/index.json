@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-12-03T01:06:00.534Z",
+  "generatedAt": "2026-12-03T02:16:03.073Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 70,
+  "totalItems": 74,
   "counts": {
-    "rachel": 13,
-    "rachelDossiers": 12,
+    "universal": 3,
+    "universalDossiers": 2,
+    "rachel": 14,
+    "rachelDossiers": 13,
     "katie": 28,
     "katieDossiers": 27,
     "casey": 7,
@@ -14,8 +16,8 @@
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
     "lore": 9,
-    "hubs": 4,
-    "total": 70,
+    "hubs": 5,
+    "total": 74,
     "storyArcs": 13
   },
   "items": {
@@ -52,7 +54,7 @@
     "books/rachel": {
       "slug": "books/rachel",
       "title": "The Rachel Narrative: Bonus Features & Behind-the-Scenes Archive",
-      "subtitle": "Twelve Archival Dossiers Revealing What Happened Outside Michael's First-Person Point of View & Behind the Artwork (1995–2026)",
+      "subtitle": "Thirteen Archival Dossiers Revealing What Happened Outside Michael's First-Person Point of View & Behind the Artwork (1988–2026)",
       "category": "The Rachel Narrative — Behind the Scenes",
       "date": "2026-10-02",
       "time": "",
@@ -109,6 +111,21 @@
       "canonicalUrl": "https://backstage.raggiesoft.com/music/stardust-engine-origins",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/music/stardust-engine-origins.json"
     },
+    "universal/seondu-and-the-seonduwon": {
+      "slug": "universal/seondu-and-the-seonduwon",
+      "title": "Traditional Seondu, The Segye Seonduwon, & The Order of the Twelve Sunhoe Sabomnim",
+      "subtitle": "Complete Rank & Dobok Codex, Sanctioned Testing-Floor Protocols, Statutory Dual Citizenship, & Korean Dojang Glossary",
+      "category": "Universal World-Building — Martial Arts Codex",
+      "date": "1988-04-16",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b002/brown_belt_testing_1995.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-seonduwon-og.jpg",
+      "summary": "Complete universe-wide guide to Traditional Seondu—covering the 10th-to-1st Geup color belt ladder, Poom and Midnight Blue Dan regalia, why a Sunhoe Sabomnim automatically outranks any proctor on a sanctioned testing floor, Special Meritorious Naturalization dual citizenship and State Department courier credentials, the 10th Dan Conclave of Silence, and the Korean Dojang glossary.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/universal/seondu-and-the-seonduwon.json"
+    },
     "books/rachel/david-miller-precinct-interview-and-warehouse-raid": {
       "slug": "books/rachel/david-miller-precinct-interview-and-warehouse-raid",
       "title": "David Miller's Norfolk Precinct Tape, The Warehouse Warrant, & The 3:00 PM Arrest",
@@ -153,6 +170,21 @@
       "summary": "Inside the confidential Tier 0–3 IEP Dissemination Plans and closed-door January 1996 School Nurse Authority Transfer Briefing—granting unilateral EMS override, Kehr's Sign watch, sibling non-separation, and the Zero-Reaction Mutism Rule.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/confidential-school-nurse-briefing-and-tiered-iep-addenda",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/confidential-school-nurse-briefing-and-tiered-iep-addenda.json"
+    },
+    "books/rachel/spring-1988-professional-place-and-the-lax-gate-intercept": {
+      "slug": "books/rachel/spring-1988-professional-place-and-the-lax-gate-intercept",
+      "title": "Spring 1988 on Professional Place, The LAX Gate Ambush, & The Future Doju",
+      "subtitle": "1988 – Future Canon — Three Unseen Seonduwon Flashpoints Behind Master April Morgan (Lee Hae-jin)",
+      "category": "The Rachel Narrative — Behind the Scenes",
+      "date": "1995-09-12",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b018/april_reveals_diplomatic_status_p007.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-seonduwon-og.jpg",
+      "summary": "Three pivotal Master April scenes that happened completely outside Michael's point of view: 10th Dan Grandmaster Lee Dong-won locking down Professional Place in Spring 1988 to oversee fifteen-year-old April's 4th Poom test, Curtis Maddox's failed Tuesday police ambush and September 1995 LAX departure-gate subpoena attempt en route to Gimpo, and April's ultimate ascension as Doju.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/spring-1988-professional-place-and-the-lax-gate-intercept",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/spring-1988-professional-place-and-the-lax-gate-intercept.json"
     },
     "books/rachel/seonduwon-diplomatic-shield-and-pamyun-verdict": {
       "slug": "books/rachel/seonduwon-diplomatic-shield-and-pamyun-verdict",
@@ -525,7 +557,7 @@
       "subject": "",
       "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b018/adult_michael_and_rachel_lynnhaven_dojang.jpg",
       "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-canadian-arch-og.jpg",
-      "summary": "Inside the neurodivergent architecture of the Canadian Arch townhouse in Virginia Beach—retrofitting the first-floor bath for Jessica's wheelchair, the Open-Door Sanctuary Policy, the Deep-Pressure Anchor Rotation prior to Michael and Rachel's 2008 autism diagnosis, and reclaiming their Midnight Blue belts at Lynnhaven Academy of Seondu.",
+      "summary": "Inside the neurodivergent architecture of the Canadian Arch townhouse in Virginia Beach—retrofitting the first-floor bath for Jessica's wheelchair, the Open-Door Sanctuary Policy, the Deep-Pressure Anchor Rotation prior to Michael and Rachel's 2008 autism diagnosis, and picking back up honestly at Second-Geup Brown Belt at Lynnhaven Academy of Seondu.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/canadian-arch-sanctuary-anchor-rotation-and-lynnhaven-seondu",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/canadian-arch-sanctuary-anchor-rotation-and-lynnhaven-seondu.json"
     },
@@ -663,6 +695,21 @@
       "summary": "Documents the predawn Valentine's Day 2014 engineering feat at 7,000 feet on snowbound Ruby Mountain—as Morgan Foster diverts 1903 steam boilers to clear thirty-foot Cascades Concrete drifts for Meridian's twin-engine helicopters and Johnny Vance's barometric flight profile—alongside Chief of Staff Marcus Chen's Day-One campus memo codifying CEO Cassandra Vance's Zero-Proof Pavilion and Courtyard Headphone rules.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/quantum-directive-3-casey/meridian-obsidian-ruby-mountain-airlift-and-courtyard-protocol",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/quantum-directive-3-casey/meridian-obsidian-ruby-mountain-airlift-and-courtyard-protocol.json"
+    },
+    "universal/regional-public-transit-and-multi-agency-passes": {
+      "slug": "universal/regional-public-transit-and-multi-agency-passes",
+      "title": "Regional Public Transit Networks & Multi-Agency Pass Corridors",
+      "subtitle": "From Cassandra Vance's Olympia-to-Camano Pass Wallet on Puget Sound to Coastal Virginia's CVTA & Blacksburg's Poly Pass",
+      "category": "Universal World-Building — Transit & Accessibility",
+      "date": "2014-03-15",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/katie/b005/sep_2008_cvta_route_15_bus_mayoral_loop_interview_scott_tanner.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/casey-collection-og.jpg",
+      "summary": "How wheelchair users and non-driving families across the RaggieSoft universe traverse hundreds of miles on public transit—including Quantum CEO Cassandra Vance and Casey Vance's multi-agency pass collection from Olympia to Camano Island, TAPS regional liveries, CVTA's Chesapeake Bay Bridge-Tunnel cross-honoring, and CPI's Poly Pass.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/universal/regional-public-transit-and-multi-agency-passes",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/universal/regional-public-transit-and-multi-agency-passes.json"
     },
     "books/quantum-directive-3-casey/k-street-motorcade-meltdown-and-the-fenwick-bridge-bypass": {
       "slug": "books/quantum-directive-3-casey/k-street-motorcade-meltdown-and-the-fenwick-bridge-bypass",
@@ -978,6 +1025,21 @@
       "summary": "Explains the database geography behind Twin A (Heather Bouchard in Charlottesville) vs. Twin B (Hailey Bouchard five minutes away on Susquehanna Drive), the three-layer Code Susquehanna firewall, the 88 MPH Paradox, and why across seventeen years only Rachel holds the vault.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/code-susquehanna-and-the-bear-and-bug-vault",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/code-susquehanna-and-the-bear-and-bug-vault.json"
+    },
+    "universal": {
+      "slug": "universal",
+      "title": "Universal World-Building & Shared Canon",
+      "subtitle": "Cross-Series Systems, Martial Arts Lineages, Regional Public Transit Networks, & Civic Institutions Across the RaggieSoft Universe",
+      "category": "Universal World-Building",
+      "date": "2026-12-02",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-backstage/images/scenes/cpi-keystone-bridge-commonwealth-mall.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/cpi-campus-og.jpg",
+      "summary": "Explore the shared institutions, martial arts hierarchies, and regional public transit pass corridors that connect stories across The Rachel Narrative, The Quantum Directive, Katie & Nathaniel, Beyond Words, Drew, and The Eleventh Child.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/universal",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/universal.json"
     },
     "books/katie/dscc-holloway-primary-and-senate-wheelchair-caucus": {
       "slug": "books/katie/dscc-holloway-primary-and-senate-wheelchair-caucus",

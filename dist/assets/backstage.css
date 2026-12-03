@@ -386,10 +386,11 @@
     box-sizing: border-box;
   }
 
-  /* Match the sticky header's inner container width ('1380px') with '.rs-network-bar-inner'
-     ('1360px') so all 6 collection links, 'More', 'Install App', and 'Appearance' breathe cleanly. */
+  /* Match the sticky header's inner container width ('1440px') so all 7 collection links
+     ('Hub', 'Story Arcs', 'Universal', 'Rachel', 'Katie & Nathaniel', 'The Caretakers',
+     'Eleventh Child'), 'More', 'Install App', and 'Appearance' breathe cleanly on one row. */
   .bs-header .bs-container {
-    max-inline-size: min(100%, 1380px);
+    max-inline-size: min(100%, 1440px);
   }
 
   /* Ultra-Compact Responsive Sticky Header with Full Dynamic Island Safe-Area Clearance:
@@ -533,9 +534,9 @@
     }
   }
 
-  /* Tablet widths (680px..1179px): desktop collection pills are collapsed into 'Browse',
+  /* Tablet & compact laptop widths (680px..1259px): desktop collection pills are collapsed into 'Browse',
      leaving generous room for visible 'Install App' & 'Appearance' button labels. */
-  @container header (inline-size >= 680px) and (inline-size < 1180px) {
+  @container header (inline-size >= 680px) and (inline-size < 1260px) {
     .bs-install-label,
     .bs-appearance-label {
       position: static;
@@ -547,10 +548,10 @@
     }
   }
 
-  /* Laptop widths (1180px..1359px, e.g. 1280px displays): reveal all 6 collection pills inline
+  /* Laptop widths (1260px..1419px): reveal all 7 collection pills inline
      while keeping 'Install App' & 'Appearance' as compact icon buttons with tooltips so neither
      the brand on the left nor 'Appearance' on the right is ever crushed or clipped! */
-  @container header (inline-size >= 1180px) {
+  @container header (inline-size >= 1260px) {
     .bs-desktop-nav {
       display: block;
     }
@@ -562,8 +563,8 @@
     }
   }
 
-  /* Widescreen desktop (>= 1360px): enough room for brand + all 6 collection pills + 'More' + full button labels! */
-  @container header (inline-size >= 1360px) {
+  /* Widescreen desktop (>= 1420px): enough room for brand + all 7 collection pills + 'More' + full button labels! */
+  @container header (inline-size >= 1420px) {
     .bs-install-label,
     .bs-appearance-label {
       position: static;

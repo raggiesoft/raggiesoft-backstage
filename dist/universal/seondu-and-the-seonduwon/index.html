@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="wa-theme-default wa-palette-default" data-fa-kit-code="ec060982d4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        var t = localStorage.getItem('bs-wa-theme') || 'default';
+        var p = localStorage.getItem('bs-wa-palette') || 'default';
+        var vt = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
+        var vp = ['default', 'elegant', 'natural', 'vogue'];
+        if (vt.indexOf(t) === -1) t = 'default';
+        if (vp.indexOf(p) === -1) p = 'default';
+        document.querySelector('meta[name="color-scheme"]').content =
+          (s === 'light' || s === 'dark') ? s : 'light dark';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = (s === 'light' || s === 'dark') ? (s === 'dark') : sysDark;
+        var isPwa =
+          window.navigator.standalone === true ||
+          (window.matchMedia &&
+            window.matchMedia(
+              '(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)'
+            ).matches);
+        var ua = navigator.userAgent || '';
+        var isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var root = document.documentElement;
+        root.className =
+          'wa-theme-' +
+          t +
+          ' wa-palette-' +
+          p +
+          (isDark ? ' wa-dark' : '') +
+          (isPwa ? ' is-pwa-standalone' : '');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
+        if (isIOS) root.setAttribute('data-os', 'ios');
+      } catch (e) {}
+    </script>
+
+    <!-- Resource Hints for Early TLS Handshakes -->
+    <link rel="preconnect" href="https://assets.raggiesoft.com" crossorigin />
+    <link rel="preconnect" href="https://ka-p.webawesome.com" crossorigin />
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
+
+    <!-- Progressive Web App Manifest, Adaptive Theme Colors, Icons & 92 iOS Splash Screens -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#861f41" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Backstage" />
+    <link rel="icon" href="/favicon.ico?v=20261129b" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20261129b" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261129b" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261129b" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261129b" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261129b" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2732-2048.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2064-2752.jpg?v=20261129b" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2752-2064.jpg?v=20261129b" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2064-2752.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2752-2064.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2420.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2420-1668.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2420.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2420-1668.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2388.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2388-1668.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2388.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2388-1668.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2224.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2224-1668.jpg?v=20261129b" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2224.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2224-1668.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1536-2048.jpg?v=20261129b" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-1536.jpg?v=20261129b" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1536-2048.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-1536.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1640-2360.jpg?v=20261129b" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2360-1640.jpg?v=20261129b" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1640-2360.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2360-1640.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1620-2160.jpg?v=20261129b" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2160-1620.jpg?v=20261129b" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1620-2160.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2160-1620.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1488-2266.jpg?v=20261129b" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2266-1488.jpg?v=20261129b" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1488-2266.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2266-1488.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1320-2868.jpg?v=20261129b" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2868-1320.jpg?v=20261129b" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1320-2868.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2868-1320.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1206-2622.jpg?v=20261129b" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2622-1206.jpg?v=20261129b" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1206-2622.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2622-1206.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1260-2736.jpg?v=20261129b" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2736-1260.jpg?v=20261129b" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1260-2736.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2736-1260.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1290-2796.jpg?v=20261129b" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2796-1290.jpg?v=20261129b" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1290-2796.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2796-1290.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1179-2556.jpg?v=20261129b" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2556-1179.jpg?v=20261129b" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1179-2556.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2556-1179.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1170-2532.jpg?v=20261129b" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2532-1170.jpg?v=20261129b" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1170-2532.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2532-1170.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1284-2778.jpg?v=20261129b" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2778-1284.jpg?v=20261129b" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1284-2778.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2778-1284.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1080-2340.jpg?v=20261129b" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2340-1080.jpg?v=20261129b" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1080-2340.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2340-1080.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2688.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2688-1242.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2688.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2688-1242.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1125-2436.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2436-1125.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1125-2436.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2436-1125.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-828-1792.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1792-828.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-828-1792.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1792-828.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2208.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2208-1242.jpg?v=20261129b" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2208.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2208-1242.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-750-1334.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1334-750.jpg?v=20261129b" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-750-1334.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1334-750.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-640-1136.jpg?v=20261129b" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1136-640.jpg?v=20261129b" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-640-1136.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1136-640.jpg?v=20261129b" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+
+    <!-- Primary SEO & Complete 1200x630 OpenGraph / Twitter Card Metadata -->
+    <title>Traditional Seondu, The Segye Seonduwon, &amp; The Order of…</title>
+    <meta name="description" content="Complete universe-wide guide to Traditional Seondu—covering the 10th-to-1st Geup color belt ladder, Poom and Midnight Blue Dan regalia, why a Sunhoe…" />
+    <link rel="canonical" href="https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon" />
+    <meta property="og:title" content="Traditional Seondu, The Segye Seonduwon, &amp; The Order of…" />
+    <meta property="og:description" content="Complete universe-wide guide to Traditional Seondu—covering the 10th-to-1st Geup color belt ladder, Poom and Midnight Blue Dan regalia, why a Sunhoe…" />
+    <meta property="og:url" content="https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RaggieSoft Backstage" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-seonduwon-og.jpg" />
+    <meta property="og:image:secure_url" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-seonduwon-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="On a sanctioned quarterly testing floor, 7th Dan Regional Director Master Scott in his distinguished yellow dobok with midnight-blue collar bows formally to yield testing command…" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Traditional Seondu, The Segye Seonduwon, &amp; The Order of…" />
+    <meta name="twitter:description" content="Complete universe-wide guide to Traditional Seondu—covering the 10th-to-1st Geup color belt ladder, Poom and Midnight Blue Dan regalia, why a Sunhoe…" />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-seonduwon-og.jpg" />
+    <meta name="twitter:image:alt" content="On a sanctioned quarterly testing floor, 7th Dan Regional Director Master Scott in his distinguished yellow dobok with midnight-blue collar bows formally to yield testing command…" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},{"@type":"WebSite","@id":"https://backstage.raggiesoft.com/#website","url":"https://backstage.raggiesoft.com","name":"RaggieSoft Backstage — Bonus Features \u0026 Story Companion Archive","publisher":{"@id":"https://raggiesoft.com/#organization"}},{"@type":"WebApplication","@id":"https://backstage.raggiesoft.com/#webapp","name":"RaggieSoft Backstage","url":"https://backstage.raggiesoft.com","applicationCategory":"EntertainmentApplication","operatingSystem":"Web, macOS, Windows, Linux, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebPage","@id":"https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon#webpage","url":"https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon","name":"Traditional Seondu, The Segye Seonduwon, \u0026 The Order of…","description":"Complete universe-wide guide to Traditional Seondu—covering the 10th-to-1st Geup color belt ladder, Poom and Midnight Blue Dan regalia, why a Sunhoe…","isPartOf":{"@id":"https://backstage.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/raggiesoft-backstage/images/og/rachel-seonduwon-og.jpg","width":1200,"height":630},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <!-- Web Awesome Pro 3.13.0 Themes, Color Palettes, Utilities & Autoloader -->
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/awesome.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/glossy.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/mellow.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/premium.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/elegant.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/natural.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/vogue.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/utilities.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/native.css" />
+    <script type="module" src="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/webawesome.loader.js"></script>
+
+    <!-- Font Awesome Pro+ Kit (ec060982d4) -->
+    <link rel="stylesheet" href="https://kit.fontawesome.com/ec060982d4.css" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="/assets/backstage.css?v=20261129b" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261129b" />
+
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-P9RG9JVYB6');
+    </script>
+  </head>
+  <body>
+    <a href="#content" class="skip-link">Skip to Backstage main content</a>
+
+    <!-- Place .rs-network-bar directly inside body ABOVE wa-page (z-index 1055 > 1)
+         so .rs-network-bar and .rs-memoriam-bar stack 100% full-width top-to-bottom AND
+         open dropdown menus (Ocean View, Engine Room, Portfolio) paint cleanly above wa-page's sticky header! -->
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem">
+      <div class="rs-network-bar-inner">
+        <span class="rs-network-label">✦ RaggieSoft Network:</span>
+        <ul class="rs-network-links">
+          <li><a href="https://raggiesoft.com">🌐 Hub</a></li>
+          <li><a href="https://nebulae.raggiesoft.com">🌌 Nebulae</a></li>
+          <li><a href="https://books.raggiesoft.com">📚 Books</a></li>
+          <li><a href="https://crossroads.raggiesoft.com">🧭 Story Crossroads</a></li>
+          <li><a href="https://cedarrun.raggiesoft.com">🌲 Cedar Run</a></li>
+          <li><a href="https://backstage.raggiesoft.com" aria-current="page" class="is-active">🎬 Backstage</a></li>
+          <li><a href="https://music.raggiesoft.com">🎧 Music</a></li>
+          <li><a href="https://stardust.raggiesoft.com">🚀 Stardust</a></li>
+          <li><a href="https://engineroom.raggiesoft.com">⚙️ Engine Room</a></li>
+          <li><a href="https://corporate.raggiesoft.com">🏢 Corporate</a></li>
+          <li><a href="https://storetrainer.raggiesoft.com">💾 StoreTrainer</a></li>
+          <li><a href="https://waystation.raggiesoft.com">🔮 Waystation</a></li>
+          <li><a href="https://michaelpragsdale.com">👔 Portfolio &amp; Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
+
+      <div slot="header" class="bs-header">
+        <div class="bs-container bs-header-inner">
+          <a href="/" class="bs-brand">
+            <img src="/icons/icon-192.png?v=20261129b" alt="" width="29" height="29" class="bs-brand-icon" />
+            <span><span class="bs-brand-prefix">RaggieSoft </span>Backstage</span>
+          </a>
+
+          <div class="bs-nav-row">
+            <nav class="bs-desktop-nav" aria-label="Backstage collections">
+              <ul class="bs-nav">
+                <li><a href="/" class="bs-nav-link"><wa-icon family="duotone" name="clapperboard-play" swap-opacity aria-hidden="true"></wa-icon><span>Hub</span></a></li>
+                <li><a href="/arcs" class="bs-nav-link"><wa-icon family="duotone" name="timeline" swap-opacity aria-hidden="true"></wa-icon><span>Story Arcs (13)</span></a></li>
+                <li><a href="/universal" class="bs-nav-link" aria-current="page"><wa-icon family="duotone" name="globe" swap-opacity aria-hidden="true"></wa-icon><span>Universal (2)</span></a></li>
+                <li><a href="/books/rachel" class="bs-nav-link"><wa-icon family="duotone" name="shield-heart" swap-opacity aria-hidden="true"></wa-icon><span>Rachel (13)</span></a></li>
+                <li><a href="/books/katie" class="bs-nav-link"><wa-icon family="duotone" name="wheelchair-move" swap-opacity aria-hidden="true"></wa-icon><span>Katie &amp; Nathaniel (27)</span></a></li>
+                <li><a href="/books/quantum-directive-3-casey" class="bs-nav-link"><wa-icon family="duotone" name="microchip" swap-opacity aria-hidden="true"></wa-icon><span>The Caretakers (6)</span></a></li>
+                <li><a href="/books/aubrie" class="bs-nav-link"><wa-icon family="duotone" name="book-open" swap-opacity aria-hidden="true"></wa-icon><span>Eleventh Child (12)</span></a></li>
+              </ul>
+            </nav>
+
+            <wa-dropdown id="bs-collections-dropdown" placement="bottom-end">
+              <wa-button slot="trigger" variant="neutral" appearance="outlined" size="small" with-caret>
+                <wa-icon slot="start" family="duotone" name="compass" swap-opacity aria-hidden="true"></wa-icon>
+                <span class="bs-dropdown-mobile-label">Browse</span><span class="bs-dropdown-desktop-label">More</span>
+              </wa-button>
+              <wa-dropdown-item value="/">
+                <wa-icon slot="icon" family="duotone" name="clapperboard-play" aria-hidden="true"></wa-icon>
+                Backstage Hub (74 Records)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/arcs">
+                <wa-icon slot="icon" family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+                Story Arc Playlists (13 Arcs)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/universal">
+                <wa-icon slot="icon" family="duotone" name="globe" aria-hidden="true"></wa-icon>
+                Universal World-Building (2 Guides)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/rachel">
+                <wa-icon slot="icon" family="duotone" name="shield-heart" aria-hidden="true"></wa-icon>
+                The Rachel Narrative (13 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/katie">
+                <wa-icon slot="icon" family="duotone" name="wheelchair-move" aria-hidden="true"></wa-icon>
+                Katie &amp; Nathaniel (27 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/quantum-directive-3-casey">
+                <wa-icon slot="icon" family="duotone" name="microchip" aria-hidden="true"></wa-icon>
+                The Quantum Directive: The Caretakers (6 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/aubrie">
+                <wa-icon slot="icon" family="duotone" name="book-open" aria-hidden="true"></wa-icon>
+                The Eleventh Child (12 Files)
+              </wa-dropdown-item>
+              <wa-divider></wa-divider>
+              <wa-dropdown-item value="/locations/cpi">
+                <wa-icon slot="icon" family="duotone" name="building-columns" aria-hidden="true"></wa-icon>
+                Commonwealth Polytechnic Institute (CPI)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/music/stardust-engine-origins">
+                <wa-icon slot="icon" family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
+                The Stardust Engine: 1986 Origins
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/corporations/vectron-question-the-rules">
+                <wa-icon slot="icon" family="duotone" name="scale-balanced" aria-hidden="true"></wa-icon>
+                Vectron Energy Corp. Archive
+              </wa-dropdown-item>
+              <wa-divider></wa-divider>
+              <wa-dropdown-item value="https://books.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                Open RaggieSoft Book Reader ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://crossroads.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="signs-post" aria-hidden="true"></wa-icon>
+                Open Story Crossroads ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://cedarrun.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="trees" aria-hidden="true"></wa-icon>
+                Open Cedar Run ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://music.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
+                Open The Listening Room ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://waystation.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="compass-drafting" aria-hidden="true"></wa-icon>
+                Open The Uncharted Waystation ↗
+              </wa-dropdown-item>
+            </wa-dropdown>
+
+            <wa-tooltip for="bs-install-app">Install RaggieSoft Backstage to your home screen or desktop</wa-tooltip>
+            <wa-button id="bs-install-app" hidden variant="brand" appearance="filled-outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="arrow-down-to-bracket" swap-opacity aria-hidden="true"></wa-icon>
+              <span class="bs-install-label">Install App</span>
+            </wa-button>
+
+            <wa-tooltip for="bs-open-appearance">Customize lighting, visual style, and color palette</wa-tooltip>
+            <wa-button id="bs-open-appearance" variant="neutral" appearance="filled-outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="sliders" swap-opacity aria-hidden="true"></wa-icon>
+              <span class="bs-appearance-label">Appearance</span>
+            </wa-button>
+
+            <button
+              type="button"
+              class="rs-mobile-header-toggle"
+              data-rs-mobile-toggle
+              data-open-label="Open RaggieSoft menu"
+              data-close-label="Close RaggieSoft menu"
+              aria-expanded="false"
+              aria-controls="header-navigation-panel"
+              aria-label="Open RaggieSoft menu"
+            >
+              <svg class="rs-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <svg class="rs-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div id="header-navigation-panel" data-rs-collapsible="true" class="bs-mobile-network-drawer"></div>
+        </div>
+      </div>
+
+      
+      <div slot="subheader" class="bs-subheader">
+        <div class="bs-container bs-subheader-inner">
+          <wa-breadcrumb label="Backstage Archive Path">
+            <wa-breadcrumb-item href="/">
+              <wa-icon slot="start" family="duotone" name="clapperboard-play" aria-hidden="true"></wa-icon>
+              RaggieSoft Backstage
+            </wa-breadcrumb-item>
+            <wa-breadcrumb-item href="/universal">Universal World-Building (2 Guides)</wa-breadcrumb-item>
+            <wa-breadcrumb-item>Traditional Seondu, The Segye Seonduwon, &amp; The Order of the Twelve Sunhoe Sabomnim</wa-breadcrumb-item>
+          </wa-breadcrumb>
+        </div>
+      </div>
+
+      <div id="content" class="bs-container" tabindex="-1">
+        
+    <div class="bs-hero">
+      <div class="bs-badge-strip">
+        <wa-badge variant="brand" appearance="filled" pill>
+          <wa-icon family="duotone" name="globe" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Universal World-Building — Martial Arts Codex
+        </wa-badge>
+        <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="clock" aria-hidden="true"></wa-icon>&nbsp;1988-04-16</wa-tag>
+      </div>
+
+      <h1 class="bs-title">Traditional Seondu, The Segye Seonduwon, &amp; The Order of the Twelve Sunhoe Sabomnim</h1>
+      <p class="bs-subtitle">Complete Rank &amp; Dobok Codex, Sanctioned Testing-Floor Protocols, Statutory Dual Citizenship, &amp; Korean Dojang Glossary</p>
+
+      <div class="bs-action-row">
+        <wa-button variant="brand" href="https://books.raggiesoft.com/rachel/the-saltwater-summer/the-enforcer/part-1-the-mirrored-room-the-missing-cup" target="_blank" rel="noopener">
+                <wa-icon slot="start" family="duotone" name="book-open-cover" swap-opacity aria-hidden="true"></wa-icon>
+                Read Seondu Chapters in The Rachel Narrative ↗
+              </wa-button>
+        <wa-button variant="neutral" appearance="outlined" href="/universal">
+                <wa-icon slot="start" family="duotone" name="layer-group" aria-hidden="true"></wa-icon>
+                Universal World-Building (2 Guides)
+              </wa-button>
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button value="https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon" copy-label="Copy direct link to this dossier" success-label="Link copied!"></wa-copy-button>
+        </span>
+
+        <wa-button id="bs-qr-trigger" variant="neutral" appearance="outlined" size="small">
+          <wa-icon slot="start" family="duotone" name="qrcode" aria-hidden="true"></wa-icon>
+          Read on Phone
+        </wa-button>
+        <wa-popover for="bs-qr-trigger" placement="bottom">
+          <div class="bs-qr-panel">
+            <wa-qr-code value="https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon" label="QR code to open Traditional Seondu, The Segye Seonduwon, &amp; The Order of the Twelve Sunhoe Sabomnim on a phone or tablet" size="148"></wa-qr-code>
+            <p class="bs-qr-caption">Scan with your camera to continue reading this dossier on your phone or tablet.</p>
+          </div>
+        </wa-popover>
+      </div>
+
+      <div class="bs-meta-grid">
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="calendar-day" aria-hidden="true"></wa-icon> Story Date &amp; Time</span>
+        <strong>1988-04-16</strong>
+      </div>
+    
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="location-dot" aria-hidden="true"></wa-icon> Setting</span>
+        <strong>Seoul, Republic of Korea • North America &amp; Global Dojangs</strong>
+      </div>
+    </div>
+    </div>
+
+    
+    <figure class="bs-dossier-hero">
+      <img
+        src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b002/brown_belt_testing_1995.jpg"
+        alt="On a sanctioned quarterly testing floor, 7th Dan Regional Director Master Scott in his distinguished yellow dobok with midnight-blue collar bows formally to yield testing command (Gwonhan) to 22-year-old Sunhoe Sabomnim Master April Morgan in her solid midnight-blue dobok."
+        width="1408"
+        height="768"
+        fetchpriority="high"
+        class="bs-dossier-hero-img"
+      />
+      <figcaption class="bs-dossier-hero-caption">On a sanctioned quarterly testing floor, 7th Dan Regional Director Master Scott in his distinguished yellow dobok with midnight-blue collar bows formally to yield testing command (Gwonhan) to 22-year-old Sunhoe Sabomnim Master April Morgan in her solid midnight-blue dobok.</figcaption>
+    </figure>
+
+    <wa-card class="bs-article-card">
+      <article class="bs-article-prose" aria-label="Traditional Seondu, The Segye Seonduwon, &amp; The Order of the Twelve Sunhoe Sabomnim">
+        <p>Across the RaggieSoft universe—appearing prominently in <a href="https://books.raggiesoft.com/rachel" class="bs-link" target="_blank" rel="noopener noreferrer"><strong><em>The Rachel Narrative</em></strong></a> and <a href="https://books.raggiesoft.com/drew" class="bs-link" target="_blank" rel="noopener noreferrer"><strong><em>Drew</em></strong></a>—<strong>Seondu (<code class="bs-inline-code">선두</code>)</strong> is a classical Korean martial art built on a non-negotiable philosophical hierarchy: **the <em>Art</em> precedes the *Martial**<em>. Rather than rewarding brute-force aggression or commercial trophy hunting, </em>Seondu* evaluates every practitioner on three inseparable pillars: <strong><em>Jeongsin</em> (<code class="bs-inline-code">정신</code> — Indomitable Spirit)</strong>, <strong><em>Tongje</em> (<code class="bs-inline-code">통제</code> — Biomechanical Control)</strong>, and <strong><em>Gisul</em> (<code class="bs-inline-code">기술</code> — Pure Technique)</strong>.</p>
+<p>This <strong>Universal Backstage</strong> reference codifies how the <strong>World Seondu Institute (<em>Segye Seonduwon</em>)</strong> in Seoul governs the discipline worldwide, how every belt and uniform is structured, why a twenty-two-year-old <code class="bs-inline-code">4th Dan</code> <em>Sunhoe Sabomnim</em> outranks a <code class="bs-inline-code">7th Dan</code> Regional Director on any sanctioned testing mat, and how bilateral diplomatic protections shield the twelve global Emissaries.</p>
+<hr class="bs-divider" />
+<h2 id="sec-1-the-segye-seonduwon-national-charter-the-sacred-text" class="bs-heading bs-h2">1. The <em>Segye Seonduwon</em>, National Charter, &amp; The Sacred Text</h2>
+<p>Unlike private commercial sports leagues, the <strong>World Seondu Institute (<em>Segye Seonduwon</em> — <code class="bs-inline-code">세계 선두원</code>)</strong> in Seoul is chartered by national statute of the unitary <strong>Republic of Korea</strong> under the <strong>Ministry of Traditional Seondu Preservation (<em>Jeontong Seondu Bojonbu</em> — <code class="bs-inline-code">전통 선두 보존부</code>)</strong>:</p>
+<ul class="bs-list"><li><strong>Federal Certification Marks (<code class="bs-inline-code">&quot;Seondu&quot;</code> &amp; <code class="bs-inline-code">&quot;Certified Seondu Dojang&quot;</code>):</strong> While the everyday Korean noun <em>dojang</em> (<code class="bs-inline-code">도장</code>, <em>&quot;training hall&quot;</em>) is shared across many Korean disciplines, the name <strong><code class="bs-inline-code">&quot;Seondu&quot;</code> (<code class="bs-inline-code">선두</code>)</strong>, the title <strong><code class="bs-inline-code">&quot;Certified Seondu Dojang&quot;</code></strong>, and the <strong>Seonduwon Seal</strong> are strictly enforced certification marks protected in the United States under the federal <strong>Lanham Act (<code class="bs-inline-code">15 U.S.C. § 1054</code>)</strong>. Unsanctioned strip-mall gyms cannot display <em>Seondu</em> on storefronts, uniforms, or rank certificates without facing immediate federal injunction.</li>
+<li><strong>Grandmaster Lee Dong-won&#39;s Self-Translated Sacred Text:</strong> In the 1970s, when commercialized factions threatened to fracture traditional practice into ego-driven brawling, <code class="bs-inline-code">10th Dan</code> Supreme Grandmaster <strong>Lee Dong-won (<code class="bs-inline-code">이동원</code>)</strong> spent fifteen years writing <strong><code class="bs-inline-code">선두교본: 전통 무예의 형과 정신</code></strong> (<em>Seondu Gyobon: Forms and Spirit of the Traditional Martial Art</em>). Refusing to let Western middlemen distort his philosophy, Lee Dong-won translated the English edition himself—which is why the volume carries <strong>zero <em>&quot;Translated By&quot;</em> credit</strong>—and added the descriptive English subtitle <strong><em>Seondu: Tradition and Form in Korean Karate</em></strong> strictly so 1970s English-speaking readers would recognize the shelf category, while keeping Japanese loanwords completely absent from the Korean original.</li></ul>
+<hr class="bs-divider" />
+<h2 id="sec-2-complete-belt-geup-poom-dan-dobok-regalia-system" class="bs-heading bs-h2">2. Complete Belt (<em>Geup</em> / <em>Poom</em> / <em>Dan</em>) &amp; <em>Dobok</em> Regalia System</h2>
+<p>Student color belts (<strong>Geup</strong> — <code class="bs-inline-code">급</code>) count <strong>downward</strong> from <code class="bs-inline-code">10th Geup</code> to <code class="bs-inline-code">1st Geup</code>, while youth (<strong>Poom</strong> — <code class="bs-inline-code">품</code>) and adult (<strong>Dan</strong> — <code class="bs-inline-code">단</code>) black-belt degrees count <strong>upward</strong> from <code class="bs-inline-code">1st</code> to the singular <code class="bs-inline-code">10th</code>. Following traditional Korean cosmology, <em>Seondu</em> uses <strong>Midnight Blue (<em>Nam-saek</em> — <code class="bs-inline-code">남색</code>)</strong> rather than jet black for adult <em>Dan</em> belts—teaching that pure black signifies finality and an end to learning, whereas midnight blue represents the boundless pre-dawn sky.</p>
+<h3 id="sec-a-student-color-belt-ranks-10th-geup-1st-geup" class="bs-heading bs-h3">A. Student Color Belt Ranks (<code class="bs-inline-code">10th Geup</code> -&gt; <code class="bs-inline-code">1st Geup</code>)</h3>
+<p>Every <em>Geup</em> student wears a crisp <strong>white cotton <em>dobok</em></strong> (<code class="bs-inline-code">도복</code>) with a plain white V-neck collar:</p>
+<div class="bs-table-wrapper"><table class="bs-table" style="--label-2: &quot;Belt (Tti — 띠)&quot;; --label-3: &quot;Curriculum &amp; Advancement Notes&quot;"><caption class="visually-hidden">A. Student Color Belt Ranks (10th Geup -&gt; 1st Geup) — Reference Table</caption><thead><tr><th scope="col" class="bs-cell-align-start">Rank</th><th scope="col" class="bs-cell-align-start">Belt (<em>Tti</em> — <code class="bs-inline-code">띠</code>)</th><th scope="col" class="bs-cell-align-start">Curriculum &amp; Advancement Notes</th></tr></thead><tbody><tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">10th Geup</code></strong></th><td class="bs-cell-align-start"><strong>White Belt</strong> (<em>Huin-saek tti</em>)</td><td class="bs-cell-align-start">Entry beginner rank; <em>Cha-ryeot</em>, <em>Narani Junbi Sogi</em>, foundational blocks &amp; front kick (<em>Ap Chagi</em>)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">9th Geup</code></strong></th><td class="bs-cell-align-start"><strong>White Belt w/ Stripe</strong></td><td class="bs-cell-align-start">Early stance transitions and chambering discipline</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">8th Geup</code></strong></th><td class="bs-cell-align-start"><strong>Yellow Belt</strong> (<em>Norang tti</em>)</td><td class="bs-cell-align-start">Horse-riding stance (<em>Juchum Sogi</em>) &amp; opening <em>Basic Forms</em></td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">7th Geup</code></strong></th><td class="bs-cell-align-start"><strong>Yellow Belt w/ Stripe</strong></td><td class="bs-cell-align-start">Linear balance and breath control</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">6th Geup</code></strong></th><td class="bs-cell-align-start"><strong>Purple Belt</strong> (<em>Bora tti</em>)</td><td class="bs-cell-align-start">Intermediate combinations &amp; knife-hand defense (<em>Sonnal Makgi</em>)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">5th Geup</code></strong></th><td class="bs-cell-align-start"><strong>Green Belt</strong> (<em>Chorok tti</em>)</td><td class="bs-cell-align-start">Introduces <em>I-dan Ap Chagi</em> (jumping front kick—adapted around landing <em>Tongje</em> rather than jump height for practitioners with cerebral palsy)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">4th Geup</code></strong></th><td class="bs-cell-align-start"><strong>Green Belt w/ Stripe</strong></td><td class="bs-cell-align-start">Tests on <strong><em>Basic Form IV</em></strong> to advance into the senior Brown Belt tier</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">3rd Geup</code></strong></th><td class="bs-cell-align-start"><strong>Provisional Brown Belt</strong> (<em>Galsaek tti</em>)</td><td class="bs-cell-align-start">Youth bridge step (or consolidated directly into <code class="bs-inline-code">2nd Geup</code> in standard schedules)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">2nd Geup</code></strong></th><td class="bs-cell-align-start"><strong>Solid Brown Belt</strong> (<em>Galsaek tti</em>)</td><td class="bs-cell-align-start">Senior advanced student rank drilling motor-chaining <strong><em>Basic Form V</em></strong>; returning adult alumni undergo a diagnostic mat evaluation and resume honestly here with <strong>zero free passes</strong> to <code class="bs-inline-code">1st Geup</code> or <code class="bs-inline-code">1st Dan</code></td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><code class="bs-inline-code">1st Geup</code></strong></th><td class="bs-cell-align-start"><strong>Red Belt</strong> (<em>Ppalgang tti</em>) &amp; <strong>Red w/ Stripe</strong></td><td class="bs-cell-align-start">Final pre-<em>Dan</em> candidate rank preparing for the <em>Il-Dan</em> (<code class="bs-inline-code">1st Dan</code> / <code class="bs-inline-code">1st Poom</code>) examination</td></tr></tbody></table></div>
+
+        <figure class="bs-inline-figure">
+          <img
+            src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b018/adult_michael_and_rachel_lynnhaven_dojang.jpg"
+            alt="Adult Michael and Rachel standing side by side inside Master April Morgan&#39;s independent Lynnhaven Academy of Seondu wearing crisp white Lynnhaven doboks and their Second-Geup Brown Belts after passing their diagnostic mat evaluation."
+            width="1408"
+            height="768"
+            loading="lazy"
+            class="bs-inline-img"
+          />
+          <figcaption class="bs-inline-caption">Adult Michael and Rachel standing side by side inside Master April Morgan&#39;s independent Lynnhaven Academy of Seondu wearing crisp white Lynnhaven doboks and their Second-Geup Brown Belts after passing their diagnostic mat evaluation.</figcaption>
+        </figure>
+      
+<ul class="bs-list"><li><strong>Seoul Woven Stripes vs. Franchise Shortcuts:</strong> Authentic direct-chartered academies weave a permanent, full-length cloth stripe continuously down the center of the <em>tti</em>. Commercial franchises frequently cut costs by wrapping black electrical tape around one end of a belt.</li></ul>
+<h3 id="sec-b-youth-poom-adult-dan-emissary-grandmaster-regalia" class="bs-heading bs-h3">B. Youth <em>Poom</em>, Adult <em>Dan</em>, Emissary, &amp; Grandmaster Regalia</h3>
+<div class="bs-table-wrapper"><table class="bs-table" style="--label-2: &quot;Rank&quot;; --label-3: &quot;Dobok (Uniform)&quot;; --label-4: &quot;Tti (Belt) &amp; Insignia&quot;"><caption class="visually-hidden">B. Youth Poom, Adult Dan, Emissary, &amp; Grandmaster Regalia — Reference Table</caption><thead><tr><th scope="col" class="bs-cell-align-start">Tier</th><th scope="col" class="bs-cell-align-start">Rank</th><th scope="col" class="bs-cell-align-start"><em>Dobok</em> (Uniform)</th><th scope="col" class="bs-cell-align-start"><em>Tti</em> (Belt) &amp; Insignia</th></tr></thead><tbody><tr><th scope="row" class="bs-cell-align-start"><strong>Junior Black Belt</strong></th><td class="bs-cell-align-start"><strong><code class="bs-inline-code">1st – 4th Poom</code></strong> <em>(Under Age 18)</em></td><td class="bs-cell-align-start">White <em>dobok</em> with <strong>half-red, half-black</strong> V-neck collar</td><td class="bs-cell-align-start"><strong>Half-red, half-black <em>tti</em></strong>; converts 1:1 to adult <code class="bs-inline-code">1st–4th Dan</code> at age <code class="bs-inline-code">18</code></td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Adult <em>Dan</em> &amp; <em>Kwanjangnim</em></strong></th><td class="bs-cell-align-start"><strong><code class="bs-inline-code">1st – 3rd Dan</code></strong></td><td class="bs-cell-align-start">White <em>dobok</em> with <strong>Midnight Blue V-neck collar</strong> <em>(Junior Instructor rotation begins just before <code class="bs-inline-code">2nd Dan</code>; <code class="bs-inline-code">3rd Dan</code> required for branch Headmaster charter)</em></td><td class="bs-cell-align-start"><strong>Midnight Blue <em>tti</em> (<em>Nam-saek tti</em>)</strong> with <code class="bs-inline-code">1–3</code> gold degree bars on one end and gold Hangul on the other</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Master (<em>Sabomnim</em>)</strong></th><td class="bs-cell-align-start"><strong><code class="bs-inline-code">4th – 6th Dan</code></strong></td><td class="bs-cell-align-start"><strong>Solid Midnight Blue <em>dobok</em></strong> with gold embroidery</td><td class="bs-cell-align-start"><strong>Midnight Blue <em>tti</em></strong> replacing degree bars with bold gold Hangul Master script</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Expatriate Regional Director</strong></th><td class="bs-cell-align-start"><strong><code class="bs-inline-code">7th Dan</code> (<em>Western Anchor</em>)</strong></td><td class="bs-cell-align-start">**Solid Yellow/Gold *dobok<strong><em> with Midnight Blue V-neck collar </em>(worn by North American Regional Director </strong>Master Scott**, who declined retiring to Seoul so he could police commercial North American franchises)*</td><td class="bs-cell-align-start"><strong>Midnight Blue <em>tti</em></strong> with senior gold Hangul</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Traveling Emissary (<em>Voice of Korea</em>)</strong></th><td class="bs-cell-align-start"><strong><em>Sunhoe Sabomnim</em></strong> <em>(<code class="bs-inline-code">4th Dan+</code>, max <code class="bs-inline-code">12</code> worldwide)</em></td><td class="bs-cell-align-start"><strong>Solid Midnight Blue <em>dobok</em></strong> with vertical <strong>silver Hangul (<code class="bs-inline-code">순회 사범</code> — <em>Sunhoe Sabom</em>)</strong> stitched down the right lapel</td><td class="bs-cell-align-start">**Midnight Blue *tti**<em> pairing gold </em>Dan* markings on one tip with flashing <strong>silver Hangul script</strong> on the opposite tip—the first thing lower ranks see when bowing</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Supreme Council (<em>Choego Pyeong-uihoe</em>)</strong></th><td class="bs-cell-align-start"><strong><code class="bs-inline-code">7th – 9th Dan</code> (<em>Daesabomnim</em>)</strong></td><td class="bs-cell-align-start">Traditional Seoul Midnight Blue &amp; gold ceremonial vestments</td><td class="bs-cell-align-start">Conferred strictly by <strong>Legacy Sponsorship</strong> (nominated by a sitting <code class="bs-inline-code">8th</code> or <code class="bs-inline-code">9th Dan</code> after <code class="bs-inline-code">10+</code> years of philosophical stewardship; zero physical mat exam)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Keeper of the Way (<em>Doju</em>)</strong></th><td class="bs-cell-align-start"><strong>Singular <code class="bs-inline-code">10th Dan</code> (<em>Choego Daesabomnim</em>)</strong></td><td class="bs-cell-align-start">Sovereign vestments of the <em>Doju</em></td><td class="bs-cell-align-start">Held by <strong>only one living human</strong> at a time; chosen exclusively in the multi-day wordless <strong><em>Conclave of Silence</em></strong> (open ambition permanently disqualifies a candidate)</td></tr></tbody></table></div>
+<hr class="bs-divider" />
+<h2 id="sec-3-sanctioned-testing-floor-hierarchy-protocols-i-ii-iii" class="bs-heading bs-h2">3. Sanctioned Testing-Floor Hierarchy (<code class="bs-inline-code">Protocols I, II, &amp; III</code>)</h2>
+<p>On any sanctioned testing floor, jurisdiction (<strong>Gwonhan</strong> — <code class="bs-inline-code">권한</code>) belongs to Seoul rather than the landlord on the commercial lease:</p>
+<ol class="bs-list"><li><strong>Protocol I — Regional Procedure (<em>Standard</em>):</strong> Administered by the senior regional authority (such as <code class="bs-inline-code">7th Dan</code> Regional Director <strong>Master Scott</strong>). Franchise owners (<code class="bs-inline-code">3rd Dan</code>) and junior instructors (<code class="bs-inline-code">2nd Dan</code>) bow and defer all pass/fail verdicts (<em>Pangyeol</em>) to the <code class="bs-inline-code">7th Dan</code>.</li>
+<li><strong>Protocol II — <em>Sunhoe Sabomnim</em> Automatic Proctor Override:</strong> Being a <strong>Sunhoe Sabomnim</strong> <strong>automatically means you outrank ANY proctor in a sanctioned testing environment</strong>, regardless of <em>Dan</em> gap. Before every single color-belt class, every <em>Poom</em> candidate, and every <em>Dan</em> candidate steps onto the spring floor, even a <code class="bs-inline-code">7th Dan</code> Regional Director steps back, bows formally to the Emissary, and announces:<div class="bs-list-subline">&gt; <em>&quot;As tradition dictates, the highest authority on a testing floor is the Voice of Korea. Sunhoe Sabomnim, you hold the Gwonhan. The floor is yours to administer the examinations.&quot;</em></div><div class="bs-list-subline">• <strong>The Only Two Overrides Above a <em>Sunhoe Sabomnim</em>:</strong></div></li>
+<li><strong>Another <em>Sunhoe Sabomnim</em> of Higher <em>Dan</em> Rank</strong> physically present on the same testing floor (<em>Dan</em> degree breaks ties between two Emissaries).</li>
+<li><strong>Protocol III (<em>Supreme Council / 10th Dan Presence</em>):</strong> When a sitting <code class="bs-inline-code">7th–9th Dan</code> Grandmaster of the Seoul <em>Choego Pyeong-uihoe</em>—or the <strong><code class="bs-inline-code">10th Dan</code> (<em>Doju</em>)</strong> himself—enters the building, all regional directors and Emissaries yield the <em>Gwonhan</em> directly to the Grandmaster.</li></ol>
+<hr class="bs-divider" />
+<h2 id="sec-4-the-order-of-the-twelve-statutory-dual-citizenship-diplomatic-credentials" class="bs-heading bs-h2">4. The Order of the Twelve, Statutory Dual Citizenship, &amp; Diplomatic Credentials</h2>
+<p>Globally, the <em>Segye Seonduwon</em> caps active <em>Sunhoe Sabomnim</em> at <strong>twelve</strong>—with only <strong>three</strong> stationed in the United States (Washington State, Hawai&#39;i, and Virginia&#39;s <strong>Master April Morgan / <em>Lee Hae-jin</em></strong>):</p>
+<ul class="bs-list"><li><strong>The Invite-Only Seoul Crucible:</strong> Masters cannot apply on their own; Seoul silently monitors global <em>Dojangs</em> for years before inviting a <code class="bs-inline-code">4th Dan+</code> scholar to submit Korean-language dissertations. Summoned to Seoul, candidates must converse exclusively in formal Korean from the airport arrival gate onward, defend their ethics for hours before the <em>Choego Pyeong-uihoe</em>, execute explosive <em>poomsae</em> in agonizing slow motion to prove <em>Tongje</em> over momentum, and earn a <strong>unanimous vote</strong> (<em>&quot;Manjang-ilchiro gyeoljeong-doeeot-seumnida&quot;</em>).</li>
+<li><strong>Special Meritorious Naturalization (<em>Teukbyeol Gwihwa</em>):</strong> Foreign-born Emissaries receive a bestowed <em>Seondu</em> lineage name (such as <strong>Lee Hae-jin — <code class="bs-inline-code">이해진</code>, <em>&quot;Sea of Truth&quot;</em></strong>) and are granted full <strong>Republic of Korea citizenship</strong> plus an <strong>ROK Diplomatic/Official Passport</strong> under South Korea&#39;s statutory <strong>Special Meritorious Naturalization</strong> law for extraordinary guardians of Korean cultural heritage—<strong>without surrendering their birth citizenship</strong>. That allows an American-born Emissary to keep her real U.S. citizenship, driver&#39;s license, academy lease, and ability to testify freely in American criminal courts without needing an ambassadorial immunity waiver.</li>
+<li><strong>Bilateral U.S. State Department Credential &amp; Diplomatic Pouch:</strong> Accredited with the <strong>U.S. Department of State</strong> under a bilateral U.S.–ROK cultural heritage protocol and <strong>Articles 27(5) and 38(1) of the Vienna Convention on Diplomatic Relations</strong>, U.S.-based Emissaries carry a <strong>blue-bordered State Department Official-Acts &amp; Special Diplomatic Courier ID Card</strong> (backed by a 24-hour <strong>Diplomatic Security Service / DSS</strong> hotline). Every <em>Seonduwon</em> grading and tribunal act carries official-acts immunity, and the Emissary&#39;s wax-sealed leather Ministry portfolio travels as an inviolable <strong>Diplomatic Pouch (<em>Valise Diplomatique</em>)</strong> immune from search, x-ray, seizure, or civil/criminal defense subpoena.</li></ul>
+<hr class="bs-divider" />
+<h2 id="sec-5-korean-dojang-technique-tribunal-glossary" class="bs-heading bs-h2">5. Korean <em>Dojang</em>, Technique, &amp; Tribunal Glossary</h2>
+<div class="bs-table-wrapper"><table class="bs-table" style="--label-2: &quot;Hangul&quot;; --label-3: &quot;Meaning &amp; Context on the Mat&quot;"><caption class="visually-hidden">5. Korean Dojang, Technique, &amp; Tribunal Glossary — Reference Table</caption><thead><tr><th scope="col" class="bs-cell-align-start">Korean Term</th><th scope="col" class="bs-cell-align-start">Hangul</th><th scope="col" class="bs-cell-align-start">Meaning &amp; Context on the Mat</th></tr></thead><tbody><tr><th scope="row" class="bs-cell-align-start"><strong><em>Sabomnim</em> / <em>Sunhoe Sabomnim</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">사범님</code> / <code class="bs-inline-code">순회 사범님</code></td><td class="bs-cell-align-start">Master Instructor (<code class="bs-inline-code">4th Dan+</code>) / Traveling Emissary (<em>Voice of Korea</em>)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Choego Daesabomnim</em> (<em>Doju</em>)</strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">최고 대사범님</code> (<code class="bs-inline-code">도주</code>)</td><td class="bs-cell-align-start">Supreme Grandmaster &amp; Keeper of the Way (<code class="bs-inline-code">Singular 10th Dan</code>)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Cha-ryeot</em> &amp; <em>Kyeong-rye</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">차렷</code> / <code class="bs-inline-code">경례</code></td><td class="bs-cell-align-start">Attention &amp; Formal Bow <em>(modified by Emissary <strong>Grounding Exception</strong> permitting neurodivergent students to hold hands in line)</em></td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Narani Junbi Sogi</em> / <em>Juchum Sogi</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">나란히 준비서기</code> / <code class="bs-inline-code">주춤서기</code></td><td class="bs-cell-align-start">Parallel Ready Stance / Wide Horse-Riding Stance</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Sijak</em> / <em>Ba-ro</em> / <em>Geuman</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">시작</code> / <code class="bs-inline-code">바로</code> / <code class="bs-inline-code">그만</code></td><td class="bs-cell-align-start">Begin / Return to Ready / Stop &amp; Dismiss <em>(often barked as <code class="bs-inline-code">&quot;Kman!&quot;</code> in commercial gyms)</em></td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Ye, Sabomnim</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">예, 사범님</code></td><td class="bs-cell-align-start">Formal affirmation (<em>&quot;Yes, Master&quot;</em>), replacing militaristic English <em>&quot;Yes, Sir!&quot;</em></td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Ap Chagi</em> / <em>I-dan Ap Chagi</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">앞차기</code> / <code class="bs-inline-code">이단 앞차기</code></td><td class="bs-cell-align-start">Front Kick / Jumping Front Kick</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Momtong</em> / <em>Olgul Jireugi</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">몸통 지르기</code> / <code class="bs-inline-code">얼굴 지르기</code></td><td class="bs-cell-align-start">Middle Punch / High Punch</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Arae</em> / <em>Olgul</em> / <em>Sonnal Makgi</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">아래막기</code> / <code class="bs-inline-code">얼굴막기</code> / <code class="bs-inline-code">손날막기</code></td><td class="bs-cell-align-start">Low Block / High Block / Knife-Hand Block</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Kihap</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">기합</code></td><td class="bs-cell-align-start">Spirit shout <em>(waived without penalty for students with situational mutism when internal Jeongsin is unmistakable)</em></td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Pangyeol</em>: <em>Hapgyeok</em> / <em>Bulhapgyeok</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">판결</code>: <code class="bs-inline-code">합격</code> / <code class="bs-inline-code">불합격</code></td><td class="bs-cell-align-start">Formal Verdict: Pass / Fail</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Murye</em> / <em>Gyo-man</em> / <em>Mulleogara</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">무례</code> / <code class="bs-inline-code">교만</code> / <code class="bs-inline-code">물러가라</code></td><td class="bs-cell-align-start">Insolence / Disqualifying Hubris / Leave the Floor in Disgrace</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Gyun-chaek</em> &amp; <em>Gwonhan Park-tal</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">견책</code> / <code class="bs-inline-code">권한 박탈</code></td><td class="bs-cell-align-start">Institutional censure &amp; permanent retirement of a Headmaster&#39;s charter/license (sparing personal <em>Dan</em> erasure when the owner acts honorably)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong><em>Pamyun</em></strong></th><td class="bs-cell-align-start"><code class="bs-inline-code">파문</code></td><td class="bs-cell-align-start">Total excommunication <em>ab initio</em>—erasing a predator&#39;s name in heavy black ink from the Seoul registry forever</td></tr></tbody></table></div>
+<hr class="bs-divider" />
+<h2 id="sec-companion-rachel-narrative-seondu-dossiers" class="bs-heading bs-h2">Companion <em>Rachel Narrative</em> Seondu Dossiers</h2>
+<ul class="bs-list"><li><a href="/books/rachel/spring-1988-professional-place-and-the-lax-gate-intercept" class="bs-link"><strong>Spring 1988 on Professional Place &amp; The September 1995 LAX Gate Intercept</strong></a></li>
+<li><a href="/books/rachel/seonduwon-diplomatic-shield-and-pamyun-verdict" class="bs-link"><strong>The Chesapeake Anomaly, Title 22 Shield, &amp; Seoul&#39;s Unanimous <em>Pamyun</em> Verdict</strong></a></li>
+<li><a href="/books/rachel/canadian-arch-sanctuary-anchor-rotation-and-lynnhaven-seondu" class="bs-link"><strong>The Canadian Arch Sanctuary &amp; Returning to Second-Geup Brown Belt at Lynnhaven</strong></a></li></ul>
+      </article>
+    </wa-card>
+
+    
+    
+    <section aria-labelledby="related-backstage-heading">
+      <wa-divider></wa-divider>
+      <div class="bs-section-head">
+        <h2 id="related-backstage-heading" class="bs-section-title">
+          <wa-icon family="duotone" name="folder-tree" swap-opacity aria-hidden="true"></wa-icon>
+          More in This Behind-the-Scenes Collection
+        </h2>
+      </div>
+      <wa-scroller orientation="horizontal">
+        <div class="bs-scroller-track">
+          <div class="bs-scroller-card">
+    <wa-card with-media class="bs-card" data-bs-card data-bs-primary-card="false" data-bs-search="Regional Public Transit Networks &amp; Multi-Agency Pass Corridors From Cassandra Vance&#39;s Olympia-to-Camano Pass Wallet on Puget Sound to Coastal Virginia&#39;s CVTA &amp; Blacksburg&#39;s Poly Pass Universal World-Building — Transit &amp; Accessibility Puget Sound &amp; Olympia, WA • Hampton Roads &amp; Eastern Shore, VA • New River Valley, VA How wheelchair users and non-driving families across the RaggieSoft universe traverse hundreds of miles on public transit—including Quantum CEO Cassandra Vance and Casey Vance&#39;s multi-agency pass collection from Olympia to Camano Island, TAPS regional liveries, CVTA&#39;s Chesapeake Bay Bridge-Tunnel cross-honoring, and CPI&#39;s Poly Pass. 2014-03-15">
+      <img slot="media" src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/katie/b005/sep_2008_cvta_route_15_bus_mayoral_loop_interview_scott_tanner.jpg" alt="Inside an accessible low-floor Coastal Virginia Transit Authority coach, wheelchair riders sit securely in forward bays as sunlit city boulevards roll past wide transit windows." width="704" height="384" loading="lazy" class="bs-card-media-img" />
+      <div>
+        <div class="bs-card-meta">
+          <wa-badge variant="brand" appearance="filled-outlined" pill>
+            <wa-icon family="duotone" name="globe" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Universal World-Building
+          </wa-badge>
+          <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="calendar" aria-hidden="true"></wa-icon>&nbsp;2014-03-15</wa-tag>
+        </div>
+        <h3 class="bs-card-title"><a href="/universal/regional-public-transit-and-multi-agency-passes" class="bs-link">Regional Public Transit Networks &amp; Multi-Agency Pass Corridors</a></h3>
+        <div class="bs-card-subtitle">From Cassandra Vance&#39;s Olympia-to-Camano Pass Wallet on Puget Sound to Coastal Virginia&#39;s CVTA &amp; Blacksburg&#39;s Poly Pass</div>
+        <p class="bs-card-summary">How wheelchair users and non-driving families across the RaggieSoft universe traverse hundreds of miles on public transit—including Quantum CEO Cassandra Vance and Casey Vance&#39;s multi-agency pass collection from Olympia to Camano Island, TAPS regional liveries, CVTA&#39;s Chesapeake Bay Bridge-Tunnel cross-honoring, and CPI&#39;s Poly Pass.</p>
+      </div>
+      <div class="bs-card-actions">
+        <wa-button variant="brand" size="small" href="/universal/regional-public-transit-and-multi-agency-passes">
+          <wa-icon slot="start" family="duotone" name="folder-open" swap-opacity aria-hidden="true"></wa-icon>
+          Open Dossier<span class="visually-hidden">: Regional Public Transit Networks &amp; Multi-Agency Pass Corridors</span>
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="universal/regional-public-transit-and-multi-agency-passes">
+          <wa-icon slot="start" family="duotone" name="expand" swap-opacity aria-hidden="true"></wa-icon>
+          Quick View<span class="visually-hidden">: Regional Public Transit Networks &amp; Multi-Agency Pass Corridors</span>
+        </wa-button>
+      </div>
+    </wa-card>
+  </div>
+        </div>
+      </wa-scroller>
+    </section>
+  
+      </div>
+
+      
+      <div slot="aside" class="bs-aside-rail">
+        <wa-card class="bs-aside-card">
+                <h2 class="bs-aside-heading">
+                  <wa-icon family="duotone" name="list-tree" aria-hidden="true"></wa-icon>
+                  On This Page
+                </h2>
+                <ul class="bs-toc-list">
+                  <li><a href="#sec-1-the-segye-seonduwon-national-charter-the-sacred-text" class="bs-toc-link">1. The Segye Seonduwon, National Charter, &amp; The Sacred Text</a></li>
+                  <li><a href="#sec-2-complete-belt-geup-poom-dan-dobok-regalia-system" class="bs-toc-link">2. Complete Belt (Geup / Poom / Dan) &amp; Dobok Regalia System</a></li>
+                  <li><a href="#sec-3-sanctioned-testing-floor-hierarchy-protocols-i-ii-iii" class="bs-toc-link">3. Sanctioned Testing-Floor Hierarchy (Protocols I, II, &amp; III)</a></li>
+                  <li><a href="#sec-4-the-order-of-the-twelve-statutory-dual-citizenship-diplomatic-credentials" class="bs-toc-link">4. The Order of the Twelve, Statutory Dual Citizenship, &amp; Diplomatic Credentials</a></li>
+                  <li><a href="#sec-5-korean-dojang-technique-tribunal-glossary" class="bs-toc-link">5. Korean Dojang, Technique, &amp; Tribunal Glossary</a></li>
+                  <li><a href="#sec-companion-rachel-narrative-seondu-dossiers" class="bs-toc-link">Companion Rachel Narrative Seondu Dossiers</a></li>
+                </ul>
+              </wa-card>
+        <wa-card class="bs-aside-card">
+          <h2 class="bs-aside-heading">
+            <wa-icon family="duotone" name="compass" aria-hidden="true"></wa-icon>
+            Story Companion
+          </h2>
+          <div class="bs-studio-stack" style="gap: 0.6rem;">
+            <wa-button variant="brand" size="small" href="https://books.raggiesoft.com/rachel/the-saltwater-summer/the-enforcer/part-1-the-mirrored-room-the-missing-cup" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Read Seondu Chapters in The Rachel Narrative ↗
+                  </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" href="/universal">
+                    <wa-icon slot="start" family="duotone" name="layer-group" aria-hidden="true"></wa-icon>
+                    Universal World-Building (2 Guides)
+                  </wa-button>
+            
+            <div class="bs-qr-panel" style="margin-inline: auto; padding-block-start: 0.35rem;">
+              <wa-qr-code value="https://backstage.raggiesoft.com/universal/seondu-and-the-seonduwon" label="QR code to open Traditional Seondu, The Segye Seonduwon, &amp; The Order of the Twelve Sunhoe Sabomnim on a phone or tablet" size="124"></wa-qr-code>
+              <p class="bs-qr-caption">Scan to continue reading on your phone or tablet.</p>
+            </div>
+          </div>
+        </wa-card>
+      </div>
+
+      <div slot="footer" class="bs-footer">
+        <div class="bs-container">
+          <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
+            <strong>Fictitious Persons, Universities, Bands &amp; Entities Disclaimer:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Mana Canvas, The Arctic Symphony Project, and Teller County), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, Eleanor Bennett Commonwealth Hall, Callahan Hall, Kincaid Commons, and Morrison Middle School), academies and theme parks (including Tidewater Tumblers, Lynnhaven Academy of Seondu, Seonduwon, and Brewster Gardens), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (Transit Authority of the Puget Sound / TAPS, Apple Capital Transit, Coastal Virginia Transit Authority / CVTA, ShoreLine Transit, Blue Ridge Transit, Bluewater Transit, Roanoke Valley Transit, Radford Transit, and Mountain Valley Transit), in-universe administrative correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name (including <em>Engine Room Records, LLC</em>, <em>The O'Connell Family, LLC</em>, <em>Artists First Management, LLC</em>, <em>Stardust Properties, LLC</em>, <em>Stardust Blacksburg, LLC</em>, <em>Stardust Strategic Assets, LLC</em>, <em>Pacific Rim Properties, LLC</em>, <em>Jessica Miller Center, LLC</em>, and <em>Aethelgard Holdings, LLC</em>) are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons (living or dead), universities, businesses, institutions, or events is purely coincidental. In real life, there is only <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), the real-world creative brand under which <strong>Michael P. Ragsdale</strong> distributes his music.
+          </div>
+          <div class="bs-footer-bar">
+            <p>
+              &copy; 2026 Michael P. Ragsdale / RaggieSoft. Code licensed under the
+              <a href="https://opensource.org/licenses/MIT" class="bs-link" target="_blank" rel="noopener noreferrer">MIT License</a>.
+              Creative content licensed under
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="bs-link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            </p>
+            <div class="bs-footer-links">
+              <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> RaggieSoft Book Reader</a>
+              <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
+              <a href="https://cedarrun.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="trees" aria-hidden="true"></wa-icon> Cedar Run</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://waystation.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="compass-drafting" aria-hidden="true"></wa-icon> The Waystation</a>
+              <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
+              <a href="https://raggiesoft.com/about/privacy" class="bs-link">Privacy Policy</a>
+              <a href="https://raggiesoft.com/about/terms" class="bs-link">Terms of Service</a>
+              <a href="https://raggiesoft.com/about/ai-disclaimer" class="bs-link">AI &amp; Creative Process | RaggieSoft Governance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </wa-page>
+
+    <!-- Progressive Disclosure Appearance & Theme Studio (<wa-drawer>) -->
+    <wa-drawer id="bs-appearance-drawer" label="Reading Appearance Studio" placement="end" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Tailor lighting, visual style, and editorial color tones for comfortable reading day or night. Your choices stay saved on this device.
+        </p>
+
+        <wa-radio-group id="bs-scheme-radios" label="Lighting" orientation="horizontal" value="system">
+          <wa-radio appearance="button" value="system">
+            Match Device <span id="bs-system-hint">(Auto)</span>
+          </wa-radio>
+          <wa-radio appearance="button" value="light">Light</wa-radio>
+          <wa-radio appearance="button" value="dark">Dark</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-theme-radios" label="Visual Style" value="default">
+          <wa-radio value="default">Default — Crisp Archival</wa-radio>
+          <wa-radio value="awesome">Awesome — Expressive Playbill</wa-radio>
+          <wa-radio value="glossy">Glossy — Screening Room</wa-radio>
+          <wa-radio value="mellow">Mellow — Warm Reading Lamp</wa-radio>
+          <wa-radio value="premium">Premium — Editorial Press</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-palette-radios" label="Color Palette" value="default">
+          <wa-radio value="default">Default — Slate &amp; Crimson</wa-radio>
+          <wa-radio value="elegant">Elegant — Ivory &amp; Charcoal</wa-radio>
+          <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
+          <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
+        </wa-radio-group>
+
+        <div data-rs-holiday-only="true" style="padding-top: 0.75rem; border-top: 1px solid var(--wa-color-neutral-border-quiet);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <strong style="display: block; font-size: 0.9rem;">Holiday Snowfall</strong>
+              <span style="font-size: 0.8rem; opacity: 0.8;">Pause or resume gentle falling snow</span>
+            </div>
+            <button type="button" class="rs-holiday-snow-btn" data-rs-snow-toggle="true" aria-pressed="false">
+              <span aria-hidden="true">⏸</span><span>Pause Snow</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">
+          <wa-icon slot="start" family="duotone" name="rotate-left" aria-hidden="true"></wa-icon>
+          Reset to Defaults
+        </wa-button>
+        <wa-button id="bs-close-appearance" variant="brand" size="small">
+          Done
+        </wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- iOS / iPadOS Add-to-Home-Screen Guide (<wa-dialog>) -->
+    <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
+      <div class="bs-install-steps">
+        <p class="bs-studio-note">
+          Add <strong>RaggieSoft Backstage</strong> to your phone or tablet Home Screen for full-screen reading, custom launch splash screens, and instant offline access alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>:
+        </p>
+        <wa-callout variant="brand">
+          <wa-icon slot="icon" family="duotone" name="arrow-up-from-bracket" aria-hidden="true"></wa-icon>
+          <strong>Step 1:</strong> Tap the <strong>Share</strong> button in your Safari toolbar.
+        </wa-callout>
+        <wa-callout variant="neutral">
+          <wa-icon slot="icon" family="duotone" name="square-plus" aria-hidden="true"></wa-icon>
+          <strong>Step 2:</strong> Scroll down and choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.
+        </wa-callout>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-ios-install" variant="brand" size="small">Got It</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Quick View Dossier Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-preview-dialog" class="bs-dialog-width" label="Backstage Quick View" light-dismiss>
+      <div id="bs-preview-meta" class="bs-dialog-meta"></div>
+      <div id="bs-preview-body"></div>
+      <div slot="footer" class="bs-footer-bar">
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button id="bs-preview-copy" value="https://backstage.raggiesoft.com/" copy-label="Copy link to this dossier" success-label="Copied!"></wa-copy-button>
+        </span>
+        <div class="bs-card-actions">
+          <wa-button id="bs-preview-close" variant="neutral" appearance="outlined" size="small">
+            Close
+          </wa-button>
+          <wa-button id="bs-preview-full-link" variant="brand" size="small" href="/">
+            <wa-icon slot="end" family="classic" variant="solid" name="arrow-up-right-from-square" aria-hidden="true"></wa-icon>
+            Open Full Dossier Page
+          </wa-button>
+        </div>
+      </div>
+    </wa-dialog>
+
+    <script src="/assets/backstage-client.js?v=20261129b" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261129b" defer></script>
+  </body>
+</html>

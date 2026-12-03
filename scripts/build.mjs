@@ -327,9 +327,11 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
     'books/aubrie': `${OG_CDN_BASE}/aubrie-collection-og.jpg`,
     'locations/cpi': `${OG_CDN_BASE}/cpi-campus-og.jpg`,
     'music/stardust-engine-origins': `${OG_CDN_BASE}/stardust-origins-og.jpg`,
-    'corporations/vectron-question-the-rules': `${OG_CDN_BASE}/vectron-archive-og.jpg`
+    'corporations/vectron-question-the-rules': `${OG_CDN_BASE}/vectron-archive-og.jpg`,
+    'universal': `${OG_CDN_BASE}/cpi-campus-og.jpg`
   };
   if (exactMap[slug]) return exactMap[slug];
+  if (slug.startsWith('universal/')) return `${OG_CDN_BASE}/cpi-campus-og.jpg`;
   if (slug.startsWith('books/rachel/')) return `${OG_CDN_BASE}/rachel-collection-og.jpg`;
   if (slug.startsWith('books/katie/')) return `${OG_CDN_BASE}/katie-collection-og.jpg`;
   if (slug.startsWith('books/quantum-directive-3-casey/')) return `${OG_CDN_BASE}/casey-collection-og.jpg`;
@@ -1013,6 +1015,16 @@ function canonicalizeRaggieSoftUrlsInText(rawText) {
  * @param {Record<string, any>} item
  */
 function describeCollection(item) {
+  // Universal World-Building & Shared Canon (`/universal` hub + `/universal/*` cross-series guides)
+  if (item.slug.startsWith('universal')) {
+    return {
+      key: 'universal',
+      label: 'Universal World-Building',
+      badgeVariant: 'brand',
+      iconFamily: 'duotone',
+      iconName: 'globe'
+    };
+  }
   if (item.slug.startsWith('books/rachel')) {
     return {
       key: 'rachel',
@@ -1692,10 +1704,11 @@ function buildBackstageCss() {
     box-sizing: border-box;
   }
 
-  /* Match the sticky header's inner container width ('1380px') with '.rs-network-bar-inner'
-     ('1360px') so all 6 collection links, 'More', 'Install App', and 'Appearance' breathe cleanly. */
+  /* Match the sticky header's inner container width ('1440px') so all 7 collection links
+     ('Hub', 'Story Arcs', 'Universal', 'Rachel', 'Katie & Nathaniel', 'The Caretakers',
+     'Eleventh Child'), 'More', 'Install App', and 'Appearance' breathe cleanly on one row. */
   .bs-header .bs-container {
-    max-inline-size: min(100%, 1380px);
+    max-inline-size: min(100%, 1440px);
   }
 
   /* Ultra-Compact Responsive Sticky Header with Full Dynamic Island Safe-Area Clearance:
@@ -1839,9 +1852,9 @@ function buildBackstageCss() {
     }
   }
 
-  /* Tablet widths (680px..1179px): desktop collection pills are collapsed into 'Browse',
+  /* Tablet & compact laptop widths (680px..1259px): desktop collection pills are collapsed into 'Browse',
      leaving generous room for visible 'Install App' & 'Appearance' button labels. */
-  @container header (inline-size >= 680px) and (inline-size < 1180px) {
+  @container header (inline-size >= 680px) and (inline-size < 1260px) {
     .bs-install-label,
     .bs-appearance-label {
       position: static;
@@ -1853,10 +1866,10 @@ function buildBackstageCss() {
     }
   }
 
-  /* Laptop widths (1180px..1359px, e.g. 1280px displays): reveal all 6 collection pills inline
+  /* Laptop widths (1260px..1419px): reveal all 7 collection pills inline
      while keeping 'Install App' & 'Appearance' as compact icon buttons with tooltips so neither
      the brand on the left nor 'Appearance' on the right is ever crushed or clipped! */
-  @container header (inline-size >= 1180px) {
+  @container header (inline-size >= 1260px) {
     .bs-desktop-nav {
       display: block;
     }
@@ -1868,8 +1881,8 @@ function buildBackstageCss() {
     }
   }
 
-  /* Widescreen desktop (>= 1360px): enough room for brand + all 6 collection pills + 'More' + full button labels! */
-  @container header (inline-size >= 1360px) {
+  /* Widescreen desktop (>= 1420px): enough room for brand + all 7 collection pills + 'More' + full button labels! */
+  @container header (inline-size >= 1420px) {
     .bs-install-label,
     .bs-appearance-label {
       position: static;
@@ -4208,6 +4221,7 @@ function renderBackstageShell({
   const navItems = [
     { href: '/', label: 'Hub', icon: 'clapperboard-play' },
     { href: '/arcs', label: `Story Arcs (${counts.storyArcs ?? 12})`, icon: 'timeline' },
+    { href: '/universal', label: `Universal (${counts.universalDossiers ?? 0})`, icon: 'globe' },
     { href: '/books/rachel', label: `Rachel (${counts.rachelDossiers})`, icon: 'shield-heart' },
     { href: '/books/katie', label: `Katie & Nathaniel (${counts.katieDossiers})`, icon: 'wheelchair-move' },
     { href: '/books/quantum-directive-3-casey', label: `The Caretakers (${counts.caseyDossiers})`, icon: 'microchip' },
@@ -4437,6 +4451,10 @@ ${splashLinksHtml}
                 <wa-icon slot="icon" family="duotone" name="timeline" aria-hidden="true"></wa-icon>
                 Story Arc Playlists (${counts.storyArcs ?? 12} Arcs)
               </wa-dropdown-item>
+              <wa-dropdown-item value="/universal">
+                <wa-icon slot="icon" family="duotone" name="globe" aria-hidden="true"></wa-icon>
+                Universal World-Building (${counts.universalDossiers ?? 0} Guides)
+              </wa-dropdown-item>
               <wa-dropdown-item value="/books/rachel">
                 <wa-icon slot="icon" family="duotone" name="shield-heart" aria-hidden="true"></wa-icon>
                 The Rachel Narrative (${counts.rachelDossiers} Dossiers)
@@ -4538,7 +4556,7 @@ ${splashLinksHtml}
       <div slot="footer" class="bs-footer">
         <div class="bs-container">
           <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
-            <strong>Fictitious Persons, Universities, Bands &amp; Entities Disclaimer:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Mana Canvas, The Arctic Symphony Project, and Teller County), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, Eleanor Bennett Commonwealth Hall, Callahan Hall, Kincaid Commons, and Morrison Middle School), academies and theme parks (including Tidewater Tumblers, Lynnhaven Academy of Seondu, Seonduwon, and Brewster Gardens), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (Coastal Virginia Transit Authority / CVTA, Blue Ridge Transit, Bluewater Transit, Roanoke Valley Transit, Radford Transit, and Mountain Valley Transit), in-universe administrative correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name (including <em>Engine Room Records, LLC</em>, <em>The O'Connell Family, LLC</em>, <em>Artists First Management, LLC</em>, <em>Stardust Properties, LLC</em>, <em>Stardust Blacksburg, LLC</em>, <em>Stardust Strategic Assets, LLC</em>, <em>Pacific Rim Properties, LLC</em>, <em>Jessica Miller Center, LLC</em>, and <em>Aethelgard Holdings, LLC</em>) are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons (living or dead), universities, businesses, institutions, or events is purely coincidental. In real life, there is only <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), the real-world creative brand under which <strong>Michael P. Ragsdale</strong> distributes his music.
+            <strong>Fictitious Persons, Universities, Bands &amp; Entities Disclaimer:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Mana Canvas, The Arctic Symphony Project, and Teller County), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, Eleanor Bennett Commonwealth Hall, Callahan Hall, Kincaid Commons, and Morrison Middle School), academies and theme parks (including Tidewater Tumblers, Lynnhaven Academy of Seondu, Seonduwon, and Brewster Gardens), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (Transit Authority of the Puget Sound / TAPS, Apple Capital Transit, Coastal Virginia Transit Authority / CVTA, ShoreLine Transit, Blue Ridge Transit, Bluewater Transit, Roanoke Valley Transit, Radford Transit, and Mountain Valley Transit), in-universe administrative correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name (including <em>Engine Room Records, LLC</em>, <em>The O'Connell Family, LLC</em>, <em>Artists First Management, LLC</em>, <em>Stardust Properties, LLC</em>, <em>Stardust Blacksburg, LLC</em>, <em>Stardust Strategic Assets, LLC</em>, <em>Pacific Rim Properties, LLC</em>, <em>Jessica Miller Center, LLC</em>, and <em>Aethelgard Holdings, LLC</em>) are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons (living or dead), universities, businesses, institutions, or events is purely coincidental. In real life, there is only <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), the real-world creative brand under which <strong>Michael P. Ragsdale</strong> distributes his music.
           </div>
           <div class="bs-footer-bar">
             <p>
@@ -4685,6 +4703,8 @@ ${splashLinksHtml}
  * @param {Record<string, any>[]} [storyArcs]
  */
 function computeArchiveGroups(items, storyArcs = []) {
+  const universalAll = items.filter((i) => i.slug.startsWith('universal'));
+  const universalDossiers = items.filter((i) => i.slug.startsWith('universal/') && i.slug !== 'universal');
   const rachelAll = items.filter((i) => i.slug.startsWith('books/rachel'));
   const rachelDossiers = items.filter((i) => i.slug.startsWith('books/rachel/') && i.slug !== 'books/rachel');
   const katieAll = items.filter((i) => i.slug.startsWith('books/katie'));
@@ -4698,6 +4718,7 @@ function computeArchiveGroups(items, storyArcs = []) {
   const aubrieCorrespondence = items.filter((i) => i.slug.startsWith('books/aubrie/correspondence/'));
   const loreItems = items.filter(
     (i) =>
+      !i.slug.startsWith('universal') &&
       !i.slug.startsWith('books/rachel') &&
       !i.slug.startsWith('books/katie') &&
       !i.slug.startsWith('books/quantum-directive-3-casey') &&
@@ -4705,6 +4726,7 @@ function computeArchiveGroups(items, storyArcs = []) {
   );
   const hubs = items.filter(
     (i) =>
+      i.slug === 'universal' ||
       i.slug === 'books/rachel' ||
       i.slug === 'books/katie' ||
       i.slug === 'books/quantum-directive-3-casey' ||
@@ -4759,10 +4781,13 @@ function computeArchiveGroups(items, storyArcs = []) {
       [2014, 2014]
     ]),
     aubrie: `${aubrieCorrespondence.length} ${Math.max(1, aubrieDossiers.length - aubrieCorrespondence.length)} ${aubrieDossiers.length}`,
+    universal: `1 ${Math.max(1, universalDossiers.length)} ${universalAll.length}`,
     lore: `1 ${Math.max(1, loreItems.length - 1)} ${loreItems.length}`
   };
 
   return {
+    universalAll,
+    universalDossiers,
     rachelAll,
     rachelDossiers,
     katieAll,
@@ -4776,6 +4801,8 @@ function computeArchiveGroups(items, storyArcs = []) {
     eras,
     sparklines,
     counts: {
+      universal: universalAll.length,
+      universalDossiers: universalDossiers.length,
       rachel: rachelAll.length,
       rachelDossiers: rachelDossiers.length,
       katie: katieAll.length,
@@ -5130,29 +5157,33 @@ function renderItemPage(item, allItems, groups) {
     `);
   }
 
-  // Determine whether this page is one of the 4 series collection hubs (`/books/rachel`, etc.)
+  // Determine whether this page is one of the collection hubs (`/universal`, `/books/rachel`, etc.)
   // or a leaf dossier/guide inside a collection.
+  const isUniversal = item.slug.startsWith('universal');
   const isRachel = item.slug.startsWith('books/rachel');
   const isKatie = item.slug.startsWith('books/katie');
   const isCasey = item.slug.startsWith('books/quantum-directive-3-casey');
   const isAubrie = item.slug.startsWith('books/aubrie');
   const isCollectionHub =
+    item.slug === 'universal' ||
     item.slug === 'books/rachel' ||
     item.slug === 'books/katie' ||
     item.slug === 'books/quantum-directive-3-casey' ||
     item.slug === 'books/aubrie';
 
-  // If rendering a collection hub (`books/rachel`, etc.), attach all child dossiers & matching Story Arcs below the hub overview prose
+  // If rendering a collection hub (`universal`, `books/rachel`, etc.), attach all child dossiers & matching Story Arcs below the hub overview prose
   const hubChildren =
-    item.slug === 'books/rachel'
-      ? groups.rachelDossiers
-      : item.slug === 'books/katie'
-        ? groups.katieDossiers
-        : item.slug === 'books/quantum-directive-3-casey'
-          ? groups.caseyDossiers
-          : item.slug === 'books/aubrie'
-            ? groups.aubrieDossiers
-            : [];
+    item.slug === 'universal'
+      ? groups.universalDossiers
+      : item.slug === 'books/rachel'
+        ? groups.rachelDossiers
+        : item.slug === 'books/katie'
+          ? groups.katieDossiers
+          : item.slug === 'books/quantum-directive-3-casey'
+            ? groups.caseyDossiers
+            : item.slug === 'books/aubrie'
+              ? groups.aubrieDossiers
+              : [];
 
   const hubSeriesSlug =
     item.slug === 'books/rachel'
@@ -5238,6 +5269,7 @@ function renderItemPage(item, allItems, groups) {
         .filter((other) => {
           if (
             other.slug === item.slug ||
+            other.slug === 'universal' ||
             other.slug === 'books/rachel' ||
             other.slug === 'books/katie' ||
             other.slug === 'books/quantum-directive-3-casey' ||
@@ -5245,11 +5277,13 @@ function renderItemPage(item, allItems, groups) {
           ) {
             return false;
           }
+          if (isUniversal) return other.slug.startsWith('universal/');
           if (isRachel) return other.slug.startsWith('books/rachel/');
           if (isKatie) return other.slug.startsWith('books/katie/');
           if (isCasey) return other.slug.startsWith('books/quantum-directive-3-casey/');
           if (isAubrie) return other.slug.startsWith('books/aubrie/');
           return (
+            !other.slug.startsWith('universal') &&
             !other.slug.startsWith('books/rachel') &&
             !other.slug.startsWith('books/katie') &&
             !other.slug.startsWith('books/quantum-directive-3-casey') &&
@@ -5281,25 +5315,29 @@ function renderItemPage(item, allItems, groups) {
 
   const parentCollectionHref = isCollectionHub
     ? null
-    : isRachel
-      ? '/books/rachel'
-      : isKatie
-        ? '/books/katie'
-        : isCasey
-          ? '/books/quantum-directive-3-casey'
-          : isAubrie
-            ? '/books/aubrie'
-            : null;
+    : isUniversal
+      ? '/universal'
+      : isRachel
+        ? '/books/rachel'
+        : isKatie
+          ? '/books/katie'
+          : isCasey
+            ? '/books/quantum-directive-3-casey'
+            : isAubrie
+              ? '/books/aubrie'
+              : null;
 
-  const parentCollectionLabel = isRachel
-    ? `The Rachel Narrative (${groups.counts.rachelDossiers} Dossiers)`
-    : isKatie
-      ? `Katie & Nathaniel (${groups.counts.katieDossiers} Dossiers)`
-      : isCasey
-        ? `The Quantum Directive: The Caretakers (${groups.counts.caseyDossiers} Dossiers)`
-        : isAubrie
-          ? `The Eleventh Child (${groups.counts.aubrieDossiers} Files)`
-          : '';
+  const parentCollectionLabel = isUniversal
+    ? `Universal World-Building (${groups.counts.universalDossiers} Guides)`
+    : isRachel
+      ? `The Rachel Narrative (${groups.counts.rachelDossiers} Dossiers)`
+      : isKatie
+        ? `Katie & Nathaniel (${groups.counts.katieDossiers} Dossiers)`
+        : isCasey
+          ? `The Quantum Directive: The Caretakers (${groups.counts.caseyDossiers} Dossiers)`
+          : isAubrie
+            ? `The Eleventh Child (${groups.counts.aubrieDossiers} Files)`
+            : '';
 
   // Slotted `<wa-breadcrumb>` subheader showing `Hub > [Collection] > Current Record`
   const subheaderHtml = `
@@ -5524,6 +5562,8 @@ function renderItemPage(item, allItems, groups) {
  */
 function renderHomePage(items, groups) {
   const {
+    universalAll,
+    universalDossiers,
     rachelAll,
     rachelDossiers,
     katieAll,
@@ -5573,6 +5613,7 @@ function renderHomePage(items, groups) {
   const doughnutChartConfig = {
     data: {
       labels: [
+        `Universal World-Building (${counts.universal})`,
         `The Rachel Narrative (${counts.rachel})`,
         `Katie & Nathaniel (${counts.katie})`,
         `The Caretakers (${counts.casey})`,
@@ -5582,7 +5623,7 @@ function renderHomePage(items, groups) {
       datasets: [
         {
           label: 'Records by Collection',
-          data: [counts.rachel, counts.katie, counts.casey, counts.aubrie, counts.lore]
+          data: [counts.universal, counts.rachel, counts.katie, counts.casey, counts.aubrie, counts.lore]
         }
       ]
     }
@@ -5590,15 +5631,15 @@ function renderHomePage(items, groups) {
 
   // One-click search filter chips (`data-bs-filter-term="..."`)
   const searchChips = [
+    'Seonduwon',
+    'TAPS',
     'Bear and Bug',
-    'Mount Hope Bridge',
     'Cassandra Vance',
     'Ashley Raybourn',
     'Dirksen Room 511',
     'HB 663',
     'Suite 214/216',
-    'Commonwealth Polytechnic',
-    'Stardust Engine'
+    'Commonwealth Polytechnic'
   ];
 
   // Curated 8-slide widescreen `<wa-carousel>` showcase across RaggieSoft story worlds
@@ -5729,6 +5770,9 @@ function renderHomePage(items, groups) {
         </wa-badge>
         <wa-badge variant="neutral" appearance="filled-outlined" pill>
           <wa-icon family="duotone" name="book-open" aria-hidden="true"></wa-icon>&nbsp;${counts.aubrieDossiers} Eleventh Child Files
+        </wa-badge>
+        <wa-badge variant="brand" appearance="filled-outlined" pill>
+          <wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon>&nbsp;${counts.universalDossiers} Universal Guides
         </wa-badge>
         <wa-badge variant="neutral" appearance="filled-outlined" pill>
           <wa-icon family="duotone" name="building-columns" aria-hidden="true"></wa-icon>&nbsp;${counts.lore} Worldbuilding Guides
@@ -5914,6 +5958,9 @@ function renderHomePage(items, groups) {
         <wa-tab slot="nav" panel="arcs">
           <wa-icon family="duotone" name="timeline" aria-hidden="true"></wa-icon>&nbsp;Story Arcs (${counts.storyArcs})
         </wa-tab>
+        <wa-tab slot="nav" panel="universal">
+          <wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon>&nbsp;Universal (${counts.universalDossiers})
+        </wa-tab>
         <wa-tab slot="nav" panel="rachel">
           <wa-icon family="duotone" name="shield-heart" aria-hidden="true"></wa-icon>&nbsp;Rachel (${counts.rachelDossiers})
         </wa-tab>
@@ -5945,6 +5992,15 @@ function renderHomePage(items, groups) {
           </p>
           <div class="bs-grid">
             ${(groups.storyArcs || []).map((arc) => renderStoryArcCard(arc)).join('\n')}
+          </div>
+        </wa-tab-panel>
+
+        <wa-tab-panel name="universal">
+          <p class="bs-section-lead">
+            Shared rules, lineages, martial arts hierarchies, and regional public transit pass corridors spanning multiple novels across the RaggieSoft universe—or open the <a href="/universal" class="bs-link"><strong>Universal World-Building Hub</strong></a>.
+          </p>
+          <div class="bs-grid">
+            ${universalDossiers.map((i) => renderDossierCard(i, false)).join('\n')}
           </div>
         </wa-tab-panel>
 
@@ -6041,6 +6097,16 @@ function renderHomePage(items, groups) {
           <div class="bs-explorer-split">
             <wa-card class="bs-tree-pane">
               <wa-tree id="bs-archive-tree" selection="leaf" aria-label="Backstage Archive Folders">
+                <wa-tree-item expanded>
+                  <wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon>
+                  Universal World-Building (${counts.universal})
+                  ${universalAll
+                    .map(
+                      (item) =>
+                        `<wa-tree-item data-slug="${escapeHtml(item.slug)}">${escapeHtml(item.date ? `${item.date} — ${item.title}` : item.title)}</wa-tree-item>`
+                    )
+                    .join('\n                  ')}
+                </wa-tree-item>
                 <wa-tree-item expanded>
                   <wa-icon family="duotone" name="shield-heart" aria-hidden="true"></wa-icon>
                   The Rachel Narrative (${counts.rachel})
@@ -6193,6 +6259,7 @@ function renderHomePage(items, groups) {
                     `<tr><td>Story Era</td><td>${escapeHtml(e.label)}</td><td>${e.count}</td></tr>`
                 )
                 .join('\n              ')}
+              <tr><td>Collection</td><td>Universal World-Building</td><td>${counts.universal}</td></tr>
               <tr><td>Collection</td><td>The Rachel Narrative</td><td>${counts.rachel}</td></tr>
               <tr><td>Collection</td><td>Katie &amp; Nathaniel</td><td>${counts.katie}</td></tr>
               <tr><td>Collection</td><td>The Quantum Directive: The Caretakers</td><td>${counts.casey}</td></tr>
