@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T01:25:47.423Z",
+  "generatedAt": "2026-12-04T04:07:32.463Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 78,
+  "totalItems": 79,
   "counts": {
-    "universal": 3,
-    "universalDossiers": 2,
+    "universal": 4,
+    "universalDossiers": 3,
     "rachel": 14,
     "rachelDossiers": 13,
     "katie": 28,
@@ -17,7 +17,7 @@
     "aubrieCorrespondence": 10,
     "lore": 13,
     "hubs": 5,
-    "total": 78,
+    "total": 79,
     "storyArcs": 16
   },
   "items": {
@@ -1085,6 +1085,21 @@
       "summary": "Explore the shared institutions, martial arts hierarchies, and regional public transit pass corridors that connect stories across The Rachel Narrative, The Quantum Directive, Katie & Nathaniel, Beyond Words, Drew, and The Eleventh Child.",
       "canonicalUrl": "https://backstage.raggiesoft.com/universal",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/universal.json"
+    },
+    "universal/the-great-beyond-and-grand-concourse-zero": {
+      "slug": "universal/the-great-beyond-and-grand-concourse-zero",
+      "title": "The Great Beyond, Grand Concourse Zero, & The Timekeeper",
+      "subtitle": "How Every World Crosses Over by Accessible Coach or Sleeper Train Into the Handcrafted Stop-Motion Cathedral of Transit",
+      "category": "Universal World-Building — Cosmology & Sanctuary",
+      "date": "2026-12-03",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-greatbeyond/images/main-lobby-cathedral-wide.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-greatbeyond/images/og/og-home.jpg",
+      "summary": "Complete cross-universe codex for The Great Beyond, Grand Concourse Zero ('The Cathedral of Transit'), The Timekeeper (they/them), the Two-Stage Pain-Free Crossing, the Sanctuary Districts, the Unbreakable Sanctuary Firewall, and The Great Beyond Library.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/universal/the-great-beyond-and-grand-concourse-zero",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/universal/the-great-beyond-and-grand-concourse-zero.json"
     },
     "books/katie/dscc-holloway-primary-and-senate-wheelchair-caucus": {
       "slug": "books/katie/dscc-holloway-primary-and-senate-wheelchair-caucus",
