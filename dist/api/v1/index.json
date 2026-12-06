@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T12:09:10.430Z",
+  "generatedAt": "2026-12-06T12:30:07.894Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 85,
+  "totalItems": 86,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,9 +15,9 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 19,
+    "lore": 20,
     "hubs": 5,
-    "total": 85,
+    "total": 86,
     "storyArcs": 17
   },
   "items": {
@@ -350,6 +350,21 @@
       "summary": "What happened to Sloane after Brewster Gardens security detained him on May 15, 1999—and how Mary McCullough's January 2000 Brigadoon rumor hack backfired when Northwood High's Senior Class rallied around Jessica, Michael, and Rachel.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rachel/sloanes-punishment-and-the-brigadoon-rumor-sabotage",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rachel/sloanes-punishment-and-the-brigadoon-rumor-sabotage.json"
+    },
+    "books/samantha/number-one-in-the-city-why-ocean-lakes-panicked": {
+      "slug": "books/samantha/number-one-in-the-city-why-ocean-lakes-panicked",
+      "title": "Number One of 76,400: Why Virginia Beach Central Office Was Desperate for Toby Mercer — And Why Only Samantha Mattered",
+      "subtitle": "April 25 – May 11, 2000 — Statewide Rankings, Federal STEM Grants, the $14,000 Counteroffer, and Toby's Unmovable Rule",
+      "category": "Samantha — Behind the Scenes",
+      "date": "2000-05-11",
+      "time": "3:39 PM EDT",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/samantha/e002-c004-p001-wallace-desperate-plea-339pm.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/samantha-magnet-showdown-og.jpg",
+      "summary": "Inside the institutional politics of Book 2 of Samantha: why outscoring every twelfth grader in a 76,400-student school division sent Laskin Road into full bureaucratic panic, why Dr. Richard Wallace offered $14,000 in custom equipment and a private lift bus yet refused to enroll Samantha, and why Toby's rule never budged an inch.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha/number-one-in-the-city-why-ocean-lakes-panicked",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha/number-one-in-the-city-why-ocean-lakes-panicked.json"
     },
     "books/waystation/the-turned-off-meter-denises-cab-from-monticello-avenue": {
       "slug": "books/waystation/the-turned-off-meter-denises-cab-from-monticello-avenue",

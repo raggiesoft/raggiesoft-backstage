@@ -327,6 +327,7 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
     'books/aubrie': `${OG_CDN_BASE}/aubrie-collection-og.jpg`,
     'books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar': `${OG_CDN_BASE}/samantha-cellar-physics-og.jpg`,
     'books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols': `${OG_CDN_BASE}/samantha-night-flight-og.jpg`,
+    'books/samantha/number-one-in-the-city-why-ocean-lakes-panicked': `${OG_CDN_BASE}/samantha-magnet-showdown-og.jpg`,
     'locations/cpi': `${OG_CDN_BASE}/cpi-campus-og.jpg`,
     'music/stardust-engine-origins': `${OG_CDN_BASE}/stardust-origins-og.jpg`,
     'corporations/vectron-question-the-rules': `${OG_CDN_BASE}/vectron-archive-og.jpg`,
