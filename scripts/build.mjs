@@ -336,8 +336,10 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
   if (slug.startsWith('books/katie/')) return `${OG_CDN_BASE}/katie-collection-og.jpg`;
   if (slug.startsWith('books/quantum-directive-3-casey/')) return `${OG_CDN_BASE}/casey-collection-og.jpg`;
   if (slug.startsWith('books/aubrie/')) return `${OG_CDN_BASE}/aubrie-collection-og.jpg`;
-  if (slug.startsWith('books/luna-leo/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/luna-leo.jpg';
-  if (slug.startsWith('books/waystation/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/waystation.jpg';
+  if (slug === 'books/luna-leo' || slug.startsWith('books/luna-leo/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/luna-leo.jpg';
+  if (slug === 'books/waystation' || slug.startsWith('books/waystation/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/waystation.jpg';
+  if (slug === 'books/alex-chloe' || slug.startsWith('books/alex-chloe/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg';
+  if (slug === 'books/nichole' || slug.startsWith('books/nichole/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/nichole.jpg';
   return `${OG_CDN_BASE}/backstage-hub-og.jpg`;
 }
 
@@ -1088,6 +1090,27 @@ function describeCollection(item) {
       iconName: 'compass'
     };
   }
+  // Map Beyond Words (`books/alex-chloe`) and Nichole (`books/nichole`) companion
+  // dossiers and architectural blueprints to dedicated branded collection badges
+  // inside the Universal Lore & Companion tab.
+  if (item.slug.startsWith('books/alex-chloe')) {
+    return {
+      key: 'lore',
+      label: 'Beyond Words • Alex & Chloe',
+      badgeVariant: 'brand',
+      iconFamily: 'duotone',
+      iconName: 'signs-post'
+    };
+  }
+  if (item.slug.startsWith('books/nichole')) {
+    return {
+      key: 'lore',
+      label: 'Nichole • The Bennett Machine',
+      badgeVariant: 'brand',
+      iconFamily: 'duotone',
+      iconName: 'compass-drafting'
+    };
+  }
   if (item.slug.startsWith('music/')) {
     return {
       key: 'lore',
@@ -1226,14 +1249,22 @@ function loadBackstageItems() {
         a.slug === 'books/rachel' ||
         a.slug === 'books/katie' ||
         a.slug === 'books/quantum-directive-3-casey' ||
-        a.slug === 'books/aubrie'
+        a.slug === 'books/aubrie' ||
+        a.slug === 'books/luna-leo' ||
+        a.slug === 'books/waystation' ||
+        a.slug === 'books/alex-chloe' ||
+        a.slug === 'books/nichole'
           ? 0
           : 1;
       const bHub =
         b.slug === 'books/rachel' ||
         b.slug === 'books/katie' ||
         b.slug === 'books/quantum-directive-3-casey' ||
-        b.slug === 'books/aubrie'
+        b.slug === 'books/aubrie' ||
+        b.slug === 'books/luna-leo' ||
+        b.slug === 'books/waystation' ||
+        b.slug === 'books/alex-chloe' ||
+        b.slug === 'books/nichole'
           ? 0
           : 1;
       if (aHub !== bHub) return aHub - bHub;

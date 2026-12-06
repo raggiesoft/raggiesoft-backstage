@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T00:40:54.953Z",
+  "generatedAt": "2026-12-06T02:35:07.370Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 79,
+  "totalItems": 82,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,12 +15,27 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 13,
+    "lore": 16,
     "hubs": 5,
-    "total": 79,
+    "total": 82,
     "storyArcs": 16
   },
   "items": {
+    "books/nichole": {
+      "slug": "books/nichole",
+      "title": "Nichole: Behind the Bennett Machine, Architectural Floor Plans & Story Crossroads Guide",
+      "subtitle": "Companion Architectural Blueprints, Assistive Hardware Notes, and Playable Story Crossroads Signposts for Fraternal Twins Nichole & Patrick Bennett (1985–2058)",
+      "category": "Nichole — Behind the Scenes",
+      "date": "2003-08-30",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/nichole/shenandoah-e006-c003-p001-west-pasture-wing.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/nichole.jpg",
+      "summary": "Explore the official RaggieSoft Backstage companion archive for Nichole—featuring complete before-and-after architectural floor plans of Aunt Carol and Sherry's Shenandoah Valley farmhouse in Annex, Virginia (1990–2003 visits vs. Patrick and Nichole's West Pasture Wing renovation) and a guide to all five inseparable Story Crossroads signposts.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/nichole",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/nichole.json"
+    },
     "books/quantum-directive-3-casey": {
       "slug": "books/quantum-directive-3-casey",
       "title": "The Quantum Directive: The Caretakers — Bonus Features & Behind-the-Scenes Archive",
@@ -80,6 +95,21 @@
       "summary": "Complete collection of twenty-seven behind-the-scenes and 'What If?' dossiers across Katie & Nathaniel—from Arthur Vance's 2001 divorce settlement trap, Brittany's New Year's Eve 2002 'What If,' Heather Collins's 2003 Room 204 reckoning, and the three July 2007 Fishersville unlocked-closet What If timelines to Two Mirrored Companion Suites & the Six-Person Alaskan King, Governor Rebecca Langford's July 2027 Capitol Square sweep, and the 2044 Route 15 Bus-Stop Primary.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/katie",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/katie.json"
+    },
+    "books/alex-chloe": {
+      "slug": "books/alex-chloe",
+      "title": "Beyond Words: Behind the Archive, Assistive Voice Lore & Cross-Border Field Guides",
+      "subtitle": "Companion Dossiers Exploring the Creative Origin, Assistive Technology Evolution, Rue Canusa Border Lore, and Playable Story Crossroads Signposts of Alex Miller, Chloé Mason & Megan Carter (1990–2057)",
+      "category": "Beyond Words — Behind the Scenes",
+      "date": "2030-08-27",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2011_stanstead_manoir_standing_first_dance.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg",
+      "summary": "Explore the official RaggieSoft Backstage companion archive for Beyond Words—chronicling how an early question in Luna & Leo blossomed into a standalone sixty-year Story Crossroads interactive novel, tracing Alex's assistive voice evolution to Echo Bridge Axon, and mapping the Derby Line–Stanstead border and 'beanie versus toque' rivalry.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe.json"
     },
     "locations/cpi": {
       "slug": "locations/cpi",
@@ -241,7 +271,7 @@
       "sender": "RaggieSoft Backstage Literary Archive",
       "subject": "",
       "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/1999_lisa_court_backyard_ramp_welcome.jpg",
-      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg",
       "summary": "In the earliest drafts of Luna & Leo, Leo Porter's childhood friend Olivia never returned to his life—prompting a 'What If?' exploration that quickly took on a soul, geography, and sixty-year arc all its own. Discover how Alex Miller, Megan Carter, and Chloé Mason grew into an independent novel while remaining real-world classmates of Luna and Leo Porter inside the shared Virginia Beach halls of Northwood High School.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe/origin-from-luna-and-leo-to-beyond-words",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe/origin-from-luna-and-leo-to-beyond-words.json"
@@ -426,6 +456,21 @@
       "canonicalUrl": "https://backstage.raggiesoft.com/books/katie/room-204-unhandled-exception-and-tylers-cousin-lie",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/katie/room-204-unhandled-exception-and-tylers-cousin-lie.json"
     },
+    "books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits": {
+      "slug": "books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits",
+      "title": "Architectural Floor Plan (Before Move-In): Aunt Carol & Sherry's Shenandoah Farmhouse (1990, 1993 & June 2003 Visits)",
+      "subtitle": "The Single 1990 Pine Porch Ramp, Scarred Oak Kitchen Table, Living Room Queen Sleeper Sofa, Narrow 24-Inch 1920s Powder-Room Bottleneck, Upstairs Guest Rooms & Carol's Ground-Floor West Rooms Over the Open Crawlspace",
+      "category": "Nichole — Behind the Scenes",
+      "date": "2003-06-27",
+      "time": "20:30 EDT",
+      "sender": "RaggieSoft Backstage Architectural Dossier",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/nichole/e006-c002-p003-farmhouse-scoop-carry.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/nichole.jpg",
+      "summary": "A complete room-by-room architectural floor plan of Aunt Carol and Sherry's turn-of-the-century white clapboard Shenandoah Valley farmhouse as it stood across Patrick and Nichole's childhood and eighteen-year-old visits (June 1990, August 1993, and June 2003)—showing what already worked beautifully for Nichole's wheelchair and the exact 1920s doorway constraints that later inspired the West Pasture Wing renovation.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits.json"
+    },
     "books/katie/what-if-virginia-domicile-unbroken-trust-and-both-rescues": {
       "slug": "books/katie/what-if-virginia-domicile-unbroken-trust-and-both-rescues",
       "title": "Alternate 'What If' Dossier: Virginia Domicile, Touring Ten Campuses for Wesley, & Keeping Katie's Career and Both Rescues",
@@ -440,6 +485,21 @@
       "summary": "In our Minnesota Marriage 'What If,' moving 1,300 miles north cost Cousin Brittany, Cousin Chelsea, and Katie's Senate career. Here is the complete 'What If' where Nate and Katie welcome Heather back (or trust is never broken in January 2003), Heather and Aunt Linda stay in Hampton Roads for Virginia in-state domicile, rising-junior Wesley tours ten campuses from Warwick University to SVU, RRC's Redmond Hall, CPI, and NSSU, Heather rises through a five-step Special Education career, Brittany learns Uncle David's 1991 L-1-2-3-R truck while he is alive, and Katie still becomes a U.S. Senator while rescuing both Brittany and Chelsea.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/katie/what-if-virginia-domicile-unbroken-trust-and-both-rescues",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/katie/what-if-virginia-domicile-unbroken-trust-and-both-rescues.json"
+    },
+    "books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing": {
+      "slug": "books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing",
+      "title": "Architectural Floor Plan (After Move-In): The West Pasture Wing & Cedar Barn Studio (August 2003 – February 2058)",
+      "subtitle": "How Uncle Mark, Aunt Carol, Sherry & Patrick Transformed Carol's Empty Ground-Floor Rooms Into a Zero-Barrier Suite Overlooking Otis's Pasture—Plus the 2008 Cedar Barn Studio & 2040s Overhead Hydraulics",
+      "category": "Nichole — Behind the Scenes",
+      "date": "2003-08-30",
+      "time": "18:30 EDT",
+      "sender": "RaggieSoft Backstage Architectural Dossier",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/nichole/shenandoah-e006-c003-p001-west-pasture-wing.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/nichole.jpg",
+      "summary": "A complete room-by-room architectural floor plan of Sherry's Shenandoah Valley farmhouse after Patrick and Nichole move in on the Shenandoah Sanctuary Story Crossroads route—detailing the 42-inch widened parlor archway, the recessed curbless slate roll-in shower and corner soaking tub dropped into the crawlspace, Barnaby's sage-green oak study, the shared King suite, the covered cedar pasture deck, the 2008 Cedar Barn Studio, and 2040s ceiling-track hydraulics.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing.json"
     },
     "books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend": {
       "slug": "books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend",
@@ -691,7 +751,7 @@
       "sender": "RaggieSoft Backstage Regional & Cultural Archive",
       "subject": "",
       "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2011_boston_brawlers_parade_beanie_payback.jpg",
-      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg",
       "summary": "Why do two knit 'beanies' and one Montréal Voyageurs 'toque' sit beside three urns overlooking Lake Memphremagog at the end of Beyond Words? Explore the sixty-year cross-border tapestry uniting Rhode Island, Vermont, and the Eastern Townships of Québec—from Rue Canusa's split-nation library to the legendary 2010 and 2011 championship hockey bets.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe/the-two-beanies-and-a-toque-cross-border-field-guide",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe/the-two-beanies-and-a-toque-cross-border-field-guide.json"
@@ -1051,7 +1111,7 @@
       "sender": "RaggieSoft Backstage Engineering & Accessibility Dossier",
       "subject": "",
       "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2030_stanstead_porch_french_declaration.jpg",
-      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg",
       "summary": "For Alex Miller, an AAC device is never mere durable medical equipment—it is his literal voice, dry wit, and bilingual soul. Trace the thirty-year arc connecting his childhood Quantum Communicator, the grueling insurance battle for his standing power chair, the custom KeyScript macros written for his Stanstead wedding vows, the birth of Echo Bridge Axon, and Megan Carter's unforgettable corporate rejection letter to Pinnacle Health Assurance.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe/the-evolution-of-alex-millers-voice-and-echo-bridge-axon",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe/the-evolution-of-alex-millers-voice-and-echo-bridge-axon.json"
@@ -1190,21 +1250,6 @@
       "summary": "Once U.S. Senator Katie Prairie's 2028 Supported Companions, Waiver Portability, and Social Security Solvency Act takes effect on January 1, 2029, David, Katie, Nate, Heather, and Brittany unveil two inch-for-inch mirrored ground-floor companion suites in Virginia Beach and Alexandria—giving Wesley and Chelsea their own connected daytime sanctuary while keeping all six together every night on their solid-oak Alaskan King.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/katie/what-if-wesley-and-chelsea-two-in-law-suites",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/katie/what-if-wesley-and-chelsea-two-in-law-suites.json"
-    },
-    "books/alex-chloe": {
-      "slug": "books/alex-chloe",
-      "title": "Beyond Words: Behind the Archive, Assistive Voice Lore & Cross-Border Field Guides",
-      "subtitle": "Companion Dossiers Exploring the Creative Origin, Assistive Technology Evolution, Rue Canusa Border Lore, and Playable Story Crossroads Signposts of Alex Miller, Chloé Mason & Megan Carter (1990–2057)",
-      "category": "Beyond Words — Behind the Scenes",
-      "date": "2030-08-27",
-      "time": "",
-      "sender": "",
-      "subject": "",
-      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2011_stanstead_manoir_standing_first_dance.jpg",
-      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
-      "summary": "Explore the official RaggieSoft Backstage companion archive for Beyond Words—chronicling how an early question in Luna & Leo blossomed into a standalone sixty-year Story Crossroads interactive novel, tracing Alex's assistive voice evolution to Echo Bridge Axon, and mapping the Derby Line–Stanstead border and 'beanie versus toque' rivalry.",
-      "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe",
-      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe.json"
     }
   }
 }
