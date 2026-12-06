@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T13:14:23.323Z",
+  "generatedAt": "2026-12-06T14:28:27.317Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 86,
+  "totalItems": 87,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,9 +15,9 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 20,
+    "lore": 21,
     "hubs": 5,
-    "total": 86,
+    "total": 87,
     "storyArcs": 17
   },
   "items": {
@@ -365,6 +365,21 @@
       "summary": "Inside the institutional politics of Book 2 of Samantha: why outscoring every twelfth grader in a 76,400-student school division sent Central Office at the Virginia Beach Municipal Center into full bureaucratic panic, why Dr. Richard Wallace offered $14,000 in custom equipment and a private lift bus yet refused to enroll Samantha, and why Toby's rule never budged an inch.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha/number-one-in-the-city-why-ocean-lakes-panicked",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha/number-one-in-the-city-why-ocean-lakes-panicked.json"
+    },
+    "books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction": {
+      "slug": "books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction",
+      "title": "The $42,151 Rooftop Flagpole: How Real 1994 Microfilm History Armed Toby Mercer's Final Argument",
+      "subtitle": "July 1994 – May 11, 2000 — Pyramid Skylights, Photocell Winches, Dam Neck Winds, $3,000 Bucket Cranes, and Virginia Beach's $12.1 Million Fiscal Scandal",
+      "category": "Samantha — Behind the Scenes",
+      "date": "2000-05-11",
+      "time": "4:08 PM EDT",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-backstage/images/scenes/samantha-ocean-lakes-flagpole-crane-1994.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/samantha-flagpole-truth-og.jpg",
+      "summary": "Yes, the $42,151 electronic sun-sensing rooftop flagpole in Book 2 of Samantha is real Virginia Beach history. Uncovered on July 1994 newspaper microfilm, here is the true engineering and fiscal story behind Ocean Lakes High School's pyramid-skylight flagpole, its $3,000 bucket-crane jams, and the $12.1 million school-board scandal that followed.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction.json"
     },
     "books/waystation/the-turned-off-meter-denises-cab-from-monticello-avenue": {
       "slug": "books/waystation/the-turned-off-meter-denises-cab-from-monticello-avenue",
