@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T03:25:12.042Z",
+  "generatedAt": "2026-12-06T03:54:23.452Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 82,
+  "totalItems": 85,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,12 +15,27 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 16,
+    "lore": 19,
     "hubs": 5,
-    "total": 82,
-    "storyArcs": 16
+    "total": 85,
+    "storyArcs": 17
   },
   "items": {
+    "books/samantha": {
+      "slug": "books/samantha",
+      "title": "Samantha: Behind the Rueger Street Fortress, Structural Physics & The Northwood Front Ensemble",
+      "subtitle": "Companion Dossiers Exploring the Zero-Fulcrum Cellar Physics, Nine-Hour Overnight Extraction Relay, Fairlawn Pool Sanctuary, and August 2001 Band Camp Crossover (1998–2001)",
+      "category": "Samantha — Behind the Scenes",
+      "date": "2001-08-13",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/samantha.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/samantha.jpg",
+      "summary": "Explore the official RaggieSoft Backstage companion archive for Samantha—calculating the exact structural wood mechanics and psychological shockwave of Abbey Callahan's mid-air 2x4 snap, mapping the nine-hour overnight extraction relay across Virginia, and tracing Toby and Senior Pit Captain Samantha's road from Rueger Street to the Northwood High School front ensemble.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha.json"
+    },
     "books/nichole": {
       "slug": "books/nichole",
       "title": "Nichole: Behind the Bennett Machine, Architectural Floor Plans & Story Crossroads Guide",
@@ -245,6 +260,36 @@
       "summary": "Reveals what happened behind closed doors in Redmond between Steve Ballantine's August 1995 handshake on the NPU Engineering Quad and William Keswick's April 1996 phone call: why Building 26 kernel engineers physically disabled the math coprocessor on an 80486 test rig trying to break Cassandra Vance's 45-kilobyte rendering engine, why Keswick personally sealed the unbranded black velvet box, and how NPU Disability Services unlocked an upperclassman one-bedroom apartment for an incoming freshman.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/quantum-directive-3-casey/catalyst-judging-room-and-the-disabled-486-rig",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/quantum-directive-3-casey/catalyst-judging-room-and-the-disabled-486-rig.json"
+    },
+    "books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar": {
+      "slug": "books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar",
+      "title": "Zero-Fulcrum Torque: The Structural Physics & Psychological Geometry of Abbey's 2x4 Snap",
+      "subtitle": "July 12, 1998 (11:15 PM) — Why Snapping Framing Lumber in Dead Air Shatters Normal Fight Math in the Fern Lake Cellar",
+      "category": "Samantha — Behind the Scenes",
+      "date": "1998-07-12",
+      "time": "11:15 PM EDT",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/samantha/e001-c001-p001-cellar-two-by-four-snap.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/samantha-cellar-physics-og.jpg",
+      "summary": "An engineering and character-psychology breakdown of the defining threshold moment in Book 1 of Samantha: how much rotational bending torque Abbey Callahan generates to snap a solid wooden 2x4 in mid-air without a knee or workbench fulcrum, how that force compares to a human spine, and the four realizations that paralyze Toby's father and uncle.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar.json"
+    },
+    "books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols": {
+      "slug": "books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols",
+      "title": "Nine Hours East: Driving Shifts, Deep-Pressure Grounding & Rebuilding Sanctuary from Kentucky to Northwood High",
+      "subtitle": "July 13, 1998 – August 13, 2001 — Inside the Overnight Extraction Relay, the Living-Room Fortress, Fairlawn Pool & Band Camp",
+      "category": "Samantha — Behind the Scenes",
+      "date": "1998-07-13",
+      "time": "12:05 AM – 9:45 AM EDT",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/samantha/e001-c002-p001-midnight-storm-departure.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/samantha-night-flight-og.jpg",
+      "summary": "A stop-by-stop companion guide to the nine-hour overnight extraction across Virginia in Samantha—documenting the physical scale of the four cousins and siblings, Sarah and Abbey's disciplined driving rotation, Samantha's uninterrupted deep-pressure care for Toby in the backseat, the Fairlawn Recreation Center pool doctrine, and the August 2001 Northwood High Band Camp crossover.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols.json"
     },
     "books/rachel/the-wingman-briefing-ashley-and-bonnie": {
       "slug": "books/rachel/the-wingman-briefing-ashley-and-bonnie",

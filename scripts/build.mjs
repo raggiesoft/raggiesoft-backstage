@@ -325,6 +325,8 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
     'books/quantum-directive-3-casey/meridian-obsidian-ruby-mountain-airlift-and-courtyard-protocol': `${OG_CDN_BASE}/casey-2014-keswick-og.jpg`,
     'books/quantum-directive-3-casey/k-street-motorcade-meltdown-and-the-fenwick-bridge-bypass': `${OG_CDN_BASE}/casey-2014-senate-og.jpg`,
     'books/aubrie': `${OG_CDN_BASE}/aubrie-collection-og.jpg`,
+    'books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar': `${OG_CDN_BASE}/samantha-cellar-physics-og.jpg`,
+    'books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols': `${OG_CDN_BASE}/samantha-night-flight-og.jpg`,
     'locations/cpi': `${OG_CDN_BASE}/cpi-campus-og.jpg`,
     'music/stardust-engine-origins': `${OG_CDN_BASE}/stardust-origins-og.jpg`,
     'corporations/vectron-question-the-rules': `${OG_CDN_BASE}/vectron-archive-og.jpg`,
@@ -340,6 +342,7 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
   if (slug === 'books/waystation' || slug.startsWith('books/waystation/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/waystation.jpg';
   if (slug === 'books/alex-chloe' || slug.startsWith('books/alex-chloe/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg';
   if (slug === 'books/nichole' || slug.startsWith('books/nichole/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/nichole.jpg';
+  if (slug === 'books/samantha' || slug.startsWith('books/samantha/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/samantha.jpg';
   return `${OG_CDN_BASE}/backstage-hub-og.jpg`;
 }
 
@@ -1111,6 +1114,18 @@ function describeCollection(item) {
       iconName: 'compass-drafting'
     };
   }
+  // Map Samantha (`books/samantha`) companion dossiers (cellar structural physics,
+  // overnight extraction relay, and Rueger Street sanctuary protocols) to a dedicated
+  // branded collection badge inside the Universal Lore & Companion tab.
+  if (item.slug.startsWith('books/samantha')) {
+    return {
+      key: 'lore',
+      label: 'Samantha • The Rueger Street Fortress',
+      badgeVariant: 'brand',
+      iconFamily: 'duotone',
+      iconName: 'shield-halved'
+    };
+  }
   if (item.slug.startsWith('music/')) {
     return {
       key: 'lore',
@@ -1253,7 +1268,8 @@ function loadBackstageItems() {
         a.slug === 'books/luna-leo' ||
         a.slug === 'books/waystation' ||
         a.slug === 'books/alex-chloe' ||
-        a.slug === 'books/nichole'
+        a.slug === 'books/nichole' ||
+        a.slug === 'books/samantha'
           ? 0
           : 1;
       const bHub =
@@ -1264,7 +1280,8 @@ function loadBackstageItems() {
         b.slug === 'books/luna-leo' ||
         b.slug === 'books/waystation' ||
         b.slug === 'books/alex-chloe' ||
-        b.slug === 'books/nichole'
+        b.slug === 'books/nichole' ||
+        b.slug === 'books/samantha'
           ? 0
           : 1;
       if (aHub !== bHub) return aHub - bHub;
