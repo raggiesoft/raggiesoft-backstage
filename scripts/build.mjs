@@ -329,6 +329,7 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
     'books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols': `${OG_CDN_BASE}/samantha-night-flight-og.jpg`,
     'books/samantha/number-one-in-the-city-why-heron-lakes-panicked': `${OG_CDN_BASE}/samantha-magnet-showdown-og.jpg`,
     'books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction': `${OG_CDN_BASE}/samantha-flagpole-truth-og.jpg`,
+    'books/samantha/critic-free-hypocrisy-the-brute-siren-and-fairlawn-sanctuary': `${OG_CDN_BASE}/samantha-galaxy-fairlawn-og.jpg`,
     'locations/cpi': `${OG_CDN_BASE}/cpi-campus-og.jpg`,
     'music/stardust-engine-origins': `${OG_CDN_BASE}/stardust-origins-og.jpg`,
     'corporations/vectron-question-the-rules': `${OG_CDN_BASE}/vectron-archive-og.jpg`,

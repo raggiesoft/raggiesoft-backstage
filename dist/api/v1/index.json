@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-06T15:00:38.287Z",
+  "generatedAt": "2026-12-06T16:01:34.197Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 87,
+  "totalItems": 88,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,9 +15,9 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 21,
+    "lore": 22,
     "hubs": 5,
-    "total": 87,
+    "total": 88,
     "storyArcs": 17
   },
   "items": {
@@ -380,6 +380,21 @@
       "summary": "Where fiction stops and real Tidewater history begins: while Heron Lakes High School and Dr. Richard Wallace are 100% fictional, the $42,151 sun-sensing rooftop pyramid-skylight flagpole, $3,000 bucket-crane wind jams, and $12.1 million school-board Grand Jury scandal come straight from verified 1994–1996 Virginia Beach public records and newspaper microfilm.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction.json"
+    },
+    "books/samantha/critic-free-hypocrisy-the-brute-siren-and-fairlawn-sanctuary": {
+      "slug": "books/samantha/critic-free-hypocrisy-the-brute-siren-and-fairlawn-sanctuary",
+      "title": "Critic-Free Hypocrisy: Galaxy Fitness, the Corporate 'Brute Siren' Paradox, and Why the 1977 Fairlawn Pool Became Sanctuary",
+      "subtitle": "July 11–15, 2000 — Corporate 'Intimidation' Scripts, Eleven Canceled Keytags, ADA Title III Sensory Liability, and Zero Gravity Inside a 1977 Municipal Natatorium",
+      "category": "Samantha — Behind the Scenes",
+      "date": "2000-07-15",
+      "time": "9:38 AM EDT",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/samantha/e003-c001-p002-galaxy-fitness-lobby-mutiny.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/samantha-galaxy-fairlawn-og.jpg",
+      "summary": "Inside Book 3 of Samantha: how Galaxy Fitness ('The Critic-Free Cosmos') satirizes real-world budget-gym 'Lunk Alarm' training culture, why Abbey and Sarah didn't do a single thing to bruise the Shift Manager's ego, why the actual everyday members sided with Toby, and how the 1977 Fairlawn Recreation Center delivered true zero-gravity sanctuary.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/samantha/critic-free-hypocrisy-the-brute-siren-and-fairlawn-sanctuary",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/samantha/critic-free-hypocrisy-the-brute-siren-and-fairlawn-sanctuary.json"
     },
     "books/waystation/the-turned-off-meter-denises-cab-from-monticello-avenue": {
       "slug": "books/waystation/the-turned-off-meter-denises-cab-from-monticello-avenue",

@@ -274,10 +274,11 @@ make_og_with_sips "${SCENES_DIR}/cpi-keystone-bridge-commonwealth-mall.jpg" "${O
 make_og_with_sips "${BOOKS_SCENES}/aubrie/e008/c004/p002/stardust-engine-300-marching-forgers.jpg" "${OG_DIR}/stardust-origins-og.jpg"
 make_og_with_sips "${BOOKS_SCENES}/aubrie/e007/c001/p003/birth-of-finsharp.jpg" "${OG_DIR}/vectron-archive-og.jpg"
 
-# 4. Generate 1200x630 OpenGraph cards for `Samantha` companion dossiers (`cellar 2x4 physics`, `night flight`, `magnet showdown`, & `1994 flagpole truth`)
+# 4. Generate 1200x630 OpenGraph cards for `Samantha` companion dossiers (`cellar 2x4 physics`, `night flight`, `magnet showdown`, `1994 flagpole truth`, & `Galaxy Fitness / Fairlawn`)
 make_og_with_sips "${BOOKS_SCENES}/samantha/e001-c001-p001-cellar-two-by-four-snap.jpg" "${OG_DIR}/samantha-cellar-physics-og.jpg"
 make_og_with_sips "${BOOKS_SCENES}/samantha/e001-c002-p001-midnight-storm-departure.jpg" "${OG_DIR}/samantha-night-flight-og.jpg"
 make_og_with_sips "${BOOKS_SCENES}/samantha/e002-c004-p001-wallace-desperate-plea-339pm.jpg" "${OG_DIR}/samantha-magnet-showdown-og.jpg"
 make_og_with_sips "${SCENES_DIR}/samantha-heron-lakes-flagpole-crane-1994.jpg" "${OG_DIR}/samantha-flagpole-truth-og.jpg"
+make_og_with_sips "${BOOKS_SCENES}/samantha/e003-c001-p002-galaxy-fitness-lobby-mutiny.jpg" "${OG_DIR}/samantha-galaxy-fairlawn-og.jpg"
 
-echo "All 22 OpenGraph cards generated and verified at 1200x630 via macOS sips!"
+echo "All 23 OpenGraph cards generated and verified at 1200x630 via macOS sips!"
