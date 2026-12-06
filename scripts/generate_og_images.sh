@@ -278,6 +278,6 @@ make_og_with_sips "${BOOKS_SCENES}/aubrie/e007/c001/p003/birth-of-finsharp.jpg" 
 make_og_with_sips "${BOOKS_SCENES}/samantha/e001-c001-p001-cellar-two-by-four-snap.jpg" "${OG_DIR}/samantha-cellar-physics-og.jpg"
 make_og_with_sips "${BOOKS_SCENES}/samantha/e001-c002-p001-midnight-storm-departure.jpg" "${OG_DIR}/samantha-night-flight-og.jpg"
 make_og_with_sips "${BOOKS_SCENES}/samantha/e002-c004-p001-wallace-desperate-plea-339pm.jpg" "${OG_DIR}/samantha-magnet-showdown-og.jpg"
-make_og_with_sips "${SCENES_DIR}/samantha-ocean-lakes-flagpole-crane-1994.jpg" "${OG_DIR}/samantha-flagpole-truth-og.jpg"
+make_og_with_sips "${SCENES_DIR}/samantha-heron-lakes-flagpole-crane-1994.jpg" "${OG_DIR}/samantha-flagpole-truth-og.jpg"
 
 echo "All 22 OpenGraph cards generated and verified at 1200x630 via macOS sips!"
