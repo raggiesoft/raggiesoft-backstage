@@ -4725,6 +4725,7 @@ ${splashLinksHtml}
     <meta property="og:type" content="${canonicalPath === '/' ? 'website' : 'article'}" />
     <meta property="og:site_name" content="RaggieSoft Backstage" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/icon-512.png" />
     <meta property="og:image" content="${escapeHtml(ogImage)}" />
     <meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" />
     <meta property="og:image:type" content="image/jpeg" />
