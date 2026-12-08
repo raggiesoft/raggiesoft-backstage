@@ -808,6 +808,49 @@
   }
 
   /* Hero Showcase Stage */
+  .bs-ui-shell-host {
+    display: block;
+    border-block-end: 1px solid var(--bs-border);
+  }
+  @media (max-width: 767.98px) {
+    .bs-ui-shell-host {
+      display: none !important;
+    }
+  }
+  @media (min-width: 768px) {
+    .bs-header-inner {
+      display: none !important;
+    }
+  }
+  .bs-companion-switch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem 2rem;
+  }
+  .bs-companion-card {
+    background: var(--bs-elevated, rgba(15, 23, 42, 0.72));
+    border: 1px solid var(--bs-border, rgba(148, 163, 184, 0.25));
+    border-radius: 1rem;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+  }
+  .bs-companion-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+  }
+  .bs-companion-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  }
   .bs-hero {
     margin-block: clamp(1rem, 2.5vw, 1.5rem);
     padding: clamp(1rem, 3.5vw, 2.25rem);

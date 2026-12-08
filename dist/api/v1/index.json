@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:32:48.478Z",
+  "generatedAt": "2026-12-08T00:03:02.448Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
   "totalItems": 88,
@@ -591,10 +591,10 @@
       "canonicalUrl": "https://backstage.raggiesoft.com/books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing.json"
     },
-    "books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend": {
-      "slug": "books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend",
-      "title": "Alternate 'What If' Dossier: What If Luna Screamed 'GET OUT!' and Threw Delores Out During the Sibling Weekend?",
-      "subtitle": "How Reclaiming the October 2003 Three-Sibling Weekend Spares Leo the Four-Day Pathfinder Bus Nightmare to Washington—and Changes Robyn & Delores's Motive in Jack & Sarah",
+    "books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend": {
+      "slug": "books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend",
+      "title": "Alternate 'What If' Dossier: What If Luna Screamed 'GET OUT!' and Threw Clarissa Out During the Sibling Weekend?",
+      "subtitle": "How Reclaiming the October 2003 Three-Sibling Weekend Spares Leo the Four-Day Pathfinder Bus Nightmare to Washington—and Changes Darlene & Clarissa's Motive in Jack & Sarah",
       "category": "Luna & Leo • Jack & Sarah — Cross-Book 'What If' Archive",
       "date": "2003-10-11",
       "time": "17:10 EDT",
@@ -602,9 +602,9 @@
       "subject": "",
       "image": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/luna-leo.jpg",
       "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/luna-leo.jpg",
-      "summary": "What happens at 5:10 PM on Saturday, October 11, 2003 if Luna Porter loses every ounce of patience when Delores grabs Leo's forearms during their hijacked Columbus Day Sibling Weekend and screams 'GET OUT!'? Follow how Stella enforces her plenary guardianship on the spot, reclaims the weekend for a brother and his two sisters, prevents the four-day $99 Pathfinder bus ordeal to Kent, Washington, and sends a direct cross-book ripple three years forward into January 2007 of Jack & Sarah—where Delores is the exact same woman.",
-      "canonicalUrl": "https://backstage.raggiesoft.com/books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend",
-      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend.json"
+      "summary": "What happens at 5:10 PM on Saturday, October 11, 2003 if Luna Porter loses every ounce of patience when Clarissa grabs Leo's forearms during their hijacked Columbus Day Sibling Weekend and screams 'GET OUT!'? Follow how Stella enforces her plenary guardianship on the spot, reclaims the weekend for a brother and his two sisters, prevents the four-day $99 Pathfinder bus ordeal to Kent, Washington, and sends a direct cross-book ripple three years forward into January 2007 of Jack & Sarah—where Clarissa is the exact same woman.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend.json"
     },
     "books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file": {
       "slug": "books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file",

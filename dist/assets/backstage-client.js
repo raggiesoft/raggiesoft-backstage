@@ -694,4 +694,307 @@
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
+
+  // ==========================================================================
+  // SWITCHABLE UI SHELL (<rs-ui-shell>), SAVED FAVORITES, PORTABLE BACKUP,
+  // OFFLINE ARCHIVE SAVE & DESKTOP C++20 WebView2 COMPANION BRIDGE
+  // ==========================================================================
+  var FAV_STORAGE_KEY = 'rs_backstage_favorites_v1';
+  var desktopWv = window.chrome && window.chrome.webview ? window.chrome.webview : null;
+
+  function loadFavorites() {
+    try {
+      var raw = localStorage.getItem(FAV_STORAGE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string' && x.length > 0; }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavorites(list) {
+    try {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+    syncFavoriteButtonsUi();
+  }
+
+  function toggleFavoriteSlug(slug) {
+    if (!slug) return;
+    var clean = String(slug).replace(/^\/+|\/+$/g, '');
+    var list = loadFavorites();
+    var idx = list.indexOf(clean);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      list.unshift(clean);
+    }
+    saveFavorites(list);
+    renderVaultFavoritesList();
+  }
+
+  function syncFavoriteButtonsUi() {
+    var favs = loadFavorites();
+    var btns = document.querySelectorAll('[data-bs-fav-slug]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var sl = String(b.getAttribute('data-bs-fav-slug') || '').replace(/^\/+|\/+$/g, '');
+      var active = favs.indexOf(sl) >= 0;
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      var lbl = b.querySelector('.bs-fav-btn-label');
+      if (lbl) lbl.textContent = active ? 'Saved in Favorites' : 'Save to Favorites';
+    }
+  }
+
+  var vaultDialog = document.getElementById('bs-vault-dialog');
+  var vaultFavList = document.getElementById('bs-vault-fav-list');
+  var vaultStatusEl = document.getElementById('bs-vault-status');
+
+  function renderVaultFavoritesList() {
+    if (!vaultFavList) return;
+    var favs = loadFavorites();
+    if (favs.length === 0) {
+      vaultFavList.innerHTML =
+        '<p class="bs-studio-note" style="margin:0;">No saved favorite dossiers yet. Use <strong>Save to Favorites</strong> on any dossier page to pin it here.</p>';
+      return;
+    }
+    var rows = favs.map(function (sl) {
+      var rec = archiveBySlug[sl] || { title: sl, routePath: '/' + sl, collection: 'Saved Dossier' };
+      var safeT = String(rec.title || sl).replace(/</g, '&lt;');
+      var safeC = String(rec.collection || '').replace(/</g, '&lt;');
+      var safeHref = String(rec.routePath || ('/' + sl)).replace(/"/g, '&quot;');
+      var safeSlug = String(sl).replace(/"/g, '&quot;');
+      return (
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.55rem 0.7rem;border:1px solid var(--bs-border,rgba(148,163,184,0.25));border-radius:0.65rem;">' +
+        '<div style="min-width:0;">' +
+        '<a href="' + safeHref + '" class="bs-link" style="font-weight:700;display:block;">' + safeT + '</a>' +
+        '<span style="font-size:0.76rem;opacity:0.75;">' + safeC + '</span>' +
+        '</div>' +
+        '<wa-button size="small" variant="neutral" appearance="outlined" data-bs-remove-fav="' + safeSlug + '">Remove</wa-button>' +
+        '</div>'
+      );
+    });
+    vaultFavList.innerHTML = rows.join('');
+  }
+
+  function openVaultModal() {
+    renderVaultFavoritesList();
+    if (vaultDialog) vaultDialog.open = true;
+  }
+
+  function exportBackstageBackup() {
+    var payload = {
+      schemaVersion: 1,
+      app: 'raggiesoft-backstage',
+      exportedAt: new Date().toISOString(),
+      favoriteSlugs: loadFavorites(),
+      appearanceScheme: localStorage.getItem('rs_bs_scheme') || 'system',
+      appearanceTheme: localStorage.getItem('rs_bs_theme') || 'default',
+      appearancePalette: localStorage.getItem('rs_bs_palette') || 'default',
+      lastVisitedPath: window.location.pathname || '/'
+    };
+    if (desktopWv && typeof desktopWv.postMessage === 'function') {
+      try { desktopWv.postMessage({ type: 'MIRROR_BACKSTAGE_BACKUP', backup: payload }); } catch (e) {}
+    }
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'raggiesoft-backstage-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    if (vaultStatusEl) vaultStatusEl.textContent = 'Saved raggiesoft-backstage-backup.json to your downloads.';
+  }
+
+  function importBackstageBackupText(rawText) {
+    try {
+      var doc = JSON.parse(rawText);
+      if (!doc || doc.app !== 'raggiesoft-backstage') {
+        if (vaultStatusEl) vaultStatusEl.textContent = 'Please select a valid raggiesoft-backstage-backup.json file.';
+        return;
+      }
+      if (Array.isArray(doc.favoriteSlugs)) {
+        var merged = loadFavorites();
+        doc.favoriteSlugs.forEach(function (s) {
+          if (typeof s === 'string' && s && merged.indexOf(s) < 0) merged.push(s);
+        });
+        saveFavorites(merged);
+      }
+      if (doc.appearanceScheme) localStorage.setItem('rs_bs_scheme', doc.appearanceScheme);
+      if (doc.appearanceTheme) localStorage.setItem('rs_bs_theme', doc.appearanceTheme);
+      if (doc.appearancePalette) localStorage.setItem('rs_bs_palette', doc.appearancePalette);
+      renderVaultFavoritesList();
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Backup restored! Reloading appearance preferences...';
+      setTimeout(function () { window.location.reload(); }, 650);
+    } catch (e) {
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Could not read that backup file.';
+    }
+  }
+
+  function triggerOfflineArchiveSave() {
+    if (desktopWv && typeof desktopWv.postMessage === 'function') {
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Saving complete Backstage archive & illustrations on this computer...';
+      try { desktopWv.postMessage({ type: 'SAVE_BACKSTAGE_OFFLINE' }); } catch (e) {}
+      return;
+    }
+    if (!('caches' in window)) {
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Offline storage is managed automatically by your browser.';
+      return;
+    }
+    if (vaultStatusEl) vaultStatusEl.textContent = 'Saving all Backstage dossiers for offline reading...';
+    fetch('/api/v1/index.json')
+      .then(function (r) { return r.json(); })
+      .then(function (idxData) {
+        var rawItems = idxData && idxData.items;
+        var records = Array.isArray(rawItems)
+          ? rawItems
+          : (rawItems && typeof rawItems === 'object' ? Object.keys(rawItems).map(function (k) { return rawItems[k]; }) : []);
+        return caches.open('raggiesoft-backstage-offline-user-v1').then(function (cache) {
+          var urls = ['/', '/arcs', '/api/v1/index.json', '/api/v1/story-arcs.json'];
+          records.forEach(function (it) {
+            if (it && it.routePath) urls.push(it.routePath);
+            if (it && it.slug) urls.push('/api/v1/' + it.slug + '.json');
+          });
+          return Promise.all(urls.map(function (u) { return cache.add(u).catch(function () {}); }));
+        });
+      })
+      .then(function () {
+        if (vaultStatusEl) vaultStatusEl.textContent = 'Complete Backstage archive saved for offline reading!';
+      })
+      .catch(function () {
+        if (vaultStatusEl) vaultStatusEl.textContent = 'Could not finish offline save. Please check your connection.';
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var favBtn = e.target.closest && e.target.closest('[data-bs-fav-slug]');
+    if (favBtn) {
+      e.preventDefault();
+      toggleFavoriteSlug(favBtn.getAttribute('data-bs-fav-slug'));
+      return;
+    }
+    var remBtn = e.target.closest && e.target.closest('[data-bs-remove-fav]');
+    if (remBtn) {
+      e.preventDefault();
+      toggleFavoriteSlug(remBtn.getAttribute('data-bs-remove-fav'));
+      return;
+    }
+    var openVaultBtn = e.target.closest && e.target.closest('[data-bs-open-vault]');
+    if (openVaultBtn) {
+      e.preventDefault();
+      openVaultModal();
+      return;
+    }
+    var compLink = e.target.closest && e.target.closest('[data-bs-companion]');
+    if (compLink && desktopWv && typeof desktopWv.postMessage === 'function') {
+      var targetProp = compLink.getAttribute('data-bs-companion');
+      var subSlug = compLink.getAttribute('data-bs-companion-slug') || '';
+      if (targetProp === 'books') {
+        e.preventDefault();
+        desktopWv.postMessage({ type: 'OPEN_IN_BOOK_READER', bookSlug: subSlug, partPath: '' });
+        return;
+      }
+      if (targetProp === 'music') {
+        e.preventDefault();
+        var segs = subSlug.split('/').filter(Boolean);
+        desktopWv.postMessage({
+          type: 'OPEN_IN_LISTENING_ROOM',
+          artistSlug: segs[0] || '',
+          albumSlug: segs[1] || '',
+          trackSlug: segs[2] || ''
+        });
+        return;
+      }
+    }
+  });
+
+  var btnExportBk = document.getElementById('bs-vault-export');
+  var btnImportBk = document.getElementById('bs-vault-import-btn');
+  var fileImportBk = document.getElementById('bs-vault-import-file');
+  var btnOfflineBk = document.getElementById('bs-vault-save-offline');
+  var btnVaultClose = document.getElementById('bs-vault-close');
+  if (btnExportBk) btnExportBk.addEventListener('click', exportBackstageBackup);
+  if (btnOfflineBk) btnOfflineBk.addEventListener('click', triggerOfflineArchiveSave);
+  if (btnVaultClose && vaultDialog) {
+    btnVaultClose.addEventListener('click', function () { vaultDialog.open = false; });
+  }
+  if (btnImportBk && fileImportBk) {
+    btnImportBk.addEventListener('click', function () { fileImportBk.click(); });
+    fileImportBk.addEventListener('change', function () {
+      var f = fileImportBk.files && fileImportBk.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () { importBackstageBackupText(String(reader.result || '')); };
+      reader.readAsText(f);
+      fileImportBk.value = '';
+    });
+  }
+
+  // Bind <rs-ui-shell> Consumer commands
+  var shellEl = document.getElementById('rs-backstage-ui-shell');
+  if (shellEl) {
+    shellEl.addEventListener('rs-shell-command', function (ev) {
+      var detail = (ev && ev.detail) || {};
+      var cid = detail.id || '';
+      if (cid === 'bs-favorites' || cid === 'bs-backup') {
+        openVaultModal();
+      } else if (cid === 'bs-offline') {
+        openVaultModal();
+        triggerOfflineArchiveSave();
+      } else if (cid === 'bs-appearance') {
+        var dr = document.getElementById('bs-appearance-drawer');
+        if (dr) dr.open = true;
+      } else if (cid === 'bs-search') {
+        var sb = document.getElementById('backstage-search');
+        if (sb && typeof sb.focus === 'function') {
+          sb.focus();
+        } else {
+          window.location.href = '/#backstage-search';
+        }
+      } else if (cid === 'bs-install') {
+        var inst = document.getElementById('bs-ios-install-dialog');
+        if (inst) inst.open = true;
+      } else if (cid === 'comp-books' && desktopWv && typeof desktopWv.postMessage === 'function') {
+        ev.preventDefault();
+        desktopWv.postMessage({ type: 'OPEN_IN_BOOK_READER', bookSlug: '', partPath: '' });
+      } else if (cid === 'comp-music' && desktopWv && typeof desktopWv.postMessage === 'function') {
+        ev.preventDefault();
+        desktopWv.postMessage({ type: 'OPEN_IN_LISTENING_ROOM', artistSlug: '', albumSlug: '', trackSlug: '' });
+      }
+    });
+  }
+
+  syncFavoriteButtonsUi();
+
+  // Desktop Windows Backstage.exe (WebView2) lifecycle & IPC receiver
+  if (desktopWv) {
+    var onHostMessage = function (ev) {
+      var d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'BACKSTAGE_OFFLINE_PROGRESS' && vaultStatusEl) {
+        vaultStatusEl.textContent = d.status || '';
+      } else if (d.type === 'NAVIGATE_BACKSTAGE' && d.path) {
+        window.location.href = d.path;
+      }
+    };
+    window.addEventListener('message', onHostMessage);
+    if (typeof desktopWv.addEventListener === 'function') {
+      desktopWv.addEventListener('message', onHostMessage);
+    }
+    if (typeof desktopWv.postMessage === 'function') {
+      try {
+        desktopWv.postMessage({ type: 'WEB_READY' });
+        desktopWv.postMessage({
+          type: 'THEME_CHANGED',
+          scheme: document.documentElement.classList.contains('wa-dark') ? 'dark' : 'light'
+        });
+        desktopWv.postMessage({
+          type: 'UPDATE_WINDOW_TITLE',
+          title: document.title.replace(/\s*[—|-]\s*RaggieSoft Backstage.*$/i, '').trim()
+        });
+      } catch (e) {}
+    }
+  }
 })();

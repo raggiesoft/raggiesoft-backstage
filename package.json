@@ -6,7 +6,7 @@
   "description": "RaggieSoft Backstage (backstage.raggiesoft.com) — Web Awesome Pro & Font Awesome Pro+ Immersive Bonus Features, Correspondence Archive & Behind-the-Scenes PWA",
   "license": "MIT",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node ../../../../raggiesoft-deployment-tools/verify-ui-shell-compliance.mjs --target . && node scripts/build.mjs && node ../../../../raggiesoft-deployment-tools/verify-ui-shell-compliance.mjs --target dist/index.html",
     "dev": "node scripts/build.mjs --serve",
     "preview": "node scripts/build.mjs --serve"
   }

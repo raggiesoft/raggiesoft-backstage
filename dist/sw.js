@@ -10,16 +10,19 @@
  * 3. Versioned Same-Origin Assets (`/assets/*`, `/icons/*`): CacheFirst.
  * ============================================================================
  */
-const CACHE_NAME = 'raggiesoft-backstage-v20261129b';
+const CACHE_NAME = 'raggiesoft-backstage-v20261207';
 const PRECACHE_URLS = [
   "/",
-  "/favicon.ico?v=20261129b",
-  "/icons/icon.svg?v=20261129b",
-  "/icons/icon-192.png?v=20261129b",
-  "/icons/icon-512.png?v=20261129b",
-  "/icons/apple-icon-180.png?v=20261129b",
-  "/assets/backstage.css?v=20261129b",
-  "/assets/backstage-client.js?v=20261129b",
+  "/favicon.ico?v=20261207",
+  "/icons/icon.svg?v=20261207",
+  "/icons/icon-192.png?v=20261207",
+  "/icons/icon-512.png?v=20261207",
+  "/icons/apple-icon-180.png?v=20261207",
+  "/icons/apple-icon-512.png?v=20261207",
+  "/shell/raggiesoft-ui-shell.css?v=20261207",
+  "/shell/raggiesoft-ui-shell.js?v=20261207",
+  "/assets/backstage.css?v=20261207",
+  "/assets/backstage-client.js?v=20261207",
   "/api/v1/index.json",
   "/api/v1/story-arcs.json",
   "/arcs",
@@ -78,7 +81,7 @@ const PRECACHE_URLS = [
   "/books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits",
   "/books/katie/what-if-virginia-domicile-unbroken-trust-and-both-rescues",
   "/books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing",
-  "/books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend",
+  "/books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend",
   "/books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file",
   "/books/quantum-directive-3-casey/twenty-one-day-firewall-and-mount-hope-reveillon-permit",
   "/books/katie/christmas-2004-tonomy-hill-and-williamsburg-what-if",
@@ -166,7 +169,7 @@ const PRECACHE_URLS = [
   "/api/v1/books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits.json",
   "/api/v1/books/katie/what-if-virginia-domicile-unbroken-trust-and-both-rescues.json",
   "/api/v1/books/nichole/shenandoah-farmhouse-floorplan-west-pasture-wing.json",
-  "/api/v1/books/luna-leo/what-if-luna-threw-delores-out-during-sibling-weekend.json",
+  "/api/v1/books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend.json",
   "/api/v1/books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file.json",
   "/api/v1/books/quantum-directive-3-casey/twenty-one-day-firewall-and-mount-hope-reveillon-permit.json",
   "/api/v1/books/katie/christmas-2004-tonomy-hill-and-williamsburg-what-if.json",

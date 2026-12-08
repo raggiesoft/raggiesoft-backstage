@@ -121,7 +121,7 @@ const storyArcsSnapshotPath = path.join(projectRoot, 'src', 'data', 'story-arcs-
  * screens, and the Service Worker cache name (`raggiesoft-backstage-v...`) in `/sw.js`.
  * Bumping this string invalidates stale browser & Service Worker caches atomically.
  */
-const ASSET_VERSION = '20261129b';
+const ASSET_VERSION = '20261207';
 
 /**
  * External CDN roots:
@@ -2177,6 +2177,49 @@ function buildBackstageCss() {
   }
 
   /* Hero Showcase Stage */
+  .bs-ui-shell-host {
+    display: block;
+    border-block-end: 1px solid var(--bs-border);
+  }
+  @media (max-width: 767.98px) {
+    .bs-ui-shell-host {
+      display: none !important;
+    }
+  }
+  @media (min-width: 768px) {
+    .bs-header-inner {
+      display: none !important;
+    }
+  }
+  .bs-companion-switch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+    margin-block: 1.5rem 2rem;
+  }
+  .bs-companion-card {
+    background: var(--bs-elevated, rgba(15, 23, 42, 0.72));
+    border: 1px solid var(--bs-border, rgba(148, 163, 184, 0.25));
+    border-radius: 1rem;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+  }
+  .bs-companion-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+  }
+  .bs-companion-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  }
   .bs-hero {
     margin-block: clamp(1rem, 2.5vw, 1.5rem);
     padding: clamp(1rem, 3.5vw, 2.25rem);
@@ -4095,6 +4138,309 @@ function buildBackstageClientJs() {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
+
+  // ==========================================================================
+  // SWITCHABLE UI SHELL (<rs-ui-shell>), SAVED FAVORITES, PORTABLE BACKUP,
+  // OFFLINE ARCHIVE SAVE & DESKTOP C++20 WebView2 COMPANION BRIDGE
+  // ==========================================================================
+  var FAV_STORAGE_KEY = 'rs_backstage_favorites_v1';
+  var desktopWv = window.chrome && window.chrome.webview ? window.chrome.webview : null;
+
+  function loadFavorites() {
+    try {
+      var raw = localStorage.getItem(FAV_STORAGE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string' && x.length > 0; }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavorites(list) {
+    try {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+    syncFavoriteButtonsUi();
+  }
+
+  function toggleFavoriteSlug(slug) {
+    if (!slug) return;
+    var clean = String(slug).replace(/^\\/+|\\/+$/g, '');
+    var list = loadFavorites();
+    var idx = list.indexOf(clean);
+    if (idx >= 0) {
+      list.splice(idx, 1);
+    } else {
+      list.unshift(clean);
+    }
+    saveFavorites(list);
+    renderVaultFavoritesList();
+  }
+
+  function syncFavoriteButtonsUi() {
+    var favs = loadFavorites();
+    var btns = document.querySelectorAll('[data-bs-fav-slug]');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var sl = String(b.getAttribute('data-bs-fav-slug') || '').replace(/^\\/+|\\/+$/g, '');
+      var active = favs.indexOf(sl) >= 0;
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      var lbl = b.querySelector('.bs-fav-btn-label');
+      if (lbl) lbl.textContent = active ? 'Saved in Favorites' : 'Save to Favorites';
+    }
+  }
+
+  var vaultDialog = document.getElementById('bs-vault-dialog');
+  var vaultFavList = document.getElementById('bs-vault-fav-list');
+  var vaultStatusEl = document.getElementById('bs-vault-status');
+
+  function renderVaultFavoritesList() {
+    if (!vaultFavList) return;
+    var favs = loadFavorites();
+    if (favs.length === 0) {
+      vaultFavList.innerHTML =
+        '<p class="bs-studio-note" style="margin:0;">No saved favorite dossiers yet. Use <strong>Save to Favorites</strong> on any dossier page to pin it here.</p>';
+      return;
+    }
+    var rows = favs.map(function (sl) {
+      var rec = archiveBySlug[sl] || { title: sl, routePath: '/' + sl, collection: 'Saved Dossier' };
+      var safeT = String(rec.title || sl).replace(/</g, '&lt;');
+      var safeC = String(rec.collection || '').replace(/</g, '&lt;');
+      var safeHref = String(rec.routePath || ('/' + sl)).replace(/"/g, '&quot;');
+      var safeSlug = String(sl).replace(/"/g, '&quot;');
+      return (
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.55rem 0.7rem;border:1px solid var(--bs-border,rgba(148,163,184,0.25));border-radius:0.65rem;">' +
+        '<div style="min-width:0;">' +
+        '<a href="' + safeHref + '" class="bs-link" style="font-weight:700;display:block;">' + safeT + '</a>' +
+        '<span style="font-size:0.76rem;opacity:0.75;">' + safeC + '</span>' +
+        '</div>' +
+        '<wa-button size="small" variant="neutral" appearance="outlined" data-bs-remove-fav="' + safeSlug + '">Remove</wa-button>' +
+        '</div>'
+      );
+    });
+    vaultFavList.innerHTML = rows.join('');
+  }
+
+  function openVaultModal() {
+    renderVaultFavoritesList();
+    if (vaultDialog) vaultDialog.open = true;
+  }
+
+  function exportBackstageBackup() {
+    var payload = {
+      schemaVersion: 1,
+      app: 'raggiesoft-backstage',
+      exportedAt: new Date().toISOString(),
+      favoriteSlugs: loadFavorites(),
+      appearanceScheme: localStorage.getItem('rs_bs_scheme') || 'system',
+      appearanceTheme: localStorage.getItem('rs_bs_theme') || 'default',
+      appearancePalette: localStorage.getItem('rs_bs_palette') || 'default',
+      lastVisitedPath: window.location.pathname || '/'
+    };
+    if (desktopWv && typeof desktopWv.postMessage === 'function') {
+      try { desktopWv.postMessage({ type: 'MIRROR_BACKSTAGE_BACKUP', backup: payload }); } catch (e) {}
+    }
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'raggiesoft-backstage-backup.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    if (vaultStatusEl) vaultStatusEl.textContent = 'Saved raggiesoft-backstage-backup.json to your downloads.';
+  }
+
+  function importBackstageBackupText(rawText) {
+    try {
+      var doc = JSON.parse(rawText);
+      if (!doc || doc.app !== 'raggiesoft-backstage') {
+        if (vaultStatusEl) vaultStatusEl.textContent = 'Please select a valid raggiesoft-backstage-backup.json file.';
+        return;
+      }
+      if (Array.isArray(doc.favoriteSlugs)) {
+        var merged = loadFavorites();
+        doc.favoriteSlugs.forEach(function (s) {
+          if (typeof s === 'string' && s && merged.indexOf(s) < 0) merged.push(s);
+        });
+        saveFavorites(merged);
+      }
+      if (doc.appearanceScheme) localStorage.setItem('rs_bs_scheme', doc.appearanceScheme);
+      if (doc.appearanceTheme) localStorage.setItem('rs_bs_theme', doc.appearanceTheme);
+      if (doc.appearancePalette) localStorage.setItem('rs_bs_palette', doc.appearancePalette);
+      renderVaultFavoritesList();
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Backup restored! Reloading appearance preferences...';
+      setTimeout(function () { window.location.reload(); }, 650);
+    } catch (e) {
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Could not read that backup file.';
+    }
+  }
+
+  function triggerOfflineArchiveSave() {
+    if (desktopWv && typeof desktopWv.postMessage === 'function') {
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Saving complete Backstage archive & illustrations on this computer...';
+      try { desktopWv.postMessage({ type: 'SAVE_BACKSTAGE_OFFLINE' }); } catch (e) {}
+      return;
+    }
+    if (!('caches' in window)) {
+      if (vaultStatusEl) vaultStatusEl.textContent = 'Offline storage is managed automatically by your browser.';
+      return;
+    }
+    if (vaultStatusEl) vaultStatusEl.textContent = 'Saving all Backstage dossiers for offline reading...';
+    fetch('/api/v1/index.json')
+      .then(function (r) { return r.json(); })
+      .then(function (idxData) {
+        var rawItems = idxData && idxData.items;
+        var records = Array.isArray(rawItems)
+          ? rawItems
+          : (rawItems && typeof rawItems === 'object' ? Object.keys(rawItems).map(function (k) { return rawItems[k]; }) : []);
+        return caches.open('raggiesoft-backstage-offline-user-v1').then(function (cache) {
+          var urls = ['/', '/arcs', '/api/v1/index.json', '/api/v1/story-arcs.json'];
+          records.forEach(function (it) {
+            if (it && it.routePath) urls.push(it.routePath);
+            if (it && it.slug) urls.push('/api/v1/' + it.slug + '.json');
+          });
+          return Promise.all(urls.map(function (u) { return cache.add(u).catch(function () {}); }));
+        });
+      })
+      .then(function () {
+        if (vaultStatusEl) vaultStatusEl.textContent = 'Complete Backstage archive saved for offline reading!';
+      })
+      .catch(function () {
+        if (vaultStatusEl) vaultStatusEl.textContent = 'Could not finish offline save. Please check your connection.';
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var favBtn = e.target.closest && e.target.closest('[data-bs-fav-slug]');
+    if (favBtn) {
+      e.preventDefault();
+      toggleFavoriteSlug(favBtn.getAttribute('data-bs-fav-slug'));
+      return;
+    }
+    var remBtn = e.target.closest && e.target.closest('[data-bs-remove-fav]');
+    if (remBtn) {
+      e.preventDefault();
+      toggleFavoriteSlug(remBtn.getAttribute('data-bs-remove-fav'));
+      return;
+    }
+    var openVaultBtn = e.target.closest && e.target.closest('[data-bs-open-vault]');
+    if (openVaultBtn) {
+      e.preventDefault();
+      openVaultModal();
+      return;
+    }
+    var compLink = e.target.closest && e.target.closest('[data-bs-companion]');
+    if (compLink && desktopWv && typeof desktopWv.postMessage === 'function') {
+      var targetProp = compLink.getAttribute('data-bs-companion');
+      var subSlug = compLink.getAttribute('data-bs-companion-slug') || '';
+      if (targetProp === 'books') {
+        e.preventDefault();
+        desktopWv.postMessage({ type: 'OPEN_IN_BOOK_READER', bookSlug: subSlug, partPath: '' });
+        return;
+      }
+      if (targetProp === 'music') {
+        e.preventDefault();
+        var segs = subSlug.split('/').filter(Boolean);
+        desktopWv.postMessage({
+          type: 'OPEN_IN_LISTENING_ROOM',
+          artistSlug: segs[0] || '',
+          albumSlug: segs[1] || '',
+          trackSlug: segs[2] || ''
+        });
+        return;
+      }
+    }
+  });
+
+  var btnExportBk = document.getElementById('bs-vault-export');
+  var btnImportBk = document.getElementById('bs-vault-import-btn');
+  var fileImportBk = document.getElementById('bs-vault-import-file');
+  var btnOfflineBk = document.getElementById('bs-vault-save-offline');
+  var btnVaultClose = document.getElementById('bs-vault-close');
+  if (btnExportBk) btnExportBk.addEventListener('click', exportBackstageBackup);
+  if (btnOfflineBk) btnOfflineBk.addEventListener('click', triggerOfflineArchiveSave);
+  if (btnVaultClose && vaultDialog) {
+    btnVaultClose.addEventListener('click', function () { vaultDialog.open = false; });
+  }
+  if (btnImportBk && fileImportBk) {
+    btnImportBk.addEventListener('click', function () { fileImportBk.click(); });
+    fileImportBk.addEventListener('change', function () {
+      var f = fileImportBk.files && fileImportBk.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () { importBackstageBackupText(String(reader.result || '')); };
+      reader.readAsText(f);
+      fileImportBk.value = '';
+    });
+  }
+
+  // Bind <rs-ui-shell> Consumer commands
+  var shellEl = document.getElementById('rs-backstage-ui-shell');
+  if (shellEl) {
+    shellEl.addEventListener('rs-shell-command', function (ev) {
+      var detail = (ev && ev.detail) || {};
+      var cid = detail.id || '';
+      if (cid === 'bs-favorites' || cid === 'bs-backup') {
+        openVaultModal();
+      } else if (cid === 'bs-offline') {
+        openVaultModal();
+        triggerOfflineArchiveSave();
+      } else if (cid === 'bs-appearance') {
+        var dr = document.getElementById('bs-appearance-drawer');
+        if (dr) dr.open = true;
+      } else if (cid === 'bs-search') {
+        var sb = document.getElementById('backstage-search');
+        if (sb && typeof sb.focus === 'function') {
+          sb.focus();
+        } else {
+          window.location.href = '/#backstage-search';
+        }
+      } else if (cid === 'bs-install') {
+        var inst = document.getElementById('bs-ios-install-dialog');
+        if (inst) inst.open = true;
+      } else if (cid === 'comp-books' && desktopWv && typeof desktopWv.postMessage === 'function') {
+        ev.preventDefault();
+        desktopWv.postMessage({ type: 'OPEN_IN_BOOK_READER', bookSlug: '', partPath: '' });
+      } else if (cid === 'comp-music' && desktopWv && typeof desktopWv.postMessage === 'function') {
+        ev.preventDefault();
+        desktopWv.postMessage({ type: 'OPEN_IN_LISTENING_ROOM', artistSlug: '', albumSlug: '', trackSlug: '' });
+      }
+    });
+  }
+
+  syncFavoriteButtonsUi();
+
+  // Desktop Windows Backstage.exe (WebView2) lifecycle & IPC receiver
+  if (desktopWv) {
+    var onHostMessage = function (ev) {
+      var d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'BACKSTAGE_OFFLINE_PROGRESS' && vaultStatusEl) {
+        vaultStatusEl.textContent = d.status || '';
+      } else if (d.type === 'NAVIGATE_BACKSTAGE' && d.path) {
+        window.location.href = d.path;
+      }
+    };
+    window.addEventListener('message', onHostMessage);
+    if (typeof desktopWv.addEventListener === 'function') {
+      desktopWv.addEventListener('message', onHostMessage);
+    }
+    if (typeof desktopWv.postMessage === 'function') {
+      try {
+        desktopWv.postMessage({ type: 'WEB_READY' });
+        desktopWv.postMessage({
+          type: 'THEME_CHANGED',
+          scheme: document.documentElement.classList.contains('wa-dark') ? 'dark' : 'light'
+        });
+        desktopWv.postMessage({
+          type: 'UPDATE_WINDOW_TITLE',
+          title: document.title.replace(/\\s*[—|-]\\s*RaggieSoft Backstage.*$/i, '').trim()
+        });
+      } catch (e) {}
+    }
+  }
 })();
 `;
 }
@@ -4350,7 +4696,11 @@ function renderBackstageShell({
     <link rel="icon" href="/favicon.ico?v=${ASSET_VERSION}" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=${ASSET_VERSION}" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=${ASSET_VERSION}" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=${ASSET_VERSION}" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=${ASSET_VERSION}" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=${ASSET_VERSION}" />
+    <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=${ASSET_VERSION}" />
+    <script src="/shell/raggiesoft-ui-shell.js?v=${ASSET_VERSION}" defer></script>
 ${splashLinksHtml}
 
     <!-- Primary SEO & Complete 1200x630 OpenGraph / Twitter Card Metadata -->
@@ -4476,6 +4826,47 @@ ${splashLinksHtml}
     <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
 
       <div slot="header" class="bs-header">
+        <div class="bs-ui-shell-host">
+          <rs-ui-shell
+            id="rs-backstage-ui-shell"
+            app-slug="backstage"
+            app-name="RaggieSoft Backstage"
+            family="consumer"
+            brand-href="/"
+            brand-icon="book-open"
+            allow-focus="true"
+          >
+            <script type="application/json" data-rs-shell-config>
+              {
+                "views": [
+                  { "id": "view-home", "title": "Backstage Archive Home", "category": "Archive", "href": "/" },
+                  { "id": "view-arcs", "title": "Story Arc Reading Playlists", "category": "Archive", "href": "/arcs" },
+                  { "id": "view-rachel", "title": "The Rachel Narrative Dossiers", "category": "Collections", "href": "/books/rachel" },
+                  { "id": "view-katie", "title": "Katie & Nathaniel Dossiers", "category": "Collections", "href": "/books/katie" },
+                  { "id": "view-casey", "title": "The Caretakers Dossiers", "category": "Collections", "href": "/books/quantum-directive-3-casey" },
+                  { "id": "view-aubrie", "title": "The Eleventh Child Files", "category": "Collections", "href": "/books/aubrie" },
+                  { "id": "view-universal", "title": "Universal World-Building Guides", "category": "Collections", "href": "/universal" }
+                ],
+                "commands": [
+                  { "id": "bs-home", "label": "Archive Home", "shortLabel": "Archive", "menu": "Library", "ribbonTab": "Archive", "icon": "home", "href": "/", "toolbar": true, "quickStrip": true, "primary": true },
+                  { "id": "bs-arcs", "label": "Story Arc Playlists", "shortLabel": "Story Arcs", "menu": "Library", "ribbonTab": "Archive", "icon": "signpost", "href": "/arcs", "toolbar": true, "quickStrip": true },
+                  { "id": "bs-rachel", "label": "The Rachel Narrative", "shortLabel": "Rachel", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/rachel", "toolbar": true },
+                  { "id": "bs-katie", "label": "Katie & Nathaniel", "shortLabel": "Katie & Nate", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/katie" },
+                  { "id": "bs-casey", "label": "The Caretakers", "shortLabel": "Caretakers", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/quantum-directive-3-casey" },
+                  { "id": "bs-aubrie", "label": "The Eleventh Child", "shortLabel": "Eleventh Child", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/aubrie" },
+                  { "id": "bs-favorites", "label": "Saved Favorites & Backup...", "shortLabel": "Favorites", "menu": "Library", "ribbonTab": "Archive", "icon": "bookmark", "toolbar": true, "quickStrip": true, "separatorBefore": true },
+                  { "id": "bs-offline", "label": "Save Archive for Offline Reading", "shortLabel": "Save Offline", "menu": "Library", "ribbonTab": "Archive", "icon": "download", "toolbar": true },
+                  { "id": "bs-appearance", "label": "Appearance & Color Palette...", "shortLabel": "Appearance", "menu": "View", "ribbonTab": "Appearance", "icon": "moon-theme", "toolbar": true, "quickStrip": true },
+                  { "id": "comp-books", "label": "Open RaggieSoft Book Reader", "shortLabel": "Book Reader", "menu": "Companion", "ribbonTab": "Companion", "icon": "book-open", "href": "https://books.raggiesoft.com", "external": true, "toolbar": true, "quickStrip": true },
+                  { "id": "comp-music", "label": "Open The Listening Room", "shortLabel": "Listening Room", "menu": "Companion", "ribbonTab": "Companion", "icon": "audio-waveform", "href": "https://music.raggiesoft.com", "external": true, "toolbar": true, "quickStrip": true },
+                  { "id": "comp-crossroads", "label": "Open Story Crossroads", "shortLabel": "Crossroads", "menu": "Companion", "ribbonTab": "Companion", "icon": "signpost", "href": "https://crossroads.raggiesoft.com", "external": true },
+                  { "id": "bs-search", "label": "Find Dossiers & Guides...", "shortLabel": "Search", "menu": "Help", "ribbonTab": "Companion", "icon": "search", "shortcut": "Ctrl+F", "toolbar": true },
+                  { "id": "bs-install", "label": "Install App Guide", "shortLabel": "Install", "menu": "Help", "ribbonTab": "Companion", "icon": "help" }
+                ]
+              }
+            </script>
+          </rs-ui-shell>
+        </div>
         <div class="bs-container bs-header-inner">
           <a href="/" class="bs-brand">
             <img src="/icons/icon-192.png?v=${ASSET_VERSION}" alt="" width="29" height="29" class="bs-brand-icon" />
@@ -4728,6 +5119,45 @@ ${splashLinksHtml}
             Open Full Dossier Page
           </wa-button>
         </div>
+      </div>
+    </wa-dialog>
+
+    <!-- Saved Favorites, Offline Archive & Portable Backup Dialog (<wa-dialog>) -->
+    <wa-dialog id="bs-vault-dialog" class="bs-dialog-width" label="Saved Favorites, Offline Archive &amp; Backup" light-dismiss>
+      <div class="bs-studio-stack">
+        <div>
+          <strong style="display:block;margin-bottom:0.35rem;">Saved Favorite Dossiers</strong>
+          <div id="bs-vault-fav-list" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <strong style="display:block;margin-bottom:0.25rem;">Offline Reading &amp; Portable Backup</strong>
+          <p class="bs-studio-note" style="margin:0 0 0.7rem;">
+            Save all Backstage dossiers on this device for offline reading, or export a single
+            <code>raggiesoft-backstage-backup.json</code> file to carry your favorites and appearance settings across devices.
+          </p>
+          <div class="bs-card-actions" style="flex-wrap:wrap;">
+            <wa-button id="bs-vault-save-offline" variant="brand" size="small">
+              <wa-icon slot="start" family="duotone" name="cloud-arrow-down" aria-hidden="true"></wa-icon>
+              Save Archive Offline
+            </wa-button>
+            <wa-button id="bs-vault-export" variant="neutral" appearance="outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="file-export" aria-hidden="true"></wa-icon>
+              Export Backup
+            </wa-button>
+            <wa-button id="bs-vault-import-btn" variant="neutral" appearance="outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="file-import" aria-hidden="true"></wa-icon>
+              Restore Backup...
+            </wa-button>
+            <input id="bs-vault-import-file" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p id="bs-vault-status" class="bs-studio-note" style="margin:0.6rem 0 0;font-weight:600;" aria-live="polite"></p>
+        </div>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-vault-close" variant="brand" size="small">Done</wa-button>
       </div>
     </wa-dialog>
 
@@ -5439,6 +5869,14 @@ function renderItemPage(item, allItems, groups) {
             Story Companion
           </h2>
           <div class="bs-studio-stack" style="gap: 0.6rem;">
+            <wa-button variant="neutral" appearance="outlined" size="small" data-bs-fav-slug="${escapeHtml(item.slug)}" aria-pressed="false">
+              <wa-icon slot="start" family="duotone" name="bookmark" aria-hidden="true"></wa-icon>
+              <span class="bs-fav-btn-label">Save to Favorites</span>
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" data-bs-open-vault="true">
+              <wa-icon slot="start" family="duotone" name="box-archive" aria-hidden="true"></wa-icon>
+              Favorites &amp; Offline Backup
+            </wa-button>
             ${
               item.relatedBookUrl
                 ? `<wa-button variant="brand" size="small" href="${escapeHtml(item.relatedBookUrl)}" target="_blank" rel="noopener">
@@ -5892,6 +6330,87 @@ function renderHomePage(items, groups) {
         </div>
       </search>
     </div>
+
+    <!-- Switch to Companion RaggieSoft Experiences (Book Reader & The Listening Room) -->
+    <section aria-labelledby="bs-companion-switch-heading">
+      <div class="bs-section-head">
+        <h2 id="bs-companion-switch-heading" class="bs-section-title">
+          <wa-icon family="duotone" name="compass" swap-opacity aria-hidden="true"></wa-icon>
+          Switch to Companion RaggieSoft Experiences
+        </h2>
+        <p class="bs-section-lead">Jump straight from these behind-the-scenes dossiers into the full novels or their companion Engine Room Records albums.</p>
+      </div>
+
+      <div class="bs-companion-switch-grid">
+        <article class="bs-companion-card">
+          <div class="bs-companion-head">
+            <img
+              src="https://assets.raggiesoft.com/raggiesoft-books/images/pwa-icons/icon-192.png?v=${ASSET_VERSION}"
+              alt="RaggieSoft Book Reader App Icon"
+              width="60"
+              height="60"
+              loading="lazy"
+              class="bs-companion-icon"
+            />
+            <div>
+              <span style="display:block;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--bs-primary);">
+                Ocean View Archives &bull; Novels &amp; Story Crossroads
+              </span>
+              <h3 style="margin:0.15rem 0 0.3rem;font-size:1.15rem;">RaggieSoft Book Reader</h3>
+              <p style="margin:0;font-size:0.88rem;line-height:1.5;opacity:0.9;">
+                Read the full serialized novels and interactive Story Crossroads books connected to every dossier in this archive.
+              </p>
+            </div>
+          </div>
+          <div class="bs-action-row" style="margin-top:0;">
+            <wa-button variant="brand" size="small" href="https://books.raggiesoft.com" data-bs-companion="books" data-bs-companion-slug="">
+              <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+              Open Book Reader
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" href="https://books.raggiesoft.com/rachel" data-bs-companion="books" data-bs-companion-slug="rachel">
+              Rachel Novel
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" href="https://books.raggiesoft.com/library" data-bs-companion="books" data-bs-companion-slug="">
+              Full Library
+            </wa-button>
+          </div>
+        </article>
+
+        <article class="bs-companion-card">
+          <div class="bs-companion-head">
+            <img
+              src="https://assets.raggiesoft.com/engine-room-records/images/pwa-icons/icon-192.png?v=${ASSET_VERSION}"
+              alt="The Listening Room App Icon"
+              width="60"
+              height="60"
+              loading="lazy"
+              class="bs-companion-icon"
+            />
+            <div>
+              <span style="display:block;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--bs-primary);">
+                Engine Room Records &bull; Music &amp; Sing-Along Lyrics
+              </span>
+              <h3 style="margin:0.15rem 0 0.3rem;font-size:1.15rem;">The Listening Room</h3>
+              <p style="margin:0;font-size:0.88rem;line-height:1.5;opacity:0.9;">
+                Stream or save offline Rock Operas, concept albums, radio blocks, and synchronized sing-along lyrics from our story bands.
+              </p>
+            </div>
+          </div>
+          <div class="bs-action-row" style="margin-top:0;">
+            <wa-button variant="brand" size="small" href="https://music.raggiesoft.com" data-bs-companion="music" data-bs-companion-slug="">
+              <wa-icon slot="start" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
+              Open The Listening Room
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" href="https://music.raggiesoft.com/radio" data-bs-companion="music" data-bs-companion-slug="radio">
+              Radio
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" href="https://music.raggiesoft.com/playlists" data-bs-companion="music" data-bs-companion-slug="playlists">
+              Story Playlists
+            </wa-button>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <!-- Visual Scene Tour (<wa-carousel>) -->
     <section class="bs-carousel-section" aria-labelledby="scene-tour-heading">
@@ -6401,7 +6920,7 @@ function buildPwaAssets(items, storyArcs = []) {
     display: 'standalone',
     display_override: ['window-controls-overlay', 'standalone'],
     orientation: 'any',
-    background_color: '#070b14',
+    background_color: '#060913',
     theme_color: '#861f41',
     handle_links: 'preferred',
     launch_handler: {
@@ -6418,6 +6937,12 @@ function buildPwaAssets(items, storyArcs = []) {
       {
         src: `/icons/icon-512.png?v=${ASSET_VERSION}`,
         sizes: '512x512',
+        type: 'image/png',
+        purpose: 'any'
+      },
+      {
+        src: `/icons/icon-1024.png?v=${ASSET_VERSION}`,
+        sizes: '1024x1024',
         type: 'image/png',
         purpose: 'any'
       },
@@ -6482,6 +7007,9 @@ function buildPwaAssets(items, storyArcs = []) {
     `/icons/icon-192.png?v=${ASSET_VERSION}`,
     `/icons/icon-512.png?v=${ASSET_VERSION}`,
     `/icons/apple-icon-180.png?v=${ASSET_VERSION}`,
+    `/icons/apple-icon-512.png?v=${ASSET_VERSION}`,
+    `/shell/raggiesoft-ui-shell.css?v=${ASSET_VERSION}`,
+    `/shell/raggiesoft-ui-shell.js?v=${ASSET_VERSION}`,
     `/assets/backstage.css?v=${ASSET_VERSION}`,
     `/assets/backstage-client.js?v=${ASSET_VERSION}`,
     '/api/v1/index.json',
