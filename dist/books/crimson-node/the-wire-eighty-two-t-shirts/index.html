@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" class="wa-theme-default wa-palette-default" data-fa-kit-code="ec060982d4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme');
+        var t = localStorage.getItem('bs-wa-theme') || 'default';
+        var p = localStorage.getItem('bs-wa-palette') || 'default';
+        var vt = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
+        var vp = ['default', 'elegant', 'natural', 'vogue'];
+        if (vt.indexOf(t) === -1) t = 'default';
+        if (vp.indexOf(p) === -1) p = 'default';
+        document.querySelector('meta[name="color-scheme"]').content =
+          (s === 'light' || s === 'dark') ? s : 'light dark';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = (s === 'light' || s === 'dark') ? (s === 'dark') : sysDark;
+        var isPwa =
+          window.navigator.standalone === true ||
+          (window.matchMedia &&
+            window.matchMedia(
+              '(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)'
+            ).matches);
+        var ua = navigator.userAgent || '';
+        var isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var root = document.documentElement;
+        root.className =
+          'wa-theme-' +
+          t +
+          ' wa-palette-' +
+          p +
+          (isDark ? ' wa-dark' : '') +
+          (isPwa ? ' is-pwa-standalone' : '');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
+        if (isIOS) root.setAttribute('data-os', 'ios');
+      } catch (e) {}
+    </script>
+
+    <!-- Resource Hints for Early TLS Handshakes -->
+    <link rel="preconnect" href="https://assets.raggiesoft.com" crossorigin />
+    <link rel="preconnect" href="https://ka-p.webawesome.com" crossorigin />
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
+
+    <!-- Progressive Web App Manifest, Adaptive Theme Colors, Icons & 92 iOS Splash Screens -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#861f41" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Backstage" />
+    <link rel="icon" href="/favicon.ico?v=20261208" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20261208" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261208" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=20261208" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261208" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=20261208" />
+    <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=20261208" />
+    <script src="/shell/raggiesoft-ui-shell.js?v=20261208" defer></script>
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261208" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261208" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2732-2048.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2064-2752.jpg?v=20261208" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2752-2064.jpg?v=20261208" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2064-2752.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2752-2064.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2420.jpg?v=20261208" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2420-1668.jpg?v=20261208" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2420.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2420-1668.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2388.jpg?v=20261208" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2388-1668.jpg?v=20261208" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2388.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2388-1668.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2224.jpg?v=20261208" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2224-1668.jpg?v=20261208" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2224.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2224-1668.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1536-2048.jpg?v=20261208" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-1536.jpg?v=20261208" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1536-2048.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-1536.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1640-2360.jpg?v=20261208" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2360-1640.jpg?v=20261208" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1640-2360.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2360-1640.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1620-2160.jpg?v=20261208" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2160-1620.jpg?v=20261208" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1620-2160.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2160-1620.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1488-2266.jpg?v=20261208" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2266-1488.jpg?v=20261208" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1488-2266.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2266-1488.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1320-2868.jpg?v=20261208" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2868-1320.jpg?v=20261208" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1320-2868.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2868-1320.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1206-2622.jpg?v=20261208" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2622-1206.jpg?v=20261208" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1206-2622.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2622-1206.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1260-2736.jpg?v=20261208" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2736-1260.jpg?v=20261208" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1260-2736.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2736-1260.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1290-2796.jpg?v=20261208" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2796-1290.jpg?v=20261208" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1290-2796.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2796-1290.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1179-2556.jpg?v=20261208" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2556-1179.jpg?v=20261208" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1179-2556.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2556-1179.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1170-2532.jpg?v=20261208" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2532-1170.jpg?v=20261208" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1170-2532.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2532-1170.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1284-2778.jpg?v=20261208" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2778-1284.jpg?v=20261208" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1284-2778.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2778-1284.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1080-2340.jpg?v=20261208" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2340-1080.jpg?v=20261208" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1080-2340.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2340-1080.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2688.jpg?v=20261208" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2688-1242.jpg?v=20261208" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2688.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2688-1242.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1125-2436.jpg?v=20261208" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2436-1125.jpg?v=20261208" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1125-2436.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2436-1125.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-828-1792.jpg?v=20261208" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1792-828.jpg?v=20261208" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-828-1792.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1792-828.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2208.jpg?v=20261208" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2208-1242.jpg?v=20261208" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2208.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2208-1242.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-750-1334.jpg?v=20261208" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1334-750.jpg?v=20261208" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-750-1334.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1334-750.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-640-1136.jpg?v=20261208" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1136-640.jpg?v=20261208" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-640-1136.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1136-640.jpg?v=20261208" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+
+    <!-- Primary SEO & Complete 1200x630 OpenGraph / Twitter Card Metadata -->
+    <title>The Wire: How Eighty-Two T-Shirts Happened Overnight |…</title>
+    <meta name="description" content="How word spread silently across all eighty-two Senior Honors Night medalists between 8:45 PM on Wednesday, June 2 and 6:00 PM on Thursday, June 3…" />
+    <link rel="canonical" href="https://backstage.raggiesoft.com/books/crimson-node/the-wire-eighty-two-t-shirts" />
+    <meta property="og:title" content="The Wire: How Eighty-Two T-Shirts Happened Overnight |…" />
+    <meta property="og:description" content="How word spread silently across all eighty-two Senior Honors Night medalists between 8:45 PM on Wednesday, June 2 and 6:00 PM on Thursday, June 3…" />
+    <meta property="og:url" content="https://backstage.raggiesoft.com/books/crimson-node/the-wire-eighty-two-t-shirts" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RaggieSoft Backstage" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/crimson-node.jpg" />
+    <meta property="og:image:secure_url" content="https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/crimson-node.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Inside the warmly lit Northwood High School auditorium on June 3, 1999 beside the low cedar wheelchair stage ramp, eighteen-year-old Matt Miller—wearing a heather-gray cotton…" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Wire: How Eighty-Two T-Shirts Happened Overnight |…" />
+    <meta name="twitter:description" content="How word spread silently across all eighty-two Senior Honors Night medalists between 8:45 PM on Wednesday, June 2 and 6:00 PM on Thursday, June 3…" />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/crimson-node.jpg" />
+    <meta name="twitter:image:alt" content="Inside the warmly lit Northwood High School auditorium on June 3, 1999 beside the low cedar wheelchair stage ramp, eighteen-year-old Matt Miller—wearing a heather-gray cotton…" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},{"@type":"WebSite","@id":"https://backstage.raggiesoft.com/#website","url":"https://backstage.raggiesoft.com","name":"RaggieSoft Backstage — Bonus Features \u0026 Story Companion Archive","publisher":{"@id":"https://raggiesoft.com/#organization"}},{"@type":"WebApplication","@id":"https://backstage.raggiesoft.com/#webapp","name":"RaggieSoft Backstage","url":"https://backstage.raggiesoft.com","applicationCategory":"EntertainmentApplication","operatingSystem":"Web, macOS, Windows, Linux, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebPage","@id":"https://backstage.raggiesoft.com/books/crimson-node/the-wire-eighty-two-t-shirts#webpage","url":"https://backstage.raggiesoft.com/books/crimson-node/the-wire-eighty-two-t-shirts","name":"The Wire: How Eighty-Two T-Shirts Happened Overnight |…","description":"How word spread silently across all eighty-two Senior Honors Night medalists between 8:45 PM on Wednesday, June 2 and 6:00 PM on Thursday, June 3…","isPartOf":{"@id":"https://backstage.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/crimson-node.jpg","width":1200,"height":630},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <!-- Web Awesome Pro 3.13.0 Themes, Color Palettes, Utilities & Autoloader -->
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/awesome.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/glossy.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/mellow.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/themes/premium.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/elegant.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/natural.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/color/palettes/vogue.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/utilities.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/styles/native.css" />
+    <script type="module" src="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.13.0/webawesome.loader.js"></script>
+
+    <!-- Font Awesome Pro+ Kit (ec060982d4) -->
+    <link rel="stylesheet" href="https://kit.fontawesome.com/ec060982d4.css" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="/assets/backstage.css?v=20261208" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261208" />
+
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-P9RG9JVYB6');
+    </script>
+  </head>
+  <body>
+    <a href="#content" class="skip-link">Skip to Backstage main content</a>
+
+    <!-- Place .rs-network-bar directly inside body ABOVE wa-page (z-index 1055 > 1)
+         so .rs-network-bar and .rs-memoriam-bar stack 100% full-width top-to-bottom AND
+         open dropdown menus (Ocean View, Engine Room, Portfolio) paint cleanly above wa-page's sticky header! -->
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem">
+      <div class="rs-network-bar-inner">
+        <span class="rs-network-label">✦ RaggieSoft Network:</span>
+        <ul class="rs-network-links">
+          <li><a href="https://raggiesoft.com">🌐 Hub</a></li>
+          <li><a href="https://nebulae.raggiesoft.com">🌌 Nebulae</a></li>
+          <li><a href="https://books.raggiesoft.com">📚 Books</a></li>
+          <li><a href="https://crossroads.raggiesoft.com">🧭 Story Crossroads</a></li>
+          <li><a href="https://cedarrun.raggiesoft.com">🌲 Cedar Run</a></li>
+          <li><a href="https://backstage.raggiesoft.com" aria-current="page" class="is-active">🎬 Backstage</a></li>
+          <li><a href="https://music.raggiesoft.com">🎧 Music</a></li>
+          <li><a href="https://stardust.raggiesoft.com">🚀 Stardust</a></li>
+          <li><a href="https://engineroom.raggiesoft.com">⚙️ Engine Room</a></li>
+          <li><a href="https://corporate.raggiesoft.com">🏢 Corporate</a></li>
+          <li><a href="https://storetrainer.raggiesoft.com">💾 StoreTrainer</a></li>
+          <li><a href="https://waystation.raggiesoft.com">🔮 Waystation</a></li>
+          <li><a href="https://michaelpragsdale.com">👔 Portfolio &amp; Resume</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
+
+      <div slot="header" class="bs-header">
+        <div class="bs-ui-shell-host">
+          <rs-ui-shell
+            id="rs-backstage-ui-shell"
+            app-slug="backstage"
+            app-name="RaggieSoft Backstage"
+            family="consumer"
+            brand-href="/"
+            brand-icon="book-open"
+            allow-focus="true"
+          >
+            <script type="application/json" data-rs-shell-config>
+              {
+                "views": [
+                  { "id": "view-home", "title": "Backstage Archive Home", "category": "Archive", "href": "/" },
+                  { "id": "view-arcs", "title": "Story Arc Reading Playlists", "category": "Archive", "href": "/arcs" },
+                  { "id": "view-rachel", "title": "The Rachel Narrative Dossiers", "category": "Collections", "href": "/books/rachel" },
+                  { "id": "view-katie", "title": "Katie & Nathaniel Dossiers", "category": "Collections", "href": "/books/katie" },
+                  { "id": "view-casey", "title": "The Caretakers Dossiers", "category": "Collections", "href": "/books/quantum-directive-3-casey" },
+                  { "id": "view-aubrie", "title": "The Eleventh Child Files", "category": "Collections", "href": "/books/aubrie" },
+                  { "id": "view-universal", "title": "Universal World-Building Guides", "category": "Collections", "href": "/universal" }
+                ],
+                "commands": [
+                  { "id": "bs-home", "label": "Archive Home", "shortLabel": "Archive", "menu": "Library", "ribbonTab": "Archive", "icon": "home", "href": "/", "toolbar": true, "quickStrip": true, "primary": true },
+                  { "id": "bs-arcs", "label": "Story Arc Playlists", "shortLabel": "Story Arcs", "menu": "Library", "ribbonTab": "Archive", "icon": "signpost", "href": "/arcs", "toolbar": true, "quickStrip": true },
+                  { "id": "bs-rachel", "label": "The Rachel Narrative", "shortLabel": "Rachel", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/rachel", "toolbar": true },
+                  { "id": "bs-katie", "label": "Katie & Nathaniel", "shortLabel": "Katie & Nate", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/katie" },
+                  { "id": "bs-casey", "label": "The Caretakers", "shortLabel": "Caretakers", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/quantum-directive-3-casey" },
+                  { "id": "bs-aubrie", "label": "The Eleventh Child", "shortLabel": "Eleventh Child", "menu": "Library", "ribbonTab": "Collections", "icon": "book-open", "href": "/books/aubrie" },
+                  { "id": "bs-favorites", "label": "Saved Favorites & Backup...", "shortLabel": "Favorites", "menu": "Library", "ribbonTab": "Archive", "icon": "bookmark", "toolbar": true, "quickStrip": true, "separatorBefore": true },
+                  { "id": "bs-offline", "label": "Save Archive for Offline Reading", "shortLabel": "Save Offline", "menu": "Library", "ribbonTab": "Archive", "icon": "download", "toolbar": true },
+                  { "id": "bs-appearance", "label": "Appearance & Color Palette...", "shortLabel": "Appearance", "menu": "View", "ribbonTab": "Appearance", "icon": "moon-theme", "toolbar": true, "quickStrip": true },
+                  { "id": "comp-books", "label": "Open RaggieSoft Book Reader", "shortLabel": "Book Reader", "menu": "Companion", "ribbonTab": "Companion", "icon": "book-open", "href": "https://books.raggiesoft.com", "external": true, "toolbar": true, "quickStrip": true },
+                  { "id": "comp-music", "label": "Open The Listening Room", "shortLabel": "Listening Room", "menu": "Companion", "ribbonTab": "Companion", "icon": "audio-waveform", "href": "https://music.raggiesoft.com", "external": true, "toolbar": true, "quickStrip": true },
+                  { "id": "comp-crossroads", "label": "Open Story Crossroads", "shortLabel": "Crossroads", "menu": "Companion", "ribbonTab": "Companion", "icon": "signpost", "href": "https://crossroads.raggiesoft.com", "external": true },
+                  { "id": "bs-search", "label": "Find Dossiers & Guides...", "shortLabel": "Search", "menu": "Help", "ribbonTab": "Companion", "icon": "search", "shortcut": "Ctrl+F", "toolbar": true },
+                  { "id": "bs-install", "label": "Install App Guide", "shortLabel": "Install", "menu": "Help", "ribbonTab": "Companion", "icon": "help" }
+                ]
+              }
+            </script>
+          </rs-ui-shell>
+        </div>
+        <div class="bs-container bs-header-inner">
+          <a href="/" class="bs-brand">
+            <img src="/icons/icon-192.png?v=20261208" alt="" width="29" height="29" class="bs-brand-icon" />
+            <span><span class="bs-brand-prefix">RaggieSoft </span>Backstage</span>
+          </a>
+
+          <div class="bs-nav-row">
+            <nav class="bs-desktop-nav" aria-label="Backstage collections">
+              <ul class="bs-nav">
+                <li><a href="/" class="bs-nav-link"><wa-icon family="duotone" name="clapperboard-play" swap-opacity aria-hidden="true"></wa-icon><span>Hub</span></a></li>
+                <li><a href="/arcs" class="bs-nav-link"><wa-icon family="duotone" name="timeline" swap-opacity aria-hidden="true"></wa-icon><span>Story Arcs (17)</span></a></li>
+                <li><a href="/universal" class="bs-nav-link"><wa-icon family="duotone" name="globe" swap-opacity aria-hidden="true"></wa-icon><span>Universal (3)</span></a></li>
+                <li><a href="/books/rachel" class="bs-nav-link"><wa-icon family="duotone" name="shield-heart" swap-opacity aria-hidden="true"></wa-icon><span>Rachel (13)</span></a></li>
+                <li><a href="/books/katie" class="bs-nav-link"><wa-icon family="duotone" name="wheelchair-move" swap-opacity aria-hidden="true"></wa-icon><span>Katie &amp; Nathaniel (27)</span></a></li>
+                <li><a href="/books/quantum-directive-3-casey" class="bs-nav-link"><wa-icon family="duotone" name="microchip" swap-opacity aria-hidden="true"></wa-icon><span>The Caretakers (6)</span></a></li>
+                <li><a href="/books/aubrie" class="bs-nav-link"><wa-icon family="duotone" name="book-open" swap-opacity aria-hidden="true"></wa-icon><span>Eleventh Child (12)</span></a></li>
+              </ul>
+            </nav>
+
+            <wa-dropdown id="bs-collections-dropdown" placement="bottom-end">
+              <wa-button slot="trigger" variant="neutral" appearance="outlined" size="small" with-caret>
+                <wa-icon slot="start" family="duotone" name="compass" swap-opacity aria-hidden="true"></wa-icon>
+                <span class="bs-dropdown-mobile-label">Browse</span><span class="bs-dropdown-desktop-label">More</span>
+              </wa-button>
+              <wa-dropdown-item value="/">
+                <wa-icon slot="icon" family="duotone" name="clapperboard-play" aria-hidden="true"></wa-icon>
+                Backstage Hub (90 Records)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/arcs">
+                <wa-icon slot="icon" family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+                Story Arc Playlists (17 Arcs)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/universal">
+                <wa-icon slot="icon" family="duotone" name="globe" aria-hidden="true"></wa-icon>
+                Universal World-Building (3 Guides)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/rachel">
+                <wa-icon slot="icon" family="duotone" name="shield-heart" aria-hidden="true"></wa-icon>
+                The Rachel Narrative (13 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/katie">
+                <wa-icon slot="icon" family="duotone" name="wheelchair-move" aria-hidden="true"></wa-icon>
+                Katie &amp; Nathaniel (27 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/quantum-directive-3-casey">
+                <wa-icon slot="icon" family="duotone" name="microchip" aria-hidden="true"></wa-icon>
+                The Quantum Directive: The Caretakers (6 Dossiers)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/books/aubrie">
+                <wa-icon slot="icon" family="duotone" name="book-open" aria-hidden="true"></wa-icon>
+                The Eleventh Child (12 Files)
+              </wa-dropdown-item>
+              <wa-divider></wa-divider>
+              <wa-dropdown-item value="/locations/cpi">
+                <wa-icon slot="icon" family="duotone" name="building-columns" aria-hidden="true"></wa-icon>
+                Commonwealth Polytechnic Institute (CPI)
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/music/stardust-engine-origins">
+                <wa-icon slot="icon" family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
+                The Stardust Engine: 1986 Origins
+              </wa-dropdown-item>
+              <wa-dropdown-item value="/corporations/vectron-question-the-rules">
+                <wa-icon slot="icon" family="duotone" name="scale-balanced" aria-hidden="true"></wa-icon>
+                Vectron Energy Corp. Archive
+              </wa-dropdown-item>
+              <wa-divider></wa-divider>
+              <wa-dropdown-item value="https://books.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                Open RaggieSoft Book Reader ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://crossroads.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="signs-post" aria-hidden="true"></wa-icon>
+                Open Story Crossroads ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://cedarrun.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="trees" aria-hidden="true"></wa-icon>
+                Open Cedar Run ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://music.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
+                Open The Listening Room ↗
+              </wa-dropdown-item>
+              <wa-dropdown-item value="https://waystation.raggiesoft.com">
+                <wa-icon slot="icon" family="duotone" name="compass-drafting" aria-hidden="true"></wa-icon>
+                Open The Uncharted Waystation ↗
+              </wa-dropdown-item>
+            </wa-dropdown>
+
+            <wa-tooltip for="bs-install-app">Install RaggieSoft Backstage to your home screen or desktop</wa-tooltip>
+            <wa-button id="bs-install-app" hidden variant="brand" appearance="filled-outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="arrow-down-to-bracket" swap-opacity aria-hidden="true"></wa-icon>
+              <span class="bs-install-label">Install App</span>
+            </wa-button>
+
+            <wa-tooltip for="bs-open-appearance">Customize lighting, visual style, and color palette</wa-tooltip>
+            <wa-button id="bs-open-appearance" variant="neutral" appearance="filled-outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="sliders" swap-opacity aria-hidden="true"></wa-icon>
+              <span class="bs-appearance-label">Appearance</span>
+            </wa-button>
+
+            <button
+              type="button"
+              class="rs-mobile-header-toggle"
+              data-rs-mobile-toggle
+              data-open-label="Open RaggieSoft menu"
+              data-close-label="Close RaggieSoft menu"
+              aria-expanded="false"
+              aria-controls="header-navigation-panel"
+              aria-label="Open RaggieSoft menu"
+            >
+              <svg class="rs-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <svg class="rs-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div id="header-navigation-panel" data-rs-collapsible="true" class="bs-mobile-network-drawer"></div>
+        </div>
+      </div>
+
+      
+      <div slot="subheader" class="bs-subheader">
+        <div class="bs-container bs-subheader-inner">
+          <wa-breadcrumb label="Backstage Archive Path">
+            <wa-breadcrumb-item href="/">
+              <wa-icon slot="start" family="duotone" name="clapperboard-play" aria-hidden="true"></wa-icon>
+              RaggieSoft Backstage
+            </wa-breadcrumb-item>
+            
+            <wa-breadcrumb-item>The Wire: How Eighty-Two T-Shirts Happened Overnight</wa-breadcrumb-item>
+          </wa-breadcrumb>
+        </div>
+      </div>
+
+      <div id="content" class="bs-container" tabindex="-1">
+        
+    <div class="bs-hero">
+      <div class="bs-badge-strip">
+        <wa-badge variant="danger" appearance="filled" pill>
+          <wa-icon family="duotone" name="sliders" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Crimson Node — Behind the Scenes
+        </wa-badge>
+        <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="clock" aria-hidden="true"></wa-icon>&nbsp;1999-06-02</wa-tag>
+      </div>
+
+      <h1 class="bs-title">The Wire: How Eighty-Two T-Shirts Happened Overnight</h1>
+      <p class="bs-subtitle">Courtney Evans&#39;s 8:45 PM Omni-Q Confession, Marcus Reid&#39;s Kempsville-to-Princess-Anne Phone Tree, &amp; Briefing the Twenty-Six Honorees Who Missed Senior Prom on Why the Class of 1999 Was Defying Central Office</p>
+
+      <div class="bs-action-row">
+        <wa-button variant="brand" href="https://books.raggiesoft.com/crimson-node/book-1-the-illusion/chapter-9-senior-honors-night-june-2-3-1999/the-fitting-eighty-two-t-shirts" target="_blank" rel="noopener">
+                <wa-icon slot="start" family="duotone" name="book-open-cover" swap-opacity aria-hidden="true"></wa-icon>
+                Book 1, Chapter 9: The Fitting &amp; Eighty-Two T-Shirts ↗
+              </wa-button>
+        <wa-button variant="neutral" appearance="outlined" href="/">
+                <wa-icon slot="start" family="duotone" name="film" aria-hidden="true"></wa-icon>
+                All 90 Backstage Records
+              </wa-button>
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button value="https://backstage.raggiesoft.com/books/crimson-node/the-wire-eighty-two-t-shirts" copy-label="Copy direct link to this dossier" success-label="Link copied!"></wa-copy-button>
+        </span>
+
+        <wa-button id="bs-qr-trigger" variant="neutral" appearance="outlined" size="small">
+          <wa-icon slot="start" family="duotone" name="qrcode" aria-hidden="true"></wa-icon>
+          Read on Phone
+        </wa-button>
+        <wa-popover for="bs-qr-trigger" placement="bottom">
+          <div class="bs-qr-panel">
+            <wa-qr-code value="https://backstage.raggiesoft.com/books/crimson-node/the-wire-eighty-two-t-shirts" label="QR code to open The Wire: How Eighty-Two T-Shirts Happened Overnight on a phone or tablet" size="148"></wa-qr-code>
+            <p class="bs-qr-caption">Scan with your camera to continue reading this dossier on your phone or tablet.</p>
+          </div>
+        </wa-popover>
+      </div>
+
+      <div class="bs-meta-grid">
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="calendar-day" aria-hidden="true"></wa-icon> Story Date &amp; Time</span>
+        <strong>1999-06-02 • 20:45 EDT</strong>
+      </div>
+    
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="location-dot" aria-hidden="true"></wa-icon> Setting</span>
+        <strong>Evans Residence, Kempsville &amp; Princess Anne Neighbourhood Landlines, &amp; Northwood High School Room 214 / Locker Bays (Virginia Beach, Virginia)</strong>
+      </div>
+    
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="user-pen" aria-hidden="true"></wa-icon> Archival Source</span>
+        <strong>RaggieSoft Backstage Companion Dossier</strong>
+      </div>
+    
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="users" aria-hidden="true"></wa-icon> Addressed To</span>
+        <strong>Readers of Crimson Node (Book 1, Chapter 9: Senior Honors Night)</strong>
+      </div>
+    </div>
+    </div>
+
+    
+    <figure class="bs-dossier-hero">
+      <img
+        src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/crimson-node/e001-c009-p001-senior-honors-street-clothes-solidarity.jpg"
+        alt="Inside the warmly lit Northwood High School auditorium on June 3, 1999 beside the low cedar wheelchair stage ramp, eighteen-year-old Matt Miller—wearing a heather-gray cotton t-shirt, dark athletic pants, and sneakers—pauses his manual wheelchair in wide-eyed astonishment with six-foot-four sister Sarah Miller beaming behind him as Courtney Evans and the entire senior honoree section greet him in everyday cotton t-shirts, jeans, khakis, and sneakers while Principal Bernard Morgan holds up a firm palm to shut down two fuming Central Office administrators in pinstripe suits."
+        width="1408"
+        height="768"
+        fetchpriority="high"
+        class="bs-dossier-hero-img"
+      />
+      <figcaption class="bs-dossier-hero-caption">Inside the warmly lit Northwood High School auditorium on June 3, 1999 beside the low cedar wheelchair stage ramp, eighteen-year-old Matt Miller—wearing a heather-gray cotton t-shirt, dark athletic pants, and sneakers—pauses his manual wheelchair in wide-eyed astonishment with six-foot-four sister Sarah Miller beaming behind him as Courtney Evans and the entire senior honoree section greet him in everyday cotton t-shirts, jeans, khakis, and sneakers while Principal Bernard Morgan holds up a firm palm to shut down two fuming Central Office administrators in pinstripe suits.</figcaption>
+    </figure>
+
+    <wa-card class="bs-article-card">
+      <article class="bs-article-prose" aria-label="The Wire: How Eighty-Two T-Shirts Happened Overnight">
+        <blockquote class="bs-blockquote"><p><strong>Archival Note:</strong> In <a href="https://books.raggiesoft.com/crimson-node/book-1-the-illusion/chapter-9-senior-honors-night-june-2-3-1999/the-fitting-eighty-two-t-shirts" class="bs-link" target="_blank" rel="noopener noreferrer"><strong><em>Book 1, Chapter 9: The Fitting &amp; Eighty-Two T-Shirts</em></strong></a>, the mainline narrative stays strictly with <strong>Matt</strong> and <strong>Sarah Miller</strong> from Matt&#39;s Wednesday-afternoon tuxedo panic attack straight to <code class="bs-inline-code">6:25 PM</code> on Thursday evening—so readers walk through the auditorium double doors expecting formalwear right alongside Matt. This Backstage dossier reconstructs the twenty-two off-screen hours across Virginia Beach that turned one medical waiver into eighty-two cotton t-shirts.</p></blockquote>
+<hr class="bs-divider" />
+<h2 id="sec-1-wednesday-june-2-1999-8-45-pm-edt-courtney-s-desk-the-omni-q-chime" class="bs-heading bs-h2">1. Wednesday, June 2, 1999 (<code class="bs-inline-code">8:45 PM EDT</code>) — Courtney&#39;s Desk &amp; The <em>Omni-Q</em> Chime</h2>
+<p>Four hours after helping Sarah peel the black tuxedo jacket and clip-on bow tie off a shaking, hyperventilating Matt across town, eighteen-year-old <strong>Courtney Evans</strong> sat at her upstairs bedroom desk towel-drying her blonde hair while her beige CRT monitor hummed in front of her.</p>
+<p>Across her room on a padded satin hanger hung the floor-length navy evening dress she had planned to wear for tomorrow night&#39;s Senior Honors Night convocation. Just looking at the formal fabric made her stomach turn.</p>
+<p>Down in the bottom-right system tray of her screen, a small yellow message icon began blinking over her green <em>Omni-Q</em> status emblem as her desktop speakers popped with the familiar high-pitched <em>Uh-Oh!</em> incoming-message chime.</p>
+<blockquote class="bs-blockquote"><p><strong>Omni-Q Session — Wednesday, June 2, 1999 • 8:45 PM</strong><br /> <strong>MarcusR99 (Marcus Reid, Senior Class President):</strong> Hey Court! Quick heads up for Senior Honors tomorrow—the AP History and Calc medalists are meeting by the courtyard steps at 6:10 in suits and dresses for group photos before check-in. Tell Matt to bring his camera!<br /></p></blockquote>
+<p>Courtney stared at the blinking cursor for five seconds. Five weeks earlier, the old Courtney Evans would have typed back a breezy excuse to keep everything sounding effortless and picture-perfect.</p>
+<p>Instead, she saw Matt&#39;s trembling fingers clawing at a stiff white collar button in front of his closet mirror—and she typed the unvarnished truth.</p>
+<blockquote class="bs-blockquote"><p><strong>Court99:</strong> Marcus, Matt isn&#39;t wearing a tux or a suit tomorrow, and I&#39;m ditching my formal dress too.<br /> <strong>MarcusR99:</strong> Wait, what happened? Is he okay?<br /> <strong>Court99:</strong> He&#39;s okay now, resting at home with Sarah. Nobody knew—not even Matt—until Sarah helped him try on a tuxedo this afternoon for tomorrow night. The second the bow tie and black jacket went on and he saw himself in the mirror, his body flashed straight back to Richard Sterling yanking his wheelchair under the spotlight at Prom. He went into a full-blown panic attack.<br /> <strong>Court99:</strong> Sarah&#39;s keeping him home from classes tomorrow to rest, and I&#39;m catching Principal Bernard at 5:30 before doors open to ask for a waiver so Matt can wear a soft cotton t-shirt and sneakers. If the Central Office ushers try to block him off the ramp over dress code, I&#39;m sitting out in the hallway with him.<br /></p></blockquote>
+<p>For twelve seconds, the chat window sat completely still.</p>
+<p>Marcus Reid had been standing ten feet from the DJ booth at Crystal Affairs Banquet Hall on Saturday night, May 15. Like everyone who had been inside that ballroom, he still couldn&#39;t hear the words <em>Prom King</em> without remembering the sound of Matt Miller&#39;s terrified cry echoing across three hundred frozen teenagers.</p>
+<p>The <em>Uh-Oh!</em> chime fired twice in rapid succession.</p>
+<blockquote class="bs-blockquote"><p><strong>MarcusR99:</strong> Nobody is sitting in the hallway, Court. And Matt is not rolling into our auditorium tomorrow night as the only senior in a t-shirt.<br /> <strong>MarcusR99:</strong> Don&#39;t tell him or Sarah yet—don&#39;t put an ounce of pressure on him if Central Office pushes back. Just get him to the side doors by 6:25. Leave the eighty-one other names on the program to me.<br /></p></blockquote>
+<hr class="bs-divider" />
+<h2 id="sec-2-wednesday-night-9-00-pm-11-15-pm-the-kempsville-to-princess-anne-phone-tree" class="bs-heading bs-h2">2. Wednesday Night (<code class="bs-inline-code">9:00 PM – 11:15 PM</code>) — The Kempsville-to-Princess-Anne Phone Tree</h2>
+<p>In June 1999, organizing eighty-two high school seniors overnight without alerting school administrators meant running a two-tier analog-and-dial-up relay. Fewer than half of Northwood&#39;s households left a 56k modem tied up after nine o&#39;clock on a weeknight, and nobody had group text messaging.</p>
+<p>Marcus started with the printed cream rehearsal roster Mrs. Callahan had handed student council marshals that afternoon—eighty-two names alphabetized from <em>Adams, Rachel</em> to <em>Zimmerman, Paul</em>.</p>
+<ol class="bs-list"><li><strong>Tier One (<code class="bs-inline-code">9:02 PM — The Omni-Q Multi-Recipient Blast</code>):</strong> Marcus highlighted all twenty-nine seniors currently showing green <em>&quot;Online&quot;</em> or <em>&quot;Away&quot;</em> icons on his vertical <em>Omni-Q</em> buddy list—varsity captains, National Honor Society officers, yearbook editors, and AP History classmates—and sent one tight, non-negotiable message: <em>Pass this by phone ONLY, zero flyers and zero talk near Central Office reps tomorrow. Matt Miller had a severe trauma flashback trying on formalwear after what Sterling did to him at Prom. Tomorrow night at Senior Honors, all 82 of us wear clean everyday cotton t-shirts, jeans or khakis, and sneakers. Call the three names below yours on the roster tonight.</em></li>
+<li><strong>Tier Two (<code class="bs-inline-code">9:20 PM – 11:15 PM — Corded Kitchen Landlines &amp; Three-Way Calling</code>):</strong> Across Kempsville, Bellamy Manor, and Princess Anne, corded kitchen wall phones and upstairs bedroom extensions began ringing just before ten-o&#39;clock local news. Whenever a parent answered first—<em>&quot;Hello, Vasquez residence?&quot;</em>—and heard why the senior class president or debate captain was calling at quarter to ten, not a single mother or father complained about the hour—half of them walked down the hall to tell their kid to put the freshly dry-cleaned suit back in the closet themselves.</li></ol>
+<p>By eleven-fifteen Wednesday night, fifty-six of the eighty-two honorees were locked in.</p>
+<p>That left the twenty-six seniors on the roster who hadn&#39;t been at Senior Prom.</p>
+<hr class="bs-divider" />
+<h2 id="sec-3-thursday-june-3-7-25-am-12-40-pm-explaining-why-we-re-defying-the-school-to-the-seniors-who-missed-prom" class="bs-heading bs-h2">3. Thursday, June 3 (<code class="bs-inline-code">7:25 AM – 12:40 PM</code>) — Explaining <em>&quot;Why We&#39;re Defying the School&quot;</em> to the Seniors Who Missed Prom</h2>
+<p>Not every top academic senior at Northwood High went to dances.</p>
+<p>Out of the eighty-two medalists and four-year Academic Excellence cord recipients on Thursday night&#39;s program, twenty-six had spent Saturday night, May 15 nowhere near Crystal Affairs Banquet Hall—AP Calculus and Physics medalists who hated loud DJs, first-chair concert band and orchestra players who had been in Norfolk at a regional youth symphony rehearsal, and working-class seniors who had closed the register at Food Basket or scooped ice cream on Kempsville Road until eleven o&#39;clock that night.</p>
+<p>All those twenty-six students knew about May 15 were fragmented Monday-morning hallway rumors (<em>&quot;Some guy from the school board yelled at Prom and got arrested&quot;</em>), and all they knew about Senior Honors Night was the intimidating italicized warning at the bottom of Dr. Howard Caldwell&#39;s Secondary Curriculum memo:</p>
+<blockquote class="bs-blockquote"><p><em>All stage honorees must check in by 6:30 PM in formal evening attire—gentlemen in jacket, collared dress shirt, tie, and dress shoes; ladies in formal dress or evening skirt. Students out of dress code will not be permitted onto the auditorium stage.</em></p></blockquote>
+<p>At <code class="bs-inline-code">7:25 AM</code> Thursday morning—while Matt slept late and rested peacefully on the living-room sofa across town under Sarah&#39;s eye—five of those non-Prom academic medalists cornered Marcus Reid and AP History medalist <strong>Elena Vasquez</strong> inside <strong>Room 214</strong> before zero-bell AP Calculus cleanout.</p>
+<p>Leading them was <strong>Kevin Cho</strong>, the quiet, straight-laced Physics medallion recipient whose parents had already pressed his charcoal suit and requested early leave from their dry-cleaning shop on Indian River Road to watch him walk across the auditorium stage.</p>
+<p>&quot;Marcus, hold up,&quot; Kevin said quietly, glancing toward the closed hallway door so the hall monitor wouldn&#39;t overhear before holding up the folded yellow curriculum notice. &quot;David Park called my house at ten-thirty last night saying everybody&#39;s wearing t-shirts and sneakers tonight. Look—I like Matt, we sat two rows apart in World History sophomore year, and I know some administrator was a jerk at Prom. But my mom and dad closed our shop two hours early for tonight. Dr. Caldwell&#39;s memo says anyone out of coat-and-tie gets barred from the stage. Why are we openly defying the school when Matt probably already has a doctor&#39;s note?&quot;</p>
+<p>Around the clustering desks, four other non-Prom honorees—two orchestra girls, the Latin medallion winner, and a cross-country captain who had been away at a track meet on Prom weekend—nodded in honest hesitation. They weren&#39;t cruel or snobby; they were rule-following eighteen-year-olds who simply hadn&#39;t seen May 15 with their own eyes.</p>
+<p>Marcus didn&#39;t pull rank, and he didn&#39;t shame them for asking. He pulled a lab stool around backward, checked once that the corridor outside Room 214 was clear, and gave them the full four-minute briefing face-to-face.</p>
+<h3 id="sec-point-1-we-aren-t-defying-principal-bernard-we-re-backing-bernard-up-against-central-office" class="bs-heading bs-h3">Point 1: <em>&quot;We aren&#39;t defying Principal Bernard—we&#39;re backing Bernard up against Central Office.&quot;</em></h3>
+<p>&quot;First thing you need to know,&quot; Marcus said calmly, &quot;is who wrote that dress-code threat at the bottom of the yellow sheet. Principal Bernard didn&#39;t write that—Dr. Caldwell&#39;s Secondary Curriculum office down at the Municipal Center slapped that boilerplate onto every high school&#39;s honors program this spring. Bernard loves Matt. Bernard built that cedar wheelchair ramp onto the auditorium stage with our shop teacher himself. Tonight isn&#39;t against Northwood—it&#39;s keeping Central Office suits from overruling Bernard inside his own building.&quot;</p>
+<h3 id="sec-point-2-what-actually-happened-on-the-prom-floor-for-everyone-who-wasn-t-there" class="bs-heading bs-h3">Point 2: <em>&quot;What actually happened on the Prom floor&quot;</em> (For Everyone Who Wasn&#39;t There)</h3>
+<p>Elena Vasquez stepped beside Marcus, keeping her voice steady and quiet as she filled in what hallway rumors had watered down.</p>
+<p>&quot;For those of you who weren&#39;t at Crystal Affairs,&quot; Elena said, &quot;that district administrator—Richard Sterling, Central Office&#39;s Risk Manager—didn&#39;t just &#39;make a rude comment.&#39; Matt and Courtney won Prom King and Queen. Matt wheeled out onto the middle of the dance floor in a rented tuxedo, smiling wider than any of us have ever seen him smile in four years. And before they could even put the plastic crown on his head, Sterling marched straight out under a blinding white spotlight, stepped behind Matt where Matt couldn&#39;t see him coming, grabbed the rear handles of Matt&#39;s wheelchair without asking, and <em>yanked</em> him backward across the floor while shouting over his head that his election was a prank and ordering him out of the room.&quot;</p>
+<p>Kevin Cho&#39;s face went pale, the folded yellow memo lowering slowly in his hand. &quot;He <em>grabbed his wheelchair</em> from behind?&quot;</p>
+<p>&quot;Matt can&#39;t speak verbally to yell &#39;let go,&#39; and his dyspraxia locks his whole body up when somebody jolts him without warning,&quot; Elena said, her voice tightening at the memory. &quot;Three hundred of us stood ten feet away and watched a grown district executive trap a disabled kid under a spotlight until Matt couldn&#39;t even breathe. Courtney dropped onto the hardwood in her formal dress to hold his hands and talk him back down while Bernard physically threw Sterling out of the hall, and Virginia Beach Police arrested Sterling on an assault-and-battery warrant forty hours later.&quot;</p>
+<h3 id="sec-point-3-why-formalwear-isn-t-just-a-suit-for-matt" class="bs-heading bs-h3">Point 3: <em>&quot;Why formalwear isn&#39;t &#39;just a suit&#39; for Matt&quot;</em></h3>
+<p>&quot;Nobody knew there was leftover landmine damage until four-thirty yesterday afternoon,&quot; Marcus continued quietly. &quot;Matt <em>wanted</em> to dress up tonight. His mom bought him a brand-new off-the-rack tux so he&#39;d match the rest of us. According to Courtney, the second his older sister buttoned the stiff white collar and bow tie against his throat and he saw black satin lapels in his bedroom mirror, his nervous system thought he was trapped right back on that dance floor with Sterling behind him. He tore at his own neck trying to get the bow tie off so he could breathe. Even on a good day, stiff collars, hard belts, and rigid dress shoes dig into his wheelchair harness and medical tubing for two straight hours under stage lights—right now, putting a jacket and tie on him would put him straight into a medical crisis.&quot;</p>
+<h3 id="sec-point-4-the-math-of-one-kid-vs-eighty-two-kids" class="bs-heading bs-h3">Point 4: <em>&quot;The Math of One Kid vs. Eighty-Two Kids&quot;</em></h3>
+<p>Kevin looked down at his desk, swallowing hard. &quot;Okay... I had no idea it was like that. None of us who missed Prom heard that part. Still—if Principal Bernard gives Matt a medical waiver at five-thirty, why does <em>everybody</em> have to break dress code? Won&#39;t Caldwell just pull all of our medals?&quot;</p>
+<p>&quot;Think through both scenarios, Kev,&quot; Marcus said gently, holding up one finger and then two open palms. &quot;Scenario One: Eighty-one of us walk in tonight wearing pressed suits, neckties, and evening gowns, and Matt rolls through the door all by himself in a faded gray cotton t-shirt and sweatpants. Even <em>with</em> Bernard&#39;s waiver, two things happen: Caldwell&#39;s Central Office ushers try to corner Matt&#39;s sister at the ramp stanchion demanding paperwork in front of everyone, and Matt spends two hours under bright lights feeling broken and stared at because a district suit stole his ability to dress like his classmates.&quot;</p>
+<p>Marcus lowered his voice half a notch, leaning forward on his forearms.</p>
+<p>&quot;Now look at Scenario Two: All eighty-two of us—you, our valedictorian, salutatorian, every AP department medalist, every National Merit scholar, every scholar-athlete captain—walk into those front four rows at six-fifteen wearing clean everyday cotton t-shirts, neat jeans or khakis, and sneakers. No ripped shirts, no joke slogans, completely respectful posture. Two school board members and the <em>Tidewater Ledger</em> education reporter are sitting six rows behind us, and two hundred parents—including yours—are holding cameras in the audience. What is Dr. Howard Caldwell going to do—walk up to the podium and cancel Northwood High School&#39;s entire Senior Honors Night in front of the newspaper because eighty-two honor students refused to let a disabled classmate sit in a t-shirt alone?&quot;</p>
+<p>Across Room 214, the silence lasted less than three seconds.</p>
+<p>Kevin Cho folded the yellow Secondary Curriculum notice into a neat square, slid it into his backpack pocket, and let out a quiet, resolute breath.</p>
+<p>&quot;My dad came over from Busan with thirty dollars in his pocket, and if I told him I left a kid in a wheelchair hanging out to dry so I could wear a necktie, he&#39;d make me walk home,&quot; Kevin said simply. Looking around at the four other non-Prom honorees nodding emphatically beside him, he asked, &quot;Plain navy cotton crew-neck and khakis work?&quot;</p>
+<p>&quot;Plain navy crew-neck and khakis is perfect,&quot; Marcus smiled, clapping Kevin once on the shoulder. &quot;Tell the orchestra row during third block—quietly, zero word near the main office.&quot;</p>
+<hr class="bs-divider" />
+<h2 id="sec-4-the-final-tally-6-15-pm-thursday-june-3-1999" class="bs-heading bs-h2">4. The Final Tally (<code class="bs-inline-code">6:15 PM Thursday, June 3, 1999</code>)</h2>
+<p>By fourth-period band rehearsal and sixth-period Commons lunch, the remaining twenty-six non-Prom honorees weren&#39;t merely complying with the plan—they were enforcing it. When one frantic junior-marshal usher spotted eight AP Science medalists walking in through the courtyard breeze-way at <code class="bs-inline-code">6:12 PM</code> in washed cotton t-shirts and sneakers and whispered <em>&quot;Did everybody get the date wrong?!&quot;</em>, Kevin Cho calmly handed over his check-in card without blinking: <em>&quot;Right date, right shirt. Check the rest of the row.&quot;</em></p>
+<div class="bs-table-wrapper"><table class="bs-table" style="--label-2: &quot;Honorees&quot;; --label-3: &quot;How Reached (Jun 2–3, 1999)&quot;; --label-4: &quot;Compliance at 6:25 PM Doors&quot;"><caption class="visually-hidden">4. The Final Tally (6:15 PM Thursday, June 3, 1999) — Reference Table</caption><thead><tr><th scope="col" class="bs-cell-align-start">Roster Group</th><th scope="col" class="bs-cell-align-center">Honorees</th><th scope="col" class="bs-cell-align-start">How Reached (<code class="bs-inline-code">Jun 2–3, 1999</code>)</th><th scope="col" class="bs-cell-align-center">Compliance at <code class="bs-inline-code">6:25 PM</code> Doors</th></tr></thead><tbody><tr><th scope="row" class="bs-cell-align-start"><strong>Prom Attendees Online (<code class="bs-inline-code">Omni-Q</code> Tier 1)</strong></th><td class="bs-cell-align-center"><code class="bs-inline-code">29</code></td><td class="bs-cell-align-start"><code class="bs-inline-code">8:55 PM</code> Wednesday multi-recipient <em>Omni-Q</em> blast from <code class="bs-inline-code">MarcusR99</code></td><td class="bs-cell-align-center"><code class="bs-inline-code">29 / 29</code> (<code class="bs-inline-code">100%</code>)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Prom Attendees Offline (<code class="bs-inline-code">Landline</code> Tier 2)</strong></th><td class="bs-cell-align-center"><code class="bs-inline-code">27</code></td><td class="bs-cell-align-start"><code class="bs-inline-code">9:20 PM – 11:15 PM</code> Wednesday corded kitchen/bedroom phone tree</td><td class="bs-cell-align-center"><code class="bs-inline-code">27 / 27</code> (<code class="bs-inline-code">100%</code>)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Non-Prom Academic, Band &amp; Working Seniors</strong></th><td class="bs-cell-align-center"><code class="bs-inline-code">26</code></td><td class="bs-cell-align-start"><code class="bs-inline-code">7:25 AM – 12:40 PM</code> Thursday Room 214, orchestra &amp; locker-bay briefings</td><td class="bs-cell-align-center"><code class="bs-inline-code">26 / 26</code> (<code class="bs-inline-code">100%</code>)</td></tr>
+<tr><th scope="row" class="bs-cell-align-start"><strong>Northwood High Class of 1999 Total</strong></th><td class="bs-cell-align-center"><strong><code class="bs-inline-code">82</code></strong></td><td class="bs-cell-align-start"><strong>Zero leaks to Central Office prior to <code class="bs-inline-code">6:15 PM</code> check-in</strong></td><td class="bs-cell-align-center"><strong><code class="bs-inline-code">82 / 82</code> (<code class="bs-inline-code">100%</code>)</strong></td></tr></tbody></table></div>
+<p>Ten minutes later, at <code class="bs-inline-code">6:25 PM</code>, Sarah Miller pushed open the inner acoustic double doors of the auditorium—and Matt Miller rolled ten feet onto the cross-aisle carpet in his soft heather-gray cotton t-shirt to discover that he wasn&#39;t standing out at all.</p>
+      </article>
+    </wa-card>
+
+    
+    
+    <section aria-labelledby="related-backstage-heading">
+      <wa-divider></wa-divider>
+      <div class="bs-section-head">
+        <h2 id="related-backstage-heading" class="bs-section-title">
+          <wa-icon family="duotone" name="folder-tree" swap-opacity aria-hidden="true"></wa-icon>
+          More in This Behind-the-Scenes Collection
+        </h2>
+      </div>
+      <wa-scroller orientation="horizontal">
+        <div class="bs-scroller-track">
+          <div class="bs-scroller-card">
+    <wa-card with-media class="bs-card" data-bs-card data-bs-primary-card="false" data-bs-search="Samantha: Behind the Rueger Street Fortress, Structural Physics &amp; The Northwood Front Ensemble Companion Dossiers Exploring the Zero-Fulcrum Cellar Physics, Nine-Hour Overnight Extraction Relay, Fairlawn Pool Sanctuary, and August 2001 Band Camp Crossover (1998–2001) Samantha — Behind the Scenes Fern Lake, Kentucky • Interstate 81 &amp; Interstate 64 • Virginia Beach, Virginia Explore the official RaggieSoft Backstage companion archive for Samantha—calculating the exact structural wood mechanics and psychological shockwave of Abbey Callahan&#39;s mid-air 2x4 snap, mapping the nine-hour overnight extraction relay across Virginia, and tracing Toby and Senior Pit Captain Samantha&#39;s road from Rueger Street to the Northwood High School front ensemble. 2001-08-13">
+      <img slot="media" src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/samantha.jpg" alt="Inside Grandmother Eleanor Whitmore&#39;s warm Virginia Beach living room on Rueger Street, twelve-year-old Toby Mercer sits safely in his custom manual wheelchair beside his fiercely protective older sister Samantha, flanked by their towering six-foot-four maternal cousins Abbey and Sarah Callahan and silver-haired matriarch Eleanor Whitmore." width="704" height="384" loading="lazy" class="bs-card-media-img" />
+      <div>
+        <div class="bs-card-meta">
+          <wa-badge variant="brand" appearance="filled-outlined" pill>
+            <wa-icon family="duotone" name="shield-halved" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Samantha • The Rueger Street Fortress
+          </wa-badge>
+          <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="calendar" aria-hidden="true"></wa-icon>&nbsp;2001-08-13</wa-tag>
+        </div>
+        <h3 class="bs-card-title"><a href="/books/samantha" class="bs-link">Samantha: Behind the Rueger Street Fortress, Structural Physics &amp; The Northwood Front Ensemble</a></h3>
+        <div class="bs-card-subtitle">Companion Dossiers Exploring the Zero-Fulcrum Cellar Physics, Nine-Hour Overnight Extraction Relay, Fairlawn Pool Sanctuary, and August 2001 Band Camp Crossover (1998–2001)</div>
+        <p class="bs-card-summary">Explore the official RaggieSoft Backstage companion archive for Samantha—calculating the exact structural wood mechanics and psychological shockwave of Abbey Callahan&#39;s mid-air 2x4 snap, mapping the nine-hour overnight extraction relay across Virginia, and tracing Toby and Senior Pit Captain Samantha&#39;s road from Rueger Street to the Northwood High School front ensemble.</p>
+      </div>
+      <div class="bs-card-actions">
+        <wa-button variant="brand" size="small" href="/books/samantha">
+          <wa-icon slot="start" family="duotone" name="folder-open" swap-opacity aria-hidden="true"></wa-icon>
+          Open Dossier<span class="visually-hidden">: Samantha: Behind the Rueger Street Fortress, Structural Physics &amp; The Northwood Front Ensemble</span>
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="books/samantha">
+          <wa-icon slot="start" family="duotone" name="expand" swap-opacity aria-hidden="true"></wa-icon>
+          Quick View<span class="visually-hidden">: Samantha: Behind the Rueger Street Fortress, Structural Physics &amp; The Northwood Front Ensemble</span>
+        </wa-button>
+      </div>
+    </wa-card>
+  </div>
+<div class="bs-scroller-card">
+    <wa-card with-media class="bs-card" data-bs-card data-bs-primary-card="false" data-bs-search="Nichole: Behind the Bennett Machine, Architectural Floor Plans &amp; Story Crossroads Guide Companion Architectural Blueprints, Assistive Hardware Notes, and Playable Story Crossroads Signposts for Fraternal Twins Nichole &amp; Patrick Bennett (1985–2058) Nichole — Behind the Scenes Annex &amp; Harrisonburg, Shenandoah Valley • Virginia Beach &amp; Norfolk • New Brunswick, New Jersey • Portsmouth &amp; Braxton, Rhode Island Explore the official RaggieSoft Backstage companion archive for Nichole—featuring complete before-and-after architectural floor plans of Aunt Carol and Sherry&#39;s Shenandoah Valley farmhouse in Annex, Virginia (1990–2003 visits vs. Patrick and Nichole&#39;s West Pasture Wing renovation) and a guide to all five inseparable Story Crossroads signposts. 2003-08-30">
+      <img slot="media" src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/nichole/shenandoah-e006-c003-p001-west-pasture-wing.jpg" alt="At golden-hour sunset on the newly built step-free cedar deck outside the West Pasture Wing’s open French doors on Sherry’s Shenandoah farmhouse, eighteen-year-old Nichole pets orange tabby Barnaby curled on her purple manual wheelchair’s clear lap tray beside Patrick at the railing, while Uncle Mark, Aunt Carol holding her brass farmhouse key on red twine, and Sherry smile from the doorway and Otis, Buster, and Scout wait by the white pasture fence." width="704" height="384" loading="lazy" class="bs-card-media-img" />
+      <div>
+        <div class="bs-card-meta">
+          <wa-badge variant="brand" appearance="filled-outlined" pill>
+            <wa-icon family="duotone" name="compass-drafting" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Nichole • The Bennett Machine
+          </wa-badge>
+          <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="calendar" aria-hidden="true"></wa-icon>&nbsp;2003-08-30</wa-tag>
+        </div>
+        <h3 class="bs-card-title"><a href="/books/nichole" class="bs-link">Nichole: Behind the Bennett Machine, Architectural Floor Plans &amp; Story Crossroads Guide</a></h3>
+        <div class="bs-card-subtitle">Companion Architectural Blueprints, Assistive Hardware Notes, and Playable Story Crossroads Signposts for Fraternal Twins Nichole &amp; Patrick Bennett (1985–2058)</div>
+        <p class="bs-card-summary">Explore the official RaggieSoft Backstage companion archive for Nichole—featuring complete before-and-after architectural floor plans of Aunt Carol and Sherry&#39;s Shenandoah Valley farmhouse in Annex, Virginia (1990–2003 visits vs. Patrick and Nichole&#39;s West Pasture Wing renovation) and a guide to all five inseparable Story Crossroads signposts.</p>
+      </div>
+      <div class="bs-card-actions">
+        <wa-button variant="brand" size="small" href="/books/nichole">
+          <wa-icon slot="start" family="duotone" name="folder-open" swap-opacity aria-hidden="true"></wa-icon>
+          Open Dossier<span class="visually-hidden">: Nichole: Behind the Bennett Machine, Architectural Floor Plans &amp; Story Crossroads Guide</span>
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="books/nichole">
+          <wa-icon slot="start" family="duotone" name="expand" swap-opacity aria-hidden="true"></wa-icon>
+          Quick View<span class="visually-hidden">: Nichole: Behind the Bennett Machine, Architectural Floor Plans &amp; Story Crossroads Guide</span>
+        </wa-button>
+      </div>
+    </wa-card>
+  </div>
+<div class="bs-scroller-card">
+    <wa-card with-media class="bs-card" data-bs-card data-bs-primary-card="false" data-bs-search="Beyond Words: Behind the Archive, Assistive Voice Lore &amp; Cross-Border Field Guides Companion Dossiers Exploring the Creative Origin, Assistive Technology Evolution, Rue Canusa Border Lore, and Playable Story Crossroads Signposts of Alex Miller, Chloé Mason &amp; Megan Carter (1990–2057) Beyond Words — Behind the Scenes Virginia Beach &amp; Norfolk, Virginia • Stanstead, Québec • Lynnwood, Washington Explore the official RaggieSoft Backstage companion archive for Beyond Words—chronicling how an early question in Luna &amp; Leo blossomed into a standalone sixty-year Story Crossroads interactive novel, tracing Alex&#39;s assistive voice evolution to Echo Bridge Axon, and mapping the Derby Line–Stanstead border and &#39;beanie versus toque&#39; rivalry. 2030-08-27">
+      <img slot="media" src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2011_stanstead_manoir_standing_first_dance.jpg" alt="Inside the warm stone-and-timber ballroom of Le Manoir Massawippi overlooking twilight Lake Massawippi, Alex Miller in his charcoal tuxedo is supported securely in the gently reclined standing column of his matte-black power wheelchair—cradled by a padded chest H-harness, wide pelvic support belt, rigid steel-mounted anterior knee bolsters, and strapped footplates—dancing eye-to-eye with Chloé Mason in her ivory lace wedding gown while Best Woman Megan Carter applauds in emerald green." width="704" height="384" loading="lazy" class="bs-card-media-img" />
+      <div>
+        <div class="bs-card-meta">
+          <wa-badge variant="brand" appearance="filled-outlined" pill>
+            <wa-icon family="duotone" name="signs-post" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Beyond Words • Alex &amp; Chloe
+          </wa-badge>
+          <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="calendar" aria-hidden="true"></wa-icon>&nbsp;2030-08-27</wa-tag>
+        </div>
+        <h3 class="bs-card-title"><a href="/books/alex-chloe" class="bs-link">Beyond Words: Behind the Archive, Assistive Voice Lore &amp; Cross-Border Field Guides</a></h3>
+        <div class="bs-card-subtitle">Companion Dossiers Exploring the Creative Origin, Assistive Technology Evolution, Rue Canusa Border Lore, and Playable Story Crossroads Signposts of Alex Miller, Chloé Mason &amp; Megan Carter (1990–2057)</div>
+        <p class="bs-card-summary">Explore the official RaggieSoft Backstage companion archive for Beyond Words—chronicling how an early question in Luna &amp; Leo blossomed into a standalone sixty-year Story Crossroads interactive novel, tracing Alex&#39;s assistive voice evolution to Echo Bridge Axon, and mapping the Derby Line–Stanstead border and &#39;beanie versus toque&#39; rivalry.</p>
+      </div>
+      <div class="bs-card-actions">
+        <wa-button variant="brand" size="small" href="/books/alex-chloe">
+          <wa-icon slot="start" family="duotone" name="folder-open" swap-opacity aria-hidden="true"></wa-icon>
+          Open Dossier<span class="visually-hidden">: Beyond Words: Behind the Archive, Assistive Voice Lore &amp; Cross-Border Field Guides</span>
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="books/alex-chloe">
+          <wa-icon slot="start" family="duotone" name="expand" swap-opacity aria-hidden="true"></wa-icon>
+          Quick View<span class="visually-hidden">: Beyond Words: Behind the Archive, Assistive Voice Lore &amp; Cross-Border Field Guides</span>
+        </wa-button>
+      </div>
+    </wa-card>
+  </div>
+<div class="bs-scroller-card">
+    <wa-card with-media class="bs-card" data-bs-card data-bs-primary-card="false" data-bs-search="Commonwealth Polytechnic Institute (CPI) Architectural, Geographic &amp; Transit Dossier — Blacksburg, Virginia Locations &amp; Architecture Blacksburg, Montgomery County, Virginia Complete in-universe campus guide to Commonwealth Polytechnic Institute (CPI)—featuring Preston Hall, The Keystone Bridge, Kincaid Hall &amp; Kincaid Commons, Eleanor Bennett Commonwealth Hall, The Crucible, and the Poly Pass regional transit network. 1872-10-01">
+      <img slot="media" src="https://assets.raggiesoft.com/raggiesoft-backstage/images/scenes/cpi-preston-hall-commonwealth-green.jpg" alt="Preston Hall&#39;s towering Neo-Gothic Ironstone turrets overlooking the sweeping oval lawn of Commonwealth Green in crisp Blacksburg autumn sunlight, with students walking and a student propelling a manual wheelchair along the accessible paved campus promenade." width="704" height="384" loading="lazy" class="bs-card-media-img" />
+      <div>
+        <div class="bs-card-meta">
+          <wa-badge variant="success" appearance="filled-outlined" pill>
+            <wa-icon family="duotone" name="building-columns" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Campus &amp; Architecture
+          </wa-badge>
+          <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="calendar" aria-hidden="true"></wa-icon>&nbsp;1872-10-01</wa-tag>
+        </div>
+        <h3 class="bs-card-title"><a href="/locations/cpi" class="bs-link">Commonwealth Polytechnic Institute (CPI)</a></h3>
+        <div class="bs-card-subtitle">Architectural, Geographic &amp; Transit Dossier — Blacksburg, Virginia</div>
+        <p class="bs-card-summary">Complete in-universe campus guide to Commonwealth Polytechnic Institute (CPI)—featuring Preston Hall, The Keystone Bridge, Kincaid Hall &amp; Kincaid Commons, Eleanor Bennett Commonwealth Hall, The Crucible, and the Poly Pass regional transit network.</p>
+      </div>
+      <div class="bs-card-actions">
+        <wa-button variant="brand" size="small" href="/locations/cpi">
+          <wa-icon slot="start" family="duotone" name="folder-open" swap-opacity aria-hidden="true"></wa-icon>
+          Open Dossier<span class="visually-hidden">: Commonwealth Polytechnic Institute (CPI)</span>
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="locations/cpi">
+          <wa-icon slot="start" family="duotone" name="expand" swap-opacity aria-hidden="true"></wa-icon>
+          Quick View<span class="visually-hidden">: Commonwealth Polytechnic Institute (CPI)</span>
+        </wa-button>
+      </div>
+    </wa-card>
+  </div>
+<div class="bs-scroller-card">
+    <wa-card with-media class="bs-card" data-bs-card data-bs-primary-card="false" data-bs-search="The Stardust Engine: 1986 CPI Origins &amp; &#39;Electric Color&#39; From an Unheated Blacksburg Garage to the Cosmos Engine Room Records &amp; Music Corner of Progress &amp; Turner Streets, Blacksburg, Virginia (CPI) How Ryan, Cassidy, Evan, Tyler, and Holly formed The Stardust Engine at CPI in 1986—and how their 1987 debut &#39;Electric Color&#39; awoke Jordan in 2015. 1986-10-14">
+      <img slot="media" src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/aubrie/e008/c004/p002/stardust-engine-300-marching-forgers.jpg" alt="The Stardust Engine performing live inside CPI&#39;s stadium alongside three hundred members of the Marching Forgers under glowing concert stage lights." width="704" height="384" loading="lazy" class="bs-card-media-img" />
+      <div>
+        <div class="bs-card-meta">
+          <wa-badge variant="warning" appearance="filled-outlined" pill>
+            <wa-icon family="duotone" name="compact-disc" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Engine Room Records &amp; Music
+          </wa-badge>
+          <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="calendar" aria-hidden="true"></wa-icon>&nbsp;1986-10-14</wa-tag>
+        </div>
+        <h3 class="bs-card-title"><a href="/music/stardust-engine-origins" class="bs-link">The Stardust Engine: 1986 CPI Origins &amp; &#39;Electric Color&#39;</a></h3>
+        <div class="bs-card-subtitle">From an Unheated Blacksburg Garage to the Cosmos</div>
+        <p class="bs-card-summary">How Ryan, Cassidy, Evan, Tyler, and Holly formed The Stardust Engine at CPI in 1986—and how their 1987 debut &#39;Electric Color&#39; awoke Jordan in 2015.</p>
+      </div>
+      <div class="bs-card-actions">
+        <wa-button variant="brand" size="small" href="/music/stardust-engine-origins">
+          <wa-icon slot="start" family="duotone" name="folder-open" swap-opacity aria-hidden="true"></wa-icon>
+          Open Dossier<span class="visually-hidden">: The Stardust Engine: 1986 CPI Origins &amp; &#39;Electric Color&#39;</span>
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="music/stardust-engine-origins">
+          <wa-icon slot="start" family="duotone" name="expand" swap-opacity aria-hidden="true"></wa-icon>
+          Quick View<span class="visually-hidden">: The Stardust Engine: 1986 CPI Origins &amp; &#39;Electric Color&#39;</span>
+        </wa-button>
+      </div>
+    </wa-card>
+  </div>
+<div class="bs-scroller-card">
+    <wa-card with-media class="bs-card" data-bs-card data-bs-primary-card="false" data-bs-search="Zero-Fulcrum Torque: The Structural Physics &amp; Psychological Geometry of Abbey&#39;s 2x4 Snap July 12, 1998 (11:15 PM) — Why Snapping Framing Lumber in Dead Air Shatters Normal Fight Math in the Fern Lake Cellar Samantha — Behind the Scenes Fern Lake, Kentucky (Subterranean Cinderblock Cellar) An engineering and character-psychology breakdown of the defining threshold moment in Book 1 of Samantha: how much rotational bending torque Abbey Callahan generates to snap a solid wooden 2x4 in mid-air without a knee or workbench fulcrum, how that force compares to a human spine, and the four realizations that paralyze Toby&#39;s father and uncle. 1998-07-12">
+      <img slot="media" src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/samantha/e001-c001-p001-cellar-two-by-four-snap.jpg" alt="Inside a dimly lit cinderblock cellar under a single overhead bulb, six-foot-four Abbey and Sarah Callahan stand facing directly toward Richard and Thomas—glaring straight down into the two terrified men&#39;s upturned faces on metal folding chairs as Abbey stands flat-footed on the concrete floor and snaps a thick wooden two-by-four cleanly in half in mid-air between her two hands using pure upper-body torque while Samantha stands behind Toby&#39;s wheelchair in the doorway." width="704" height="384" loading="lazy" class="bs-card-media-img" />
+      <div>
+        <div class="bs-card-meta">
+          <wa-badge variant="brand" appearance="filled-outlined" pill>
+            <wa-icon family="duotone" name="shield-halved" swap-opacity aria-hidden="true"></wa-icon>&nbsp;Samantha • The Rueger Street Fortress
+          </wa-badge>
+          <wa-tag size="small" pill><wa-icon family="classic" variant="regular" name="calendar" aria-hidden="true"></wa-icon>&nbsp;1998-07-12</wa-tag>
+        </div>
+        <h3 class="bs-card-title"><a href="/books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar" class="bs-link">Zero-Fulcrum Torque: The Structural Physics &amp; Psychological Geometry of Abbey&#39;s 2x4 Snap</a></h3>
+        <div class="bs-card-subtitle">July 12, 1998 (11:15 PM) — Why Snapping Framing Lumber in Dead Air Shatters Normal Fight Math in the Fern Lake Cellar</div>
+        <p class="bs-card-summary">An engineering and character-psychology breakdown of the defining threshold moment in Book 1 of Samantha: how much rotational bending torque Abbey Callahan generates to snap a solid wooden 2x4 in mid-air without a knee or workbench fulcrum, how that force compares to a human spine, and the four realizations that paralyze Toby&#39;s father and uncle.</p>
+      </div>
+      <div class="bs-card-actions">
+        <wa-button variant="brand" size="small" href="/books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar">
+          <wa-icon slot="start" family="duotone" name="folder-open" swap-opacity aria-hidden="true"></wa-icon>
+          Open Dossier<span class="visually-hidden">: Zero-Fulcrum Torque: The Structural Physics &amp; Psychological Geometry of Abbey&#39;s 2x4 Snap</span>
+        </wa-button>
+        <wa-button variant="neutral" appearance="outlined" size="small" data-bs-preview-slug="books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar">
+          <wa-icon slot="start" family="duotone" name="expand" swap-opacity aria-hidden="true"></wa-icon>
+          Quick View<span class="visually-hidden">: Zero-Fulcrum Torque: The Structural Physics &amp; Psychological Geometry of Abbey&#39;s 2x4 Snap</span>
+        </wa-button>
+      </div>
+    </wa-card>
+  </div>
+        </div>
+      </wa-scroller>
+    </section>
+  
+      </div>
+
+      
+      <div slot="aside" class="bs-aside-rail">
+        <wa-card class="bs-aside-card">
+                <h2 class="bs-aside-heading">
+                  <wa-icon family="duotone" name="list-tree" aria-hidden="true"></wa-icon>
+                  On This Page
+                </h2>
+                <ul class="bs-toc-list">
+                  <li><a href="#sec-1-wednesday-june-2-1999-8-45-pm-edt-courtney-s-desk-the-omni-q-chime" class="bs-toc-link">1. Wednesday, June 2, 1999 (8:45 PM EDT) — Courtney&#39;s Desk &amp; The Omni-Q Chime</a></li>
+                  <li><a href="#sec-2-wednesday-night-9-00-pm-11-15-pm-the-kempsville-to-princess-anne-phone-tree" class="bs-toc-link">2. Wednesday Night (9:00 PM – 11:15 PM) — The Kempsville-to-Princess-Anne Phone Tree</a></li>
+                  <li><a href="#sec-3-thursday-june-3-7-25-am-12-40-pm-explaining-why-we-re-defying-the-school-to-the-seniors-who-missed-prom" class="bs-toc-link">3. Thursday, June 3 (7:25 AM – 12:40 PM) — Explaining &quot;Why We&#39;re Defying the School&quot; to the Seniors Who Missed Prom</a></li>
+                  <li><a href="#sec-4-the-final-tally-6-15-pm-thursday-june-3-1999" class="bs-toc-link">4. The Final Tally (6:15 PM Thursday, June 3, 1999)</a></li>
+                </ul>
+              </wa-card>
+        <wa-card class="bs-aside-card">
+          <h2 class="bs-aside-heading">
+            <wa-icon family="duotone" name="compass" aria-hidden="true"></wa-icon>
+            Story Companion
+          </h2>
+          <div class="bs-studio-stack" style="gap: 0.6rem;">
+            <wa-button variant="neutral" appearance="outlined" size="small" data-bs-fav-slug="books/crimson-node/the-wire-eighty-two-t-shirts" aria-pressed="false">
+              <wa-icon slot="start" family="duotone" name="bookmark" aria-hidden="true"></wa-icon>
+              <span class="bs-fav-btn-label">Save to Favorites</span>
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" data-bs-open-vault="true">
+              <wa-icon slot="start" family="duotone" name="box-archive" aria-hidden="true"></wa-icon>
+              Favorites &amp; Offline Backup
+            </wa-button>
+            <wa-button variant="brand" size="small" href="https://books.raggiesoft.com/crimson-node/book-1-the-illusion/chapter-9-senior-honors-night-june-2-3-1999/the-fitting-eighty-two-t-shirts" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Book 1, Chapter 9: The Fitting &amp; Eighty-Two T-Shirts ↗
+                  </wa-button>
+            
+            
+            <div class="bs-qr-panel" style="margin-inline: auto; padding-block-start: 0.35rem;">
+              <wa-qr-code value="https://backstage.raggiesoft.com/books/crimson-node/the-wire-eighty-two-t-shirts" label="QR code to open The Wire: How Eighty-Two T-Shirts Happened Overnight on a phone or tablet" size="124"></wa-qr-code>
+              <p class="bs-qr-caption">Scan to continue reading on your phone or tablet.</p>
+            </div>
+          </div>
+        </wa-card>
+      </div>
+
+      <div slot="footer" class="bs-footer">
+        <div class="bs-container">
+          <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
+            <strong>Fictitious Persons, Universities, Bands &amp; Entities Disclaimer:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Mana Canvas, The Arctic Symphony Project, and Teller County), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, Eleanor Bennett Commonwealth Hall, Callahan Hall, Kincaid Commons, and Morrison Middle School), academies and theme parks (including Tidewater Tumblers, Lynnhaven Academy of Seondu, Seonduwon, and Brewster Gardens), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (Transit Authority of the Puget Sound / TAPS, Apple Capital Transit, Coastal Virginia Transit Authority / CVTA, ShoreLine Transit, Blue Ridge Transit, Bluewater Transit, Roanoke Valley Transit, Radford Transit, and Mountain Valley Transit), in-universe administrative correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name (including <em>Engine Room Records, LLC</em>, <em>The O'Connell Family, LLC</em>, <em>Artists First Management, LLC</em>, <em>Stardust Properties, LLC</em>, <em>Stardust Blacksburg, LLC</em>, <em>Stardust Strategic Assets, LLC</em>, <em>Pacific Rim Properties, LLC</em>, <em>Jessica Miller Center, LLC</em>, and <em>Aethelgard Holdings, LLC</em>) are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons (living or dead), universities, businesses, institutions, or events is purely coincidental. In real life, there is only <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), the real-world creative brand under which <strong>Michael P. Ragsdale</strong> distributes his music.
+          </div>
+          <div class="bs-footer-bar">
+            <p>
+              &copy; 2026 Michael P. Ragsdale / RaggieSoft. Code licensed under the
+              <a href="https://opensource.org/licenses/MIT" class="bs-link" target="_blank" rel="noopener noreferrer">MIT License</a>.
+              Creative content licensed under
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="bs-link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            </p>
+            <div class="bs-footer-links">
+              <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> RaggieSoft Book Reader</a>
+              <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
+              <a href="https://cedarrun.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="trees" aria-hidden="true"></wa-icon> Cedar Run</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://waystation.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="compass-drafting" aria-hidden="true"></wa-icon> The Waystation</a>
+              <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
+              <a href="https://raggiesoft.com/about/privacy" class="bs-link">Privacy Policy</a>
+              <a href="https://raggiesoft.com/about/terms" class="bs-link">Terms of Service</a>
+              <a href="https://raggiesoft.com/about/ai-disclaimer" class="bs-link">AI &amp; Creative Process | RaggieSoft Governance</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </wa-page>
+
+    <!-- Progressive Disclosure Appearance & Theme Studio (<wa-drawer>) -->
+    <wa-drawer id="bs-appearance-drawer" label="Reading Appearance Studio" placement="end" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Tailor lighting, visual style, and editorial color tones for comfortable reading day or night. Your choices stay saved on this device.
+        </p>
+
+        <wa-radio-group id="bs-scheme-radios" label="Lighting" orientation="horizontal" value="system">
+          <wa-radio appearance="button" value="system">
+            Match Device <span id="bs-system-hint">(Auto)</span>
+          </wa-radio>
+          <wa-radio appearance="button" value="light">Light</wa-radio>
+          <wa-radio appearance="button" value="dark">Dark</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-theme-radios" label="Visual Style" value="default">
+          <wa-radio value="default">Default — Crisp Archival</wa-radio>
+          <wa-radio value="awesome">Awesome — Expressive Playbill</wa-radio>
+          <wa-radio value="glossy">Glossy — Screening Room</wa-radio>
+          <wa-radio value="mellow">Mellow — Warm Reading Lamp</wa-radio>
+          <wa-radio value="premium">Premium — Editorial Press</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-palette-radios" label="Color Palette" value="default">
+          <wa-radio value="default">Default — Slate &amp; Crimson</wa-radio>
+          <wa-radio value="elegant">Elegant — Ivory &amp; Charcoal</wa-radio>
+          <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
+          <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
+        </wa-radio-group>
+
+        <div data-rs-holiday-only="true" style="padding-top: 0.75rem; border-top: 1px solid var(--wa-color-neutral-border-quiet);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+            <div>
+              <strong style="display: block; font-size: 0.9rem;">Holiday Snowfall</strong>
+              <span style="font-size: 0.8rem; opacity: 0.8;">Pause or resume gentle falling snow</span>
+            </div>
+            <button type="button" class="rs-holiday-snow-btn" data-rs-snow-toggle="true" aria-pressed="false">
+              <span aria-hidden="true">⏸</span><span>Pause Snow</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">
+          <wa-icon slot="start" family="duotone" name="rotate-left" aria-hidden="true"></wa-icon>
+          Reset to Defaults
+        </wa-button>
+        <wa-button id="bs-close-appearance" variant="brand" size="small">
+          Done
+        </wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- iOS / iPadOS Add-to-Home-Screen Guide (<wa-dialog>) -->
+    <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
+      <div class="bs-install-steps">
+        <p class="bs-studio-note">
+          Add <strong>RaggieSoft Backstage</strong> to your phone or tablet Home Screen for full-screen reading, custom launch splash screens, and instant offline access alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>:
+        </p>
+        <wa-callout variant="brand">
+          <wa-icon slot="icon" family="duotone" name="arrow-up-from-bracket" aria-hidden="true"></wa-icon>
+          <strong>Step 1:</strong> Tap the <strong>Share</strong> button in your Safari toolbar.
+        </wa-callout>
+        <wa-callout variant="neutral">
+          <wa-icon slot="icon" family="duotone" name="square-plus" aria-hidden="true"></wa-icon>
+          <strong>Step 2:</strong> Scroll down and choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.
+        </wa-callout>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-ios-install" variant="brand" size="small">Got It</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Quick View Dossier Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-preview-dialog" class="bs-dialog-width" label="Backstage Quick View" light-dismiss>
+      <div id="bs-preview-meta" class="bs-dialog-meta"></div>
+      <div id="bs-preview-body"></div>
+      <div slot="footer" class="bs-footer-bar">
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button id="bs-preview-copy" value="https://backstage.raggiesoft.com/" copy-label="Copy link to this dossier" success-label="Copied!"></wa-copy-button>
+        </span>
+        <div class="bs-card-actions">
+          <wa-button id="bs-preview-close" variant="neutral" appearance="outlined" size="small">
+            Close
+          </wa-button>
+          <wa-button id="bs-preview-full-link" variant="brand" size="small" href="/">
+            <wa-icon slot="end" family="classic" variant="solid" name="arrow-up-right-from-square" aria-hidden="true"></wa-icon>
+            Open Full Dossier Page
+          </wa-button>
+        </div>
+      </div>
+    </wa-dialog>
+
+    <!-- Saved Favorites, Offline Archive & Portable Backup Dialog (<wa-dialog>) -->
+    <wa-dialog id="bs-vault-dialog" class="bs-dialog-width" label="Saved Favorites, Offline Archive &amp; Backup" light-dismiss>
+      <div class="bs-studio-stack">
+        <div>
+          <strong style="display:block;margin-bottom:0.35rem;">Saved Favorite Dossiers</strong>
+          <div id="bs-vault-fav-list" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <strong style="display:block;margin-bottom:0.25rem;">Offline Reading &amp; Portable Backup</strong>
+          <p class="bs-studio-note" style="margin:0 0 0.7rem;">
+            Save all Backstage dossiers on this device for offline reading, or export a single
+            <code>raggiesoft-backstage-backup.json</code> file to carry your favorites and appearance settings across devices.
+          </p>
+          <div class="bs-card-actions" style="flex-wrap:wrap;">
+            <wa-button id="bs-vault-save-offline" variant="brand" size="small">
+              <wa-icon slot="start" family="duotone" name="cloud-arrow-down" aria-hidden="true"></wa-icon>
+              Save Archive Offline
+            </wa-button>
+            <wa-button id="bs-vault-export" variant="neutral" appearance="outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="file-export" aria-hidden="true"></wa-icon>
+              Export Backup
+            </wa-button>
+            <wa-button id="bs-vault-import-btn" variant="neutral" appearance="outlined" size="small">
+              <wa-icon slot="start" family="duotone" name="file-import" aria-hidden="true"></wa-icon>
+              Restore Backup...
+            </wa-button>
+            <input id="bs-vault-import-file" type="file" accept="application/json,.json" hidden />
+          </div>
+          <p id="bs-vault-status" class="bs-studio-note" style="margin:0.6rem 0 0;font-weight:600;" aria-live="polite"></p>
+        </div>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-vault-close" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-dialog>
+
+    <script src="/assets/backstage-client.js?v=20261208" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261208" defer></script>
+  </body>
+</html>

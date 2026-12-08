@@ -10,19 +10,19 @@
  * 3. Versioned Same-Origin Assets (`/assets/*`, `/icons/*`): CacheFirst.
  * ============================================================================
  */
-const CACHE_NAME = 'raggiesoft-backstage-v20261207';
+const CACHE_NAME = 'raggiesoft-backstage-v20261208';
 const PRECACHE_URLS = [
   "/",
-  "/favicon.ico?v=20261207",
-  "/icons/icon.svg?v=20261207",
-  "/icons/icon-192.png?v=20261207",
-  "/icons/icon-512.png?v=20261207",
-  "/icons/apple-icon-180.png?v=20261207",
-  "/icons/apple-icon-512.png?v=20261207",
-  "/shell/raggiesoft-ui-shell.css?v=20261207",
-  "/shell/raggiesoft-ui-shell.js?v=20261207",
-  "/assets/backstage.css?v=20261207",
-  "/assets/backstage-client.js?v=20261207",
+  "/favicon.ico?v=20261208",
+  "/icons/icon.svg?v=20261208",
+  "/icons/icon-192.png?v=20261208",
+  "/icons/icon-512.png?v=20261208",
+  "/icons/apple-icon-180.png?v=20261208",
+  "/icons/apple-icon-512.png?v=20261208",
+  "/shell/raggiesoft-ui-shell.css?v=20261208",
+  "/shell/raggiesoft-ui-shell.js?v=20261208",
+  "/assets/backstage.css?v=20261208",
+  "/assets/backstage-client.js?v=20261208",
   "/api/v1/index.json",
   "/api/v1/story-arcs.json",
   "/arcs",
@@ -62,6 +62,8 @@ const PRECACHE_URLS = [
   "/books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar",
   "/books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols",
   "/books/rachel/the-wingman-briefing-ashley-and-bonnie",
+  "/books/crimson-node",
+  "/books/crimson-node/the-wire-eighty-two-t-shirts",
   "/books/alex-chloe/origin-from-luna-and-leo-to-beyond-words",
   "/books/rachel/black-friday-1999-and-toms-two-am-christmas-drop",
   "/books/rachel/sloanes-punishment-and-the-brigadoon-rumor-sabotage",
@@ -150,6 +152,8 @@ const PRECACHE_URLS = [
   "/api/v1/books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar.json",
   "/api/v1/books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols.json",
   "/api/v1/books/rachel/the-wingman-briefing-ashley-and-bonnie.json",
+  "/api/v1/books/crimson-node.json",
+  "/api/v1/books/crimson-node/the-wire-eighty-two-t-shirts.json",
   "/api/v1/books/alex-chloe/origin-from-luna-and-leo-to-beyond-words.json",
   "/api/v1/books/rachel/black-friday-1999-and-toms-two-am-christmas-drop.json",
   "/api/v1/books/rachel/sloanes-punishment-and-the-brigadoon-rumor-sabotage.json",

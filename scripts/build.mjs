@@ -121,7 +121,7 @@ const storyArcsSnapshotPath = path.join(projectRoot, 'src', 'data', 'story-arcs-
  * screens, and the Service Worker cache name (`raggiesoft-backstage-v...`) in `/sw.js`.
  * Bumping this string invalidates stale browser & Service Worker caches atomically.
  */
-const ASSET_VERSION = '20261207';
+const ASSET_VERSION = '20261208';
 
 /**
  * External CDN roots:
@@ -346,6 +346,7 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
   if (slug === 'books/alex-chloe' || slug.startsWith('books/alex-chloe/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg';
   if (slug === 'books/nichole' || slug.startsWith('books/nichole/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/nichole.jpg';
   if (slug === 'books/samantha' || slug.startsWith('books/samantha/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/samantha.jpg';
+  if (slug === 'books/crimson-node' || slug.startsWith('books/crimson-node/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/crimson-node.jpg';
   return `${OG_CDN_BASE}/backstage-hub-og.jpg`;
 }
 
@@ -1127,6 +1128,18 @@ function describeCollection(item) {
       badgeVariant: 'brand',
       iconFamily: 'duotone',
       iconName: 'shield-halved'
+    };
+  }
+  // Map Crimson Node (`books/crimson-node`) behind-the-scenes companion dossiers
+  // (such as "The Wire" overnight senior-class phone tree & non-Prom briefing) to a
+  // dedicated branded collection badge inside the Universal Lore & Companion tab.
+  if (item.slug.startsWith('books/crimson-node')) {
+    return {
+      key: 'lore',
+      label: 'Crimson Node • Behind the Scenes',
+      badgeVariant: 'danger',
+      iconFamily: 'duotone',
+      iconName: 'sliders'
     };
   }
   if (item.slug.startsWith('music/')) {
