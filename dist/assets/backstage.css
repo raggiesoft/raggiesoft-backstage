@@ -1549,6 +1549,18 @@
     line-height: 1.55;
   }
 
+  /* Screen-reader-friendly capitals (<shout>, <caps>): 'text-transform: uppercase' changes only
+     how the letters LOOK, so assistive tech still reads the real sentence-case words. */
+  .text-shout {
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .text-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
   /* Custom In-Universe Speech & Transit Signage Chips (<aac>, <pa>, <led>):
      Notice 'font-variant-numeric: tabular-nums' on '.bs-led-route' so route digits align like real LED matrices! */
   .bs-aac-chip {

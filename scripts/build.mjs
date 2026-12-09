@@ -499,6 +499,17 @@ function renderInlineMarkdown(text, sharedState = null) {
   //   - `<pa>...</pa>`:   Public-address / walkie-talkie / radio dispatch chip
   //   - `<led ...>...</led>`: Amber dot-matrix transit bus destination headsign
   //     (supports single-line, stacked two-line, or split `[ROUTE | TOP LINE / BOTTOM LINE]`)
+  //   - `<shout>...</shout>` / `<caps>...</caps>`: screen-reader-friendly capitals. The words stay
+  //     in normal sentence case and CSS (`.text-shout` / `.text-caps`) draws them as CAPITALS, so
+  //     screen readers read real words instead of spelling them out. These run FIRST and are
+  //     stashed as tokens, so they still work when nested inside an `<aac>` or `<pa>` chip
+  //     (Step 8 below unpacks tokens that sit inside other tokens).
+  working = working.replace(/<shout>([\s\S]*?)<\/shout>/gi, (_, inner) =>
+    stash(`<span class="text-shout">${renderInlineMarkdown(inner, state)}</span>`)
+  );
+  working = working.replace(/<caps>([\s\S]*?)<\/caps>/gi, (_, inner) =>
+    stash(`<span class="text-caps">${renderInlineMarkdown(inner, state)}</span>`)
+  );
   working = working.replace(/<aac>([\s\S]*?)<\/aac>/gi, (_, inner) =>
     stash(
       `<span class="bs-aac-chip" role="note" aria-label="Synthesized tablet speech"><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i> ${escapeHtml(inner)}</span>`
@@ -2929,6 +2940,18 @@ function buildBackstageCss() {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.88rem;
     line-height: 1.55;
+  }
+
+  /* Screen-reader-friendly capitals (<shout>, <caps>): 'text-transform: uppercase' changes only
+     how the letters LOOK, so assistive tech still reads the real sentence-case words. */
+  .text-shout {
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .text-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
   }
 
   /* Custom In-Universe Speech & Transit Signage Chips (<aac>, <pa>, <led>):
