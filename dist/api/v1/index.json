@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-13T01:45:45.837Z",
+  "generatedAt": "2026-12-13T01:52:19.826Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 90,
+  "totalItems": 95,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,10 +15,10 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 24,
+    "lore": 29,
     "hubs": 5,
-    "total": 90,
-    "storyArcs": 17
+    "total": 95,
+    "storyArcs": 19
   },
   "items": {
     "books/samantha": {
@@ -260,6 +260,21 @@
       "summary": "Reveals what happened behind closed doors in Redmond between Steve Ballantine's August 1995 handshake on the NPU Engineering Quad and William Keswick's April 1996 phone call: why Building 26 kernel engineers physically disabled the math coprocessor on an 80486 test rig trying to break Cassandra Vance's 45-kilobyte rendering engine, why Keswick personally sealed the unbranded black velvet box, and how NPU Disability Services unlocked an upperclassman one-bedroom apartment for an incoming freshman.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/quantum-directive-3-casey/catalyst-judging-room-and-the-disabled-486-rig",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/quantum-directive-3-casey/catalyst-judging-room-and-the-disabled-486-rig.json"
+    },
+    "books/pieralta/sherbrooke-to-paris-the-thibault-bilingual-lexicon": {
+      "slug": "books/pieralta/sherbrooke-to-paris-the-thibault-bilingual-lexicon",
+      "title": "From King Street West to the Sorbonne: Grand-maman Colette's Two-Column Lexicon",
+      "subtitle": "How Thirty Years of Sherbrooke Classroom Pedagogy Turned a Seventh-Grade French I Collision at Morrison Middle Into the Four Cousins' Secret European Superpower",
+      "category": "The Keys to Pieralta — Behind the Scenes",
+      "date": "1997-10-16",
+      "time": "20:10 EDT",
+      "sender": "Colette Thibault, Ret. Educator (Commission scolaire de Sherbrooke)",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg",
+      "summary": "Reconstructs Grand-maman Colette Thibault's October 1997 two-column Sherbrooke (fr-CA) vs. Metropolitan Paris (fr-FR) reference table and phonetic guide—explaining why neither twelve-year-old kids in Kempsville nor a warm Sorbonne-trained first-year teacher realized two dictionary standards of French were colliding in Room 204.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/pieralta/sherbrooke-to-paris-the-thibault-bilingual-lexicon",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/pieralta/sherbrooke-to-paris-the-thibault-bilingual-lexicon.json"
     },
     "books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar": {
       "slug": "books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar",
@@ -576,6 +591,21 @@
       "canonicalUrl": "https://backstage.raggiesoft.com/books/katie/room-204-unhandled-exception-and-tylers-cousin-lie",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/katie/room-204-unhandled-exception-and-tylers-cousin-lie.json"
     },
+    "books/pieralta/valdaura-tpv-rail-and-language-compiler-guide": {
+      "slug": "books/pieralta/valdaura-tpv-rail-and-language-compiler-guide",
+      "title": "Zero Turnstiles & Six Sound Laws: The TPV Mobility Guide & Valdauran Compiler",
+      "subtitle": "Engineering a 100% Fare-Free Dual-Wheelchair Alpine Republic, Five Eras of Sound Money, and the Deterministic Vulgar Latin Rules Behind x-valdauran",
+      "category": "The Keys to Pieralta — Behind the Scenes",
+      "date": "2003-05-03",
+      "time": "11:40 CEST",
+      "sender": "Josée Thibault & Lucille Lawson (UNV Applied Linguistics & Archival Curation)",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/pieralta/e003-c001-p001-puont-aurel-central.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg",
+      "summary": "Complete reference companion to Republica de Valdaura's deterministic six-rule Vulgar Latin language compiler (x-valdauran), its five-era currency history from royal Corònas and dictator scrip to L'Escùd Valdauràn and the Euro, and the 39-minute step-free TPV transit network.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/pieralta/valdaura-tpv-rail-and-language-compiler-guide",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/pieralta/valdaura-tpv-rail-and-language-compiler-guide.json"
+    },
     "books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits": {
       "slug": "books/nichole/shenandoah-farmhouse-floorplan-1990-2003-visits",
       "title": "Architectural Floor Plan (Before Move-In): Aunt Carol & Sherry's Shenandoah Farmhouse (1990, 1993 & June 2003 Visits)",
@@ -635,6 +665,51 @@
       "summary": "What happens at 5:10 PM on Saturday, October 11, 2003 if Luna Porter loses every ounce of patience when Clarissa grabs Leo's forearms during their hijacked Columbus Day Sibling Weekend and screams 'GET OUT!'? Follow how Stella enforces her plenary guardianship on the spot, reclaims the weekend for a brother and his two sisters, prevents the four-day $99 Pathfinder bus ordeal to Kent, Washington, and sends a direct cross-book ripple three years forward into January 2007 of Jack & Sarah—where Clarissa is the exact same woman.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/luna-leo/what-if-luna-threw-clarissa-out-during-sibling-weekend.json"
+    },
+    "books/pieralta/major-luc-thibault-cold-war-corridors-and-checkpoint-delta": {
+      "slug": "books/pieralta/major-luc-thibault-cold-war-corridors-and-checkpoint-delta",
+      "title": "Major Luc Thibault's Cold War Dossier: The Berliner, Marienborn, & Checkpoint Delta",
+      "subtitle": "From Key-Locked British Military Coaches Across East Germany to Six Months Below Castèld de Pieralta at Europe's Second-Largest Iron Curtain Crossing (1983–1989)",
+      "category": "The Keys to Pieralta — Behind the Scenes",
+      "date": "2003-10-27",
+      "time": "09:30 CET",
+      "sender": "Major Luc J. Thibault, CD (Canadian Armed Forces Liaison Officer, Camp-Aurel)",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/pieralta/e005-c002-p001-checkpoint-delta-1988-cold-war.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg",
+      "summary": "Major Luc Thibault's complete Cold War operational notes—detailing Four-Power road, rail, and BASC air transit into West Berlin alongside why Valdaura's Checkpoint Delta ranked second only to Marienborn on the Iron Curtain and how its radiation portals caught Chernobyl hours ahead of Sweden.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/pieralta/major-luc-thibault-cold-war-corridors-and-checkpoint-delta",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/pieralta/major-luc-thibault-cold-war-corridors-and-checkpoint-delta.json"
+    },
+    "books/pieralta/anatomia-de-la-tirania-and-three-stars-of-valbrun": {
+      "slug": "books/pieralta/anatomia-de-la-tirania-and-three-stars-of-valbrun",
+      "title": "L'Anatomia de la Tirania & The Three Golden Stars of Casa de Valbrun",
+      "subtitle": "Why Valdaura Preserved One Solitary Ceremonial Countship, Enshrined Article Seven, and Requires Every Tenth Grader and University Student to Confront All Three Pillars of Tyranny",
+      "category": "The Keys to Pieralta — Behind the Scenes",
+      "date": "2004-05-15",
+      "time": "17:30 CEST",
+      "sender": "Prof. Helena Kovářová (UNV Faculty of Modern History) & Advocada Elena Vilar",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/pieralta/e003-c003-p002-memoriald-lanternas-scuras.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg",
+      "summary": "Explains the constitutional architecture of Republica de Valdaura—linking the 46 darkened lanterns of 1886, Article Seven of the Charter of Human Dignity, the three golden stars on Casa de Valbrun's coat of arms, and the 100% state-funded Three-Stage Historical Memory Practicum (Pieralta & Checkpoint Delta, Dachau, and Auschwitz-Birkenau).",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/pieralta/anatomia-de-la-tirania-and-three-stars-of-valbrun",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/pieralta/anatomia-de-la-tirania-and-three-stars-of-valbrun.json"
+    },
+    "books/pieralta": {
+      "slug": "books/pieralta",
+      "title": "The Keys to Pieralta: Bonus Features & Sanctuary Archives",
+      "subtitle": "Four Behind-the-Scenes Linguistic, Transit, Cold War, and Constitutional Dossiers Accompanying Benedict 'Ben' Brown's Journey From Kempsville to Castèld de Pieralta (1987–2004)",
+      "category": "The Keys to Pieralta — Behind the Scenes",
+      "date": "2004-05-16",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg",
+      "summary": "Official RaggieSoft Backstage companion archive for The Keys to Pieralta—featuring Grand-maman Colette's 1997 Sherbrooke-to-Paris two-column lexicon, the six-rule Vulgar Latin compiler and fare-free TPV rail guide, Major Luc Thibault's late-1980s Cold War CAF corridor and Checkpoint Delta dossier, and the Three-Pillar comparative curriculum behind Casa de Valbrun's three golden stars.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/pieralta",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/pieralta.json"
     },
     "books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file": {
       "slug": "books/katie/cbsa-windsor-tunnel-refusal-and-marshals-file",

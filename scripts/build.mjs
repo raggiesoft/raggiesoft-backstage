@@ -347,6 +347,7 @@ function resolveOgImageForSlug(slug, explicitOg = '') {
   if (slug === 'books/nichole' || slug.startsWith('books/nichole/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/nichole.jpg';
   if (slug === 'books/samantha' || slug.startsWith('books/samantha/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/samantha.jpg';
   if (slug === 'books/crimson-node' || slug.startsWith('books/crimson-node/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/crimson-node.jpg';
+  if (slug === 'books/pieralta' || slug.startsWith('books/pieralta/')) return 'https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/pieralta.jpg';
   return `${OG_CDN_BASE}/backstage-hub-og.jpg`;
 }
 
@@ -1151,6 +1152,17 @@ function describeCollection(item) {
       badgeVariant: 'danger',
       iconFamily: 'duotone',
       iconName: 'sliders'
+    };
+  }
+  // Map The Keys to Pieralta (`books/pieralta`) linguistic, transit, Cold War, and
+  // constitutional companion dossiers to a dedicated branded collection badge.
+  if (item.slug.startsWith('books/pieralta')) {
+    return {
+      key: 'lore',
+      label: 'The Keys to Pieralta • Sanctuary Archives',
+      badgeVariant: 'brand',
+      iconFamily: 'duotone',
+      iconName: 'chess-rook'
     };
   }
   if (item.slug.startsWith('music/')) {
