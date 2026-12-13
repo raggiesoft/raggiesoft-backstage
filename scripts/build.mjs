@@ -121,7 +121,7 @@ const storyArcsSnapshotPath = path.join(projectRoot, 'src', 'data', 'story-arcs-
  * screens, and the Service Worker cache name (`raggiesoft-backstage-v...`) in `/sw.js`.
  * Bumping this string invalidates stale browser & Service Worker caches atomically.
  */
-const ASSET_VERSION = '20261208';
+const ASSET_VERSION = '20261213a';
 
 /**
  * External CDN roots:
@@ -3583,7 +3583,7 @@ function buildBackstageClientJs() {
 
     var root = document.documentElement;
     // Remove only previous wa-theme-*, wa-palette-*, and wa-dark classes via classList
-    // so seasonal classes (rs-holiday-season, rs-snow-paused, rs-snow-force-play, is-pwa-standalone) stay intact!
+    // so seasonal and PWA classes (rs-holiday-season, is-pwa-standalone) stay intact!
     var existingClasses = Array.prototype.slice.call(root.classList);
     for (var ci = 0; ci < existingClasses.length; ci++) {
       var cn = existingClasses[ci];
@@ -5105,18 +5105,6 @@ ${splashLinksHtml}
           <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
           <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
         </wa-radio-group>
-
-        <div data-rs-holiday-only="true" style="padding-top: 0.75rem; border-top: 1px solid var(--wa-color-neutral-border-quiet);">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
-            <div>
-              <strong style="display: block; font-size: 0.9rem;">Holiday Snowfall</strong>
-              <span style="font-size: 0.8rem; opacity: 0.8;">Pause or resume gentle falling snow</span>
-            </div>
-            <button type="button" class="rs-holiday-snow-btn" data-rs-snow-toggle="true" aria-pressed="false">
-              <span aria-hidden="true">⏸</span><span>Pause Snow</span>
-            </button>
-          </div>
-        </div>
       </div>
 
       <div slot="footer" class="bs-card-actions">

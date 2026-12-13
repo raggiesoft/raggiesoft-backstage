@@ -91,7 +91,7 @@
 
     var root = document.documentElement;
     // Remove only previous wa-theme-*, wa-palette-*, and wa-dark classes via classList
-    // so seasonal classes (rs-holiday-season, rs-snow-paused, rs-snow-force-play, is-pwa-standalone) stay intact!
+    // so seasonal and PWA classes (rs-holiday-season, is-pwa-standalone) stay intact!
     var existingClasses = Array.prototype.slice.call(root.classList);
     for (var ci = 0; ci < existingClasses.length; ci++) {
       var cn = existingClasses[ci];
