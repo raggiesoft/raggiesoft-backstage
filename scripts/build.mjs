@@ -121,7 +121,7 @@ const storyArcsSnapshotPath = path.join(projectRoot, 'src', 'data', 'story-arcs-
  * screens, and the Service Worker cache name (`raggiesoft-backstage-v...`) in `/sw.js`.
  * Bumping this string invalidates stale browser & Service Worker caches atomically.
  */
-const ASSET_VERSION = '20261213a';
+const ASSET_VERSION = '20261214a';
 
 /**
  * External CDN roots:
@@ -4747,6 +4747,23 @@ function renderBackstageShell({
         root.setAttribute('data-theme', isDark ? 'dark' : 'light');
         root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
         if (isIOS) root.setAttribute('data-os', 'ios');
+        var locMatch = (document.cookie || '').match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
+        var rawLoc = locMatch && locMatch[1] ? decodeURIComponent(locMatch[1]) : (localStorage.getItem('rs_valdaura_locale') || 'en-us');
+        var locNorm = String(rawLoc || 'en-us').trim().toLowerCase().replace(/_/g, '-');
+        var locMap = { 'en-us': 'en-US', 'x-valdauran': 'x-valdauran', 'fr-ca': 'fr-CA', 'en-gb': 'en-GB', 'en-ca': 'en-CA', 'de': 'de', 'fr': 'fr', 'cs': 'cs', 'la': 'la' };
+        var bcpLang = locMap[locNorm] || 'en-US';
+        var locKey = locMap[locNorm] ? locNorm : 'en-us';
+        root.setAttribute('lang', bcpLang);
+        root.setAttribute('data-site-locale', locKey);
+        if (locKey === 'x-valdauran') {
+          root.setAttribute('translate', 'no');
+          root.className += ' notranslate';
+          var ntMeta = document.createElement('meta');
+          ntMeta.setAttribute('name', 'google');
+          ntMeta.setAttribute('content', 'notranslate');
+          ntMeta.setAttribute('data-rs-valdauran-notranslate', '1');
+          document.head.appendChild(ntMeta);
+        }
       } catch (e) {}
     </script>
 
@@ -4770,9 +4787,9 @@ function renderBackstageShell({
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=${ASSET_VERSION}" />
     <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=${ASSET_VERSION}" />
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261213b" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=${ASSET_VERSION}" />
     <script src="/shell/raggiesoft-ui-shell.js?v=${ASSET_VERSION}" defer></script>
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261213b" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=${ASSET_VERSION}" defer></script>
 ${splashLinksHtml}
 
     <!-- Primary SEO & Complete 1200x630 OpenGraph / Twitter Card Metadata -->
@@ -5258,6 +5275,7 @@ ${splashLinksHtml}
     </wa-dialog>
 
     <script src="/assets/backstage-client.js?v=${ASSET_VERSION}" defer></script>
+    <script src="/assets/backstage-ui-i18n.js?v=${ASSET_VERSION}" defer></script>
     <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=${ASSET_VERSION}" defer></script>
   </body>
 </html>`;
@@ -7108,6 +7126,7 @@ function buildPwaAssets(items, storyArcs = []) {
     `/shell/raggiesoft-ui-shell.js?v=${ASSET_VERSION}`,
     `/assets/backstage.css?v=${ASSET_VERSION}`,
     `/assets/backstage-client.js?v=${ASSET_VERSION}`,
+    `/assets/backstage-ui-i18n.js?v=${ASSET_VERSION}`,
     '/api/v1/index.json',
     '/api/v1/story-arcs.json',
     '/arcs',

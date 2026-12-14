@@ -10,19 +10,20 @@
  * 3. Versioned Same-Origin Assets (`/assets/*`, `/icons/*`): CacheFirst.
  * ============================================================================
  */
-const CACHE_NAME = 'raggiesoft-backstage-v20261213a';
+const CACHE_NAME = 'raggiesoft-backstage-v20261214a';
 const PRECACHE_URLS = [
   "/",
-  "/favicon.ico?v=20261213a",
-  "/icons/icon.svg?v=20261213a",
-  "/icons/icon-192.png?v=20261213a",
-  "/icons/icon-512.png?v=20261213a",
-  "/icons/apple-icon-180.png?v=20261213a",
-  "/icons/apple-icon-512.png?v=20261213a",
-  "/shell/raggiesoft-ui-shell.css?v=20261213a",
-  "/shell/raggiesoft-ui-shell.js?v=20261213a",
-  "/assets/backstage.css?v=20261213a",
-  "/assets/backstage-client.js?v=20261213a",
+  "/favicon.ico?v=20261214a",
+  "/icons/icon.svg?v=20261214a",
+  "/icons/icon-192.png?v=20261214a",
+  "/icons/icon-512.png?v=20261214a",
+  "/icons/apple-icon-180.png?v=20261214a",
+  "/icons/apple-icon-512.png?v=20261214a",
+  "/shell/raggiesoft-ui-shell.css?v=20261214a",
+  "/shell/raggiesoft-ui-shell.js?v=20261214a",
+  "/assets/backstage.css?v=20261214a",
+  "/assets/backstage-client.js?v=20261214a",
+  "/assets/backstage-ui-i18n.js?v=20261214a",
   "/api/v1/index.json",
   "/api/v1/story-arcs.json",
   "/arcs",
