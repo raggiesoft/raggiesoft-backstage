@@ -4770,9 +4770,9 @@ function renderBackstageShell({
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=${ASSET_VERSION}" />
     <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=${ASSET_VERSION}" />
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261213a" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261213b" />
     <script src="/shell/raggiesoft-ui-shell.js?v=${ASSET_VERSION}" defer></script>
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261213a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261213b" defer></script>
 ${splashLinksHtml}
 
     <!-- Primary SEO & Complete 1200x630 OpenGraph / Twitter Card Metadata -->
