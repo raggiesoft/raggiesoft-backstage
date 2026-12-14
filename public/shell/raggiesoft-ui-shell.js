@@ -120,6 +120,8 @@
       closeLabel: 'Close',
       noMatchesLabel: 'No matching items.',
       moreOptionsPrefix: 'More options for ',
+      languageLabel: 'Language',
+      chooseLanguageLabel: 'Choose Language',
       modes: {
         workstation_classic: {
           title: 'Classic Toolbar',
@@ -159,6 +161,144 @@
   var SUPPORTED_CONSUMER_LOCALES = [
     'en-us', 'x-valdauran', 'fr-ca', 'en-gb', 'en-ca', 'de', 'fr', 'cs', 'la'
   ];
+
+  var CONSUMER_LOCALE_OPTIONS = [
+    { code: 'en-us', label: 'English (US)', shortBadge: 'EN-US', htmlLang: 'en-US' },
+    { code: 'x-valdauran', label: 'Valdaur\u00e0n', shortBadge: 'VAL', htmlLang: 'x-valdauran' },
+    { code: 'fr-ca', label: 'Fran\u00e7ais (Canada)', shortBadge: 'FR-CA', htmlLang: 'fr-CA' },
+    { code: 'en-gb', label: 'English (UK)', shortBadge: 'EN-GB', htmlLang: 'en-GB' },
+    { code: 'en-ca', label: 'English (Canada)', shortBadge: 'EN-CA', htmlLang: 'en-CA' },
+    { code: 'de', label: 'Deutsch', shortBadge: 'DE', htmlLang: 'de-DE' },
+    { code: 'fr', label: 'Fran\u00e7ais', shortBadge: 'FR', htmlLang: 'fr-FR' },
+    { code: 'cs', label: '\u010ce\u0161tina', shortBadge: 'CS', htmlLang: 'cs-CZ' },
+    { code: 'la', label: 'Latina (Romana)', shortBadge: 'LA', htmlLang: 'la' }
+  ];
+
+  /* Decorative 18x12 (`3:2`) vector flag badges matching `.rs-network-bar` 1:1.
+   * Marked `aria-hidden="true" focusable="false"` per WCAG 2.2 SC 1.1.1 because
+   * every flag sits right beside a visible & accessible language text label! */
+  var CONSUMER_FLAG_SVGS = {
+    'en-us': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="36" height="24" fill="#ffffff"/><g fill="#b22234"><rect width="36" height="1.85" y="0"/><rect width="36" height="1.85" y="3.7"/><rect width="36" height="1.85" y="7.4"/><rect width="36" height="1.85" y="11.1"/><rect width="36" height="1.85" y="14.8"/><rect width="36" height="1.85" y="18.5"/><rect width="36" height="1.85" y="22.15"/></g><rect width="15.5" height="12.95" fill="#3c3b6e"/><g fill="#ffffff"><circle cx="3" cy="2.6" r="0.8"/><circle cx="7.6" cy="2.6" r="0.8"/><circle cx="12.2" cy="2.6" r="0.8"/><circle cx="5.3" cy="6.4" r="0.8"/><circle cx="9.9" cy="6.4" r="0.8"/><circle cx="3" cy="10.2" r="0.8"/><circle cx="7.6" cy="10.2" r="0.8"/><circle cx="12.2" cy="10.2" r="0.8"/></g></svg>',
+    'x-valdauran': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="36" height="8" y="0" fill="#1d4f91"/><rect width="36" height="8" y="8" fill="#f0b429"/><rect width="36" height="8" y="16" fill="#b81d2a"/><path d="M14,8.5 H22 V13 C22,15.5 18,17.2 18,17.2 C18,17.2 14,15.5 14,13 Z" fill="#163c70" stroke="#ffffff" stroke-width="0.9"/><polygon points="15,13.2 16.8,10 18,12 19.3,9.8 21,13.2" fill="#ffffff"/></svg>',
+    'fr-ca': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="9" height="24" x="0" fill="#d80621"/><rect width="18" height="24" x="9" fill="#ffffff"/><rect width="9" height="24" x="27" fill="#d80621"/><path d="M18,4.5 L19.4,8.2 L21.4,7.5 L20.5,10.6 L23.5,10.2 L22.6,12 L24.2,13.2 L20.4,14.5 L21,16.2 L18.5,15.8 L18.5,19.5 H17.5 V15.8 L15,16.2 L15.6,14.5 L11.8,13.2 L13.4,12 L12.5,10.2 L15.5,10.6 L14.6,7.5 L16.6,8.2 Z" fill="#d80621"/></svg>',
+    'en-gb': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="36" height="24" fill="#012169"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#ffffff" stroke-width="4.5"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#c8102e" stroke-width="2.2"/><path d="M18,0 V24 M0,12 H36" stroke="#ffffff" stroke-width="7.5"/><path d="M18,0 V24 M0,12 H36" stroke="#c8102e" stroke-width="4.5"/></svg>',
+    'en-ca': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="9" height="24" x="0" fill="#d80621"/><rect width="18" height="24" x="9" fill="#ffffff"/><rect width="9" height="24" x="27" fill="#d80621"/><path d="M18,4.5 L19.4,8.2 L21.4,7.5 L20.5,10.6 L23.5,10.2 L22.6,12 L24.2,13.2 L20.4,14.5 L21,16.2 L18.5,15.8 L18.5,19.5 H17.5 V15.8 L15,16.2 L15.6,14.5 L11.8,13.2 L13.4,12 L12.5,10.2 L15.5,10.6 L14.6,7.5 L16.6,8.2 Z" fill="#d80621"/></svg>',
+    'de': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="36" height="8" y="0" fill="#111111"/><rect width="36" height="8" y="8" fill="#dd0000"/><rect width="36" height="8" y="16" fill="#ffce00"/></svg>',
+    'fr': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="12" height="24" x="0" fill="#002395"/><rect width="12" height="24" x="12" fill="#ffffff"/><rect width="12" height="24" x="24" fill="#ed2939"/></svg>',
+    'cs': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="36" height="12" y="0" fill="#ffffff"/><rect width="36" height="12" y="12" fill="#d7141a"/><polygon points="0,0 18,12 0,24" fill="#11457e"/></svg>',
+    'la': '<svg class="rs-shell-flag-svg" viewBox="0 0 36 24" width="18" height="12" aria-hidden="true" focusable="false"><rect width="36" height="24" fill="#8b1a20"/><rect x="1.5" y="1.5" width="33" height="21" rx="1" fill="none" stroke="#e5b53a" stroke-width="1.4"/><text x="18" y="15.2" text-anchor="middle" fill="#f7d56e" font-family="Georgia,serif" font-size="8.4" font-weight="700">SPQR</text></svg>'
+  };
+
+  function renderConsumerFlagSvg(code) {
+    var norm = normalizeConsumerLocale(code);
+    return CONSUMER_FLAG_SVGS[norm] || CONSUMER_FLAG_SVGS['en-us'];
+  }
+
+  function findConsumerLocaleOption(code) {
+    var norm = normalizeConsumerLocale(code);
+    for (var i = 0; i < CONSUMER_LOCALE_OPTIONS.length; i++) {
+      if (CONSUMER_LOCALE_OPTIONS[i].code === norm) return CONSUMER_LOCALE_OPTIONS[i];
+    }
+    return CONSUMER_LOCALE_OPTIONS[0];
+  }
+
+  function applyConsumerDocumentLang(code) {
+    if (typeof document === 'undefined' || !document.documentElement) return;
+    var opt = findConsumerLocaleOption(code);
+    var root = document.documentElement;
+    root.setAttribute('lang', opt.htmlLang);
+    root.setAttribute('data-site-locale', opt.code);
+    var existingMeta = document.head
+      ? document.head.querySelector('meta[name="google"][content="notranslate"]')
+      : null;
+    if (opt.code === 'x-valdauran') {
+      root.setAttribute('translate', 'no');
+      if (root.classList) root.classList.add('notranslate');
+      if (!existingMeta && document.head) {
+        var m = document.createElement('meta');
+        m.setAttribute('name', 'google');
+        m.setAttribute('content', 'notranslate');
+        document.head.appendChild(m);
+      }
+    } else {
+      root.removeAttribute('translate');
+      if (root.classList) root.classList.remove('notranslate');
+      if (existingMeta && existingMeta.parentNode) {
+        existingMeta.parentNode.removeChild(existingMeta);
+      }
+    }
+  }
+
+  var _settingConsumerLocale = false;
+
+  /**
+   * Switches the active 9-language locale across standalone PWAs, web tabs,
+   * and Windows `WebView2` desktop hosts with zero page reload or audio pause!
+   */
+  function setConsumerLocale(rawCode, options) {
+    if (isEnglishOnlyHost()) return 'en-us';
+    var opts = options || {};
+    var next = normalizeConsumerLocale(rawCode);
+    if (_settingConsumerLocale) return next;
+    _settingConsumerLocale = true;
+
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('rs_valdaura_locale', next);
+      }
+    } catch (_e1) { /* ignore */ }
+
+    try {
+      if (typeof document !== 'undefined' && typeof location !== 'undefined') {
+        var host = String(location.hostname || '').toLowerCase();
+        var dom = (host === 'raggiesoft.com' || host.slice(-15) === '.raggiesoft.com')
+          ? '; Domain=.raggiesoft.com'
+          : '';
+        var sec = location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = 'rs_valdaura_locale=' + encodeURIComponent(next) + dom + '; Path=/; Max-Age=31536000; SameSite=Lax' + sec;
+      }
+    } catch (_e2) { /* ignore */ }
+
+    applyConsumerDocumentLang(next);
+
+    var hubHandled = false;
+    try {
+      if (typeof window !== 'undefined' &&
+          window.RaggieSoftI18n &&
+          typeof window.RaggieSoftI18n.setLocale === 'function') {
+        window.RaggieSoftI18n.setLocale(next, { reloadIfSupported: false });
+        hubHandled = true;
+      }
+    } catch (_e3) { /* ignore */ }
+
+    if (!hubHandled && typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+      try {
+        window.dispatchEvent(new CustomEvent('rs:locale-change', { detail: { locale: next } }));
+      } catch (_e4) { /* ignore */ }
+    }
+
+    if (opts.notifyNativeHost !== false &&
+        typeof window !== 'undefined' &&
+        window.chrome &&
+        window.chrome.webview &&
+        typeof window.chrome.webview.postMessage === 'function') {
+      try {
+        window.chrome.webview.postMessage({
+          type: 'rs-locale:changed',
+          locale: next
+        });
+      } catch (_e5) { /* ignore */ }
+    }
+
+    for (var i = 0; i < mountedShells.length; i++) {
+      if (mountedShells[i]._config.family !== 'studio') {
+        mountedShells[i].render();
+      }
+    }
+
+    _settingConsumerLocale = false;
+    return next;
+  }
 
   function isEnglishOnlyHost() {
     try {
@@ -260,6 +400,8 @@
       closeLabel: 'Serrar',
       noMatchesLabel: 'Cap d\u2019element trobat.',
       moreOptionsPrefix: 'M\u00e0i d\u2019opcions per ',
+      languageLabel: 'Lenga',
+      chooseLanguageLabel: 'Causir la lenga',
       modes: {
         workstation_classic: {
           title: 'Barra cl\u00e0ssica',
@@ -300,6 +442,8 @@
       closeLabel: 'Fermer',
       noMatchesLabel: 'Aucun \u00e9l\u00e9ment correspondant.',
       moreOptionsPrefix: 'Plus d\u2019options pour ',
+      languageLabel: 'Langue',
+      chooseLanguageLabel: 'Choisir la langue',
       modes: {
         workstation_classic: {
           title: 'Barre classique',
@@ -340,6 +484,8 @@
       closeLabel: 'Fermer',
       noMatchesLabel: 'Aucun r\u00e9sultat correspondant.',
       moreOptionsPrefix: 'Plus d\u2019options pour ',
+      languageLabel: 'Langue',
+      chooseLanguageLabel: 'Choisir la langue',
       modes: {
         workstation_classic: {
           title: 'Barre d\u2019outils classique',
@@ -380,6 +526,8 @@
       closeLabel: 'Schlie\u00dfen',
       noMatchesLabel: 'Keine passenden Eintr\u00e4ge.',
       moreOptionsPrefix: 'Weitere Optionen f\u00fcr ',
+      languageLabel: 'Sprache',
+      chooseLanguageLabel: 'Sprache w\u00e4hlen',
       modes: {
         workstation_classic: {
           title: 'Klassische Symbolleiste',
@@ -420,6 +568,8 @@
       closeLabel: 'Zav\u0159\u00edt',
       noMatchesLabel: '\u017d\u00e1dn\u00e9 odpov\u00eddaj\u00edc\u00ed polo\u017eky.',
       moreOptionsPrefix: 'Dal\u0161\u00ed mo\u017enosti pro ',
+      languageLabel: 'Jazyk',
+      chooseLanguageLabel: 'Zvolit jazyk',
       modes: {
         workstation_classic: {
           title: 'Klasick\u00e1 li\u0161ta',
@@ -460,6 +610,8 @@
       closeLabel: 'Claudere',
       noMatchesLabel: 'Nihil inventum.',
       moreOptionsPrefix: 'Plura pro ',
+      languageLabel: 'Lingua',
+      chooseLanguageLabel: 'Elige linguam',
       modes: {
         workstation_classic: {
           title: 'Regula classica',
@@ -1126,6 +1278,8 @@
         for (var i = 0; i < mountedShells.length; i++) {
           mountedShells[i]._onExternalPrefsUpdated(clean);
         }
+      } else if (data && data.type === 'rs-settings:prefs-updated' && data.prefs && data.prefs.general && data.prefs.general.locale) {
+        setConsumerLocale(data.prefs.general.locale, { notifyNativeHost: false });
       }
     });
   }
@@ -1238,6 +1392,7 @@
         this._activeRibbonTab = '';
         this._openMenuIdx = -1;
         this._openSplitId = '';
+        this._langMenuOpen = false;
         this._mobileDrawerOpen = false;
         this._focusMode = false;
         this._jumpFilter = '';
@@ -1462,12 +1617,48 @@
         return tabs;
       }
 
+      _supportsLanguageSwitcher() {
+        return this._config.family !== 'studio' && !isEnglishOnlyHost();
+      }
+
+      _renderLanguagePillHtml(copy) {
+        if (!this._supportsLanguageSwitcher()) return '';
+        var curLoc = this._locale();
+        var activeOpt = findConsumerLocaleOption(curLoc);
+        var langWord = copy.languageLabel || 'Language';
+        var chooseWord = copy.chooseLanguageLabel || 'Choose Language';
+        var tip = langWord + ': ' + activeOpt.label;
+
+        var html = '<div class="rs-shell-lang-wrap" data-no-ui-i18n="true">';
+        html += '<button type="button" class="rs-shell-ui-pill" data-rs-toggle-lang="true" aria-haspopup="menu" aria-expanded="' + (this._langMenuOpen ? 'true' : 'false') + '" title="' + escapeHtml(tip) + '" aria-label="' + escapeHtml(tip) + '">';
+        html += renderConsumerFlagSvg(activeOpt.code) + '<span>' + escapeHtml(activeOpt.shortBadge) + ' &#9662;</span></button>';
+        html += '<div class="rs-shell-menu-popup rs-shell-menu-popup--right" role="menu" aria-label="' + escapeHtml(chooseWord) + '"' + (this._langMenuOpen ? '' : ' hidden') + '>';
+        html += '<div class="rs-shell-menu-header" role="presentation">' + escapeHtml(chooseWord) + '</div>';
+        for (var i = 0; i < CONSUMER_LOCALE_OPTIONS.length; i++) {
+          var opt = CONSUMER_LOCALE_OPTIONS[i];
+          var isSel = opt.code === curLoc;
+          var extraCls = opt.code === 'x-valdauran' ? ' notranslate' : '';
+          var trAttr = opt.code === 'x-valdauran' ? ' translate="no"' : '';
+          html += '<button type="button" class="rs-shell-menu-item' + extraCls + '" role="menuitemradio" aria-checked="' + (isSel ? 'true' : 'false') + '" lang="' + escapeHtml(opt.htmlLang) + '"' + trAttr + ' data-rs-cmd="__rs_lang__:' + escapeHtml(opt.code) + '">';
+          html += '<span class="rs-shell-menu-item-left">' + renderConsumerFlagSvg(opt.code) + '<span>' + escapeHtml(opt.label) + '</span></span>';
+          html += '<span class="rs-shell-lang-badge">' + (isSel ? '&#10003;' : escapeHtml(opt.shortBadge)) + '</span></button>';
+        }
+        html += '</div></div>';
+        return html;
+      }
+
       _triggerCommand(cmd) {
         if (!cmd || cmd.disabled) return;
         this._openMenuIdx = -1;
         this._openSplitId = '';
+        this._langMenuOpen = false;
         this._mobileDrawerOpen = false;
         this.render();
+
+        if (typeof cmd.id === 'string' && cmd.id.indexOf('__rs_lang__:') === 0) {
+          setConsumerLocale(cmd.id.slice(12));
+          return;
+        }
 
         if (cmd.id === '__rs_ui_chooser__') {
           this.openChooserModal();
@@ -1639,6 +1830,20 @@
               html += '<button type="button" class="rs-shell-menu-item" role="menuitem" data-rs-cmd="__rs_focus_toggle__">';
               html += '<span class="rs-shell-menu-item-left">' + renderIconSvg('focus-maximize', 15) + '<span>' + escapeHtml(copy.focusMenuLabel) + '</span></span><span class="rs-shell-menu-shortcut">F11</span></button>';
             }
+            if (this._supportsLanguageSwitcher()) {
+              var curViewLoc = this._locale();
+              html += '<div class="rs-shell-menu-sep" role="separator"></div>';
+              html += '<div class="rs-shell-menu-header" role="presentation">' + escapeHtml(copy.languageLabel || 'Language') + '</div>';
+              for (var lg = 0; lg < CONSUMER_LOCALE_OPTIONS.length; lg++) {
+                var lOpt = CONSUMER_LOCALE_OPTIONS[lg];
+                var lSel = lOpt.code === curViewLoc;
+                var lNoTr = lOpt.code === 'x-valdauran' ? ' translate="no"' : '';
+                var lCls = lOpt.code === 'x-valdauran' ? ' notranslate' : '';
+                html += '<button type="button" class="rs-shell-menu-item' + lCls + '" data-no-ui-i18n="true" role="menuitemradio" aria-checked="' + (lSel ? 'true' : 'false') + '" lang="' + escapeHtml(lOpt.htmlLang) + '"' + lNoTr + ' data-rs-cmd="__rs_lang__:' + escapeHtml(lOpt.code) + '">';
+                html += '<span class="rs-shell-menu-item-left">' + renderConsumerFlagSvg(lOpt.code) + '<span>' + escapeHtml(lOpt.label) + '</span></span>';
+                html += '<span class="rs-shell-lang-badge">' + (lSel ? '&#10003;' : escapeHtml(lOpt.shortBadge)) + '</span></button>';
+              }
+            }
           }
 
           html += '</div></li>';
@@ -1652,6 +1857,7 @@
         }
 
         html += '<div class="rs-shell-menubar-right">';
+        html += this._renderLanguagePillHtml(copy);
         if (this._config.allowFocus) {
           html += '<button type="button" class="rs-shell-btn" data-rs-cmd="__rs_focus_toggle__" title="' + escapeHtml(copy.focusMenuLabel) + ' (F11)" aria-label="' + escapeHtml(copy.focusMenuLabel) + '">' + renderIconSvg('focus-maximize', 15) + '</button>';
         }
@@ -1674,8 +1880,9 @@
         if (this._focusMode) {
           html += '<div class="rs-shell-focus-strip" role="region" aria-label="' + escapeHtml(this._config.appName) + '">';
           html += '<span class="rs-shell-focus-title">' + escapeHtml(this._config.appName) + '</span>';
+          html += '<div class="rs-shell-menubar-right">' + this._renderLanguagePillHtml(copy);
           html += '<button type="button" class="rs-shell-ui-pill" data-rs-cmd="__rs_focus_toggle__">' + renderIconSvg('focus-maximize', 14) + '<span>' + escapeHtml(copy.focusExitLabel) + '</span></button>';
-          html += '</div></div>';
+          html += '</div></div></div>';
           this.innerHTML = html;
           this._bindRenderedControls();
           return;
@@ -1745,6 +1952,9 @@
           html += '</div></div>';
           html += '<div class="rs-shell-menubar-right">';
           html += '<button type="button" class="rs-shell-btn" data-rs-open-jump="true" title="' + escapeHtml(copy.quickJumpTitle) + '" aria-label="' + escapeHtml(copy.quickJumpTitle) + '">' + renderIconSvg('search', 15) + '</button>';
+          if (!this._prefs.ribbonShowMenuBar) {
+            html += this._renderLanguagePillHtml(copy);
+          }
           html += '<button type="button" class="rs-shell-ui-pill" data-rs-toggle-ribbon-exp="true">' + escapeHtml(this._prefs.ribbonExpanded ? copy.ribbonCompactLabel : copy.ribbonExpandLabel) + '</button>';
           if (!this._prefs.ribbonShowMenuBar) {
             html += '<button type="button" class="rs-shell-ui-pill" data-rs-open-chooser="true" title="' + escapeHtml(copy.uiPillTitle) + '">' + renderIconSvg('ui-layout', 14) + '<span>' + escapeHtml(copy.uiPillLabel) + '</span></button>';
@@ -1806,6 +2016,19 @@
         html += '</div>';
         html += '<div class="rs-shell-mobile-section-title">' + escapeHtml(copy.viewMenuUiSubmenu) + '</div>';
         html += '<button type="button" class="rs-shell-btn" style="width:100%;justify-content:flex-start" data-rs-open-chooser="true">' + renderIconSvg('ui-layout', 16) + '<span>' + escapeHtml(copy.chooserTitle) + '...</span></button>';
+        if (this._supportsLanguageSwitcher()) {
+          var mobCurLoc = this._locale();
+          html += '<div class="rs-shell-mobile-section-title">' + escapeHtml(copy.languageLabel || 'Language') + '</div>';
+          html += '<div class="rs-shell-mobile-lang-grid" data-no-ui-i18n="true">';
+          for (var ml = 0; ml < CONSUMER_LOCALE_OPTIONS.length; ml++) {
+            var mOpt = CONSUMER_LOCALE_OPTIONS[ml];
+            var mSel = mOpt.code === mobCurLoc;
+            var mCls = 'rs-shell-btn' + (mSel ? ' rs-shell-btn--primary' : '') + (mOpt.code === 'x-valdauran' ? ' notranslate' : '');
+            var mTr = mOpt.code === 'x-valdauran' ? ' translate="no"' : '';
+            html += '<button type="button" class="' + mCls + '" style="justify-content:center" lang="' + escapeHtml(mOpt.htmlLang) + '"' + mTr + ' aria-pressed="' + (mSel ? 'true' : 'false') + '" data-rs-cmd="__rs_lang__:' + escapeHtml(mOpt.code) + '">' + renderConsumerFlagSvg(mOpt.code) + '<span>' + escapeHtml(mOpt.label) + '</span></button>';
+          }
+          html += '</div>';
+        }
         html += '</div>';
 
         /* D. EMBEDDED `<dialog>` 1: QUICK JUMP PALETTE */
@@ -1857,7 +2080,34 @@
             ev.stopPropagation();
             var idx = parseInt(this.getAttribute('data-rs-menu-idx') || '-1', 10);
             self._openSplitId = '';
+            self._langMenuOpen = false;
             self._openMenuIdx = self._openMenuIdx === idx ? -1 : idx;
+            self.render();
+          });
+        }
+
+        /* Language Switcher Pill Trigger (Click opens 9-language menu; Alt/Option+Click cycles instantly) */
+        var langToggle = this.querySelector('[data-rs-toggle-lang]');
+        if (langToggle) {
+          langToggle.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            if (ev.altKey) {
+              var cur = self._locale();
+              var curIdx = 0;
+              for (var li = 0; li < CONSUMER_LOCALE_OPTIONS.length; li++) {
+                if (CONSUMER_LOCALE_OPTIONS[li].code === cur) {
+                  curIdx = li;
+                  break;
+                }
+              }
+              var nextLoc = CONSUMER_LOCALE_OPTIONS[(curIdx + 1) % CONSUMER_LOCALE_OPTIONS.length].code;
+              self._langMenuOpen = false;
+              setConsumerLocale(nextLoc);
+              return;
+            }
+            self._openMenuIdx = -1;
+            self._openSplitId = '';
+            self._langMenuOpen = !self._langMenuOpen;
             self.render();
           });
         }
@@ -1869,6 +2119,7 @@
             ev.stopPropagation();
             var id = this.getAttribute('data-rs-split') || '';
             self._openMenuIdx = -1;
+            self._langMenuOpen = false;
             self._openSplitId = self._openSplitId === id ? '' : id;
             self.render();
           });
@@ -2011,6 +2262,22 @@
           cmd: { id: '__rs_ui_chooser__' }
         });
 
+        if (this._supportsLanguageSwitcher()) {
+          var qCurLoc = this._locale();
+          var qLangCat = copy.languageLabel || 'Language';
+          for (var ql = 0; ql < CONSUMER_LOCALE_OPTIONS.length; ql++) {
+            var qOpt = CONSUMER_LOCALE_OPTIONS[ql];
+            entries.push({
+              label: (qOpt.code === qCurLoc ? '\u2713 ' : '') + qOpt.label,
+              category: qLangCat,
+              icon: 'globe',
+              shortcut: qOpt.shortBadge,
+              haystack: ('language lenga langue sprache jazyk lingua ' + qLangCat + ' ' + qOpt.label + ' ' + qOpt.code + ' ' + qOpt.shortBadge).toLowerCase(),
+              cmd: { id: '__rs_lang__:' + qOpt.code }
+            });
+          }
+        }
+
         var filtered = entries.slice();
         self._jumpActiveIdx = 0;
 
@@ -2079,10 +2346,11 @@
       }
 
       _handleDocumentClick(ev) {
-        if (this._openMenuIdx !== -1 || this._openSplitId !== '') {
+        if (this._openMenuIdx !== -1 || this._openSplitId !== '' || this._langMenuOpen) {
           if (!this.contains(ev.target)) {
             this._openMenuIdx = -1;
             this._openSplitId = '';
+            this._langMenuOpen = false;
             this.render();
           }
         }
@@ -2093,9 +2361,10 @@
         var inEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable);
 
         if (ev.key === 'Escape') {
-          if (this._openMenuIdx !== -1 || this._openSplitId !== '' || this._mobileDrawerOpen) {
+          if (this._openMenuIdx !== -1 || this._openSplitId !== '' || this._langMenuOpen || this._mobileDrawerOpen) {
             this._openMenuIdx = -1;
             this._openSplitId = '';
+            this._langMenuOpen = false;
             this._mobileDrawerOpen = false;
             this.render();
             return;
@@ -2124,10 +2393,13 @@
    */
   var publicApi = {
     VALID_MODES: VALID_MODES.slice(),
+    CONSUMER_LOCALE_OPTIONS: CONSUMER_LOCALE_OPTIONS.slice(),
     COPY_BY_FAMILY: COPY_BY_FAMILY,
     renderIconSvg: renderIconSvg,
     canonicalMenuOrderRank: canonicalMenuOrderRank,
     buildCanonicalMenuGroups: buildCanonicalMenuGroups,
+    getLocale: detectConsumerLocale,
+    setLocale: setConsumerLocale,
     loadPrefs: loadPrefs,
     loadPreferences: loadPrefs,
     savePreferences: function (prefs) { saveAndBroadcastPrefs(prefs, true); },
