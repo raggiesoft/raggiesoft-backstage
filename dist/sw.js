@@ -23,7 +23,6 @@ const PRECACHE_URLS = [
   "/shell/raggiesoft-ui-shell.js?v=20261214a",
   "/assets/backstage.css?v=20261214a",
   "/assets/backstage-client.js?v=20261214a",
-  "/assets/backstage-ui-i18n.js?v=20261214a",
   "/api/v1/index.json",
   "/api/v1/story-arcs.json",
   "/arcs",

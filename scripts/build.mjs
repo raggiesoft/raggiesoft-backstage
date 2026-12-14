@@ -4708,7 +4708,7 @@ function renderBackstageShell({
   const splashLinksHtml = renderIosSplashLinksHtml();
 
   return `<!DOCTYPE html>
-<html lang="en" class="wa-theme-default wa-palette-default" data-fa-kit-code="${FA_PRO_KIT_CODE}">
+<html lang="en-US" data-site-locale="en-us" class="wa-theme-default wa-palette-default" data-fa-kit-code="${FA_PRO_KIT_CODE}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -4747,23 +4747,11 @@ function renderBackstageShell({
         root.setAttribute('data-theme', isDark ? 'dark' : 'light');
         root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
         if (isIOS) root.setAttribute('data-os', 'ios');
-        var locMatch = (document.cookie || '').match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
-        var rawLoc = locMatch && locMatch[1] ? decodeURIComponent(locMatch[1]) : (localStorage.getItem('rs_valdaura_locale') || 'en-us');
-        var locNorm = String(rawLoc || 'en-us').trim().toLowerCase().replace(/_/g, '-');
-        var locMap = { 'en-us': 'en-US', 'x-valdauran': 'x-valdauran', 'fr-ca': 'fr-CA', 'en-gb': 'en-GB', 'en-ca': 'en-CA', 'de': 'de', 'fr': 'fr', 'cs': 'cs', 'la': 'la' };
-        var bcpLang = locMap[locNorm] || 'en-US';
-        var locKey = locMap[locNorm] ? locNorm : 'en-us';
-        root.setAttribute('lang', bcpLang);
-        root.setAttribute('data-site-locale', locKey);
-        if (locKey === 'x-valdauran') {
-          root.setAttribute('translate', 'no');
-          root.className += ' notranslate';
-          var ntMeta = document.createElement('meta');
-          ntMeta.setAttribute('name', 'google');
-          ntMeta.setAttribute('content', 'notranslate');
-          ntMeta.setAttribute('data-rs-valdauran-notranslate', '1');
-          document.head.appendChild(ntMeta);
-        }
+        root.setAttribute('lang', 'en-US');
+        root.setAttribute('data-site-locale', 'en-us');
+        localStorage.removeItem('rs_valdaura_locale');
+        document.cookie = 'rs_valdaura_locale=; Path=/; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        document.cookie = 'rs_valdaura_locale=; Domain=.raggiesoft.com; Path=/; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure';
       } catch (e) {}
     </script>
 
@@ -5275,7 +5263,6 @@ ${splashLinksHtml}
     </wa-dialog>
 
     <script src="/assets/backstage-client.js?v=${ASSET_VERSION}" defer></script>
-    <script src="/assets/backstage-ui-i18n.js?v=${ASSET_VERSION}" defer></script>
     <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=${ASSET_VERSION}" defer></script>
   </body>
 </html>`;
@@ -7126,7 +7113,6 @@ function buildPwaAssets(items, storyArcs = []) {
     `/shell/raggiesoft-ui-shell.js?v=${ASSET_VERSION}`,
     `/assets/backstage.css?v=${ASSET_VERSION}`,
     `/assets/backstage-client.js?v=${ASSET_VERSION}`,
-    `/assets/backstage-ui-i18n.js?v=${ASSET_VERSION}`,
     '/api/v1/index.json',
     '/api/v1/story-arcs.json',
     '/arcs',
