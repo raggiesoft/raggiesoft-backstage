@@ -132,12 +132,25 @@
     });
   }
 
-  // Keep open tabs synchronized when appearance preferences change in another browser tab
+  // Keep open tabs synchronized when appearance preferences change in another browser tab or via Unified Settings
   window.addEventListener('storage', function (e) {
     if (!e.key || e.key === 'color-scheme' || e.key === 'bs-wa-theme' || e.key === 'bs-wa-palette') {
       syncAppearanceDom();
     }
   });
+  window.addEventListener('rs:preferences-change', function () {
+    syncAppearanceDom();
+  });
+
+  var openAllSettingsBtn = document.getElementById('bs-open-all-settings');
+  if (openAllSettingsBtn) {
+    openAllSettingsBtn.addEventListener('click', function () {
+      if (appearanceDrawer) appearanceDrawer.open = false;
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.openModal === 'function') {
+        window.RaggieSoftSettings.openModal({ tab: 'backstage' });
+      }
+    });
+  }
 
   // Open/close Web Awesome <wa-drawer> by toggling its boolean '.open' property
   if (appearanceBtn && appearanceDrawer) {
@@ -164,6 +177,9 @@
         safeSetStorage('color-scheme', null);
         syncAppearanceDom('system', null, null);
       }
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
+        window.RaggieSoftSettings.set({ backstage: { colorScheme: (val === 'light' || val === 'dark') ? val : 'system' } });
+      }
     });
   }
 
@@ -172,6 +188,9 @@
       var val = VALID_THEMES.indexOf(themeRadios.value) !== -1 ? themeRadios.value : 'default';
       safeSetStorage('bs-wa-theme', val === 'default' ? null : val);
       syncAppearanceDom(null, val, null);
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
+        window.RaggieSoftSettings.set({ backstage: { visualStyle: val } });
+      }
     });
   }
 
@@ -180,6 +199,9 @@
       var val = VALID_PALETTES.indexOf(paletteRadios.value) !== -1 ? paletteRadios.value : 'default';
       safeSetStorage('bs-wa-palette', val === 'default' ? null : val);
       syncAppearanceDom(null, null, val);
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
+        window.RaggieSoftSettings.set({ backstage: { palette: val } });
+      }
     });
   }
 

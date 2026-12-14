@@ -3624,12 +3624,25 @@ function buildBackstageClientJs() {
     });
   }
 
-  // Keep open tabs synchronized when appearance preferences change in another browser tab
+  // Keep open tabs synchronized when appearance preferences change in another browser tab or via Unified Settings
   window.addEventListener('storage', function (e) {
     if (!e.key || e.key === 'color-scheme' || e.key === 'bs-wa-theme' || e.key === 'bs-wa-palette') {
       syncAppearanceDom();
     }
   });
+  window.addEventListener('rs:preferences-change', function () {
+    syncAppearanceDom();
+  });
+
+  var openAllSettingsBtn = document.getElementById('bs-open-all-settings');
+  if (openAllSettingsBtn) {
+    openAllSettingsBtn.addEventListener('click', function () {
+      if (appearanceDrawer) appearanceDrawer.open = false;
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.openModal === 'function') {
+        window.RaggieSoftSettings.openModal({ tab: 'backstage' });
+      }
+    });
+  }
 
   // Open/close Web Awesome <wa-drawer> by toggling its boolean '.open' property
   if (appearanceBtn && appearanceDrawer) {
@@ -3656,6 +3669,9 @@ function buildBackstageClientJs() {
         safeSetStorage('color-scheme', null);
         syncAppearanceDom('system', null, null);
       }
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
+        window.RaggieSoftSettings.set({ backstage: { colorScheme: (val === 'light' || val === 'dark') ? val : 'system' } });
+      }
     });
   }
 
@@ -3664,6 +3680,9 @@ function buildBackstageClientJs() {
       var val = VALID_THEMES.indexOf(themeRadios.value) !== -1 ? themeRadios.value : 'default';
       safeSetStorage('bs-wa-theme', val === 'default' ? null : val);
       syncAppearanceDom(null, val, null);
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
+        window.RaggieSoftSettings.set({ backstage: { visualStyle: val } });
+      }
     });
   }
 
@@ -3672,6 +3691,9 @@ function buildBackstageClientJs() {
       var val = VALID_PALETTES.indexOf(paletteRadios.value) !== -1 ? paletteRadios.value : 'default';
       safeSetStorage('bs-wa-palette', val === 'default' ? null : val);
       syncAppearanceDom(null, null, val);
+      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
+        window.RaggieSoftSettings.set({ backstage: { palette: val } });
+      }
     });
   }
 
@@ -4748,7 +4770,9 @@ function renderBackstageShell({
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=${ASSET_VERSION}" />
     <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=${ASSET_VERSION}" />
     <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=${ASSET_VERSION}" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261213a" />
     <script src="/shell/raggiesoft-ui-shell.js?v=${ASSET_VERSION}" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261213a" defer></script>
 ${splashLinksHtml}
 
     <!-- Primary SEO & Complete 1200x630 OpenGraph / Twitter Card Metadata -->
@@ -5138,7 +5162,11 @@ ${splashLinksHtml}
         </wa-radio-group>
       </div>
 
-      <div slot="footer" class="bs-card-actions">
+      <div slot="footer" class="bs-card-actions" style="flex-wrap:wrap;">
+        <wa-button id="bs-open-all-settings" variant="neutral" appearance="outlined" size="small">
+          <wa-icon slot="start" family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+          All RaggieSoft Settings…
+        </wa-button>
         <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">
           <wa-icon slot="start" family="duotone" name="rotate-left" aria-hidden="true"></wa-icon>
           Reset to Defaults

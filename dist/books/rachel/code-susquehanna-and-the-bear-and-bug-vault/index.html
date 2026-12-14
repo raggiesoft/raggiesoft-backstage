@@ -61,7 +61,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261213a" />
     <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=20261213a" />
     <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=20261213a" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261213a" />
     <script src="/shell/raggiesoft-ui-shell.js?v=20261213a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261213a" defer></script>
     <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261213a" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
     <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261213a" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
     <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261213a" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
@@ -843,7 +845,11 @@
         </wa-radio-group>
       </div>
 
-      <div slot="footer" class="bs-card-actions">
+      <div slot="footer" class="bs-card-actions" style="flex-wrap:wrap;">
+        <wa-button id="bs-open-all-settings" variant="neutral" appearance="outlined" size="small">
+          <wa-icon slot="start" family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+          All RaggieSoft Settings…
+        </wa-button>
         <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">
           <wa-icon slot="start" family="duotone" name="rotate-left" aria-hidden="true"></wa-icon>
           Reset to Defaults
