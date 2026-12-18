@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T04:22:04.397Z",
+  "generatedAt": "2026-12-18T15:45:47.847Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 95,
+  "totalItems": 96,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,9 +15,9 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 29,
+    "lore": 30,
     "hubs": 5,
-    "total": 95,
+    "total": 96,
     "storyArcs": 19
   },
   "items": {
@@ -680,6 +680,21 @@
       "summary": "Major Luc Thibault's complete Cold War operational notes—detailing Four-Power road, rail, and BASC air transit into West Berlin alongside why Valdaura's Checkpoint Delta ranked second only to Marienborn on the Iron Curtain and how its radiation portals caught Chernobyl hours ahead of Sweden.",
       "canonicalUrl": "https://backstage.raggiesoft.com/books/pieralta/major-luc-thibault-cold-war-corridors-and-checkpoint-delta",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/pieralta/major-luc-thibault-cold-war-corridors-and-checkpoint-delta.json"
+    },
+    "books/alex-chloe/thanksgiving-in-lynnwood-and-operation-duplicate-schedule": {
+      "slug": "books/alex-chloe/thanksgiving-in-lynnwood-and-operation-duplicate-schedule",
+      "title": "Thanksgiving in Lynnwood & Operation Duplicate Schedule: How Six Co-Conspirators Brought Chloé Home With Straight A's Intact",
+      "subtitle": "What Alex's East Coast Perspective Never Saw on the Sarah & Megan Routes—Rainy Thanksgiving Alone Before NPU Finals, Protecting Her 4.0 Transcript, and Smuggling Five-Digit CCHR Course Codes Across Three Time Zones",
+      "category": "Beyond Words — Behind the Scenes",
+      "date": "2003-11-27",
+      "time": "19:30 PST",
+      "sender": "RaggieSoft Backstage Narrative POV & Academic Continuity Archive",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/alex-chloe/2003_lisa_court_reveillon_hockey_rivalry.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/alex-chloe.jpg",
+      "summary": "On the Story Crossroads routes where Sarah Jenkins or Megan Carter shuts Vera Kowalski down in September 2003, the novel stays anchored alongside Alex in Virginia so Chloé's Christmas Eve transfer envelope lands as a genuine surprise. Go behind the scenes to Lynnwood on Thanksgiving night to witness Chloé's tearful realization, why all four parents plus Megan and Sarah insisted she finish her NPU Fall Quarter finals first, and how they secretly smuggled Alex's exact Spring 2004 CCHR schedule west.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/books/alex-chloe/thanksgiving-in-lynnwood-and-operation-duplicate-schedule",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/alex-chloe/thanksgiving-in-lynnwood-and-operation-duplicate-schedule.json"
     },
     "books/pieralta/anatomia-de-la-tirania-and-three-stars-of-valbrun": {
       "slug": "books/pieralta/anatomia-de-la-tirania-and-three-stars-of-valbrun",
