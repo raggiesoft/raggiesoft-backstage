@@ -4,7 +4,7 @@
  * /assets/backstage.css — RaggieSoft Backstage (backstage.raggiesoft.com)
  * ============================================================================
  * Layered modern CSS architecture harmonizing directly with Web Awesome Pro
- * 3.13.0 <wa-page>, themes (default, awesome, glossy, mellow, premium), and
+ * 3.16.0 <wa-page>, themes (default, awesome, glossy, mellow, premium), and
  * color palettes (default, elegant, natural, vogue) alongside Font Awesome Pro+.
  * ============================================================================
  */
@@ -90,7 +90,7 @@
       --bs-aac-border: light-dark(#93c5fd, rgba(56, 189, 248, 0.48));
     }
 
-    /* Bridge semantic tokens directly to Web Awesome Pro 3.13.0 theme/palette variables:
+    /* Bridge semantic tokens directly to Web Awesome Pro 3.16.0 theme/palette variables:
        'var(--wa-color-..., fallback)' uses Web Awesome's live theme token once loaded,
        and gracefully falls back to '--bs-fallback-*' on slow/offline networks! */
     --bs-bg: var(--wa-color-surface-lowered, var(--bs-fallback-bg));
@@ -263,7 +263,7 @@
 
 @layer components {
   /* ==========================================================================
-     Web Awesome Pro 3.13.0 <wa-page> Application Frame & Intrinsic Width Safety
+     Web Awesome Pro 3.16.0 <wa-page> Application Frame & Intrinsic Width Safety
      ==========================================================================
      Architectural Note:
      CSS Grid tracks inside <wa-page>'s shadow layout default to min-width: auto,

@@ -3,7 +3,7 @@
  * ============================================================================
  * /assets/backstage-client.js — RaggieSoft Backstage Progressive Controller
  * ============================================================================
- * Orchestrates Web Awesome Pro 3.13.0 interactive components, the Reading
+ * Orchestrates Web Awesome Pro 3.16.0 interactive components, the Reading
  * Appearance Studio (themes, palettes, and 3-state lighting), Install App
  * progressive prompts, debounced search live-region announcements, the
  * Archival Ledger data grid, Folder Explorer, and Quick View modal.
@@ -12,7 +12,7 @@
 // Wrap all browser code inside an Immediately Invoked Function Expression (IIFE)
 // '(function () { ... })()' so helper variables never leak onto 'window'.
 (function () {
-  // Allowlists of official Web Awesome Pro 3.13.0 theme and color-palette class suffixes
+  // Allowlists of official Web Awesome Pro 3.16.0 theme and color-palette class suffixes
   var VALID_THEMES = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
   var VALID_PALETTES = ['default', 'elegant', 'natural', 'vogue'];
 
