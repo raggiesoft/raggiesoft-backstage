@@ -511,6 +511,11 @@ function renderInlineMarkdown(text, sharedState = null) {
   working = working.replace(/<caps>([\s\S]*?)<\/caps>/gi, (_, inner) =>
     stash(`<span class="text-caps">${renderInlineMarkdown(inner, state)}</span>`)
   );
+  // Accessible pronunciation & regional dialect spans (`<say as="Kwin-zee">Quincy</say>`):
+  working = working.replace(/<say(?:\s+as|\s*)=\s*(?:"([^"]+)"|'([^']+)')\s*>([\s\S]*?)<\/say>/gi, (_, d1, d2, inner) => {
+    const spoken = escapeHtml((d1 ?? d2 ?? '').trim());
+    return stash(`<span class="say-as" role="text" aria-label="${spoken}">${renderInlineMarkdown(inner, state)}</span>`);
+  });
   working = working.replace(/<aac>([\s\S]*?)<\/aac>/gi, (_, inner) =>
     stash(
       `<span class="bs-aac-chip" role="note" aria-label="Synthesized tablet speech"><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i> ${escapeHtml(inner)}</span>`
