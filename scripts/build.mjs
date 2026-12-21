@@ -527,49 +527,73 @@ function renderInlineMarkdown(text, sharedState = null) {
     )
   );
   working = working.replace(/<led\b([^>]*?)(?:\/>|>([\s\S]*?)<\/led>)/gi, (_, attrStr = '', inner = '') => {
-    // Parse optional `route="..."`, `line1="..."`, `line2="..."` attributes on `<led>`
+    // Parse optional `type="..."`, `route="..."`, `line1="..."`, `line2="..."` attributes on `<led>`
     const attrs = {};
     for (const m of String(attrStr).matchAll(/([a-z0-9_-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
       attrs[m[1].toLowerCase()] = (m[2] ?? m[3] ?? '').trim();
     }
-    let route = attrs.route ?? '';
-    let lines = [];
-    if (attrs.line1 || attrs.line2) {
-      if (attrs.line1) lines.push(attrs.line1);
-      if (attrs.line2) lines.push(attrs.line2);
+    const rawType = String(attrs.type ?? '').toLowerCase().trim();
+    let typeMod = '';
+    if (['flip-dot', 'flipdot', 'flip_dot'].includes(rawType)) typeMod = ' bs-led-sign--flip-dot';
+    else if (['white', 'white-led', 'white_led'].includes(rawType)) typeMod = ' bs-led-sign--white';
+    else if (['rollsign', 'roll-sign', 'roll_sign', 'curtain'].includes(rawType)) typeMod = ' bs-led-sign--rollsign';
+
+    const defaultRoute = attrs.route ?? '';
+    const hasMultiPipe = String(inner ?? '').includes('||');
+    const screens = [];
+
+    if (!hasMultiPipe && (attrs.line1 || attrs.line2)) {
+      const attrLines = [];
+      if (attrs.line1) attrLines.push(attrs.line1);
+      if (attrs.line2) attrLines.push(attrs.line2);
+      if (defaultRoute || attrLines.length) screens.push({ route: defaultRoute, lines: attrLines });
     } else {
-      // Fallback shorthand syntax: `<led>1 | COMMONWEALTH MALL | VIA KINCAID HALL</led>`
-      const parts = String(inner ?? '')
-        .replace(/<br\s*\/?>|\r?\n/gi, '|')
-        .split('|')
-        .map((s) => s.trim())
-        .filter(Boolean);
-      if (!route && parts.length >= 3) {
-        route = parts[0];
-        lines = [parts[1], parts.slice(2).join(' ')];
-      } else if (parts.length >= 2) {
-        lines = [parts[0], parts.slice(1).join(' ')];
-      } else if (parts.length === 1) {
-        lines = [parts[0]];
+      for (const rawFrame of String(inner ?? '').split('||')) {
+        const parts = rawFrame
+          .replace(/<br\s*\/?>|\r?\n/gi, '|')
+          .split('|')
+          .map((s) => s.trim())
+          .filter(Boolean);
+        let route = defaultRoute;
+        let lines = [];
+        if (!route && parts.length >= 3) {
+          route = parts[0];
+          lines = [parts[1], parts.slice(2).join(' ')];
+        } else if (parts.length >= 2) {
+          lines = [parts[0], parts.slice(1).join(' ')];
+        } else if (parts.length === 1) {
+          lines = [parts[0]];
+        }
+        if (route || lines.length) screens.push({ route, lines });
       }
+      if (!screens.length && defaultRoute) screens.push({ route: defaultRoute, lines: [] });
     }
-    if (!route && lines.length <= 1) {
-      return stash(`<span class="bs-led-sign"><span class="bs-led-line-single">${escapeHtml(lines[0] ?? inner)}</span></span>`);
+
+    if (!screens.length) return '';
+
+    const renderScreen = (sc, extraCls = '', extraAttrs = '') => {
+      if (!sc.route && sc.lines.length <= 1) {
+        return `<span class="bs-led-sign${typeMod}${extraCls}"${extraAttrs}><span class="bs-led-line-single">${escapeHtml(sc.lines[0] ?? '')}</span></span>`;
+      }
+      if (!sc.route) {
+        return `<span class="bs-led-sign bs-led-sign--stacked${typeMod}${extraCls}"${extraAttrs}><span class="bs-led-lines"><span class="bs-led-line-top">${escapeHtml(sc.lines[0])}</span><span class="bs-led-line-bottom">${escapeHtml(sc.lines[1])}</span></span></span>`;
+      }
+      const rightHtml =
+        sc.lines.length >= 2
+          ? `<span class="bs-led-lines"><span class="bs-led-line-top">${escapeHtml(sc.lines[0])}</span><span class="bs-led-line-bottom">${escapeHtml(sc.lines[1])}</span></span>`
+          : sc.lines.length === 1
+            ? `<span class="bs-led-lines"><span class="bs-led-line-single">${escapeHtml(sc.lines[0])}</span></span>`
+            : '';
+      return `<span class="bs-led-sign bs-led-sign--split${typeMod}${extraCls}"${extraAttrs}><span class="bs-led-route">${escapeHtml(sc.route)}</span>${rightHtml}</span>`;
+    };
+
+    if (screens.length === 1) {
+      return stash(renderScreen(screens[0]));
     }
-    if (!route) {
-      return stash(
-        `<span class="bs-led-sign bs-led-sign--stacked"><span class="bs-led-lines"><span class="bs-led-line-top">${escapeHtml(lines[0])}</span><span class="bs-led-line-bottom">${escapeHtml(lines[1])}</span></span></span>`
-      );
-    }
-    const rightHtml =
-      lines.length >= 2
-        ? `<span class="bs-led-lines"><span class="bs-led-line-top">${escapeHtml(lines[0])}</span><span class="bs-led-line-bottom">${escapeHtml(lines[1])}</span></span>`
-        : lines.length === 1
-          ? `<span class="bs-led-lines"><span class="bs-led-line-single">${escapeHtml(lines[0])}</span></span>`
-          : '';
-    return stash(
-      `<span class="bs-led-sign bs-led-sign--split"><span class="bs-led-route">${escapeHtml(route)}</span>${rightHtml}</span>`
-    );
+    const groupHtml = screens
+      .map((sc, idx) => renderScreen(sc, idx === 0 ? ' is-active' : '', ` data-led-screen="${idx}"`))
+      .join('');
+    return stash(`<span class="bs-led-sign-group" data-led-group="true">${groupHtml}</span>`);
   });
 
   // (Step 4 inline code spans are already stashed in Step 2 above before CommonMark punctuation unescaping.)
@@ -3059,6 +3083,89 @@ function buildBackstageCss() {
     color: #fcd34d;
   }
 
+  .bs-led-sign.bs-led-sign--flip-dot {
+    background-color: #111612;
+    background-image: radial-gradient(rgba(214, 238, 56, 0.09) 0.9px, transparent 0.9px);
+    background-size: 3px 3px;
+    color: #d6ee38;
+    border-color: #6c7f1c;
+  }
+  .bs-led-sign.bs-led-sign--flip-dot .bs-led-route { border-inline-end-color: rgba(214, 238, 56, 0.34); }
+  .bs-led-sign.bs-led-sign--flip-dot .bs-led-line-bottom { color: #c5e02e; }
+
+  .bs-led-sign.bs-led-sign--white {
+    background: #090c12;
+    color: #f8fafc;
+    border-color: #475569;
+  }
+  .bs-led-sign.bs-led-sign--white .bs-led-route { border-inline-end-color: rgba(248, 250, 252, 0.32); }
+  .bs-led-sign.bs-led-sign--white .bs-led-line-bottom { color: #cbd5e1; }
+
+  .bs-led-sign.bs-led-sign--rollsign {
+    background: #141311;
+    color: #f5f0dc;
+    border-color: #57534e;
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.045em;
+  }
+  .bs-led-sign.bs-led-sign--rollsign .bs-led-route { border-inline-end-color: rgba(245, 240, 220, 0.32); }
+  .bs-led-sign.bs-led-sign--rollsign .bs-led-line-bottom { color: #e4dcc2; }
+
+  .bs-led-sign-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.32em;
+    vertical-align: middle;
+    max-inline-size: 100%;
+  }
+  .bs-led-sign-group.is-cycling {
+    display: inline-grid;
+    vertical-align: middle;
+    align-items: stretch;
+    cursor: pointer;
+  }
+  .bs-led-sign-group.is-cycling > .bs-led-sign {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .bs-led-sign-group.is-cycling > .bs-led-sign.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    .bs-led-sign-group, .bs-led-sign-group.is-cycling {
+      display: inline-flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.32em;
+      cursor: default;
+    }
+    .bs-led-sign-group.is-cycling > .bs-led-sign {
+      inline-size: auto;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+  }
+  html[data-rs-motion="reduce"] .bs-led-sign-group,
+  html[data-rs-motion="reduce"] .bs-led-sign-group.is-cycling,
+  html[data-rs-unroll-signs="true"] .bs-led-sign-group,
+  html[data-rs-unroll-signs="true"] .bs-led-sign-group.is-cycling {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.32em;
+    cursor: default;
+  }
+  html[data-rs-motion="reduce"] .bs-led-sign-group.is-cycling > .bs-led-sign,
+  html[data-rs-unroll-signs="true"] .bs-led-sign-group.is-cycling > .bs-led-sign {
+    inline-size: auto;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
   .bs-inline-code {
     padding: 0.12rem 0.4rem;
     border-radius: 0.3rem;
@@ -4486,6 +4593,81 @@ function buildBackstageClientJs() {
   }
 
   syncFavoriteButtonsUi();
+
+  // Multi-Screen <led> Destination Sign Cycling & Unrolling ("||" -> .bs-led-sign-group)
+  var bsLedCycleTimer = 0;
+  function shouldUnrollBsSigns() {
+    var root = document.documentElement;
+    if (root.getAttribute('data-rs-unroll-signs') === 'true') return true;
+    if (root.getAttribute('data-rs-motion') === 'reduce') return true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    return false;
+  }
+  function syncBsMultiScreenSigns() {
+    if (bsLedCycleTimer) {
+      clearInterval(bsLedCycleTimer);
+      bsLedCycleTimer = 0;
+    }
+    var groups = document.querySelectorAll('.bs-led-sign-group[data-led-group]');
+    if (!groups.length) return;
+    var unroll = shouldUnrollBsSigns();
+    for (var gi = 0; gi < groups.length; gi++) {
+      var g = groups[gi];
+      if (unroll) {
+        g.classList.remove('is-cycling');
+        g.removeAttribute('title');
+      } else {
+        g.classList.add('is-cycling');
+        g.setAttribute('title', 'Tap to switch destination sign screen');
+        if (!g.dataset.ledBound) {
+          g.dataset.ledBound = '1';
+          g.addEventListener('click', function () {
+            if (shouldUnrollBsSigns()) return;
+            var screens = this.querySelectorAll('.bs-led-sign[data-led-screen]');
+            if (screens.length < 2) return;
+            var cur = 0;
+            for (var s = 0; s < screens.length; s++) {
+              if (screens[s].classList.contains('is-active')) cur = s;
+              screens[s].classList.remove('is-active');
+            }
+            screens[(cur + 1) % screens.length].classList.add('is-active');
+            this.dataset.pausedUntil = String(Date.now() + 6400);
+          });
+        }
+      }
+    }
+    if (!unroll) {
+      bsLedCycleTimer = setInterval(function () {
+        if (shouldUnrollBsSigns()) {
+          syncBsMultiScreenSigns();
+          return;
+        }
+        var now = Date.now();
+        var live = document.querySelectorAll('.bs-led-sign-group.is-cycling');
+        for (var li = 0; li < live.length; li++) {
+          var lg = live[li];
+          if (lg.matches(':hover') || Number(lg.dataset.pausedUntil || 0) > now) continue;
+          var frames = lg.querySelectorAll('.bs-led-sign[data-led-screen]');
+          if (frames.length < 2) continue;
+          var activeIdx = 0;
+          for (var fi = 0; fi < frames.length; fi++) {
+            if (frames[fi].classList.contains('is-active')) activeIdx = fi;
+            frames[fi].classList.remove('is-active');
+          }
+          frames[(activeIdx + 1) % frames.length].classList.add('is-active');
+        }
+      }, 3200);
+    }
+  }
+  syncBsMultiScreenSigns();
+  window.addEventListener('rs:preferences-change', syncBsMultiScreenSigns);
+  if (window.matchMedia) {
+    try { window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncBsMultiScreenSigns); } catch (e) {}
+  }
+  var pvBodyEl = document.getElementById('bs-preview-body');
+  if (pvBodyEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncBsMultiScreenSigns).observe(pvBodyEl, { childList: true });
+  }
 
   // Desktop Windows Backstage.exe (WebView2) lifecycle & IPC receiver
   if (desktopWv) {

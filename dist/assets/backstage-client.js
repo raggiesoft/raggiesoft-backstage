@@ -990,6 +990,81 @@
 
   syncFavoriteButtonsUi();
 
+  // Multi-Screen <led> Destination Sign Cycling & Unrolling ("||" -> .bs-led-sign-group)
+  var bsLedCycleTimer = 0;
+  function shouldUnrollBsSigns() {
+    var root = document.documentElement;
+    if (root.getAttribute('data-rs-unroll-signs') === 'true') return true;
+    if (root.getAttribute('data-rs-motion') === 'reduce') return true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    return false;
+  }
+  function syncBsMultiScreenSigns() {
+    if (bsLedCycleTimer) {
+      clearInterval(bsLedCycleTimer);
+      bsLedCycleTimer = 0;
+    }
+    var groups = document.querySelectorAll('.bs-led-sign-group[data-led-group]');
+    if (!groups.length) return;
+    var unroll = shouldUnrollBsSigns();
+    for (var gi = 0; gi < groups.length; gi++) {
+      var g = groups[gi];
+      if (unroll) {
+        g.classList.remove('is-cycling');
+        g.removeAttribute('title');
+      } else {
+        g.classList.add('is-cycling');
+        g.setAttribute('title', 'Tap to switch destination sign screen');
+        if (!g.dataset.ledBound) {
+          g.dataset.ledBound = '1';
+          g.addEventListener('click', function () {
+            if (shouldUnrollBsSigns()) return;
+            var screens = this.querySelectorAll('.bs-led-sign[data-led-screen]');
+            if (screens.length < 2) return;
+            var cur = 0;
+            for (var s = 0; s < screens.length; s++) {
+              if (screens[s].classList.contains('is-active')) cur = s;
+              screens[s].classList.remove('is-active');
+            }
+            screens[(cur + 1) % screens.length].classList.add('is-active');
+            this.dataset.pausedUntil = String(Date.now() + 6400);
+          });
+        }
+      }
+    }
+    if (!unroll) {
+      bsLedCycleTimer = setInterval(function () {
+        if (shouldUnrollBsSigns()) {
+          syncBsMultiScreenSigns();
+          return;
+        }
+        var now = Date.now();
+        var live = document.querySelectorAll('.bs-led-sign-group.is-cycling');
+        for (var li = 0; li < live.length; li++) {
+          var lg = live[li];
+          if (lg.matches(':hover') || Number(lg.dataset.pausedUntil || 0) > now) continue;
+          var frames = lg.querySelectorAll('.bs-led-sign[data-led-screen]');
+          if (frames.length < 2) continue;
+          var activeIdx = 0;
+          for (var fi = 0; fi < frames.length; fi++) {
+            if (frames[fi].classList.contains('is-active')) activeIdx = fi;
+            frames[fi].classList.remove('is-active');
+          }
+          frames[(activeIdx + 1) % frames.length].classList.add('is-active');
+        }
+      }, 3200);
+    }
+  }
+  syncBsMultiScreenSigns();
+  window.addEventListener('rs:preferences-change', syncBsMultiScreenSigns);
+  if (window.matchMedia) {
+    try { window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncBsMultiScreenSigns); } catch (e) {}
+  }
+  var pvBodyEl = document.getElementById('bs-preview-body');
+  if (pvBodyEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncBsMultiScreenSigns).observe(pvBodyEl, { childList: true });
+  }
+
   // Desktop Windows Backstage.exe (WebView2) lifecycle & IPC receiver
   if (desktopWv) {
     var onHostMessage = function (ev) {

@@ -1649,6 +1649,89 @@
     color: #fcd34d;
   }
 
+  .bs-led-sign.bs-led-sign--flip-dot {
+    background-color: #111612;
+    background-image: radial-gradient(rgba(214, 238, 56, 0.09) 0.9px, transparent 0.9px);
+    background-size: 3px 3px;
+    color: #d6ee38;
+    border-color: #6c7f1c;
+  }
+  .bs-led-sign.bs-led-sign--flip-dot .bs-led-route { border-inline-end-color: rgba(214, 238, 56, 0.34); }
+  .bs-led-sign.bs-led-sign--flip-dot .bs-led-line-bottom { color: #c5e02e; }
+
+  .bs-led-sign.bs-led-sign--white {
+    background: #090c12;
+    color: #f8fafc;
+    border-color: #475569;
+  }
+  .bs-led-sign.bs-led-sign--white .bs-led-route { border-inline-end-color: rgba(248, 250, 252, 0.32); }
+  .bs-led-sign.bs-led-sign--white .bs-led-line-bottom { color: #cbd5e1; }
+
+  .bs-led-sign.bs-led-sign--rollsign {
+    background: #141311;
+    color: #f5f0dc;
+    border-color: #57534e;
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.045em;
+  }
+  .bs-led-sign.bs-led-sign--rollsign .bs-led-route { border-inline-end-color: rgba(245, 240, 220, 0.32); }
+  .bs-led-sign.bs-led-sign--rollsign .bs-led-line-bottom { color: #e4dcc2; }
+
+  .bs-led-sign-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.32em;
+    vertical-align: middle;
+    max-inline-size: 100%;
+  }
+  .bs-led-sign-group.is-cycling {
+    display: inline-grid;
+    vertical-align: middle;
+    align-items: stretch;
+    cursor: pointer;
+  }
+  .bs-led-sign-group.is-cycling > .bs-led-sign {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .bs-led-sign-group.is-cycling > .bs-led-sign.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    .bs-led-sign-group, .bs-led-sign-group.is-cycling {
+      display: inline-flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.32em;
+      cursor: default;
+    }
+    .bs-led-sign-group.is-cycling > .bs-led-sign {
+      inline-size: auto;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+  }
+  html[data-rs-motion="reduce"] .bs-led-sign-group,
+  html[data-rs-motion="reduce"] .bs-led-sign-group.is-cycling,
+  html[data-rs-unroll-signs="true"] .bs-led-sign-group,
+  html[data-rs-unroll-signs="true"] .bs-led-sign-group.is-cycling {
+    display: inline-flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.32em;
+    cursor: default;
+  }
+  html[data-rs-motion="reduce"] .bs-led-sign-group.is-cycling > .bs-led-sign,
+  html[data-rs-unroll-signs="true"] .bs-led-sign-group.is-cycling > .bs-led-sign {
+    inline-size: auto;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
   .bs-inline-code {
     padding: 0.12rem 0.4rem;
     border-radius: 0.3rem;
