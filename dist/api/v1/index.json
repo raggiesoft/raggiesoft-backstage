@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T03:05:19.766Z",
+  "generatedAt": "2026-12-21T23:12:09.318Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
-  "totalItems": 97,
+  "totalItems": 98,
   "counts": {
     "universal": 4,
     "universalDossiers": 3,
@@ -15,9 +15,9 @@
     "aubrie": 13,
     "aubrieDossiers": 12,
     "aubrieCorrespondence": 10,
-    "lore": 31,
+    "lore": 32,
     "hubs": 5,
-    "total": 97,
+    "total": 98,
     "storyArcs": 19
   },
   "items": {
@@ -185,6 +185,21 @@
       "summary": "Behind-the-scenes director notes on The Stardust Engine's October 14, 1989 thirty-minute opening-act slot for Ray Dalton and Iron Ridge, the gradual thirty-minute arena crowd-fill curve, and the contrast between the real concert and Apex Records' airbrushed 1990 marketing fantasy.",
       "canonicalUrl": "https://backstage.raggiesoft.com/music/live-in-chicago-opening-act-crowd-and-dual-editions",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/music/live-in-chicago-opening-act-crowd-and-dual-editions.json"
+    },
+    "music/live-in-chicago-vip-skybox-press-kit-and-radio-directors": {
+      "slug": "music/live-in-chicago-vip-skybox-press-kit-and-radio-directors",
+      "title": "VIP Skybox Suite B (Oct 14, 1989): Apex Records' 'Married Couple' Press Kit & How the 15 Midwest Radio Directors Reacted",
+      "subtitle": "Ray Dalton's 6:15 PM Cosmos Tip-Off, the 'Mr. & Mrs. O'Connell' Folder, and the 7:30 PM Sister Bombshell",
+      "category": "Engine Room Records & Music",
+      "date": "1989-10-14",
+      "time": "",
+      "sender": "",
+      "subject": "",
+      "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/stardust-engine/slides-1989-chicago-true/chi89-t2-s03-vip-skybox-15-radio-directors.jpg",
+      "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/backstage-hub-og.jpg",
+      "summary": "Archival reproduction of the October 14, 1989 Apex Records VIP Radio Programmer Press Kit pitching Cassidy and Ryan O'Connell as newlyweds—and the minute-by-minute story of how fifteen Midwest program directors (including two old friends tipped off beforehand by Ray Dalton about the siblings' love of the cosmos and Track 13) reacted when Ryan introduced Cassidy as his sister.",
+      "canonicalUrl": "https://backstage.raggiesoft.com/music/live-in-chicago-vip-skybox-press-kit-and-radio-directors",
+      "apiUrl": "https://backstage.raggiesoft.com/api/v1/music/live-in-chicago-vip-skybox-press-kit-and-radio-directors.json"
     },
     "books/rachel/david-miller-precinct-interview-and-warehouse-raid": {
       "slug": "books/rachel/david-miller-precinct-interview-and-warehouse-raid",
