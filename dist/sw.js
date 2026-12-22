@@ -4,7 +4,7 @@
  * sw.js — Tiered Progressive Web App Service Worker for backstage.raggiesoft.com
  * ============================================================================
  */
-const CACHE_NAME = 'raggiesoft-backstage-v20261221b';
+const CACHE_NAME = 'raggiesoft-backstage-v20261221c';
 const PRECACHE_URLS = [
   "/",
   "/books",
@@ -14,14 +14,14 @@ const PRECACHE_URLS = [
   "/favorites",
   "/search",
   "/stats",
-  "/favicon.ico?v=20261221b",
-  "/icons/icon.svg?v=20261221b",
-  "/icons/icon-192.png?v=20261221b",
-  "/icons/icon-512.png?v=20261221b",
-  "/shell/raggiesoft-ui-shell.css?v=20261221b",
-  "/shell/raggiesoft-ui-shell.js?v=20261221b",
-  "/assets/backstage.css?v=20261221b",
-  "/assets/backstage-client.js?v=20261221b",
+  "/favicon.ico?v=20261221c",
+  "/icons/icon.svg?v=20261221c",
+  "/icons/icon-192.png?v=20261221c",
+  "/icons/icon-512.png?v=20261221c",
+  "/shell/raggiesoft-ui-shell.css?v=20261221c",
+  "/shell/raggiesoft-ui-shell.js?v=20261221c",
+  "/assets/backstage.css?v=20261221c",
+  "/assets/backstage-client.js?v=20261221c",
   "/api/v1/index.json",
   "/api/v1/story-arcs.json",
   "/api/v1/music-backstage.json",

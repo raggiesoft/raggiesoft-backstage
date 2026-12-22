@@ -1413,9 +1413,16 @@ export function buildBackstageCss() {
     margin-block-end: 0.12rem;
   }
 
-  /* Hero & Inline Illustrations with 1-Click Lightbox Zoom Trigger */
+  /* Hero & Inline Illustrations with Optional 1-Click Lightbox Zoom Trigger
+     ---------------------------------------------------------------------------
+     Teaching note: Every hero and inline figure displays the ENTIRE uncropped
+     image (block-size: auto; object-fit: contain) AND its full <figcaption>
+     directly on the page without requiring any click! We also avoid native
+     <button> wrappers here so Web Awesome's native.css form-control height
+     rules (--wa-form-control-height) can never squash an illustration. */
   .bs-dossier-hero,
   .bs-inline-figure {
+    display: block;
     margin: 0 0 1.45rem;
     border-radius: var(--bs-radius-l);
     overflow: hidden;
@@ -1430,23 +1437,34 @@ export function buildBackstageCss() {
 
   .bs-lightbox-trigger {
     position: relative;
-    display: block;
+    display: block !important;
     inline-size: 100%;
-    padding: 0;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    max-block-size: none !important;
+    padding: 0 !important;
     margin: 0;
-    border: none;
+    border: none !important;
     background: #070b14;
     cursor: zoom-in;
     text-align: start;
+    line-height: 0;
+  }
+
+  .bs-lightbox-trigger:focus-visible {
+    outline: 3px solid var(--bs-accent);
+    outline-offset: -3px;
   }
 
   .bs-dossier-hero-img,
   .bs-inline-img {
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 1408 / 768;
-    object-fit: cover;
-    display: block;
+    display: block !important;
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    block-size: auto !important;
+    max-block-size: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
   }
 
   .bs-zoom-pill {
@@ -1457,6 +1475,7 @@ export function buildBackstageCss() {
     border-radius: 999px;
     font-size: 0.75rem;
     font-weight: 750;
+    line-height: 1.25;
     background: rgba(11, 17, 32, 0.86);
     color: #f8fafc;
     border: 1px solid rgba(248, 250, 252, 0.3);
@@ -1465,9 +1484,14 @@ export function buildBackstageCss() {
 
   .bs-dossier-hero-caption,
   .bs-inline-caption {
-    padding: 0.7rem 1.1rem;
-    font-size: 0.86rem;
-    color: var(--bs-muted);
+    display: block !important;
+    position: relative;
+    z-index: 1;
+    margin: 0 !important;
+    padding: 0.8rem 1.15rem !important;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--bs-text);
     background: var(--bs-elevated);
     border-block-start: 1px solid var(--bs-border);
   }

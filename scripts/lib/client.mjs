@@ -504,10 +504,8 @@ export function buildBackstageClientJs() {
     });
   }
 
-  document.addEventListener('click', function (e) {
-    var trig = e.target.closest && e.target.closest('[data-bs-lightbox-src]');
+  function openLightboxTrigger(trig) {
     if (!trig || !lightboxDialog || !lightboxImg) return;
-    e.preventDefault();
     var src = trig.getAttribute('data-bs-lightbox-src') || '';
     var alt = trig.getAttribute('data-bs-lightbox-alt') || '';
     if (!src) return;
@@ -515,6 +513,21 @@ export function buildBackstageClientJs() {
     lightboxImg.setAttribute('alt', alt);
     if (lightboxCap) lightboxCap.textContent = alt;
     lightboxDialog.open = true;
+  }
+
+  document.addEventListener('click', function (e) {
+    var trig = e.target.closest && e.target.closest('[data-bs-lightbox-src]');
+    if (!trig) return;
+    e.preventDefault();
+    openLightboxTrigger(trig);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var trig = e.target && e.target.closest && e.target.closest('[data-bs-lightbox-src]');
+    if (!trig) return;
+    e.preventDefault();
+    openLightboxTrigger(trig);
   });
 
   // ==========================================================================

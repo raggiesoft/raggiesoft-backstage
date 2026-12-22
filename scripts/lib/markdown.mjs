@@ -538,9 +538,10 @@ function isMarkdownTableStart(lines, idx) {
  * @param {string} md
  * @param {{ id: string, text: string }[] | null} [tocOut]
  * @param {string} [heroImageToSuppress]
+ * @param {{ suppressedHeroCaption?: string } | null} [mediaMetaOut]
  * @returns {string}
  */
-export function renderMarkdownToHtml(md, tocOut = null, heroImageToSuppress = '') {
+export function renderMarkdownToHtml(md, tocOut = null, heroImageToSuppress = '', mediaMetaOut = null) {
   // Strip any internal `[Note to the AI: ...]` editorial notes before line parsing
   const cleanedMd = String(md ?? '')
     .replace(/\[Note to the AI:[\s\S]*?\]/gi, '')
@@ -583,6 +584,8 @@ export function renderMarkdownToHtml(md, tocOut = null, heroImageToSuppress = ''
     }
 
     // 2. Standalone Markdown image (`![alt](src)`) with duplicate-hero suppression & Lightbox Zoom
+    //    NOTE: Uses `<div role="button" tabindex="0">` instead of `<button>` so Web Awesome's
+    //    `native.css` form-control `button` height rules never squash or clip the illustration!
     const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
     if (imgMatch) {
       const altText = imgMatch[1].trim();
@@ -590,14 +593,18 @@ export function renderMarkdownToHtml(md, tocOut = null, heroImageToSuppress = ''
       const imgKey = normalizeImageComparableKey(imgSrc);
       if (heroKey && imgKey === heroKey && !suppressedDuplicateHero) {
         suppressedDuplicateHero = true;
+        if (altText && mediaMetaOut && !mediaMetaOut.suppressedHeroCaption) {
+          mediaMetaOut.suppressedHeroCaption = altText;
+        }
         i++;
         continue;
       }
       htmlBlocks.push(`
         <figure class="bs-inline-figure">
-          <button
-            type="button"
+          <div
             class="bs-lightbox-trigger"
+            role="button"
+            tabindex="0"
             data-bs-lightbox-src="${escapeHtml(imgSrc)}"
             data-bs-lightbox-alt="${escapeHtml(altText || lastHeadingPlain || 'Illustration')}"
             aria-label="Enlarge illustration${altText ? `: ${escapeHtml(clampMetaText(altText, 80))}` : ''}"
@@ -605,13 +612,12 @@ export function renderMarkdownToHtml(md, tocOut = null, heroImageToSuppress = ''
             <img
               src="${escapeHtml(imgSrc)}"
               alt="${escapeHtml(altText)}"
-              width="1408"
-              height="768"
               loading="lazy"
+              decoding="async"
               class="bs-inline-img"
             />
             <span class="bs-zoom-pill" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> Inspect</span>
-          </button>
+          </div>
           ${altText ? `<figcaption class="bs-inline-caption">${escapeHtml(altText)}</figcaption>` : ''}
         </figure>
       `);

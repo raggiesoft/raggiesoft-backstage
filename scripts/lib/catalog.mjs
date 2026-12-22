@@ -610,10 +610,20 @@ export function loadBackstageItems(projectRoot, booksMap) {
       }
 
       const image = resolveCdnUrl(frontmatter.image || '');
-      const imageAlt = frontmatter.imageAlt || frontmatter.title || '';
-      const ogImage = resolveOgImageForSlug(slug, frontmatter.ogImage || '');
+      const ogImage = resolveOgImageForSlug(slug, frontmatter.ogImage || frontmatter.og_image || '');
       const toc = [];
-      const html = renderMarkdownToHtml(body, toc, image);
+      const mediaMeta = {};
+      const html = renderMarkdownToHtml(body, toc, image, mediaMeta);
+      const imageAlt =
+        frontmatter.imageCaption ||
+        frontmatter.image_caption ||
+        frontmatter.caption ||
+        frontmatter.imageAlt ||
+        frontmatter.image_alt ||
+        mediaMeta.suppressedHeroCaption ||
+        frontmatter.subtitle ||
+        frontmatter.title ||
+        '';
 
       return {
         slug,
@@ -700,8 +710,13 @@ export function loadBackstageItems(projectRoot, booksMap) {
     const isCollectionHub = it.slug === 'universal' || /^books\/[a-z0-9-]+$/.test(it.slug);
     // Re-render HTML from `it.markdown` if present so duplicate hero suppression & lightbox triggers apply uniformly even on snapshot builds
     const toc = [];
+    const mediaMeta = {};
     const normalizedImg = resolveCdnUrl(it.image || '');
-    const html = it.markdown ? renderMarkdownToHtml(it.markdown, toc, normalizedImg) : it.html;
+    const html = it.markdown ? renderMarkdownToHtml(it.markdown, toc, normalizedImg, mediaMeta) : it.html;
+    const resolvedImageAlt =
+      it.imageAlt && it.imageAlt !== it.title
+        ? it.imageAlt
+        : mediaMeta.suppressedHeroCaption || it.imageAlt || it.subtitle || it.title || '';
 
     const fmt = classifyBonusFormat(it);
     const spoiler = isCollectionHub
@@ -725,6 +740,7 @@ export function loadBackstageItems(projectRoot, booksMap) {
     return {
       ...it,
       image: normalizedImg,
+      imageAlt: resolvedImageAlt,
       ogImage: resolveOgImageForSlug(it.slug, it.ogImage || ''),
       toc: toc.length > 0 ? toc : it.toc || [],
       html,

@@ -32,7 +32,7 @@
 import { OG_CDN_BASE, describeCollection, resolveOgImageForSlug } from './catalog.mjs';
 import { clampMetaText, escapeHtml, safeJsonForScript } from './markdown.mjs';
 
-export const ASSET_VERSION = '20261221b';
+export const ASSET_VERSION = '20261221c';
 export const WA_PRO_BASE = 'https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0';
 export const FA_PRO_KIT_CODE = 'ec060982d4';
 export const PWA_CDN_BASE = 'https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons';
@@ -406,14 +406,14 @@ function renderFlushLeftSidebar({ canonicalPath, groups, musicCatalog }) {
         </div>
 
         <div>
-          <span class="bs-rail-group-label">Novels (2:3 Editions)</span>
+          <span class="bs-rail-group-label">Novels</span>
           <ul class="bs-rail-list">
             ${booksHtml}
           </ul>
         </div>
 
         <div>
-          <span class="bs-rail-group-label">Music Bands (1:1 Albums)</span>
+          <span class="bs-rail-group-label">Music &amp; Bands</span>
           <ul class="bs-rail-list">
             ${bandsHtml}
           </ul>
@@ -668,6 +668,7 @@ ${splashLinksHtml}
             app-name="RaggieSoft Backstage"
             family="consumer"
             brand-href="/"
+            brand-logo="/icons/icon-192.png?v=${ASSET_VERSION}"
             brand-icon="book-open"
             allow-focus="true"
           >
@@ -1074,7 +1075,7 @@ export function renderHomePage({ items, groups, musicCatalog, dispatches, booksM
                     <wa-icon family="duotone" name="books" aria-hidden="true" style="font-size:1.3rem;color:var(--bs-primary);"></wa-icon>
                     <span>
                       <strong>Explore Bonus Features by Novel</strong>
-                      <span class="bs-marquee-door-sub">All ${groups.bookCollections.length} book collections with 2:3 cover jackets &amp; Spoiler Shield</span>
+                      <span class="bs-marquee-door-sub">All ${groups.bookCollections.length} book collections with chapter-by-chapter Spoiler Shield</span>
                     </span>
                   </span>
                   <span aria-hidden="true">→</span>
@@ -1124,7 +1125,7 @@ export function renderHomePage({ items, groups, musicCatalog, dispatches, booksM
                     <wa-icon family="duotone" name="compact-disc" aria-hidden="true" style="font-size:1.3rem;color:var(--bs-primary);"></wa-icon>
                     <span>
                       <strong>Album Liner Notes &amp; Studio Console Vaults</strong>
-                      <span class="bs-marquee-door-sub">${musicCatalog.totals.artistCount} bands • ${musicCatalog.totals.albumCount} 1:1 album editions • ${musicCatalog.totals.trackStoriesCount} song stories</span>
+                      <span class="bs-marquee-door-sub">${musicCatalog.totals.artistCount} bands • ${musicCatalog.totals.albumCount} albums • ${musicCatalog.totals.trackStoriesCount} song stories</span>
                     </span>
                   </span>
                   <span aria-hidden="true">→</span>
@@ -1184,7 +1185,7 @@ export function renderHomePage({ items, groups, musicCatalog, dispatches, booksM
               <wa-icon family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
               Album Liner Notes &amp; Studio Console Vaults
             </h2>
-            <p class="bs-shelf-lead">Square 1:1 album editions featuring digital liner booklets, recording lore, and track-by-track song stories.</p>
+            <p class="bs-shelf-lead">Original albums featuring digital liner booklets, recording studio notes, and track-by-track song stories.</p>
           </div>
           <wa-button variant="neutral" appearance="outlined" size="small" href="/music">
             All ${musicCatalog.totals.artistCount} Bands &amp; ${musicCatalog.totals.albumCount} Albums →
@@ -1273,7 +1274,7 @@ export function renderBooksShelfPage({ groups, musicCatalog }) {
         </div>
         <h1 class="bs-title">Explore Bonus Features by Novel</h1>
         <p class="bs-subtitle">
-          Select any novel&rsquo;s 2:3 cover below to browse its off-camera bonus scenes, letters, field guides, and Story Arc playlists in reading order. Mid- and late-story summaries stay veiled automatically unless you mark a book finished.
+          Select any novel below to browse its off-camera bonus scenes, letters, field guides, and Story Arc playlists in reading order. Mid- and late-story summaries stay veiled automatically unless you mark a book finished.
         </p>
         <div class="bs-action-row">
           <wa-button variant="brand" href="https://books.raggiesoft.com/library" target="_blank" rel="noopener" data-bs-companion="books" data-bs-companion-slug="">
@@ -1412,7 +1413,7 @@ export function renderBookCollectionPage({ collection, groups, musicCatalog, boo
       <div class="bs-book-header-card">
         <img
           src="${escapeHtml(collection.cover2x3)}"
-          alt="${escapeHtml(collection.title)} 2:3 book cover"
+          alt="${escapeHtml(collection.title)} book cover"
           width="280"
           height="420"
           fetchpriority="high"
@@ -1533,7 +1534,7 @@ export function renderMusicVaultHubPage({ groups, musicCatalog, booksMap }) {
               <wa-icon family="duotone" name="users" aria-hidden="true"></wa-icon>
               Explore by Band (${musicCatalog.artists.length} Bands)
             </h2>
-            <p class="bs-shelf-lead">Select any band to inspect every 1:1 album cover, liner booklet, and studio note in their catalog.</p>
+            <p class="bs-shelf-lead">Select any band to explore every album cover, liner booklet, and studio note in their catalog.</p>
           </div>
         </div>
         <div class="bs-album-grid is-four-col">
@@ -1549,7 +1550,7 @@ export function renderMusicVaultHubPage({ groups, musicCatalog, booksMap }) {
               <wa-icon family="duotone" name="record-vinyl" aria-hidden="true"></wa-icon>
               All ${musicCatalog.albums.length} Album Liner Booklets &amp; Studio Vaults
             </h2>
-            <p class="bs-shelf-lead">Tap any 1:1 album cover to read its liner notes, studio production archives, and song-by-song stories.</p>
+            <p class="bs-shelf-lead">Select any album cover to read its liner notes, studio production archives, and song-by-song stories.</p>
           </div>
         </div>
         <div class="bs-album-grid is-six-col">
@@ -1616,7 +1617,7 @@ export function renderBandBackstagePage({ artist, items, groups, musicCatalog, b
       <div class="bs-album-header-card">
         <img
           src="${escapeHtml(artist.cover1x1)}"
-          alt="${escapeHtml(artist.name)} 1:1 album artwork"
+          alt="${escapeHtml(artist.name)} album artwork"
           width="352"
           height="352"
           fetchpriority="high"
@@ -1633,7 +1634,7 @@ export function renderBandBackstagePage({ artist, items, groups, musicCatalog, b
           </div>
           <h1 class="bs-title">${escapeHtml(artist.name)}</h1>
           <p class="bs-subtitle">
-            Explore every 1:1 album cover, liner-notes booklet, studio console archive, and track-by-track song story in ${escapeHtml(artist.name)}&rsquo;s catalog—or stream the music directly in <strong>The Listening Room</strong>.
+            Explore every album cover, liner-notes booklet, studio console archive, and track-by-track song story in ${escapeHtml(artist.name)}&rsquo;s catalog—or stream the music directly in <strong>The Listening Room</strong>.
           </p>
           <div class="bs-action-row">
             <wa-button variant="brand" href="${escapeHtml(artist.listeningRoomUrl)}" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="${escapeHtml(artist.artistSlug)}">
@@ -1651,7 +1652,7 @@ export function renderBandBackstagePage({ artist, items, groups, musicCatalog, b
         <div class="bs-shelf-header">
           <div>
             <h2 id="band-albums-heading" class="bs-shelf-title">Album Liner Booklets &amp; Studio Vaults (${artist.albums.length})</h2>
-            <p class="bs-shelf-lead">Select any 1:1 album sleeve to read its liner notes and track-by-track song stories.</p>
+            <p class="bs-shelf-lead">Select any album sleeve to read its liner notes and track-by-track song stories.</p>
           </div>
         </div>
         <div class="bs-album-grid is-six-col">
@@ -1872,23 +1873,24 @@ export function renderAlbumBackstagePage({ album, artist, items = [], groups, mu
   const bodyHtml = `
     <div class="bs-container bs-stage-body">
       <div class="bs-album-header-card">
-        <button
-          type="button"
+        <div
           class="bs-lightbox-trigger"
+          role="button"
+          tabindex="0"
           style="background:transparent;inline-size:176px;"
           data-bs-lightbox-src="${escapeHtml(album.cover1x1)}"
-          data-bs-lightbox-alt="${escapeHtml(album.title)} by ${escapeHtml(album.artistName)} — 1:1 Album Cover"
-          aria-label="Enlarge 1:1 album cover for ${escapeHtml(album.title)}"
+          data-bs-lightbox-alt="${escapeHtml(album.title)} by ${escapeHtml(album.artistName)} — Album Cover"
+          aria-label="Enlarge album cover for ${escapeHtml(album.title)}"
         >
           <img
             src="${escapeHtml(album.cover1x1)}"
-            alt="${escapeHtml(album.title)} 1:1 album cover"
+            alt="${escapeHtml(album.title)} album cover"
             width="352"
             height="352"
             fetchpriority="high"
             class="bs-album-header-cover"
           />
-        </button>
+        </div>
 
         <div>
           <div class="bs-badge-strip">
@@ -2507,8 +2509,8 @@ export function renderStatsPage({ items, ledgerRows, groups, musicCatalog, books
               </thead>
               <tbody>
                 ${eras.map((e) => `<tr><td>Story Era</td><td>${escapeHtml(e.label)}</td><td>${e.count}</td></tr>`).join('\n')}
-                ${bookCollections.map((b) => `<tr><td>Novel (2:3)</td><td><a href="${escapeHtml(b.routePath)}" class="bs-link">${escapeHtml(b.title)}</a></td><td>${b.dossierCount}</td></tr>`).join('\n')}
-                ${musicCatalog.artists.map((a) => `<tr><td>Music Band (1:1)</td><td><a href="${escapeHtml(a.routePath)}" class="bs-link">${escapeHtml(a.name)}</a></td><td>${a.albumCount} albums (${a.trackNotesCount} song stories)</td></tr>`).join('\n')}
+                ${bookCollections.map((b) => `<tr><td>Novel</td><td><a href="${escapeHtml(b.routePath)}" class="bs-link">${escapeHtml(b.title)}</a></td><td>${b.dossierCount}</td></tr>`).join('\n')}
+                ${musicCatalog.artists.map((a) => `<tr><td>Music Band</td><td><a href="${escapeHtml(a.routePath)}" class="bs-link">${escapeHtml(a.name)}</a></td><td>${a.albumCount} albums (${a.trackNotesCount} song stories)</td></tr>`).join('\n')}
               </tbody>
             </table>
           </div>
@@ -2727,27 +2729,28 @@ export function renderItemPage({ item, allItems, groups, musicCatalog, booksMap 
       </section>`
       : '';
 
+  const heroCaptionText = item.imageAlt || item.subtitle || item.title;
   const heroMediaHtml = item.image
     ? `
       <figure class="bs-dossier-hero">
-        <button
-          type="button"
+        <div
           class="bs-lightbox-trigger"
+          role="button"
+          tabindex="0"
           data-bs-lightbox-src="${escapeHtml(item.image)}"
-          data-bs-lightbox-alt="${escapeHtml(item.imageAlt || item.title)}"
+          data-bs-lightbox-alt="${escapeHtml(heroCaptionText)}"
           aria-label="Enlarge illustration for ${escapeHtml(item.title)}"
         >
           <img
             src="${escapeHtml(item.image)}"
-            alt="${escapeHtml(item.imageAlt || item.title)}"
-            width="1408"
-            height="768"
+            alt="${escapeHtml(heroCaptionText)}"
             fetchpriority="high"
+            decoding="async"
             class="bs-dossier-hero-img"
           />
           <span class="bs-zoom-pill" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> Inspect</span>
-        </button>
-        ${item.imageAlt ? `<figcaption class="bs-dossier-hero-caption">${escapeHtml(item.imageAlt)}</figcaption>` : ''}
+        </div>
+        ${heroCaptionText ? `<figcaption class="bs-dossier-hero-caption">${escapeHtml(heroCaptionText)}</figcaption>` : ''}
       </figure>`
     : '';
 
