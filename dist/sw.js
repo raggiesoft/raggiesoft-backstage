@@ -70,6 +70,7 @@ const PRECACHE_URLS = [
   "/music/neon-hearts-the-promise-and-cydele-worship-1989",
   "/music/live-in-chicago-opening-act-crowd-and-dual-editions",
   "/music/live-in-chicago-vip-skybox-press-kit-and-radio-directors",
+  "/music/friction-1992-shuttle-reentry-cydele-rumors-and-shot-12",
   "/books/rachel/spring-1988-professional-place-and-the-lax-gate-intercept",
   "/books/rachel/the-bug-and-bear-dynamic-and-base-camp-protocols",
   "/books/rachel/david-miller-precinct-interview-and-warehouse-raid",
