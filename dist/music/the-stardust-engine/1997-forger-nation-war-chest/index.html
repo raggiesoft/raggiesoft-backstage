@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en-US" data-site-locale="en-us" class="wa-theme-default wa-palette-default" data-fa-kit-code="ec060982d4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme') || 'system';
+        var f = localStorage.getItem('rs_bs_font') || 'georgia';
+        var fpx = Number(localStorage.getItem('rs_bs_font_px') || 17);
+        var t = localStorage.getItem('bs-wa-theme') || 'default';
+        var p = localStorage.getItem('bs-wa-palette') || 'default';
+        var sb = localStorage.getItem('rs_bs_sidebar_collapsed') === '1';
+        var shOff = localStorage.getItem('rs_bs_spoiler_shield') === 'off';
+        var vt = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
+        var vp = ['default', 'elegant', 'natural', 'vogue'];
+        if (vt.indexOf(t) === -1) t = 'default';
+        if (vp.indexOf(p) === -1) p = 'default';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = s === 'dark' || s === 'dark-sepia' || ((s === 'system' || s === 'sepia-system') && sysDark);
+        var rPal = s === 'sepia' ? 'sepia' : (s === 'dark-sepia' ? 'dark-sepia' : (s === 'sepia-system' ? (isDark ? 'dark-sepia' : 'sepia') : 'standard'));
+        document.querySelector('meta[name="color-scheme"]').content = s === 'system' ? 'light dark' : (isDark ? 'dark' : 'light');
+        var isPwa =
+          window.navigator.standalone === true ||
+          (window.matchMedia &&
+            window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)').matches);
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var root = document.documentElement;
+        root.className = 'wa-theme-' + t + ' wa-palette-' + p + (isDark ? ' wa-dark' : '') + (isPwa ? ' is-pwa-standalone' : '');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.setAttribute('data-bs-reading-palette', rPal);
+        root.setAttribute('data-bs-font', f);
+        if (fpx >= 14 && fpx <= 26) root.style.setProperty('--bs-reading-size', (fpx / 16).toFixed(3) + 'rem');
+        if (sb) root.setAttribute('data-bs-sidebar', 'collapsed');
+        if (shOff) root.setAttribute('data-bs-spoiler-shield', 'off');
+        root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
+        if (isIOS) root.setAttribute('data-os', 'ios');
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://assets.raggiesoft.com" crossorigin />
+    <link rel="preconnect" href="https://ka-p.webawesome.com" crossorigin />
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#861f41" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Backstage" />
+    <link rel="icon" href="/favicon.ico?v=20261221a" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20261221a" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261221a" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=20261221a" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261221a" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=20261221a" />
+
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261221a" />
+    <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=20261221a" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261221a" />
+    <script src="/shell/raggiesoft-ui-shell.js?v=20261221a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261221a" defer></script>
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261221a" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261221a" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2732-2048.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2064-2752.jpg?v=20261221a" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2752-2064.jpg?v=20261221a" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2064-2752.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2752-2064.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2420.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2420-1668.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2420.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2420-1668.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2388.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2388-1668.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2388.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2388-1668.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2224.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2224-1668.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2224.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2224-1668.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1536-2048.jpg?v=20261221a" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-1536.jpg?v=20261221a" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1536-2048.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-1536.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1640-2360.jpg?v=20261221a" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2360-1640.jpg?v=20261221a" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1640-2360.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2360-1640.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1620-2160.jpg?v=20261221a" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2160-1620.jpg?v=20261221a" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1620-2160.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2160-1620.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1488-2266.jpg?v=20261221a" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2266-1488.jpg?v=20261221a" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1488-2266.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2266-1488.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1320-2868.jpg?v=20261221a" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2868-1320.jpg?v=20261221a" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1320-2868.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2868-1320.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1206-2622.jpg?v=20261221a" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2622-1206.jpg?v=20261221a" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1206-2622.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2622-1206.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1260-2736.jpg?v=20261221a" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2736-1260.jpg?v=20261221a" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1260-2736.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2736-1260.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1290-2796.jpg?v=20261221a" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2796-1290.jpg?v=20261221a" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1290-2796.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2796-1290.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1179-2556.jpg?v=20261221a" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2556-1179.jpg?v=20261221a" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1179-2556.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2556-1179.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1170-2532.jpg?v=20261221a" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2532-1170.jpg?v=20261221a" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1170-2532.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2532-1170.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1284-2778.jpg?v=20261221a" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2778-1284.jpg?v=20261221a" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1284-2778.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2778-1284.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1080-2340.jpg?v=20261221a" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2340-1080.jpg?v=20261221a" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1080-2340.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2340-1080.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2688.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2688-1242.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2688.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2688-1242.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1125-2436.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2436-1125.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1125-2436.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2436-1125.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-828-1792.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1792-828.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-828-1792.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1792-828.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2208.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2208-1242.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2208.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2208-1242.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-750-1334.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1334-750.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-750-1334.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1334-750.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-640-1136.jpg?v=20261221a" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1136-640.jpg?v=20261221a" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-640-1136.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1136-640.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+
+    <title>Forger Nation War Chest — The Stardust Engine Liner Notes…</title>
+    <meta name="description" content="The definitive chronicle of the band&#39;s escape velocity. From the gilded cage of their studio-mandated pop hits to the uncompromised rock anthems of their…" />
+    <link rel="canonical" href="https://backstage.raggiesoft.com/music/the-stardust-engine/1997-forger-nation-war-chest" />
+    <meta property="og:title" content="Forger Nation War Chest — The Stardust Engine Liner Notes…" />
+    <meta property="og:description" content="The definitive chronicle of the band&#39;s escape velocity. From the gilded cage of their studio-mandated pop hits to the uncompromised rock anthems of their…" />
+    <meta property="og:url" content="https://backstage.raggiesoft.com/music/the-stardust-engine/1997-forger-nation-war-chest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RaggieSoft Backstage" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/icon-512.png" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1997-forger-nation-war-chest/social-preview.jpg?v=3f36768d" />
+    <meta property="og:image:secure_url" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1997-forger-nation-war-chest/social-preview.jpg?v=3f36768d" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RaggieSoft Backstage — Bonus Scenes, Album Liner Notes &amp; Story Worlds" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Forger Nation War Chest — The Stardust Engine Liner Notes…" />
+    <meta name="twitter:description" content="The definitive chronicle of the band&#39;s escape velocity. From the gilded cage of their studio-mandated pop hits to the uncompromised rock anthems of their…" />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1997-forger-nation-war-chest/social-preview.jpg?v=3f36768d" />
+    <meta name="twitter:image:alt" content="RaggieSoft Backstage — Bonus Scenes, Album Liner Notes &amp; Story Worlds" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},{"@type":"WebSite","@id":"https://backstage.raggiesoft.com/#website","url":"https://backstage.raggiesoft.com","name":"RaggieSoft Backstage","publisher":{"@id":"https://raggiesoft.com/#organization"}},{"@type":"WebApplication","@id":"https://backstage.raggiesoft.com/#webapp","name":"RaggieSoft Backstage","url":"https://backstage.raggiesoft.com","applicationCategory":"EntertainmentApplication","operatingSystem":"Web, macOS, Windows, Linux, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebPage","@id":"https://backstage.raggiesoft.com/music/the-stardust-engine/1997-forger-nation-war-chest#webpage","url":"https://backstage.raggiesoft.com/music/the-stardust-engine/1997-forger-nation-war-chest","name":"Forger Nation War Chest — The Stardust Engine Liner Notes…","description":"The definitive chronicle of the band's escape velocity. From the gilded cage of their studio-mandated pop hits to the uncompromised rock anthems of their…","isPartOf":{"@id":"https://backstage.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1997-forger-nation-war-chest/social-preview.jpg?v=3f36768d","width":1200,"height":630},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/awesome.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/glossy.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/mellow.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/premium.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/elegant.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/natural.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/vogue.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/utilities.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/native.css" />
+    <script type="module" src="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/webawesome.loader.js"></script>
+    <link rel="stylesheet" href="https://kit.fontawesome.com/ec060982d4.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/assets/backstage.css?v=20261221a" />
+  </head>
+  <body>
+    <a href="#content" class="skip-link">Skip to Backstage main content</a>
+
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem Network"></nav>
+
+    <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
+      <div slot="header" class="bs-header">
+        <div class="bs-ui-shell-host">
+          <rs-ui-shell
+            id="rs-backstage-ui-shell"
+            app-slug="backstage"
+            app-name="RaggieSoft Backstage"
+            family="consumer"
+            brand-href="/"
+            brand-icon="book-open"
+            allow-focus="true"
+          >
+            <script type="application/json" data-rs-shell-config>{"views":[{"id":"view-home","title":"Backstage Home","category":"Explore","href":"/"},{"id":"view-books","title":"Bonus Features by Book","category":"Explore","href":"/books"},{"id":"view-music","title":"Music Liner Notes \u0026 Album Vaults","category":"Explore","href":"/music"},{"id":"view-arcs","title":"Story Arc Reading Playlists","category":"Explore","href":"/arcs"},{"id":"view-worlds","title":"Campuses, Transit \u0026 World Guides","category":"Explore","href":"/worlds"},{"id":"view-favorites","title":"Saved Favorites \u0026 Portable Backup","category":"Personal","href":"/favorites"},{"id":"view-search","title":"Spoiler-Safe Search","category":"Explore","href":"/search"},{"id":"view-stats","title":"Archive by the Numbers \u0026 Full Index","category":"Explore","href":"/stats"},{"id":"view-book-katie","title":"Katie \u0026 Nathaniel (27 Bonus Items)","category":"Novels","href":"/books/katie"},{"id":"view-book-rachel","title":"The Rachel Narrative (13 Bonus Items)","category":"Novels","href":"/books/rachel"},{"id":"view-book-aubrie","title":"The Eleventh Child (12 Bonus Items)","category":"Novels","href":"/books/aubrie"},{"id":"view-book-quantum-directive-3-casey","title":"The Quantum Directive: The Caretakers (6 Bonus Items)","category":"Novels","href":"/books/quantum-directive-3-casey"},{"id":"view-book-samantha","title":"Samantha (5 Bonus Items)","category":"Novels","href":"/books/samantha"},{"id":"view-book-waystation","title":"The Uncharted Waystation (5 Bonus Items)","category":"Novels","href":"/books/waystation"},{"id":"view-book-alex-chloe","title":"Beyond Words (4 Bonus Items)","category":"Novels","href":"/books/alex-chloe"},{"id":"view-book-pieralta","title":"The Keys to Pieralta (4 Bonus Items)","category":"Novels","href":"/books/pieralta"},{"id":"view-book-nichole","title":"Nichole (2 Bonus Items)","category":"Novels","href":"/books/nichole"},{"id":"view-book-crimson-node","title":"Crimson Node (1 Bonus Items)","category":"Novels","href":"/books/crimson-node"},{"id":"view-book-luna-leo","title":"Luna \u0026 Leo (1 Bonus Items)","category":"Novels","href":"/books/luna-leo"},{"id":"view-band-the-stardust-engine","title":"The Stardust Engine (22 Albums)","category":"Music Bands","href":"/music/the-stardust-engine"},{"id":"view-band-the-paper-wall","title":"The Paper Wall (5 Albums)","category":"Music Bands","href":"/music/the-paper-wall"},{"id":"view-band-firelight","title":"Firelight (4 Albums)","category":"Music Bands","href":"/music/firelight"},{"id":"view-band-fractured-prisms","title":"Fractured Prisms (3 Albums)","category":"Music Bands","href":"/music/fractured-prisms"},{"id":"view-band-mana-canvas","title":"Mana Canvas (2 Albums)","category":"Music Bands","href":"/music/mana-canvas"},{"id":"view-band-the-arctic-symphony-project","title":"The Arctic Symphony Project (2 Albums)","category":"Music Bands","href":"/music/the-arctic-symphony-project"},{"id":"view-band-crimson-node","title":"Crimson Node (1 Albums)","category":"Music Bands","href":"/music/crimson-node"},{"id":"view-band-the-hoshizora-ensemble","title":"The Hoshizora Ensemble (1 Albums)","category":"Music Bands","href":"/music/the-hoshizora-ensemble"}],"commands":[{"id":"bs-home","label":"Backstage Home","shortLabel":"Home","menu":"Library","ribbonTab":"Explore","icon":"home","href":"/","toolbar":true,"quickStrip":true,"primary":true},{"id":"bs-books","label":"Bonus Features by Book","shortLabel":"By Book","menu":"Library","ribbonTab":"Explore","icon":"book-open","href":"/books","toolbar":true,"quickStrip":true},{"id":"bs-music","label":"Music \u0026 Album Liner Notes","shortLabel":"Music","menu":"Library","ribbonTab":"Explore","icon":"audio-waveform","href":"/music","toolbar":true,"quickStrip":true},{"id":"bs-arcs","label":"Story Arc Playlists","shortLabel":"Story Arcs","menu":"Library","ribbonTab":"Explore","icon":"signpost","href":"/arcs","toolbar":true,"quickStrip":true},{"id":"bs-worlds","label":"Worlds \u0026 Field Guides","shortLabel":"Worlds","menu":"Library","ribbonTab":"Explore","icon":"compass","href":"/worlds","toolbar":true},{"id":"bs-favorites","label":"Saved Favorites \u0026 Backup","shortLabel":"Favorites","menu":"Library","ribbonTab":"Personal","icon":"bookmark","href":"/favorites","toolbar":true,"quickStrip":true,"separatorBefore":true},{"id":"bs-offline","label":"Save Complete Archive Offline","shortLabel":"Save Offline","menu":"Library","ribbonTab":"Personal","icon":"download"},{"id":"bs-appearance","label":"Text Size \u0026 Appearance...","shortLabel":"Appearance","menu":"View","ribbonTab":"Appearance","icon":"moon-theme","toolbar":true,"quickStrip":true},{"id":"bs-toggle-sidebar","label":"Show or Hide Left Sidebar","shortLabel":"Sidebar","menu":"View","ribbonTab":"Appearance","icon":"layout-grid","shortcut":"["},{"id":"bs-stats","label":"Archive by the Numbers","shortLabel":"By the Numbers","menu":"View","ribbonTab":"Explore","icon":"table-grid","href":"/stats","separatorBefore":true},{"id":"comp-books","label":"Open RaggieSoft Book Reader","shortLabel":"Book Reader","menu":"Companion","ribbonTab":"Companion","icon":"book-open","href":"https://books.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-music","label":"Open The Listening Room","shortLabel":"Listening Room","menu":"Companion","ribbonTab":"Companion","icon":"audio-waveform","href":"https://music.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-crossroads","label":"Open Story Crossroads","shortLabel":"Crossroads","menu":"Companion","ribbonTab":"Companion","icon":"signpost","href":"https://crossroads.raggiesoft.com","external":true},{"id":"bs-search-page","label":"Search Bonus Scenes \u0026 Liner Notes","shortLabel":"Search Page","menu":"Help","ribbonTab":"Explore","icon":"search","href":"/search"},{"id":"bs-install","label":"Install App Guide","shortLabel":"Install","menu":"Help","ribbonTab":"Companion","icon":"help"},{"id":"bs-about","label":"About Backstage \u0026 Work of Fiction Notice","shortLabel":"About","menu":"Help","ribbonTab":"Companion","icon":"info","separatorBefore":true}]}</script>
+          </rs-ui-shell>
+        </div>
+
+        <div class="bs-mobile-header">
+          <a href="/" class="bs-brand">
+            <img src="/icons/icon-192.png?v=20261221a" alt="" width="29" height="29" class="bs-brand-icon" />
+            <span>RaggieSoft Backstage</span>
+          </a>
+          <div class="bs-mobile-actions">
+            <wa-button size="small" variant="neutral" appearance="outlined" href="/search" aria-label="Search Backstage">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <wa-button size="small" variant="neutral" appearance="outlined" data-bs-open-appearance="true" aria-label="Appearance and text size">
+              <wa-icon family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <button
+              type="button"
+              class="rs-mobile-header-toggle"
+              data-rs-mobile-toggle
+              data-open-label="Open RaggieSoft menu"
+              data-close-label="Close RaggieSoft menu"
+              aria-expanded="false"
+              aria-controls="header-navigation-panel"
+              aria-label="Open RaggieSoft menu"
+            >
+              <svg class="rs-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <svg class="rs-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="header-navigation-panel" data-rs-collapsible="true">
+    <div style="padding:0.75rem 1rem;border-block-end:1px solid rgba(148,163,184,0.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;">
+      <a href="/" class="bs-rail-link">Home</a>
+      <a href="/books" class="bs-rail-link">By Book (11)</a>
+      <a href="/music" class="bs-rail-link">Music (40)</a>
+      <a href="/arcs" class="bs-rail-link">Story Arcs (19)</a>
+      <a href="/worlds" class="bs-rail-link">Worlds &amp; Places</a>
+      <a href="/favorites" class="bs-rail-link">Favorites</a>
+      <a href="/search" class="bs-rail-link">Search</a>
+      <a href="/stats" class="bs-rail-link">By the Numbers</a>
+    </div></div>
+      </div>
+
+      <div class="bs-workspace">
+        
+    <aside class="bs-left-rail" aria-label="Backstage Library Navigation">
+      <div class="bs-left-rail-sticky">
+        <div>
+          <div class="bs-rail-head">
+            <span class="bs-rail-group-label" style="margin:0;padding:0;">Explore Backstage</span>
+            <button type="button" class="bs-rail-collapse-btn" data-bs-toggle-sidebar="true" title="Hide sidebar (Shortcut: [)" aria-label="Hide left sidebar">
+              [ Hide
+            </button>
+          </div>
+          <ul class="bs-rail-list" style="margin-block-start:0.35rem;">
+            
+        <li>
+          <a href="/" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="house" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Home</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/books" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="books" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By Book</span>
+            </span>
+            <span class="bs-rail-count">11</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music" class="bs-rail-link" aria-current="page">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Music &amp; Albums</span>
+            </span>
+            <span class="bs-rail-count">40</span>
+          </a>
+        </li>
+        <li>
+          <a href="/arcs" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Story Arcs</span>
+            </span>
+            <span class="bs-rail-count">19</span>
+          </a>
+        </li>
+        <li>
+          <a href="/worlds" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Worlds &amp; Places</span>
+            </span>
+            <span class="bs-rail-count">8</span>
+          </a>
+        </li>
+        <li>
+          <a href="/favorites" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="bookmark" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Saved Favorites</span>
+            </span>
+            <span class="bs-rail-count" data-bs-fav-count="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/search" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Search Archive</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/stats" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By the Numbers</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Novels (2:3 Editions)</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/books/katie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/katie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Katie &amp; Nathaniel</span>
+            </span>
+            <span class="bs-rail-count">27</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/rachel" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rachel.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Rachel Narrative</span>
+            </span>
+            <span class="bs-rail-count">13</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/aubrie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/aubrie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Eleventh Child</span>
+            </span>
+            <span class="bs-rail-count">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/quantum-directive-3-casey" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/quantum-directive-3-casey.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Quantum Directive: The Caretakers</span>
+            </span>
+            <span class="bs-rail-count">6</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/samantha" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/samantha.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Samantha</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/waystation" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/waystation.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Uncharted Waystation</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/alex-chloe" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/alex-chloe.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Beyond Words</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/pieralta" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/pieralta.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Keys to Pieralta</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/nichole" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/nichole.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Nichole</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/crimson-node.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/luna-leo" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/luna-leo.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Luna &amp; Leo</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Music Bands (1:1 Albums)</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/music/the-stardust-engine" class="bs-rail-link" aria-current="page">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1987-electric-color/album-art.jpg?v=afa27879" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Stardust Engine</span>
+            </span>
+            <span class="bs-rail-count">22</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-paper-wall" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-paper-wall/2000-guiding-stars/album-art.jpg?v=821e2183" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Paper Wall</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/firelight" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/firelight/1987-silver-gauntlet-of-aethel/album-art.jpg?v=d5791b78" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Firelight</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/fractured-prisms" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/fractured-prisms/1983-carnaby-street/album-art.jpg?v=270333af" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Fractured Prisms</span>
+            </span>
+            <span class="bs-rail-count">3</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/mana-canvas" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/mana-canvas/1992-runebreaker-ost/album-art.jpg?v=326f4067" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Mana Canvas</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-arctic-symphony-project" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-arctic-symphony-project/2007-tales-from-the-solstice/album-art.jpg?v=d3e85c0a" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Arctic Symphony Project</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/2002-crimson-node/album-art.jpg?v=fd021cee" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-hoshizora-ensemble" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-hoshizora-ensemble/1978-voyages-on-the-seto-inland-sea/album-art.jpg?v=9be00293" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Hoshizora Ensemble</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+        <div class="bs-stage-column">
+          
+    <div class="bs-subheader">
+      <div class="bs-container bs-subheader-inner">
+        <wa-breadcrumb label="Backstage Path">
+          <wa-breadcrumb-item href="/">Backstage Home</wa-breadcrumb-item>
+          <wa-breadcrumb-item href="/music">Music &amp; Albums</wa-breadcrumb-item>
+          <wa-breadcrumb-item href="/music/the-stardust-engine">The Stardust Engine</wa-breadcrumb-item>
+          <wa-breadcrumb-item>Forger Nation War Chest</wa-breadcrumb-item>
+        </wa-breadcrumb>
+      </div>
+    </div>
+          <main id="content" tabindex="-1">
+            
+    <div class="bs-container bs-stage-body">
+      <div class="bs-album-header-card">
+        <button
+          type="button"
+          class="bs-lightbox-trigger"
+          style="background:transparent;inline-size:176px;"
+          data-bs-lightbox-src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1997-forger-nation-war-chest/album-art.jpg?v=5921bfc9"
+          data-bs-lightbox-alt="Forger Nation War Chest by The Stardust Engine — 1:1 Album Cover"
+          aria-label="Enlarge 1:1 album cover for Forger Nation War Chest"
+        >
+          <img
+            src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1997-forger-nation-war-chest/album-art.jpg?v=5921bfc9"
+            alt="Forger Nation War Chest 1:1 album cover"
+            width="352"
+            height="352"
+            fetchpriority="high"
+            class="bs-album-header-cover"
+          />
+        </button>
+
+        <div>
+          <div class="bs-badge-strip">
+            <wa-badge variant="warning" appearance="filled" pill>
+              <wa-icon family="duotone" name="record-vinyl" aria-hidden="true"></wa-icon>&nbsp;Compilation
+            </wa-badge>
+            <wa-tag size="small" pill>1997</wa-tag>
+            <wa-tag size="small" pill>80s Arena Rock / Progressive Pop</wa-tag>
+            <wa-tag size="small" pill>17 Tracks</wa-tag>
+          </div>
+          <h1 class="bs-title">Forger Nation War Chest</h1>
+          <p class="bs-subtitle" style="font-weight:700;color:var(--bs-primary);margin-bottom:0.4rem;">
+            The Stardust Engine — The 1997 CPI Stadium Anthems &amp; Arena B-Sides
+          </p>
+          <p class="bs-subtitle">The definitive chronicle of the band&#39;s escape velocity. From the gilded cage of their studio-mandated pop hits to the uncompromised rock anthems of their independent era, this single-disc compilation captures the true sound of the Engine.</p>
+
+          <div class="bs-action-row">
+            <wa-button variant="brand" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest">
+              <wa-icon slot="start" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
+              Play Album in The Listening Room ↗
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" href="/music/the-stardust-engine">
+              More by The Stardust Engine (22)
+            </wa-button>
+          </div>
+        </div>
+      </div>
+
+      
+      <section class="bs-shelf-section" aria-labelledby="album-liner-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-liner-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="book-open" aria-hidden="true"></wa-icon>
+              Album Liner Notes
+            </h2>
+          </div>
+        </div>
+        <wa-card class="bs-article-card">
+          <article class="bs-article-prose">
+            <p>Released alongside Hard Reset in 1997 as a tribute to their alma mater—Commonwealth Polytechnic Institute (CPI)—and the fiercely loyal fans (&quot;Forger Nation&quot; and &quot;The Ironheads&quot;) who stood by the band throughout the Apex Records lawsuit.,Honoring the ten-year spirit of their 1986 stadium tunnel-walk tradition (&quot;Ignition: The Forger&#39;s Call&quot;, which remained a sacred in-stadium-only ritual inside The Crucible until its 30th-anniversary album debut on 2016&#39;s Live at the Crucible and The Forger&#39;s Call), this 17-track war chest collects the band&#39;s heaviest collegiate, working-class, and independent rock anthems.</p>
+          </article>
+        </wa-card>
+      </section>
+      
+      <section class="bs-shelf-section" aria-labelledby="album-studio-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-studio-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+              Behind the Console — Studio Production Archives (2)
+            </h2>
+          </div>
+        </div>
+        <div class="bs-grid">
+          
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="scale-balanced" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">The 1986 $1.00 Perpetual Cross-License</h3>
+                <div class="bs-card-summary"><p>When &quot;Ignition&quot; won CPI&#39;s 1986 student anthem contest, 16-year-old dual-enrolled prodigy Holly O&#39;Connell struck out the university&#39;s Work-for-Hire clause and replaced it with a $1.00 Perpetual Mutual Cross-License—allowing CPI Athletics to blast the song forever for $1.00 while granting the band perpetual rights to sing about CPI, The Forgers, and The Crucible.</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="shoe-prints" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">The Birth of &quot;The Stomp&quot;</h3>
+                <div class="bs-card-summary"><p>Unlike jumping, &quot;The Stomp&quot; was born in Autumn 1989 at The Anvil student section so that every Forger—including wheelchair users locking their brakes and slamming their footplates or fists in rhythm with Tyler&#39;s kick drum—could shake the earth of Blacksburg together.</p></div>
+              </div>
+            </wa-card>
+        </div>
+      </section>
+      
+      
+      <section class="bs-shelf-section" aria-labelledby="album-tracks-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-tracks-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="list-music" aria-hidden="true"></wa-icon>
+              Track-by-Track Song Stories &amp; Credits (17 Tracks)
+            </h2>
+            <p class="bs-shelf-lead">Read the story behind each track or jump straight to that song with sing-along lyrics in The Listening Room.</p>
+          </div>
+        </div>
+        <div class="bs-track-story-list">
+          
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 1 • 3:09
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Electric Color
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/electric-color" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/electric-color">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The opening track of the compilation and the band&#39;s first massive commercial success. Released in the summer of 1987, this polished, studio-mandated synth-pop track sat at the <strong>#2 spot</strong> for six weeks. While fans embraced it as a bright, optimistic love song, the band viewed it differently.</p>
+<p>For Ryan and Cassidy, <em>Electric Color</em> represented the beginning of the &quot;Cold War&quot; with Apex Records. It was the exact sound the executives demanded—clean, safe, and heavily synthesized. While it put them on the map and paid the bills, it also cemented the &quot;Stardust&quot; pop image that they would spend the next decade trying to tear down. Its inclusion here serves as &quot;Exhibit A&quot; of the gilded cage they eventually escaped.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 2 • 3:29
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Light Up the Night
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/light-up-the-night" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/light-up-the-night">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Inserted right after their breakout hit <em>Electric Color</em>, this track is a monument to corporate miscalculation. <em>Light Up the Night</em> was the song Apex Records poured <em>all</em> of their money into. The executives were convinced that this highly polished, aggressively safe synth-pop track would be &quot;The Big One&quot; that cemented The Stardust Engine as global pop idols.</p>
+<p>It wasn&#39;t. Despite a massive marketing campaign, the sterile, manufactured sound failed to connect with audiences. Looking back from 1997, the band included it here on <em>Essential Tracks</em> as a point of pride: it proved to the label that money couldn&#39;t buy authenticity, and that the audience actually craved the heavier rock elements the studio was desperately trying to suppress.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 3 • 3:03
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Neon Hearts
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/neon-hearts" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/neon-hearts">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The mandatory title track of their 1989 sophomore album. While <em>Electric Color</em> was a genuine, if overly polished, attempt at finding their footing in the industry, <em>Neon Hearts</em> represents the exact moment the band realized they were trapped in a corporate formula.</p>
+<p>Apex Records was terrified of losing the massive pop audience they had cultivated, so they demanded pure brand consistency for the second album. They forced Cassidy to write a direct lyrical callback to their first hit (&quot;It&#39;s an electric-colored feeling&quot;) and mandated that this &quot;safe,&quot; high-energy synth track open the record. For the band, who had just spent two years secretly writing hard rock riffs on the road, flying to Los Angeles to record this sterile pop anthem was a miserable experience. It stands on this compilation as a monument to the suffocating creative control of the &quot;Cold War&quot; era.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 4 • 2:24
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Dancing in the Neon
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/dancing-in-the-neon" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/dancing-in-the-neon">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The absolute peak of the Apex Records synth-pop machine. If <em>Electric Color</em> introduced their studio-mandated sound, <em>Dancing in the Neon</em> cemented their status as pop idols—a label the band deeply resented.</p>
+<p>Apex pushed this high-energy, undeniably catchy single heavily, prioritizing its polished, radio-friendly production over the band&#39;s actual rock roots. To achieve the &quot;perfect&quot; sound, Evan and Tyler&#39;s driving rhythm section was largely buried under layers of electronic drum machines and sequencing. Looking back from 1997, the band acknowledges the track as an undeniable earworm that kept the lights on, but it remains a prime example of the &quot;plastic&quot; sound they eventually had to violently reject to survive.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 5 • 3:21
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Not Your Doll
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/not-your-doll" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/not-your-doll">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The first true crack in the armor. Closing out the &quot;Apex Years&quot; section of this compilation, <em>Not Your Doll</em> is the sound of Cassidy O&#39;Connell finally breaking.</p>
+<p>During the recording of the 1989 <em>Neon Hearts</em> album, the studio desperately tried to maintain her &quot;sweet, wholesome Stardust&quot; persona. This track was Cassidy’s fierce, arena-rock rejection of that box. While Apex executives hated it—viewing it as an unmarketable deviation from their pop formula—they begrudgingly allowed it on the B-Side to appease the band. From the perspective of 1997, this track isn&#39;t just an outlier; it is the definitive turning point. It proved to the world (and to the label) that Cassidy wasn&#39;t just a pop singer; she was the co-pilot of the Engine.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 6 • 4:24
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    My Anchor Holds
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/my-anchor-holds" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/my-anchor-holds">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Looking back from 1997, exactly ten years after its initial release, this track stands as the ultimate &quot;Trojan Horse&quot; of the band&#39;s Apex Records era.</p>
+<p>The studio executives heavily polished this power ballad and marketed it globally as a generic, sweeping romance to sell records. But for Ryan and Cassidy, the original studio cut was always a desperate love letter to their own unbreakable family bond. While they later evolved the song&#39;s meaning—most notably completely rewriting it as <em>My Anchor (The Sail)</em> on the <em>Hard Reset</em> album—this pristine 1987 recording captures the exact moment the siblings realized they were the only thing keeping each other sane under the suffocating pressure of the pop machine. It is a massive pop hit that secretly served as their survival anthem.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 7 • 4:16
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/the-stardust-engine" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/the-stardust-engine">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Ten years ago, Apex Records executives deliberately buried this track at the very end of the band&#39;s 1987 debut album, terrified of its heavier, uncompromised rock elements. Today, on this 1997 retrospective compilation, it stands as the undeniable blueprint for the band&#39;s entire independent era.</p>
+<p>It is the only studio track from their debut that perfectly blended Cassidy&#39;s &quot;Stardust&quot; analog synths with Ryan&#39;s driving &quot;Engine&quot; rock guitar. Music historians universally agree: had the label trusted the band and released this as the lead single in &#39;87, it would have spent 11 straight weeks at #1, dethroning the existing record holder for the decade. Placed right in the heart of <em>Essential Tracks</em>, the band is finally giving the original studio recording of their true anthem the massive spotlight it always deserved.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 8 • 3:56
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Static
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/static" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/static">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Act III of the compilation, &quot;The Wilderness,&quot; opens with a violent tonal shift. After the sabotaged live recordings of the Apex era, the shrieking guitar feedback of <em>Static</em> immediately announces that the &quot;Cold War&quot; is over and the &quot;Freedom Era&quot; has begun.</p>
+<p>Originally recorded in 1995 inside the band&#39;s warehouse studio (with the amps literally turned to 11), this track was initially distributed underground. During those lean &quot;Wilderness Years,&quot; the band dubbed cassettes and burned CD-Rs one at a time, mailing them directly to the &quot;Ironheads&quot; who kept them afloat.</p>
+<p>By 1997, following the massive commercial success of <em>Hard Reset</em>, Engine Room Records finally possessed the capital to professionally press and globally distribute <em>The Warehouse Tapes</em> to retail. Placing <em>Static</em> right in the middle of this &quot;Greatest Hits&quot; album is a victory lap. The rallying cry—&quot;I am the static! I am the noise!&quot;—is no longer an underground secret; it is a global broadcast.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 9 • 1:49
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Garbage
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/garbage" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/garbage">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Continuing Act III (&quot;The Wilderness&quot;), <em>Garbage</em> is Ryan O&#39;Connell’s unfiltered, jangle-rock middle finger to the corporate machine. The track immortalizes the infamous &quot;dirty mirror&quot; incident from the disastrous 1992 <em>Friction</em> photo shoot.</p>
+<p>During the shoot, an Apex Records executive attempted to offer Ryan cocaine on a silver-plated mirror. Ryan—who takes things quite literally—innocently assumed the mirror was just dirty and wiped the expensive powder away with a napkin. When he later realized he was being mocked, and that the executive was actively trying to drag his family into the industry&#39;s toxic underbelly, Ryan channeled his fury into this blistering, two-and-a-half-minute track.</p>
+<p>In 1995, singing these lyrics felt like a private vent session shared only with the hardcore &quot;Ironheads&quot; via mail-order cassette. Included here on this 1997 compilation, it stands as a globally broadcast, platinum-certified humiliation of the very executive who tried, and failed, to break the Engine.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 10 • 5:09
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Escape Velocity (Ad Astra) <span style="font-weight:600;color:var(--bs-muted);">(Radio Edit)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/escape-velocity-ad-astra-radio-edit" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/escape-velocity-ad-astra-radio-edit">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Closing out Act III (&quot;The Wilderness&quot;) is the necessary evil of this compilation. This 5:10 &quot;Radio Edit&quot; is the version of <em>Escape Velocity</em> that actually charted and introduced millions of new fans to the band&#39;s independent sound, but there is one crucial caveat: <strong>The band absolutely hates it.</strong></p>
+<p>The true, unedited version of <em>Escape Velocity (Ad Astra)</em> is a sprawling, 15-minute and 33-second progressive rock suite. It is Cassidy O&#39;Connell&#39;s literal autobiography. She wrote every single lyric, composed every note, and painstakingly directed her family through the massive arrangement. She considers the full, uncut suite to be the most important piece in her professional repertoire.</p>
+<p>The creation of this radio edit was actually an act of fierce, protective sisterly love. Manager Holly O&#39;Connell—Cassidy’s younger sister—knew that mainstream rock radio would never play a 15-minute track. Desperate to ensure that Cassidy&#39;s story of surviving the &#39;Friction&#39; trial actually reached the masses, Holly made the agonizing, pragmatic choice to cut a condensed &quot;Trojan Horse&quot; edit for promotional CDs.</p>
+<p>Her strategy worked brilliantly, saving the band&#39;s career, but it effectively butchered Cassidy&#39;s masterpiece, stripping away the ambient space walks and emotional depth just to fit a radio format. The band included it on this compilation as a historical artifact of their survival, accompanied by a solemn vow: they will <em>never</em> perform this truncated 5:10 version live.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 11 • 3:19
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Fortress
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/the-fortress" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/the-fortress">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Serving as the ultimate bridge between the desperation of &quot;The Wilderness&quot; and their fully funded &quot;Comeback,&quot; <em>The Fortress</em> is the band&#39;s raw, arena-rock love letter to the fans who kept them alive.</p>
+<p>During the lean years of 1995, well before the lottery windfall that secured their permanent independence, The Stardust Engine survived entirely on the grassroots support of their underground fanbase. The &quot;Ironheads&quot; effectively crowdfunded the band&#39;s legal defense and studio rent through the &quot;Forger Nation War Chest.&quot;</p>
+<p>When Ryan and Cassidy recorded this in 1995, &quot;The Fortress&quot; was a literal description of their freezing, concrete warehouse studio (&quot;This isn&#39;t L.A., this isn&#39;t a dream / This is a warehouse, this is a scream&quot;). Placed here on the 1997 compilation, the lyrics take on a much grander scale. It stands as an eternal monument to the fans: the &quot;Fortress&quot; is the impenetrable wall the audience built around the band, giving them the safety they needed to finally start over.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 12 • 5:22
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    No Hidden Gravity
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/no-hidden-gravity" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/no-hidden-gravity">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Released just last year on their 1996 independent comeback release, <em>Escape Velocity (Ad Astra)</em>, this massive, booming arena rock power ballad proves the band&#39;s songwriting has only sharpened since escaping their label. It completely subverts the &quot;fatal attraction&quot; tropes that dominated the 1980s; instead of a standard romance, this track is fiercely dedicated to an unbreakable, purely platonic bond.</p>
+<p>The band wrote this song after hearing the story of two best friends from the historic Ghent neighborhood in Norfolk: Nate and Maya. Maya—deeply genuine, hearing-impaired, and fluent in ASL—became Nate&#39;s ultimate &quot;autistic safe person&quot; during a chaotic trip to Washington, D.C. After her lightning-fast reflexes allowed her to stabilize his wheelchair on a broken expansion joint, they escaped a sensory-overload group walk by riding the Capital Metro together.</p>
+<p>Society constantly attempts to draw a romantic line between them simply because they are of opposite genders. &quot;No Hidden Gravity&quot; is their booming, gated-snare anthem rejecting that broken ledger. Placed perfectly here in the final act of <em>Essential Tracks</em>, it celebrates the profound intimacy of a purely platonic &quot;fortress,&quot; proving that the &quot;Freedom Era&quot; Engine is capable of exploring entirely new emotional depths without relying on corporate pop formulas.</p>
+<p><strong>PRODUCTION NOTE:</strong> <strong>Style:</strong> 1980s power ballad, arena rock, atmospheric analog synth, booming gated-reverb snare, male and female vocals, soaring guitar solo, slow tempo, massive chorus. <strong>Exclusions:</strong> Modern pop, auto-tune, EDM, trap beats, lo-fi, bedroom pop, acoustic, unplugged, country, folk, modern R&amp;B, screaming, growling, death metal, heavy metalcore, romantic duet, sensual, love song, muffled vocals, indie pop.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 13 • 6:02
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Thunderhead
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/thunderhead" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/thunderhead">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Kicking off Act IV of the compilation (&quot;The Comeback&quot;), <em>Thunderhead</em> represents the fully actualized, uncompromised Stardust Engine. If the &quot;Wilderness&quot; years were about surviving the storm, this track is the sound of the band <em>becoming</em> the storm.</p>
+<p>Sourced from their triumphant 1997 double album, <em>Hard Reset</em>, this track trades the frantic, desperate energy of their earlier rebellion for pure, slow-stomping sonic intimidation. Channeling the sludgy, heavy arena-rock anthems of the 1970s, the band deliberately drops the tempo to create maximum pressure. Lyrically, it is a direct, heavy-handed attack on the pristine, drum-machine-laden production Apex Records forced upon them for years (&quot;You muted the kick / You silenced the crash&quot;).</p>
+<p>Here on <em>Essential Tracks</em>, it stands as an unbothered victory lap. It is a heavy, undeniable declaration that the pop-star uniforms are dead, the label&#39;s control is broken, and the heavy weather has finally arrived.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 14 • 3:32
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Redline
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/redline" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/redline">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>If <em>Thunderhead</em> was about dropping the pressure and bringing the slow, sludgy storm, <em>Redline</em> is the lightning strike. Pushing Act IV into absolute overdrive, this track is the sonic equivalent of tearing the safety limiters off a massive engine.</p>
+<p>For ten years under Apex Records, the band had &quot;governors&quot; placed on their sound to keep their tempo safe, clean, and radio-friendly. On this track, those limiters are violently ripped out. With their own label and zero corporate oversight to tell them to slow down, Cassidy and Ryan use this blistering tempo to celebrate the dangerous, exhilarating speed of making their own rules. It features one of the most technically demanding instrumental duels between Ryan&#39;s guitar and Cassidy&#39;s synthesizer in their entire catalog, proving that they are more than willing to push the band to the absolute edge of control.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 15 • 5:29
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Moon 1 (Tidal Lock)
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/moon-1-tidal-lock" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/moon-1-tidal-lock">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>As the compilation approaches its finale, <em>Moon 1 (Tidal Lock)</em> proves that The Stardust Engine didn&#39;t simply destroy their pop past—they reclaimed it. Unabashedly Cassidy’s favorite song from their 1997 comeback album, <em>Hard Reset</em>, this track is a brilliant, uncompromised execution of pure 1980s synth-pop, but transposed entirely into the deep cosmos.</p>
+<p>For ten years, Apex Records tried to force the band into a &quot;safe,&quot; terrestrial pop box. Here, Cassidy takes those analog synths into zero-gravity. Lyrically, it uses the astrophysical concept of a &quot;tidal lock&quot;—where a moon is gravitationally bound to always show the exact same face to its planet—as a gorgeous metaphor for the family&#39;s unwavering loyalty to one another. It also features a clever lyrical callback to the &quot;anchor&quot; motif from the start of the compilation, proving that their terrestrial past and their independent cosmic future are finally perfectly aligned.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 16 • 4:41
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Echoes in the Wire
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/echoes-in-the-wire" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/echoes-in-the-wire">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Placed in the &quot;Comeback&quot; section of the compilation, <em>Echoes in the Wire</em> is the ultimate emotional payoff to the &quot;Omission&quot; note found in the album&#39;s liner notes.</p>
+<p>During the Apex years, Cassidy was forced to sing the romantic ballad <em>If You Walked Away</em>, which she experienced as a terrifying &quot;what-if&quot; scenario of her brother abandoning her. Upon gaining their independence, the band permanently retired that traumatic track. In its place, they wrote this pure, unapologetic 1980s power ballad. Instead of fear and abandonment, <em>Echoes in the Wire</em> is about surviving the storm together and leaving a legacy. It transformed a nightly moment of anxiety into a triumphant celebration of the family&#39;s unity, proving they didn&#39;t need a label to write a massive, stadium-shaking ballad.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Track 17 • 4:46
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Brand New Scene
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/1997-forger-nation-war-chest/brand-new-scene" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/1997-forger-nation-war-chest/brand-new-scene">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Closing out both Act IV (&quot;The Comeback&quot;) and the entire <em>Essential Tracks</em> compilation, <em>Brand New Scene</em> is the ultimate resolution to a ten-year journey. Originally serving as the final movement of the epic &quot;Stardust Suite&quot; on their 1997 <em>Hard Reset</em> album, placing it at the very end of this retrospective is a deliberate, powerful statement of peace.</p>
+<p>After taking listeners through the suffocating gilded cage of their Apex Records pop years, the desperation of their live rebellion, the raw fury of their warehouse wilderness, and the heavy retaliation of their comeback, this track is the sound of a ship finally reaching open space. Ryan and Cassidy are no longer fighting the label, the press, or the industry. The tension is completely shed; it&#39;s pure release. Featuring a direct, triumphant lyrical callback to their previously sabotaged anthem (&quot;We are the cosmos! We are the fire!&quot;), it proves that The Stardust Engine didn&#39;t just survive the decade—they conquered it, wiped the slate clean, and finally came home.</p></div>
+            </article>
+        </div>
+      </section>
+      
+      <section class="bs-shelf-section" aria-labelledby="album-companions-heading">
+        <div class="bs-shelf-header">
+          <h2 id="album-companions-heading" class="bs-shelf-title">Connected Novels &amp; Story Links</h2>
+        </div>
+        <div class="bs-grid">
+          
+            <wa-card class="bs-card">
+              <div>
+                <h3 class="bs-card-title"><a href="https://stardust.raggiesoft.com/story/cpi" target="_blank" rel="noopener">Explore CPI &amp; The Crucible Lore Hub ↗</a></h3>
+                <p class="bs-card-summary">Campus landmarks, Jeremiah Vance&#39;s $100M Ironhead Covenant, and blood feuds of the Commonwealth.</p>
+              </div>
+            </wa-card>
+        </div>
+      </section>
+    </div>
+          </main>
+        </div>
+      </div>
+
+      <div slot="footer" class="bs-footer">
+        <div class="bs-container">
+          <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
+            <strong>Work of Fiction Notice:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Firelight, Mana Canvas, The Arctic Symphony Project, and The Hoshizora Ensemble), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, and Morrison Middle School), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (TAPS, CVTA, ShoreLine Transit, Blue Ridge Transit, and Radford Transit), in-universe correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons, living or dead, or actual institutions is purely coincidental. In real life, <strong>RaggieSoft</strong>, <strong>Ocean View Archives</strong>, <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), and <strong>RaggieSoft Story Crossroads</strong> are unincorporated personal creative brand names of <strong>Michael P. Ragsdale</strong>.
+          </div>
+          <div class="bs-footer-bar">
+            <p style="margin:0;">
+              &copy; 2026 Michael P. Ragsdale / RaggieSoft. Code licensed under the
+              <a href="https://opensource.org/licenses/MIT" class="bs-link" target="_blank" rel="noopener noreferrer">MIT License</a>.
+              Creative content licensed under
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="bs-link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            </p>
+            <div class="bs-footer-links">
+              <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> Book Reader</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
+              <a href="/stats" class="bs-link"><wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon> By the Numbers</a>
+              <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
+              <a href="https://raggiesoft.com/about/privacy" class="bs-link">Privacy</a>
+              <a href="https://raggiesoft.com/about/terms" class="bs-link">Terms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </wa-page>
+
+    <div class="bs-sidebar-restore-pill">
+      <wa-button size="small" variant="neutral" appearance="filled-outlined" data-bs-toggle-sidebar="true">
+        <wa-icon slot="start" family="duotone" name="sidebar" aria-hidden="true"></wa-icon>
+        Show Sidebar [
+      </wa-button>
+    </div>
+
+    <!-- Reading Typography, 6 Palettes & Appearance Studio (<wa-drawer>) -->
+    <wa-drawer id="bs-appearance-drawer" label="Text Size &amp; Reading Appearance" placement="end" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Customize lighting, reading palette, typeface, and text size to match RaggieSoft Book Reader.
+        </p>
+
+        <wa-radio-group id="bs-scheme-radios" label="Reading Palette &amp; Lighting" value="system">
+          <wa-radio value="system">Match Device (Auto Daylight / Night)</wa-radio>
+          <wa-radio value="light">Daylight</wa-radio>
+          <wa-radio value="sepia">Sepia Parchment</wa-radio>
+          <wa-radio value="sepia-system">Sepia Auto (Parchment Day / Warm Night)</wa-radio>
+          <wa-radio value="dark">Night</wa-radio>
+          <wa-radio value="dark-sepia">Warm Night</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <label for="bs-font-select" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:0.35rem;">Reading Typeface</label>
+          <select id="bs-font-select" style="width:100%;padding:0.5rem 0.65rem;border-radius:0.5rem;border:1px solid var(--bs-border);background:var(--bs-surface);color:var(--bs-text);font-size:0.9rem;">
+            <option value="georgia">Classic Serif (Georgia)</option>
+            <option value="lora">Book Serif (Lora)</option>
+            <option value="system">System Sans</option>
+            <option value="inter">Modern Sans (Inter)</option>
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="opendyslexic">OpenDyslexic</option>
+          </select>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">
+            <label for="bs-size-range">Reading Text Size</label>
+            <span id="bs-size-value">17 px</span>
+          </div>
+          <input id="bs-size-range" type="range" min="14" max="26" step="1" value="17" style="width:100%;" />
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <wa-switch data-bs-global-spoiler-switch="true" checked>Spoiler Shield (Veil Mid &amp; Late-Book Summaries)</wa-switch>
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-theme-radios" label="Card &amp; Interface Style" value="default">
+          <wa-radio value="default">Default — Crisp Archival</wa-radio>
+          <wa-radio value="awesome">Awesome — Playbill</wa-radio>
+          <wa-radio value="glossy">Glossy — Screening Room</wa-radio>
+          <wa-radio value="mellow">Mellow — Reading Lamp</wa-radio>
+          <wa-radio value="premium">Premium — Editorial Press</wa-radio>
+        </wa-radio-group>
+
+        <wa-radio-group id="bs-palette-radios" label="Accent Tone" value="default">
+          <wa-radio value="default">Default — Slate &amp; Crimson</wa-radio>
+          <wa-radio value="elegant">Elegant — Ivory &amp; Charcoal</wa-radio>
+          <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
+          <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
+        </wa-radio-group>
+      </div>
+
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-open-all-settings" variant="neutral" appearance="outlined" size="small">All RaggieSoft Settings…</wa-button>
+        <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">Reset</wa-button>
+        <wa-button id="bs-close-appearance" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- Full-Screen Illustration Lightbox (<wa-dialog>) -->
+    <wa-dialog id="bs-lightbox-dialog" class="bs-lightbox-dialog" label="Illustration Inspection" light-dismiss>
+      <img id="bs-lightbox-img" src="" alt="" class="bs-lightbox-img" />
+      <p id="bs-lightbox-caption" class="bs-studio-note" style="margin:0.75rem 0 0;"></p>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-lightbox-close" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Quick View Dossier Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-preview-dialog" class="bs-dialog-width" label="Quick View" light-dismiss>
+      <div id="bs-preview-meta"></div>
+      <div id="bs-preview-body"></div>
+      <div slot="footer" class="bs-footer-bar">
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button id="bs-preview-copy" value="https://backstage.raggiesoft.com/"></wa-copy-button>
+        </span>
+        <div class="bs-card-actions">
+          <wa-button id="bs-preview-close" variant="neutral" appearance="outlined" size="small">Close</wa-button>
+          <wa-button id="bs-preview-full-link" variant="brand" size="small" href="/">Open Full Page</wa-button>
+        </div>
+      </div>
+    </wa-dialog>
+
+    <!-- Saved Favorites & Offline Backup Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-vault-dialog" class="bs-dialog-width" label="Saved Favorites &amp; Offline Backup" light-dismiss>
+      <div class="bs-studio-stack">
+        <div data-bs-favorites-list="true"></div>
+        <wa-divider></wa-divider>
+        <div class="bs-card-actions">
+          <wa-button id="bs-vault-save-offline" variant="brand" size="small">Save Archive Offline</wa-button>
+          <wa-button id="bs-vault-export" variant="neutral" appearance="outlined" size="small">Export Backup</wa-button>
+          <wa-button id="bs-vault-import-btn" variant="neutral" appearance="outlined" size="small">Restore Backup…</wa-button>
+        </div>
+        <p id="bs-vault-status" class="bs-studio-note" aria-live="polite"></p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button variant="neutral" appearance="outlined" size="small" href="/favorites">Open Full Favorites Page</wa-button>
+        <wa-button id="bs-vault-close" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Install App Guide (<wa-dialog>) -->
+    <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Install <strong>RaggieSoft Backstage</strong> alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong> for instant offline reading:
+        </p>
+        <wa-callout variant="brand">
+          <strong>On iPhone or iPad:</strong> Tap <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong>.
+        </wa-callout>
+        <wa-callout variant="neutral">
+          <strong>On Mac or Windows:</strong> Use your browser&rsquo;s <strong>Add to Dock / Install App</strong> option or install via <strong>RaggieSoft Launcher</strong>.
+        </wa-callout>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-ios-install" variant="brand" size="small">Got It</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- About Backstage & Fiction Notice (<wa-dialog>) -->
+    <wa-dialog id="bs-about-dialog" class="bs-dialog-width" label="About RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          <strong>RaggieSoft Backstage</strong> is the official behind-the-scenes companion to <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>—gathering off-camera bonus scenes, in-universe letters, album liner notes, studio console archives, track stories, and campus field guides in one spoiler-shielded home.
+        </p>
+        <p class="bs-studio-note">
+          All characters, bands, schools, corporations, transit agencies, filings, and events are <strong>100% works of fiction</strong> by Michael P. Ragsdale.
+        </p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-about" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <input id="bs-vault-import-file" type="file" accept="application/json,.json" hidden />
+    
+    <script src="/assets/backstage-client.js?v=20261221a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261221a" defer></script>
+  </body>
+</html>

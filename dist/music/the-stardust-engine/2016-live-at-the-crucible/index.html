@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en-US" data-site-locale="en-us" class="wa-theme-default wa-palette-default" data-fa-kit-code="ec060982d4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme') || 'system';
+        var f = localStorage.getItem('rs_bs_font') || 'georgia';
+        var fpx = Number(localStorage.getItem('rs_bs_font_px') || 17);
+        var t = localStorage.getItem('bs-wa-theme') || 'default';
+        var p = localStorage.getItem('bs-wa-palette') || 'default';
+        var sb = localStorage.getItem('rs_bs_sidebar_collapsed') === '1';
+        var shOff = localStorage.getItem('rs_bs_spoiler_shield') === 'off';
+        var vt = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
+        var vp = ['default', 'elegant', 'natural', 'vogue'];
+        if (vt.indexOf(t) === -1) t = 'default';
+        if (vp.indexOf(p) === -1) p = 'default';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = s === 'dark' || s === 'dark-sepia' || ((s === 'system' || s === 'sepia-system') && sysDark);
+        var rPal = s === 'sepia' ? 'sepia' : (s === 'dark-sepia' ? 'dark-sepia' : (s === 'sepia-system' ? (isDark ? 'dark-sepia' : 'sepia') : 'standard'));
+        document.querySelector('meta[name="color-scheme"]').content = s === 'system' ? 'light dark' : (isDark ? 'dark' : 'light');
+        var isPwa =
+          window.navigator.standalone === true ||
+          (window.matchMedia &&
+            window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)').matches);
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var root = document.documentElement;
+        root.className = 'wa-theme-' + t + ' wa-palette-' + p + (isDark ? ' wa-dark' : '') + (isPwa ? ' is-pwa-standalone' : '');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.setAttribute('data-bs-reading-palette', rPal);
+        root.setAttribute('data-bs-font', f);
+        if (fpx >= 14 && fpx <= 26) root.style.setProperty('--bs-reading-size', (fpx / 16).toFixed(3) + 'rem');
+        if (sb) root.setAttribute('data-bs-sidebar', 'collapsed');
+        if (shOff) root.setAttribute('data-bs-spoiler-shield', 'off');
+        root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
+        if (isIOS) root.setAttribute('data-os', 'ios');
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://assets.raggiesoft.com" crossorigin />
+    <link rel="preconnect" href="https://ka-p.webawesome.com" crossorigin />
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#861f41" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Backstage" />
+    <link rel="icon" href="/favicon.ico?v=20261221a" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20261221a" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261221a" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=20261221a" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261221a" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=20261221a" />
+
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261221a" />
+    <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=20261221a" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261221a" />
+    <script src="/shell/raggiesoft-ui-shell.js?v=20261221a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261221a" defer></script>
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261221a" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261221a" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2732-2048.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2064-2752.jpg?v=20261221a" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2752-2064.jpg?v=20261221a" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2064-2752.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2752-2064.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2420.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2420-1668.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2420.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2420-1668.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2388.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2388-1668.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2388.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2388-1668.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2224.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2224-1668.jpg?v=20261221a" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2224.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2224-1668.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1536-2048.jpg?v=20261221a" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-1536.jpg?v=20261221a" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1536-2048.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-1536.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1640-2360.jpg?v=20261221a" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2360-1640.jpg?v=20261221a" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1640-2360.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2360-1640.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1620-2160.jpg?v=20261221a" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2160-1620.jpg?v=20261221a" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1620-2160.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2160-1620.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1488-2266.jpg?v=20261221a" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2266-1488.jpg?v=20261221a" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1488-2266.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2266-1488.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1320-2868.jpg?v=20261221a" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2868-1320.jpg?v=20261221a" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1320-2868.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2868-1320.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1206-2622.jpg?v=20261221a" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2622-1206.jpg?v=20261221a" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1206-2622.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2622-1206.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1260-2736.jpg?v=20261221a" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2736-1260.jpg?v=20261221a" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1260-2736.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2736-1260.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1290-2796.jpg?v=20261221a" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2796-1290.jpg?v=20261221a" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1290-2796.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2796-1290.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1179-2556.jpg?v=20261221a" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2556-1179.jpg?v=20261221a" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1179-2556.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2556-1179.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1170-2532.jpg?v=20261221a" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2532-1170.jpg?v=20261221a" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1170-2532.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2532-1170.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1284-2778.jpg?v=20261221a" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2778-1284.jpg?v=20261221a" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1284-2778.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2778-1284.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1080-2340.jpg?v=20261221a" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2340-1080.jpg?v=20261221a" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1080-2340.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2340-1080.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2688.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2688-1242.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2688.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2688-1242.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1125-2436.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2436-1125.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1125-2436.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2436-1125.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-828-1792.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1792-828.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-828-1792.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1792-828.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2208.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2208-1242.jpg?v=20261221a" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2208.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2208-1242.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-750-1334.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1334-750.jpg?v=20261221a" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-750-1334.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1334-750.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-640-1136.jpg?v=20261221a" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1136-640.jpg?v=20261221a" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-640-1136.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1136-640.jpg?v=20261221a" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+
+    <title>Live at the Crucible — The Stardust Engine Liner Notes |…</title>
+    <meta name="description" content="The band&#39;s most important live album. Recorded live on Saturday, May 21, 2016 inside The Crucible in Blacksburg, Virginia—Commonwealth Polytechnic…" />
+    <link rel="canonical" href="https://backstage.raggiesoft.com/music/the-stardust-engine/2016-live-at-the-crucible" />
+    <meta property="og:title" content="Live at the Crucible — The Stardust Engine Liner Notes |…" />
+    <meta property="og:description" content="The band&#39;s most important live album. Recorded live on Saturday, May 21, 2016 inside The Crucible in Blacksburg, Virginia—Commonwealth Polytechnic…" />
+    <meta property="og:url" content="https://backstage.raggiesoft.com/music/the-stardust-engine/2016-live-at-the-crucible" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RaggieSoft Backstage" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/icon-512.png" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/social-preview.jpg?v=648ed895" />
+    <meta property="og:image:secure_url" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/social-preview.jpg?v=648ed895" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RaggieSoft Backstage — Bonus Scenes, Album Liner Notes &amp; Story Worlds" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Live at the Crucible — The Stardust Engine Liner Notes |…" />
+    <meta name="twitter:description" content="The band&#39;s most important live album. Recorded live on Saturday, May 21, 2016 inside The Crucible in Blacksburg, Virginia—Commonwealth Polytechnic…" />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/social-preview.jpg?v=648ed895" />
+    <meta name="twitter:image:alt" content="RaggieSoft Backstage — Bonus Scenes, Album Liner Notes &amp; Story Worlds" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},{"@type":"WebSite","@id":"https://backstage.raggiesoft.com/#website","url":"https://backstage.raggiesoft.com","name":"RaggieSoft Backstage","publisher":{"@id":"https://raggiesoft.com/#organization"}},{"@type":"WebApplication","@id":"https://backstage.raggiesoft.com/#webapp","name":"RaggieSoft Backstage","url":"https://backstage.raggiesoft.com","applicationCategory":"EntertainmentApplication","operatingSystem":"Web, macOS, Windows, Linux, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebPage","@id":"https://backstage.raggiesoft.com/music/the-stardust-engine/2016-live-at-the-crucible#webpage","url":"https://backstage.raggiesoft.com/music/the-stardust-engine/2016-live-at-the-crucible","name":"Live at the Crucible — The Stardust Engine Liner Notes |…","description":"The band's most important live album. Recorded live on Saturday, May 21, 2016 inside The Crucible in Blacksburg, Virginia—Commonwealth Polytechnic…","isPartOf":{"@id":"https://backstage.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/social-preview.jpg?v=648ed895","width":1200,"height":630},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/awesome.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/glossy.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/mellow.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/premium.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/elegant.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/natural.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/vogue.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/utilities.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/native.css" />
+    <script type="module" src="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/webawesome.loader.js"></script>
+    <link rel="stylesheet" href="https://kit.fontawesome.com/ec060982d4.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/assets/backstage.css?v=20261221a" />
+  </head>
+  <body>
+    <a href="#content" class="skip-link">Skip to Backstage main content</a>
+
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem Network"></nav>
+
+    <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
+      <div slot="header" class="bs-header">
+        <div class="bs-ui-shell-host">
+          <rs-ui-shell
+            id="rs-backstage-ui-shell"
+            app-slug="backstage"
+            app-name="RaggieSoft Backstage"
+            family="consumer"
+            brand-href="/"
+            brand-icon="book-open"
+            allow-focus="true"
+          >
+            <script type="application/json" data-rs-shell-config>{"views":[{"id":"view-home","title":"Backstage Home","category":"Explore","href":"/"},{"id":"view-books","title":"Bonus Features by Book","category":"Explore","href":"/books"},{"id":"view-music","title":"Music Liner Notes \u0026 Album Vaults","category":"Explore","href":"/music"},{"id":"view-arcs","title":"Story Arc Reading Playlists","category":"Explore","href":"/arcs"},{"id":"view-worlds","title":"Campuses, Transit \u0026 World Guides","category":"Explore","href":"/worlds"},{"id":"view-favorites","title":"Saved Favorites \u0026 Portable Backup","category":"Personal","href":"/favorites"},{"id":"view-search","title":"Spoiler-Safe Search","category":"Explore","href":"/search"},{"id":"view-stats","title":"Archive by the Numbers \u0026 Full Index","category":"Explore","href":"/stats"},{"id":"view-book-katie","title":"Katie \u0026 Nathaniel (27 Bonus Items)","category":"Novels","href":"/books/katie"},{"id":"view-book-rachel","title":"The Rachel Narrative (13 Bonus Items)","category":"Novels","href":"/books/rachel"},{"id":"view-book-aubrie","title":"The Eleventh Child (12 Bonus Items)","category":"Novels","href":"/books/aubrie"},{"id":"view-book-quantum-directive-3-casey","title":"The Quantum Directive: The Caretakers (6 Bonus Items)","category":"Novels","href":"/books/quantum-directive-3-casey"},{"id":"view-book-samantha","title":"Samantha (5 Bonus Items)","category":"Novels","href":"/books/samantha"},{"id":"view-book-waystation","title":"The Uncharted Waystation (5 Bonus Items)","category":"Novels","href":"/books/waystation"},{"id":"view-book-alex-chloe","title":"Beyond Words (4 Bonus Items)","category":"Novels","href":"/books/alex-chloe"},{"id":"view-book-pieralta","title":"The Keys to Pieralta (4 Bonus Items)","category":"Novels","href":"/books/pieralta"},{"id":"view-book-nichole","title":"Nichole (2 Bonus Items)","category":"Novels","href":"/books/nichole"},{"id":"view-book-crimson-node","title":"Crimson Node (1 Bonus Items)","category":"Novels","href":"/books/crimson-node"},{"id":"view-book-luna-leo","title":"Luna \u0026 Leo (1 Bonus Items)","category":"Novels","href":"/books/luna-leo"},{"id":"view-band-the-stardust-engine","title":"The Stardust Engine (22 Albums)","category":"Music Bands","href":"/music/the-stardust-engine"},{"id":"view-band-the-paper-wall","title":"The Paper Wall (5 Albums)","category":"Music Bands","href":"/music/the-paper-wall"},{"id":"view-band-firelight","title":"Firelight (4 Albums)","category":"Music Bands","href":"/music/firelight"},{"id":"view-band-fractured-prisms","title":"Fractured Prisms (3 Albums)","category":"Music Bands","href":"/music/fractured-prisms"},{"id":"view-band-mana-canvas","title":"Mana Canvas (2 Albums)","category":"Music Bands","href":"/music/mana-canvas"},{"id":"view-band-the-arctic-symphony-project","title":"The Arctic Symphony Project (2 Albums)","category":"Music Bands","href":"/music/the-arctic-symphony-project"},{"id":"view-band-crimson-node","title":"Crimson Node (1 Albums)","category":"Music Bands","href":"/music/crimson-node"},{"id":"view-band-the-hoshizora-ensemble","title":"The Hoshizora Ensemble (1 Albums)","category":"Music Bands","href":"/music/the-hoshizora-ensemble"}],"commands":[{"id":"bs-home","label":"Backstage Home","shortLabel":"Home","menu":"Library","ribbonTab":"Explore","icon":"home","href":"/","toolbar":true,"quickStrip":true,"primary":true},{"id":"bs-books","label":"Bonus Features by Book","shortLabel":"By Book","menu":"Library","ribbonTab":"Explore","icon":"book-open","href":"/books","toolbar":true,"quickStrip":true},{"id":"bs-music","label":"Music \u0026 Album Liner Notes","shortLabel":"Music","menu":"Library","ribbonTab":"Explore","icon":"audio-waveform","href":"/music","toolbar":true,"quickStrip":true},{"id":"bs-arcs","label":"Story Arc Playlists","shortLabel":"Story Arcs","menu":"Library","ribbonTab":"Explore","icon":"signpost","href":"/arcs","toolbar":true,"quickStrip":true},{"id":"bs-worlds","label":"Worlds \u0026 Field Guides","shortLabel":"Worlds","menu":"Library","ribbonTab":"Explore","icon":"compass","href":"/worlds","toolbar":true},{"id":"bs-favorites","label":"Saved Favorites \u0026 Backup","shortLabel":"Favorites","menu":"Library","ribbonTab":"Personal","icon":"bookmark","href":"/favorites","toolbar":true,"quickStrip":true,"separatorBefore":true},{"id":"bs-offline","label":"Save Complete Archive Offline","shortLabel":"Save Offline","menu":"Library","ribbonTab":"Personal","icon":"download"},{"id":"bs-appearance","label":"Text Size \u0026 Appearance...","shortLabel":"Appearance","menu":"View","ribbonTab":"Appearance","icon":"moon-theme","toolbar":true,"quickStrip":true},{"id":"bs-toggle-sidebar","label":"Show or Hide Left Sidebar","shortLabel":"Sidebar","menu":"View","ribbonTab":"Appearance","icon":"layout-grid","shortcut":"["},{"id":"bs-stats","label":"Archive by the Numbers","shortLabel":"By the Numbers","menu":"View","ribbonTab":"Explore","icon":"table-grid","href":"/stats","separatorBefore":true},{"id":"comp-books","label":"Open RaggieSoft Book Reader","shortLabel":"Book Reader","menu":"Companion","ribbonTab":"Companion","icon":"book-open","href":"https://books.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-music","label":"Open The Listening Room","shortLabel":"Listening Room","menu":"Companion","ribbonTab":"Companion","icon":"audio-waveform","href":"https://music.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-crossroads","label":"Open Story Crossroads","shortLabel":"Crossroads","menu":"Companion","ribbonTab":"Companion","icon":"signpost","href":"https://crossroads.raggiesoft.com","external":true},{"id":"bs-search-page","label":"Search Bonus Scenes \u0026 Liner Notes","shortLabel":"Search Page","menu":"Help","ribbonTab":"Explore","icon":"search","href":"/search"},{"id":"bs-install","label":"Install App Guide","shortLabel":"Install","menu":"Help","ribbonTab":"Companion","icon":"help"},{"id":"bs-about","label":"About Backstage \u0026 Work of Fiction Notice","shortLabel":"About","menu":"Help","ribbonTab":"Companion","icon":"info","separatorBefore":true}]}</script>
+          </rs-ui-shell>
+        </div>
+
+        <div class="bs-mobile-header">
+          <a href="/" class="bs-brand">
+            <img src="/icons/icon-192.png?v=20261221a" alt="" width="29" height="29" class="bs-brand-icon" />
+            <span>RaggieSoft Backstage</span>
+          </a>
+          <div class="bs-mobile-actions">
+            <wa-button size="small" variant="neutral" appearance="outlined" href="/search" aria-label="Search Backstage">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <wa-button size="small" variant="neutral" appearance="outlined" data-bs-open-appearance="true" aria-label="Appearance and text size">
+              <wa-icon family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <button
+              type="button"
+              class="rs-mobile-header-toggle"
+              data-rs-mobile-toggle
+              data-open-label="Open RaggieSoft menu"
+              data-close-label="Close RaggieSoft menu"
+              aria-expanded="false"
+              aria-controls="header-navigation-panel"
+              aria-label="Open RaggieSoft menu"
+            >
+              <svg class="rs-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <svg class="rs-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="header-navigation-panel" data-rs-collapsible="true">
+    <div style="padding:0.75rem 1rem;border-block-end:1px solid rgba(148,163,184,0.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;">
+      <a href="/" class="bs-rail-link">Home</a>
+      <a href="/books" class="bs-rail-link">By Book (11)</a>
+      <a href="/music" class="bs-rail-link">Music (40)</a>
+      <a href="/arcs" class="bs-rail-link">Story Arcs (19)</a>
+      <a href="/worlds" class="bs-rail-link">Worlds &amp; Places</a>
+      <a href="/favorites" class="bs-rail-link">Favorites</a>
+      <a href="/search" class="bs-rail-link">Search</a>
+      <a href="/stats" class="bs-rail-link">By the Numbers</a>
+    </div></div>
+      </div>
+
+      <div class="bs-workspace">
+        
+    <aside class="bs-left-rail" aria-label="Backstage Library Navigation">
+      <div class="bs-left-rail-sticky">
+        <div>
+          <div class="bs-rail-head">
+            <span class="bs-rail-group-label" style="margin:0;padding:0;">Explore Backstage</span>
+            <button type="button" class="bs-rail-collapse-btn" data-bs-toggle-sidebar="true" title="Hide sidebar (Shortcut: [)" aria-label="Hide left sidebar">
+              [ Hide
+            </button>
+          </div>
+          <ul class="bs-rail-list" style="margin-block-start:0.35rem;">
+            
+        <li>
+          <a href="/" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="house" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Home</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/books" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="books" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By Book</span>
+            </span>
+            <span class="bs-rail-count">11</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music" class="bs-rail-link" aria-current="page">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Music &amp; Albums</span>
+            </span>
+            <span class="bs-rail-count">40</span>
+          </a>
+        </li>
+        <li>
+          <a href="/arcs" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Story Arcs</span>
+            </span>
+            <span class="bs-rail-count">19</span>
+          </a>
+        </li>
+        <li>
+          <a href="/worlds" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Worlds &amp; Places</span>
+            </span>
+            <span class="bs-rail-count">8</span>
+          </a>
+        </li>
+        <li>
+          <a href="/favorites" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="bookmark" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Saved Favorites</span>
+            </span>
+            <span class="bs-rail-count" data-bs-fav-count="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/search" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Search Archive</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/stats" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By the Numbers</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Novels (2:3 Editions)</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/books/katie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/katie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Katie &amp; Nathaniel</span>
+            </span>
+            <span class="bs-rail-count">27</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/rachel" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rachel.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Rachel Narrative</span>
+            </span>
+            <span class="bs-rail-count">13</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/aubrie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/aubrie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Eleventh Child</span>
+            </span>
+            <span class="bs-rail-count">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/quantum-directive-3-casey" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/quantum-directive-3-casey.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Quantum Directive: The Caretakers</span>
+            </span>
+            <span class="bs-rail-count">6</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/samantha" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/samantha.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Samantha</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/waystation" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/waystation.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Uncharted Waystation</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/alex-chloe" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/alex-chloe.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Beyond Words</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/pieralta" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/pieralta.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Keys to Pieralta</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/nichole" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/nichole.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Nichole</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/crimson-node.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/luna-leo" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/luna-leo.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Luna &amp; Leo</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Music Bands (1:1 Albums)</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/music/the-stardust-engine" class="bs-rail-link" aria-current="page">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1987-electric-color/album-art.jpg?v=afa27879" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Stardust Engine</span>
+            </span>
+            <span class="bs-rail-count">22</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-paper-wall" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-paper-wall/2000-guiding-stars/album-art.jpg?v=821e2183" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Paper Wall</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/firelight" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/firelight/1987-silver-gauntlet-of-aethel/album-art.jpg?v=d5791b78" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Firelight</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/fractured-prisms" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/fractured-prisms/1983-carnaby-street/album-art.jpg?v=270333af" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Fractured Prisms</span>
+            </span>
+            <span class="bs-rail-count">3</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/mana-canvas" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/mana-canvas/1992-runebreaker-ost/album-art.jpg?v=326f4067" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Mana Canvas</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-arctic-symphony-project" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-arctic-symphony-project/2007-tales-from-the-solstice/album-art.jpg?v=d3e85c0a" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Arctic Symphony Project</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/2002-crimson-node/album-art.jpg?v=fd021cee" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-hoshizora-ensemble" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-hoshizora-ensemble/1978-voyages-on-the-seto-inland-sea/album-art.jpg?v=9be00293" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Hoshizora Ensemble</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+        <div class="bs-stage-column">
+          
+    <div class="bs-subheader">
+      <div class="bs-container bs-subheader-inner">
+        <wa-breadcrumb label="Backstage Path">
+          <wa-breadcrumb-item href="/">Backstage Home</wa-breadcrumb-item>
+          <wa-breadcrumb-item href="/music">Music &amp; Albums</wa-breadcrumb-item>
+          <wa-breadcrumb-item href="/music/the-stardust-engine">The Stardust Engine</wa-breadcrumb-item>
+          <wa-breadcrumb-item>Live at the Crucible</wa-breadcrumb-item>
+        </wa-breadcrumb>
+      </div>
+    </div>
+          <main id="content" tabindex="-1">
+            
+    <div class="bs-container bs-stage-body">
+      <div class="bs-album-header-card">
+        <button
+          type="button"
+          class="bs-lightbox-trigger"
+          style="background:transparent;inline-size:176px;"
+          data-bs-lightbox-src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/album-art.jpg?v=d045e6f8"
+          data-bs-lightbox-alt="Live at the Crucible by The Stardust Engine — 1:1 Album Cover"
+          aria-label="Enlarge 1:1 album cover for Live at the Crucible"
+        >
+          <img
+            src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/album-art.jpg?v=d045e6f8"
+            alt="Live at the Crucible 1:1 album cover"
+            width="352"
+            height="352"
+            fetchpriority="high"
+            class="bs-album-header-cover"
+          />
+        </button>
+
+        <div>
+          <div class="bs-badge-strip">
+            <wa-badge variant="warning" appearance="filled" pill>
+              <wa-icon family="duotone" name="record-vinyl" aria-hidden="true"></wa-icon>&nbsp;Live Album
+            </wa-badge>
+            <wa-tag size="small" pill>2016</wa-tag>
+            <wa-tag size="small" pill>Live Stadium Rock / 1980s AOR / Progressive Symphonic Space-Rock / Collegiate Marching Band Rock</wa-tag>
+            <wa-tag size="small" pill>34 Tracks</wa-tag>
+          </div>
+          <h1 class="bs-title">Live at the Crucible</h1>
+          <p class="bs-subtitle" style="font-weight:700;color:var(--bs-primary);margin-bottom:0.4rem;">
+            The Stardust Engine — 3-Disc Live Box Set • Recorded Live Inside The Crucible (May 21, 2016) • Released Homecoming Weekend at the CPI Campus Bookstore (October 15, 2016)
+          </p>
+          <p class="bs-subtitle">The band&#39;s most important live album. Recorded live on Saturday, May 21, 2016 inside The Crucible in Blacksburg, Virginia—Commonwealth Polytechnic Institute&#39;s 65,000-seat stadium and the loudest house in all of college football—and released commercially during CPI Homecoming Weekend on October 15, 2016. With no opening act, CPI Alumni (Class of 1989) return home for a seven-act, 34-track career-spanning stadium show marking the final concert of a touring The Stardust Engine before launching their annual Forger Nation Summer Festival residency in Blacksburg in August 2017. Opens with the 300-piece CPI Marching Forgers (&#39;Ignition: The Forger&#39;s Call&#39;, &#39;CPI Tech Triumph&#39;, and &#39;The Stardust Engine&#39;), includes the ONLY recorded live performance of Cassidy&#39;s 13-minute magnum opus &#39;Escape Velocity (Ad Astra)&#39; anchoring the 10-song Twin Moons cosmic journey (Act III: Cosmic Tidal Lock + Act IV: Roche Limit &amp; Mile Marker 98), an intimate four-song acoustic block pairing Our Own Frequency with a stripped-down piano-and-acoustic-guitar rendition of &#39;Still Your Safe Person&#39;, the live concert debut of &#39;Saturday Night Lights: The Crucible&#39;, a hometown singalong on &#39;Neon on the Huckleberry Trail&#39;, a false ending on &#39;Last Bus Home: Lights Out on Progress Street&#39;, and the secret 5:26 1980s Stadium Rock (AOR) closing reclamation of &#39;Electric Color&#39;.</p>
+
+          <div class="bs-action-row">
+            <wa-button variant="brand" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible">
+              <wa-icon slot="start" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
+              Play Album in The Listening Room ↗
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" href="/music/the-stardust-engine">
+              More by The Stardust Engine (22)
+            </wa-button>
+          </div>
+        </div>
+      </div>
+
+      
+      <section class="bs-shelf-section" aria-labelledby="album-liner-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-liner-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="book-open" aria-hidden="true"></wa-icon>
+              Album Liner Notes
+            </h2>
+          </div>
+        </div>
+        <wa-card class="bs-article-card">
+          <article class="bs-article-prose">
+            <p>Thirty years after four CPI undergraduates and their sixteen-year-old younger sister in a Progress Street garage won a 1986 student contest with a raw cassette tape—and sixteen-year-old Holly O&#39;Connell protected it with her famous $1.00 Perpetual Mutual Cross-License—The Stardust Engine returned home to Blacksburg on Saturday, May 21, 2016 to take the stage inside The Crucible, the 65,000-seat concrete-and-Ironstone fortress of Commonwealth Polytechnic Institute (CPI) football. There was no opening act—just CPI Alumni (Class of 1989) coming home to play a full seven-act, 34-track career retrospective for their alma mater.,At the heart of the stadium show is the 10-song Twin Moons cosmic centerpiece (Acts III &amp; IV), turning the open-air bowl of The Crucible into the Engine Room Records Planetarium under the Appalachian stars. Act III (Cosmic Tidal Lock — Cassidy&#39;s Zero-G Orbit) opens in astrophysical launch order with the 13-minute-3-second Live Album Premiere of Cassidy O&#39;Connell&#39;s four-movement magnum opus, &#39;Escape Velocity (Ad Astra)&#39;—making Live at the Crucible the ONLY live album where you can experience &#39;Escape Velocity (Ad Astra)&#39; live—followed by &#39;Apoapsis&#39;, &#39;Second Apoapsis&#39;, &#39;The Spectrum (True Color)&#39;, and &#39;Moon 1: Tidal Lock&#39;. Act IV (Roche Limit &amp; Mile Marker 98 — Ryan&#39;s Heavy-Friction Orbit) answers with a matching 5-song counterbalance (&#39;Moon 2: Roche Limit&#39;, &#39;Impact [Mile Marker 98]&#39;, &#39;Mayday: The Intercept&#39;, &#39;Star City: Orbital Ward&#39;, and &#39;Twin Moons: Touchdown&#39;) before Evan and Tyler step offstage for Act V&#39;s Our Own Frequency living-room acoustic block, where Ryan and Cassidy introduce &#39;Brother&#39;s Keeper&#39; by announcing the end of global road touring and the launch of the annual Forger Nation Summer Festival residency in Blacksburg in August 2017, and flow from 2008&#39;s &#39;Safe Person&#39; directly into a stripped-down piano-and-acoustic-guitar rendition of 2015&#39;s &#39;Still Your Safe Person&#39;.,Pressed as a flagship 3-Disc Red Book Digital Audio CD Box Set (164:35 base musical runtime across 34 tracks, plus live stage transitions and ovations) and 4K Concert Blu-ray for CPI Homecoming Weekend on October 15, 2016—with pallet stacks debuting at midnight inside the CPI Campus Bookstore and bundled with the bonus 16-track 30th-Anniversary archival companion compilation The Forger&#39;s Call (bookended by the 1986 Crucible Stadium Version and 1986 Progress Street &#39;Demo Take 3&#39; of &#39;Ignition: The Forger&#39;s Call&#39;, also available separately)—each disc is engineered around the 74-minute Red Book CD standard so no continuous musical suite is ever interrupted: Disc 1 (&#39;Terrestrial Velocity: The Alma Mater Opening &amp; Reignition&#39;, Tracks 1–11, 44:01 base runtime) captures the 300-piece CPI Marching Forgers opener and the high-energy Reignition/Vault block up to the stadium floodlight blackout after &#39;Steel and Synthetics&#39;; Disc 2 (&#39;Ad Astra: The Twin Moons Live Suite&#39;, Tracks 1–10, 60:59 base runtime) houses the entire unbroken 10-track progressive space-opera from &#39;Escape Velocity (Ad Astra)&#39; through &#39;Twin Moons: Touchdown&#39;; and Disc 3 (&#39;Our Own Frequency &amp; Saturday Night Lights: The Homecoming Finale&#39;, Tracks 1–13, 59:35 base runtime) opens in pin-drop silence with the four-song acoustic sanctuary set and Forger Nation Summer Festival announcement before roaring through &#39;Saturday Night Lights&#39;, &#39;Progress Street&#39;, &#39;Neon on the Huckleberry Trail&#39;, &#39;My Anchor Holds&#39;, the &#39;Last Bus Home&#39; false ending, and the 300-piece Marching Forgers stadium-rock finale of &#39;Electric Color&#39;.</p>
+          </article>
+        </wa-card>
+      </section>
+      
+      <section class="bs-shelf-section" aria-labelledby="album-studio-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-studio-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+              Behind the Console — Studio Production Archives (7)
+            </h2>
+          </div>
+        </div>
+        <div class="bs-grid">
+          
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="drum" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">Act I: The 3-Song Alma Mater Opening with the CPI Marching Forgers</h3>
+                <div class="bs-card-summary"><p>Before May 21, 2016, the only way to hear &#39;Ignition: The Forger&#39;s Call&#39; was to attend a CPI Home Football Game in person inside The Crucible. For the opening of Live at the Crucible, all 300 members of the CPI Marching Forgers (&#39;The Engine Room&#39; Kevlar snare battery and full brass line) take the field with the band for (1) the first-ever recorded live concert performance of &#39;Ignition: The Forger&#39;s Call&#39;, (2) the CPI Fight Song &#39;CPI Tech Triumph: The Marching Forgers&#39;, and (3) a massive brass-and-synth rendition of the band&#39;s traditional concert opener, &#39;The Stardust Engine&#39;, before the Marching Forgers exit the tunnel—seemingly for the night.</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="shuttle-space" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">Act III: &quot;Cosmic Tidal Lock&quot; &amp; The 13:03 Live Premiere of &quot;Escape Velocity (Ad Astra)&quot;</h3>
+                <div class="bs-card-summary"><p>Live at the Crucible is the ONLY live album in The Stardust Engine&#39;s catalog to feature Cassidy O&#39;Connell&#39;s four-movement progressive symphonic rock suite, &#39;Escape Velocity (Ad Astra)&#39; (13:03). Sequenced in Astrophysical Launch Order to open Act III: Cosmic Tidal Lock, all four stadium floodlight towers cut to black as Cassidy leads 65,000 fans from the trauma of the 1992 Friction trial (&#39;Part I: The Cage&#39;) through the roaring rocket liftoff of &#39;Part II: Ignition (Ad Astra)&#39;, across the mid-track Main Engine Cutoff ovation at 06:30 into the weightless nebula of &#39;Part III: The Cosmos&#39;, and finally into the splashdown of &#39;Part IV: Re-entry (The New World)&#39;—where 65,000 Forgers roar &#39;HELD BY THE SUN!&#39; in unison before Cassidy whispers a breathless &#39;Thank you so much...&#39; (bringing her 1990 &#39;If You Walked Away&#39; journey full circle). From there, the vessel coasts upward through &#39;Apoapsis&#39;, &#39;Second Apoapsis&#39;, and &#39;The Spectrum (True Color)&#39; before locking into &#39;Moon 1: Tidal Lock&#39;.</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="meteor" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">Act IV: &quot;Roche Limit &amp; Mile Marker 98&quot; — Ryan&#39;s 5-Song Heavy-Friction Counterbalance</h3>
+                <div class="bs-card-summary"><p>Directly answering Cassidy&#39;s five-song Zero-G orbit in Act III, Ryan O&#39;Connell takes the helm for a matching five-song hard-rock block drawn from Disc 2 of 1997&#39;s Hard Reset and his 2003 solo-led concept album Mile Marker 98 (&#39;Moon 2: Roche Limit&#39;, &#39;Impact [Mile Marker 98]&#39;, &#39;Mayday: The Intercept&#39;, &#39;Star City: Orbital Ward&#39;, and &#39;Twin Moons: Touchdown&#39;). Translating the December 10, 1990 Interstate 81 Mile Marker 98 crash, his complete T10 spinal cord injury, and the strict 4-hour survival clock of &#39;Protocol T-10&#39; into a high-friction cosmic collision and family rescue mission, Act IV brings both Twin Moons safely down on solid ground in Blacksburg right before the acoustic living-room block.</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="house-chimney-heart" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">Act V: The &quot;Our Own Frequency&quot; Acoustic Block, &quot;Brother&#39;s Keeper&quot;, &quot;Still Your Safe Person&quot; &amp; The Forger Nation Summer Festival Residency</h3>
+                <div class="bs-card-summary"><p>In 2008, during the middle of their Burnout Hiatus, Ryan and Cassidy recorded Our Own Frequency in complete secrecy in the living room of the Blacksburg house with just an acoustic guitar, a piano, and two microphones—never touring it, simply uploading it on a Tuesday morning with the one-sentence note: &#39;We&#39;re still here, and we&#39;re okay.&#39; In Act V, Evan and Tyler leave the stage so brother and sister can share those deeply private songs live for the very first time (&#39;Our Own Frequency&#39;, &#39;Brother&#39;s Keeper&#39;, and &#39;Safe Person&#39;), followed immediately by a stripped-down acoustic grand piano and fingerpicked guitar rendition of 2015&#39;s &#39;Still Your Safe Person&#39; as the seven-year living-room sequel to &#39;Safe Person&#39;. Introducing the centerpiece &#39;Brother&#39;s Keeper&#39;—an unflinchingly intimate look at how Cassidy and the family perform Ryan&#39;s daily ADLs (toileting, morning anti-atrophy leg stretches, and Cassidy sleeping on the outside edge of the bed pushed against the wall as a human bed-rail so Ryan doesn&#39;t roll off) while Ryan acts as her emotional anchor—Ryan explains why twenty-six years after the 1990 crash, the physical toll of those daily routines on the road makes tonight the last concert of a touring The Stardust Engine, and Cassidy unveils the annual Forger Nation Summer Festival launching in August 2017.</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="football-helmet" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">The Sacred Rule of &quot;Saturday Night Lights: The Crucible&quot; &amp; How Forger Nation Claimed &quot;Neon on the Huckleberry Trail&quot;</h3>
+                <div class="bs-card-summary"><p>Although the studio master of &#39;Saturday Night Lights: The Crucible&#39; premiered over the stadium PA between the 3rd and 4th quarters on October 8, 2004, The Stardust Engine never performed the song on a concert stage until this May 21, 2016 homecoming—honoring their permanent vow that &#39;Saturday Night Lights: The Crucible&#39; will ONLY ever be played live when performing inside The Crucible. That fourth-quarter sprint flows straight into &#39;Progress Street: Where the Fire Began&#39; and &#39;Neon on the Huckleberry Trail&#39;—a deep album cut from 2015&#39;s Reignition that cuts so close to home that the Crucible audience spontaneously hijacks it and makes the decision for the band. While out-of-towners in the stands don&#39;t know the local geography, every Forger knows the six-mile paved path from the Pendleton Library lawn to Christiansburg, and older alumni who fondly remember the historic Huckleberry Train (which ran until 1958) join 20-year-old undergrads in drowning out the stage monitors; completely caught off guard by the unexpected roar, Ryan and Cassidy go with the flow as Ryan screams &#39;Take it, Forger Nation! It&#39;s yours!&#39; and both step back from their microphones in awe.</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="file-shield" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">Operation Anvil: The &quot;Last Bus Home&quot; False Ending &amp; The 1:40 Reveal of &quot;Electric Color&quot;</h3>
+                <div class="bs-card-summary"><p>At the close of Act VI, the band staged &#39;Last Bus Home: Lights Out on Progress Street&#39; as a convincing false ending—turning the stage switches off and plunging the stadium into darkness so the audience believed the stadium show was over. Then, in the pitch dark, all 300 members of the CPI Marching Forgers marched back onto the stage to join the band for Act VII: a secret 5-minute-26-second 1980s AOR Stadium Rock reclamation of &#39;Electric Color&#39; (protected all semester by Holly&#39;s $300,000 student escrow and Cassidy&#39;s &#39;Exercise 87-B&#39; decoy charts). Because the 77-second AOR guitar and 300-horn brass overture sounds nothing like the 1987 Dance Synth-Pop single, not even fans in Section 104, Row A recognized the song until 1:40 on the dot, when Cassidy belted: &#39;Woke up this morning, the world was gray...&#39;</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="id-card-clip" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">For Forgers, By Forgers: The $15M Scalper Lockout &amp; Zero Backing Tracks</h3>
+                <div class="bs-card-summary"><p>Under Addendum No. 3 to her 1986 Cross-License, Holly O&#39;Connell walked away from an estimated $12M–$15M+ in dynamic-pricing stadium gross by buying out all ~35,000 Field Level and Lower Bowl seats upfront and selling them AT COST through CPI&#39;s Zero-Knowledge SAML 2.0 Poly Pass portal. On stage, because the band strictly refuses to use pre-recorded backing tracks, the core four-piece family is backed on the stage-left riser by their 5-piece &#39;Orbital Crew&#39; stadium touring section: Marcus Vance (rhythm guitar/12-string/pedal steel), Darius &#39;Doc&#39; Holloway (second drum kit/percussion), Claire Lindqvist (auxiliary analog polyphonic synthesizers and tonewheel organ), and CPI Jazz soloists Prof. Julian Vance (trumpet/flugelhorn) and Elena Rostova (tenor/baritone sax).</p></div>
+              </div>
+            </wa-card>
+        </div>
+      </section>
+      
+      
+      <section class="bs-shelf-section" aria-labelledby="album-tracks-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-tracks-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="list-music" aria-hidden="true"></wa-icon>
+              Track-by-Track Song Stories &amp; Credits (34 Tracks)
+            </h2>
+            <p class="bs-shelf-lead">Read the story behind each track or jump straight to that song with sing-along lyrics in The Listening Room.</p>
+          </div>
+        </div>
+        <div class="bs-track-story-list">
+          
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 1 • 4:55
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Ignition: The Forger&#39;s Call <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/ignition-the-forgers-call" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/ignition-the-forgers-call">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The very first time in history that <strong>&quot;Ignition: The Forger&#39;s Call&quot;</strong> was ever played and recorded for a live concert release (previously, the only way to hear <em>Ignition</em> was to attend a CPI Home Football Game in person inside <strong>The Crucible</strong>). With no opening act—just CPI Alumni (<em>Class of 1989</em>) coming home to play for their alma mater—Ryan O&#39;Connell rolls out to the edge of the stage in his manual chair, recalls the 1986 student contest cassette protected by 16-year-old Holly O&#39;Connell&#39;s <code class="bs-inline-code">$1.00</code> Perpetual Mutual Cross-License, and cues the stadium blackout. As Tyler strikes his steel brake drum and 65,000 Ironheads execute <strong>The Stomp</strong> on the galvanized bleachers of <strong>The Anvil</strong> until the Copernicus Hall seismographs spike, the four-piece rock band and the 300-piece <strong>CPI Marching Forgers</strong> erupt into a deafening call-and-response of <strong>&quot;IGNITION!&quot;</strong></p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 2 • 2:30
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    CPI Tech Triumph: The Marching Forgers <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/cpi-tech-triumph-the-marching-forgers" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/cpi-tech-triumph-the-marching-forgers">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Directly out of the final anvil strike of <em>&quot;Ignition&quot;</em>, the Drum Major&#39;s whistle pierces the night air (<code class="bs-inline-code">Tweet-Tweet-Tweet-Tweet!</code>) and <strong>&quot;The Engine Room&quot;</strong>—the high-tension Kevlar marching snare battery of the 300-piece <strong>CPI Marching Forgers</strong>—launches into the official Commonwealth Polytechnic Institute Fight Song. Forming the <strong>CPI Hammer and Anvil</strong> across the turf while 65,000 students and alumni clap in time and roar <em>&quot;GO! FORGERS! FIGHT! FORGERS! WIN! CPI!&quot;</em>, the Marching Forgers turn the opening minutes of the concert into the ultimate Saturday night inside The Crucible.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 3 • 4:55
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-stardust-engine" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/the-stardust-engine">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>While standard Stardust Engine concerts open directly with <strong>&quot;The Stardust Engine&quot;</strong>, here at their alma mater it serves as the culminating third movement of the opening sequence—performed with all 300 members of the <strong>CPI Marching Forgers</strong> still on the stage! Harmonizing 300 collegiate brass instruments and sousaphones with Cassidy&#39;s iconic 1986 <strong>&quot;Stardust&quot;</strong> analog synthesizer leitmotif and locking the Kevlar snare battery to Ryan&#39;s <strong>&quot;Engine&quot;</strong> guitar and Tyler&#39;s gated drums, the performance brings the stadium to a fever pitch before the Marching Forgers march off through the field tunnel—convincing everyone in the building that their guest appearance for the night is over.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 4 • 4:15
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Main Engine Start <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/main-engine-start" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/main-engine-start">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>As the main body of the Marching Forgers files into the tunnel (leaving their 20-piece Lead Brass &amp; Drumline Honor Guard at the front lip of the turf), the core four-piece band—Cassidy on her wraparound synthesizers, Ryan in his manual chair at center-left on lead guitar, and identical twins Evan (bass) and Tyler (drums) on the back risers—backed on the stage-left riser by their 5-piece &quot;Orbital Crew&quot; stadium touring section (Marcus Vance on rhythm guitar, Darius &quot;Doc&quot; Holloway on second kit/percussion, Claire Lindqvist on auxiliary synths, and CPI Jazz soloists Prof. Julian Vance on trumpet and Elena Rostova on sax so not a single pre-recorded backing track is ever used on stage) slams straight into the 142 BPM countdown thriller from 2015&#39;s <em>Reignition</em>. Sixty-five thousand fans count down from ten to liftoff in unison.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 5 • 3:44
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Hard Reset <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/hard-reset" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/hard-reset">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Rewinding to the 1997 title track that launched their independent stadium era after buying out their masters in 1996, Ryan and Cassidy trade blistering verses over Evan and Tyler&#39;s pounding arena rhythm section.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 6 • 3:21
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Not Your Doll <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/not-your-doll" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/not-your-doll">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>A massive stadium production number where Cassidy hands her wraparound synthesizer rig over to touring keyboardist Claire Lindqvist, throws on a black leather jacket, and takes the stage FRONT AND CENTER with a tilted chrome stand mic. As the 120-foot LED wall shatters a neon-pink porcelain doll mask into roaring crimson flames and twin columns of gold pyrotechnics erupt across the stage lip, Cassidy unleashes a ferocious, grit-soaked 1980s hard-rock belt tearing apart Apex Records&#39; attempt to package her as their obedient &#39;Stardust&#39; pop mascot.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 7 • 3:56
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Static <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/static" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/static">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>From 1995&#39;s independent cassette release <em>The Warehouse Tapes</em>. Ryan dedicates the song to the Class of &#39;89 and the original CPI dormitory tape-traders who kept the band alive during the 1992–1995 Wilderness Years.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 8 • 4:26
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Midnight Drivers <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/midnight-drivers" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/midnight-drivers">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>As twilight deepens into blue hour over the Appalachian ridges behind the stadium press box, the band launches into the nocturnal title anthem of 2001&#39;s <em>Midnight Drivers</em>, honoring Evan and Tyler&#39;s decades behind the wheel on I-81.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 9 • 4:15
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Fifty-Two to Nothing: The Norfolk Reckoning <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/fifty-two-to-nothing-the-norfolk-reckoning" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/fifty-two-to-nothing-the-norfolk-reckoning">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>One of the loudest moments of the entire two-hour show. Pointing up at the North End Zone scoreboard of The Crucible—where sophomore <strong>Jordan Shawn Kelly</strong> (sitting in Accessible Field Section 104, Row A) had suffered his catastrophic <code class="bs-inline-code">38–0</code> Homecoming meltdown against Virginia Dominion University (VDU) in September 2014—Ryan and Cassidy unleash the stadium stomper from 2015&#39;s <em>Reignition</em> celebrating CPI&#39;s retaliatory <strong>52–0 shutout victory</strong> in Norfolk, permanently overwriting the <code class="bs-inline-code">38–0</code> ghost with 65,000 Forgers roaring <em>&quot;FIFTY-TWO TO NOTHING! PUT IT ON THE BOARD!&quot;</em></p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 10 • 3:18
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Contract <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-contract" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/the-contract">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Because they are playing at home for their alma mater, the band digs deep into 2007&#39;s archival vault compilation <em>Lost Sounds</em>—performing <strong>&quot;The Contract&quot;</strong> live as a tribute to younger sister and CEO <strong>Holly O&#39;Connell</strong> watching from the side of the stage.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 11 • 4:36
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Steel and Synthetics <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/steel-and-synthetics" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/steel-and-synthetics">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>A second live rarity pulled from 2007&#39;s <em>Lost Sounds</em> vault compilation, spotlighting the high-voltage interplay between Cassidy&#39;s analog synthesizer rig and Ryan&#39;s overdriven electric guitar right before the stadium floodlights cut to black for the cosmic centerpiece of the show.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 1 • 13:03
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Escape Velocity (Ad Astra) <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/escape-velocity-ad-astra" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/escape-velocity-ad-astra">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>THE LIVE ALBUM PREMIERE — THE ONLY RECORDED LIVE CONCERT PERFORMANCE OF <em>&quot;ESCAPE VELOCITY (AD ASTRA)&quot;</em> IN THE BAND&#39;S ENTIRE CATALOG.</strong> Originally written and recorded by <strong>Cassidy O&#39;Connell</strong> in 1995 during the financial struggle of the band&#39;s Wilderness Years (<em>The Warehouse Tapes</em>) and later featured as the closing magnum opus of 1997&#39;s <em>Hard Reset</em> (Disc 2: <em>The Twin Moons</em>), this monumental four-movement progressive symphonic rock suite (<em>Part I: The Cage</em>, <em>Part II: Ignition [Ad Astra]</em>, <em>Part III: The Cosmos</em>, and <em>Part IV: Re-entry [The New World]</em>)—commonly known to Stardust Engine fans simply as <em>&quot;Ad Astra&quot;</em> when referring to it informally—is Cassidy&#39;s autobiography and what she considers her single most important piece of work. Because it had not been written yet during 1990&#39;s <em>Live in Chicago</em> and was omitted from the tighter two-hour waterfront amphitheater setlist of 2005&#39;s <em>Live in Norfolk</em>, <strong>2016&#39;s <em>Live at the Crucible</em> is the ONLY live album where you can experience <em>&quot;Escape Velocity (Ad Astra)&quot;</em> performed live</strong>.</p>
+<p>To open **Act III: *Cosmic Tidal Lock**<em> in astrophysical launch order (achieving the <code class="bs-inline-code">11.2 km/s</code> escape velocity required to break free of Earth&#39;s gravity before coasting to </em>Apoapsis<em> and locking into </em>Moon 1: Tidal Lock*), all four towering stadium floodlight banks inside The Crucible shut off completely, plunging 65,000 fans into the pitch-black Appalachian starfield while overhead planetarium lasers and the 120-foot curved LED screen transform the bowl into deep space. Across <strong>13 minutes and 3 seconds</strong> of uninterrupted live musicianship with <strong>The Orbital Crew</strong>, Cassidy journeys from the suffocating trauma of the 1992 <em>Friction</em> trial (<em>&quot;The Shark was right, the nuke went off! / We won the battle, but at what cost?!&quot;</em>), through the roaring rocket liftoff of <em>Ignition</em> (<code class="bs-inline-code">0:00–6:30</code>) and the stadium-shaking <strong>Main Engine Cutoff</strong> applause at <code class="bs-inline-code">6:30</code>, into the weightless zero-gravity sanctuary of <em>The Cosmos</em> (<code class="bs-inline-code">6:30–10:45</code>, where she sings the line that defines the band&#39;s 1986 origin: <em>&quot;This is the Stardust that is me! / The cosmos and the rocket&#39;s fire! / My one, my only true desire!&quot;</em>), and finally into the triumphant stadium splashdown of <em>Part IV: Re-entry</em> (<code class="bs-inline-code">10:45–13:03</code>), where all 65,000 Forgers roar <strong><em>&quot;HELD BY THE SUN!&quot;</em></strong> in unison before Cassidy whispers a breathless, deeply moved <strong><em>&quot;Thank you so much...&quot;</em></strong> into the microphone—bringing her 26-year journey from 1990&#39;s <em>&quot;If You Walked Away&quot;</em> full circle under the Blacksburg stars.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 2 • 5:21
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Apoapsis <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/apoapsis" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/apoapsis">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Having achieved escape velocity (<code class="bs-inline-code">11.2 km/s</code>) to break free of Earth&#39;s gravity on the preceding 13-minute centerpiece, the vessel coasts upward to the highest point of its elliptical orbit on <strong>&quot;Apoapsis&quot;</strong>—the opening movement of <strong>The Apoapsis Suite</strong> from Disc 2 of 1997&#39;s <em>Hard Reset</em>. As the stadium bowl remains bathed in deep-space planetarium projections, Cassidy&#39;s shimmering analog synthesizers, Evan&#39;s floating fretless bassline, and Ryan&#39;s volume-pedal guitar swells recreate the weightless silence of deep space inside The Crucible.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 3 • 3:41
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Second Apoapsis <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/second-apoapsis" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/second-apoapsis">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The second movement of <strong>The Apoapsis Suite</strong> from Disc 2 of 1997&#39;s <em>Hard Reset</em>. Drawing structural inspiration from the sprawling, multi-part instrumental epics on <strong>Fractured Prisms&#39;</strong> 1983 album <em>Carnaby Street</em>, <strong>&quot;Second Apoapsis&quot;</strong> flows gaplessly out of <em>&quot;Apoapsis&quot;</em>, introducing cinematic tension and intricate interlocking synthesizer arpeggios between Cassidy O&#39;Connell and touring keyboardist Claire Lindqvist before dissolving directly into the vocal finale of the suite, <em>&quot;The Spectrum (True Color)&quot;</em>.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 4 • 7:54
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Spectrum (True Color) <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-spectrum-true-color" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/the-spectrum-true-color">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The sweeping vocal finale of <strong>The Apoapsis Suite</strong> from Disc 2 of 1997&#39;s <em>Hard Reset</em>. This progressive space-rock epic reimagines the band&#39;s 1987 debut single, <em>&quot;Electric Color&quot;</em>, from a sanitized corporate pop track into a sprawling observation of the cosmos (<em>&quot;We left the atmosphere, the world was gray / The heavy gravity has finally faded away... And we are seeing the true spectrum! / A billion stars burning ultraviolet and blue&quot;</em>). Performed here in <strong>Act III: <em>Cosmic Tidal Lock</em></strong>, it also serves as a brilliant mid-concert foreshadowing of the secret <strong>Act VII True Ending</strong>, when the band and all 300 <strong>CPI Marching Forgers</strong> will reclaim the original 1987 <em>&quot;Electric Color&quot;</em> as a blistering 1980s AOR Stadium Rock anthem to close the night.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 5 • 5:34
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Moon 1: Tidal Lock <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/moon-1-tidal-lock" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/moon-1-tidal-lock">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Culminating <strong>Act III: <em>Cosmic Tidal Lock</em></strong> in astrophysical sequence (Escape Velocity → Apoapsis → Stable Orbital Capture), the stadium floodlights glow a deep cosmic indigo as Cassidy bathes all 65,000 fans in the signature anthem of <strong>The Cosmic Tidal Lock Sound™</strong> (from 1997&#39;s <em>Hard Reset</em> and 2003&#39;s <em>Sanctuary [Zero-G]</em>), turning the entire bowl of The Crucible into a weightless planetarium under the Blacksburg stars.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 6 • 4:15
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Moon 2: Roche Limit <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/moon-2-roche-limit" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/moon-2-roche-limit">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Exploding directly out of the fading starfield of Cassidy&#39;s <em>&quot;Moon 1: Tidal Lock&quot;</em> to kick off <strong>Act IV: <em>Roche Limit &amp; Mile Marker 98 (Moon 2 — Ryan&#39;s Heavy-Friction Orbit)</em></strong>, <strong>&quot;Moon 2: Roche Limit&quot;</strong> (from Disc 2 of 1997&#39;s <em>Hard Reset</em> and Track 1 of Ryan&#39;s 2003 solo-led concept album <em>Mile Marker 98</em>) shatters the zero-gravity calm of the stadium with crimson strobe lights, pounding double-kit drums, and Ryan O&#39;Connell&#39;s blistering, distorted electric guitar. Where Cassidy&#39;s <em>Moon 1</em> used the astrophysics of a tidal lock to celebrate stable, unbreakable loyalty, Ryan uses the <strong>Roche limit</strong>—the exact gravitational distance at which a satellite is torn to pieces by tidal forces—as a visceral, high-friction thesis statement confronting the trauma of the December 10, 1990 crash.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 7 • 4:49
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Impact (Mile Marker 98) <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/impact-mile-marker-98" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/impact-mile-marker-98">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The visceral title cut of Ryan&#39;s 2003 concept album <em>Mile Marker 98</em> (<em>Moon 2</em>). Translating the night of December 10, 1990 into a cosmic collision in a treacherous debris field, <strong>&quot;Impact (Mile Marker 98)&quot;</strong> recounts how Ryan was cautiously piloting the band&#39;s 1988 Holt Freighter van at 40 MPH with hazard beacons active when a speeding vehicle clipped their rear quarter panel near Mile Marker 98, rolling the van twice and leaving Ryan pinned in the wreckage with a complete T10 spinal cord injury (<em>&quot;We hit a massive fragment in the great unknown / At Mile Marker 98, I lost the throne! / We&#39;re barely alive, but we survived the night!&quot;</em>).</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 8 • 5:03
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Mayday: The Intercept <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/mayday-the-intercept" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/mayday-the-intercept">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Directly answering the wreckage of <em>&quot;Impact (Mile Marker 98)&quot;</em>, Ryan and Cassidy unleash the high-friction arena-rock rescue anthem of 2003&#39;s <em>Mile Marker 98</em>—singing how Cassidy, Holly, Evan, and Tyler tracked his telemetry across the debris field after the December 10, 1990 Interstate 81 Mile Marker 98 crash and pulled the Engine from the atmospheric fire.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 9 • 5:59
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Star City: Orbital Ward <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/star-city-orbital-ward" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/star-city-orbital-ward">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Following the rescue of <em>&quot;Mayday: The Intercept&quot;</em>, <strong>&quot;Star City: Orbital Ward&quot;</strong> (from 2003&#39;s <em>Mile Marker 98</em>) slows the tempo into a brooding, heavy 1980s hard-rock power ballad that transposes Ryan&#39;s 1990 recovery at Star City General Hospital into an orbital medical bay. Translating the strict daily survival routines of <strong>&quot;Protocol T-10&quot;</strong>—the four-hour hydration and catheterization clock, the 15-minute wheelchair pressure weight shifts, and Evan and Tyler&#39;s synchronized &quot;Freight Dog&quot; twin-lifts—into the manual maintenance of a damaged but surviving starship, this performance directly sets the stage for the next Act (<em>Our Own Frequency</em>), where Ryan will strip away the sci-fi metaphors on <em>&quot;Brother&#39;s Keeper&quot;</em> and talk openly about how those daily ADLs led to tonight&#39;s decision to end global touring and stay home in Blacksburg.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 10 • 5:25
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Twin Moons: Touchdown <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/twin-moons-touchdown" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/twin-moons-touchdown">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Closing **Act IV: *Roche Limit &amp; Mile Marker 98 (Moon 2)**<em> and uniting both halves of the 10-song </em>Twin Moons<em> cosmic journey (</em>Act III: Cosmic Tidal Lock<em> + </em>Act IV: Roche Limit &amp; Mile Marker 98*), <strong>&quot;Twin Moons: Touchdown&quot;</strong> is the triumphant sibling duet that concludes 2003&#39;s <em>Mile Marker 98</em>. Fusing Ryan&#39;s heavy, distorted 1980s arena-rock guitar with Cassidy&#39;s sweeping analog synthesizers in locked unison (<em>&quot;The Engine and the Anchor locking into the groove / We finally found the gravity, we&#39;re ready to move! / Touchdown!&quot;</em>), the song brings the vessel out of the freezing vacuum of space and sets it safely down on solid ground in Blacksburg—concluding with the Planetarium Narrator&#39;s sign-off (<em>&quot;Atmospheric entry complete. Gravity is stable... Please exit safely, and welcome home&quot;</em>) right as Evan and Tyler leave the stage for the intimate living-room acoustic block of <strong>Act V: <em>Our Own Frequency</em></strong>.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 1 • 3:24
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Our Own Frequency <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/our-own-frequency" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/our-own-frequency">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>Act V: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 1 of 4).</strong> Recorded in complete secrecy in the living room of the Blacksburg house during the middle of the band&#39;s decade-long Burnout Hiatus, 2008&#39;s <em>Our Own Frequency</em> was never toured, promoted, or accompanied by press interviews—Ryan and Cassidy simply uploaded it to the Engine Room Records website on a Tuesday morning with a one-sentence note: <em>&quot;We&#39;re still here, and we&#39;re okay.&quot;</em> Following the grand cosmic touchdown of <em>&quot;Twin Moons: Touchdown&quot;</em>, Evan and Tyler leave the stage completely, and the towering stadium light rigs dim to two solitary warm spotlights at center stage: Ryan in his wheelchair with an acoustic guitar, Cassidy at the piano, and two microphones. For the first time in front of a live audience, brother and sister strip away the stadium walls of sound to share their most private living-room conversation with their CPI family.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 2 • 4:29
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Brother&#39;s Keeper <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/brothers-keeper" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/brothers-keeper">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>Act V Centerpiece: <em>&quot;Brother&#39;s Keeper&quot;</em> — The Intimate Reality of Ryan&#39;s ADLs &amp; The End of Touring / Forger Nation Summer Festival Announcement (Part 2 of 4).</strong> The emotional centerpiece of 2008&#39;s <em>Our Own Frequency</em> and the most private, vulnerable song Ryan and Cassidy have ever written. <em>&quot;Brother&#39;s Keeper&quot;</em> is an unflinchingly intimate look at the life-or-death mutual protection between brother and sister and what Cassidy and the family go through every single day taking care of Ryan&#39;s <strong>ADLs (Activities of Daily Living)</strong> due to his T10 paralysis from the 1990 crash—performing his daily toileting requirements and morning anti-atrophy leg stretches, pushing his wheelchair when the road is steep, and sharing a bed pushed against the wall at night with Ryan on the inside and Cassidy sleeping on the outside edge to act as a <strong>human bed-rail</strong> so he doesn&#39;t roll off, while Ryan serves as Cassidy&#39;s emotional anchor against the overwhelming sensory and psychological toll of the world. Before playing the song in the pin-drop silence of The Crucible, Ryan explains that twenty-six years after the 1990 crash, the daily physical toll of those ADLs on the road has gotten too hard on his body and family—revealing that tonight&#39;s <em>Reignition</em> Tour finale at The Crucible is the <strong>last concert a touring The Stardust Engine will ever play</strong>. When the stadium gasps, Cassidy immediately reassures the crowd that they aren&#39;t retiring: to give the Town of Blacksburg and CPI time to plan, starting in <strong>August 2017</strong> (the first weekend of August), The Stardust Engine will stay home in Blacksburg to headline the annual <strong>Forger Nation Summer Festival</strong>—combining a campus-wide CPI Open House, a massive downtown Blacksburg block party for signed and unsigned bands, and The Stardust Engine&#39;s permanent annual residency concert + fireworks inside The Crucible.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 3 • 3:07
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Safe Person <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/safe-person" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/safe-person">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>Act V: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 3 of 4).</strong> Drawn from 2008&#39;s <em>Our Own Frequency</em> living-room sessions, <strong>&quot;Safe Person&quot;</strong> answers the physical devotion of <em>&quot;Brother&#39;s Keeper&quot;</em> by revealing the other half of their unbreakable bond: how Ryan acts as Cassidy&#39;s safe person and emotional anchor when the flashing cameras, press questions, and autistic sensory overload threaten to overwhelm her. Performed strictly by Ryan on acoustic guitar and Cassidy at the piano with zero electric amps or stadium lights, sixty-five thousand Forgers hold up quiet white phone lights across the dark bowl of The Crucible.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 4 • 4:15
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Still Your Safe Person <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/still-your-safe-person" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/still-your-safe-person">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>Act V Finale: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 4 of 4 — Stripped-Down Piano &amp; Acoustic Guitar Rendition).</strong> Originally recorded as a full-band 1980s AOR studio power ballad on 2015&#39;s <em>Reignition</em>, Ryan and Cassidy strip <strong>&quot;Still Your Safe Person&quot;</strong> all the way down to strictly Cassidy&#39;s acoustic grand piano and Ryan&#39;s fingerpicked acoustic guitar—matching the living-room sanctuary of 2008&#39;s <em>Our Own Frequency</em>. Flowing directly out of <em>&quot;Safe Person&quot;</em> with zero drums, bass, or electric amps, brother and sister sing the seven-year sequel to their 2008 living-room vow (<em>&quot;When the static hits a hundred and the room begins to spin / I am still your safe person—let the quiet in! / Put your headphones on or lean against my shoulder tight / I will hold the perimeter throughout the longest night!&quot;</em>) as 65,000 fans hold up quiet white lights across the dark bowl of The Crucible.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 5 • 4:41
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Echoes in the Wire <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/echoes-in-the-wire" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/echoes-in-the-wire">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>Act VI Opener: Full-Band Electric Return (Permanently Replacing <em>&quot;If You Walked Away&quot;</em>).</strong> Following the four-song <em>Our Own Frequency</em> brother-and-sister acoustic block, Evan and Tyler walk back onto the stage and strap on their electric bass and drum kit. Because 1989&#39;s <em>&quot;If You Walked Away&quot;</em> is permanently banned from all post-1990 Stardust Engine concerts to protect Cassidy from autistic sensory and abandonment overload, <strong>&quot;Echoes in the Wire&quot;</strong> (from 1997&#39;s <em>Hard Reset</em>) holds the emotional power-ballad spotlight—beginning at Cassidy&#39;s grand piano before Evan, Tyler, and Ryan&#39;s full electric stadium rig roars back to life.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 6 • 4:37
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Saturday Night Lights: The Crucible <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/saturday-night-lights-the-crucible" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/saturday-night-lights-the-crucible">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>THE LIVE CONCERT DEBUT.</strong> Although the studio recording of <strong>&quot;Saturday Night Lights: The Crucible&quot;</strong> (from 2004&#39;s <em>Progress Street</em>) first blasted over the stadium PA between the 3rd and 4th quarters on October 8, 2004, the band vowed they would <strong>ONLY ever perform the song live when playing inside The Crucible</strong> (deliberately omitting it even from 2005&#39;s <em>Live in Norfolk</em>). As the four massive Ironstone floodlight towers blaze at 100% power to kick off the fourth-quarter sprint of the concert, The Stardust Engine unleashes the live concert debut of <em>&quot;Saturday Night Lights: The Crucible&quot;</em> to a 65,000-voice roar of <em>&quot;GO FORGERS! GO CPI!&quot;</em></p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 7 • 4:31
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Progress Street: Where the Fire Began <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/progress-street-where-the-fire-began" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/progress-street-where-the-fire-began">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Singing about the house on Progress Street NE just a mile and a half north of the stadium, Ryan and Cassidy lead the entire lower bowl and student section in a jubilant 1980s AOR hometown singalong.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 8 • 5:31
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Neon on the Huckleberry Trail <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/neon-on-the-huckleberry-trail" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/neon-on-the-huckleberry-trail">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Right after <em>&quot;Progress Street: Where the Fire Began&quot;</em>, without a single word of spoken introduction, the band simply starts playing the shimmering 12-string arpeggio of <strong>&quot;Neon on the Huckleberry Trail&quot;</strong> (from 2015&#39;s <em>Reignition</em>, known affectionately to locals and Forgers simply as <strong>&quot;Huckleberry Trail&quot;</strong>)—and it becomes the unexpected standout number of the entire night inside <strong>The Crucible</strong>: <strong>the moment the audience makes the decision for the band and claims the song as their own</strong>. Because concerts do not publish their setlists in advance, nobody expected an unheralded deep cut about a six-mile local rail-trail to be played live. For the first couple of bars, all 65,000 people in the stadium are in stunned disbelief that The Stardust Engine is playing something so hyperlocal (<em>&quot;Wait—no way! Are they seriously playing &#39;Huckleberry Trail&#39; right now?!&quot;</em>) before erupting into a massive wave of hometown cheers. Throughout the <em>Reignition</em> Tour in arenas far from Virginia, 99% of concertgoers gave it a warm, polite response while isolated pockets of CPI alumni and former New River Valley residents in the stands lost their minds. Inside <strong>The Crucible</strong>, however, the reverse happens: the 1% of out-of-town fans who drove into Blacksburg for the show look around in bewildered amazement wondering what is going on, while to the 65,000 <strong>Forgers</strong> and Blacksburg/Christiansburg residents in attendance, <strong>it&#39;s HOME</strong>—celebrating the six-mile paved rail-trail from the <strong>Pendleton Library</strong> lawn to Christiansburg where Cassidy pushes Ryan&#39;s manual chair while Holly, Evan, and Tyler walk alongside them at 5:30 PM as students in CPI hoodies jog past with a neighborly wave. Even more poignantly, older alumni and lifelong valley residents in the crowd who fondly remember riding or watching the historic <strong>Huckleberry Train</strong> (which ran between Christiansburg&#39;s Cambria Depot and Blacksburg until 1958) erupt with emotion at the line <em>&quot;Six miles of asphalt from the library lawn / Where the old Huckleberry train used to roll on.&quot;</em> The band had never planned or rehearsed a crowd singalong break for the song, expecting to simply play it straight through—but going into the second chorus, the multi-generational roar drowning out the stage monitors makes the decision for them. Going right with the flow, Ryan screams, <em>&quot;Take it, Forger Nation! It&#39;s yours!&quot;</em> into his microphone and steps back alongside Cassidy to let 65,000 Forgers take over <em>&quot;Huckleberry Trail&quot;</em> as their own hometown anthem.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 9 • 3:57
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Neon Hearts <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/neon-hearts" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/neon-hearts">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The band&#39;s 1989 hit title track, performed with the soaring 1980s arena-rock guitars and analog synth brass the band always wanted.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 10 • 5:02
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    My Anchor Holds <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/my-anchor-holds" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/my-anchor-holds">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>One of the signature anthems from 1987&#39;s <em>Electric Color</em>, with 65,000 voices singing every word of the chorus back to the stage.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 11 • 4:20
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Reignition: Lights Up on Progress Street <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/reignition-lights-up-on-progress-street" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/reignition-lights-up-on-progress-street">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The triumphant opening title anthem of 2015&#39;s <em>Reignition</em>, celebrating the family&#39;s return from their ten-year Burnout Hiatus and the permanent homecoming ahead in Blacksburg.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 12 • 5:24
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Last Bus Home: Lights Out on Progress Street <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/last-bus-home-lights-out-on-progress-street" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/last-bus-home-lights-out-on-progress-street">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p><strong>THE FALSE ENDING.</strong> To close what the audience believes is the end of the concert (and the final stop of their last world tour before beginning their annual CPI Summer Festival residency), the band performs the grand stadium power-ballad finale of 2004&#39;s <em>Progress Street</em>. As the drums and guitars slowly fade to a lone upright piano chord, Cassidy whispers <em>&quot;Lights out on Progress Street...&quot;</em>, Ryan says <em>&quot;Goodnight, Forger Nation,&quot;</em> and every stage light and Jumbotron screen inside The Crucible cuts to pitch black—convincing 65,000 fans that the concert is over.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 3 • Track 13 • 5:26
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Electric Color <span style="font-weight:600;color:var(--bs-muted);">(Live at the Crucible)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/electric-color" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2016-live-at-the-crucible/electric-color">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The secret 5-minute-26-second <strong>Actual Ending</strong> of the May 21, 2016 homecoming concert inside <strong>The Crucible</strong>—and the very first time in the band&#39;s 30-year history that <strong>&quot;Electric Color&quot;</strong> was ever performed as the blistering <strong>1980s Album-Oriented Rock (Stadium Rock)</strong> anthem Ryan, Cassidy, Evan, and Tyler originally heard in their heads before Apex Records forced them to release it as a glossy 1987 Dance Synth-Pop single.</p>
+<p>Right after the false ending of <strong>&quot;Last Bus Home: Lights Out on Progress Street&quot;</strong> plunged the stadium into darkness, all 300 members of the <strong>CPI Marching Forgers</strong> marched back out onto the stage in the pitch black (just as they had in the opening act of the show) to join the band. Protected prior to concert night by Holly O&#39;Connell&#39;s <strong>$300,000 collective student escrow (&quot;The Forger Pot&quot;)</strong> under Addendum No. 4 to her 1986 Cross-License—and disguised in the Marching Forgers&#39; rehearsal folders as <em>&quot;Exercise 87-B: The Anvil Finale&quot;</em> with the vocal melody stripped out—for the first <strong>1 minute and 40 seconds</strong> (through Cassidy&#39;s spoken greeting over a lone piano chord, the Kevlar snare roll-off, and a massive 77-second AOR stadium guitar and 300-horn brass overture at <code class="bs-inline-code">0:23–1:40</code>), not a single fan in the 65,000-seat stadium knew what song the band was playing, until <strong><code class="bs-inline-code">1:40</code></strong> on the dot when the instruments dropped to a lone heavy kick drum and Cassidy sang the opening words of Verse 1: <em>&quot;Woke up this morning, the world was gray...&quot;</em></p></div>
+            </article>
+        </div>
+      </section>
+      
+    </div>
+          </main>
+        </div>
+      </div>
+
+      <div slot="footer" class="bs-footer">
+        <div class="bs-container">
+          <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
+            <strong>Work of Fiction Notice:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Firelight, Mana Canvas, The Arctic Symphony Project, and The Hoshizora Ensemble), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, and Morrison Middle School), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (TAPS, CVTA, ShoreLine Transit, Blue Ridge Transit, and Radford Transit), in-universe correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons, living or dead, or actual institutions is purely coincidental. In real life, <strong>RaggieSoft</strong>, <strong>Ocean View Archives</strong>, <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), and <strong>RaggieSoft Story Crossroads</strong> are unincorporated personal creative brand names of <strong>Michael P. Ragsdale</strong>.
+          </div>
+          <div class="bs-footer-bar">
+            <p style="margin:0;">
+              &copy; 2026 Michael P. Ragsdale / RaggieSoft. Code licensed under the
+              <a href="https://opensource.org/licenses/MIT" class="bs-link" target="_blank" rel="noopener noreferrer">MIT License</a>.
+              Creative content licensed under
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="bs-link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            </p>
+            <div class="bs-footer-links">
+              <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> Book Reader</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
+              <a href="/stats" class="bs-link"><wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon> By the Numbers</a>
+              <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
+              <a href="https://raggiesoft.com/about/privacy" class="bs-link">Privacy</a>
+              <a href="https://raggiesoft.com/about/terms" class="bs-link">Terms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </wa-page>
+
+    <div class="bs-sidebar-restore-pill">
+      <wa-button size="small" variant="neutral" appearance="filled-outlined" data-bs-toggle-sidebar="true">
+        <wa-icon slot="start" family="duotone" name="sidebar" aria-hidden="true"></wa-icon>
+        Show Sidebar [
+      </wa-button>
+    </div>
+
+    <!-- Reading Typography, 6 Palettes & Appearance Studio (<wa-drawer>) -->
+    <wa-drawer id="bs-appearance-drawer" label="Text Size &amp; Reading Appearance" placement="end" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Customize lighting, reading palette, typeface, and text size to match RaggieSoft Book Reader.
+        </p>
+
+        <wa-radio-group id="bs-scheme-radios" label="Reading Palette &amp; Lighting" value="system">
+          <wa-radio value="system">Match Device (Auto Daylight / Night)</wa-radio>
+          <wa-radio value="light">Daylight</wa-radio>
+          <wa-radio value="sepia">Sepia Parchment</wa-radio>
+          <wa-radio value="sepia-system">Sepia Auto (Parchment Day / Warm Night)</wa-radio>
+          <wa-radio value="dark">Night</wa-radio>
+          <wa-radio value="dark-sepia">Warm Night</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <label for="bs-font-select" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:0.35rem;">Reading Typeface</label>
+          <select id="bs-font-select" style="width:100%;padding:0.5rem 0.65rem;border-radius:0.5rem;border:1px solid var(--bs-border);background:var(--bs-surface);color:var(--bs-text);font-size:0.9rem;">
+            <option value="georgia">Classic Serif (Georgia)</option>
+            <option value="lora">Book Serif (Lora)</option>
+            <option value="system">System Sans</option>
+            <option value="inter">Modern Sans (Inter)</option>
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="opendyslexic">OpenDyslexic</option>
+          </select>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">
+            <label for="bs-size-range">Reading Text Size</label>
+            <span id="bs-size-value">17 px</span>
+          </div>
+          <input id="bs-size-range" type="range" min="14" max="26" step="1" value="17" style="width:100%;" />
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <wa-switch data-bs-global-spoiler-switch="true" checked>Spoiler Shield (Veil Mid &amp; Late-Book Summaries)</wa-switch>
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-theme-radios" label="Card &amp; Interface Style" value="default">
+          <wa-radio value="default">Default — Crisp Archival</wa-radio>
+          <wa-radio value="awesome">Awesome — Playbill</wa-radio>
+          <wa-radio value="glossy">Glossy — Screening Room</wa-radio>
+          <wa-radio value="mellow">Mellow — Reading Lamp</wa-radio>
+          <wa-radio value="premium">Premium — Editorial Press</wa-radio>
+        </wa-radio-group>
+
+        <wa-radio-group id="bs-palette-radios" label="Accent Tone" value="default">
+          <wa-radio value="default">Default — Slate &amp; Crimson</wa-radio>
+          <wa-radio value="elegant">Elegant — Ivory &amp; Charcoal</wa-radio>
+          <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
+          <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
+        </wa-radio-group>
+      </div>
+
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-open-all-settings" variant="neutral" appearance="outlined" size="small">All RaggieSoft Settings…</wa-button>
+        <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">Reset</wa-button>
+        <wa-button id="bs-close-appearance" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- Full-Screen Illustration Lightbox (<wa-dialog>) -->
+    <wa-dialog id="bs-lightbox-dialog" class="bs-lightbox-dialog" label="Illustration Inspection" light-dismiss>
+      <img id="bs-lightbox-img" src="" alt="" class="bs-lightbox-img" />
+      <p id="bs-lightbox-caption" class="bs-studio-note" style="margin:0.75rem 0 0;"></p>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-lightbox-close" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Quick View Dossier Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-preview-dialog" class="bs-dialog-width" label="Quick View" light-dismiss>
+      <div id="bs-preview-meta"></div>
+      <div id="bs-preview-body"></div>
+      <div slot="footer" class="bs-footer-bar">
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button id="bs-preview-copy" value="https://backstage.raggiesoft.com/"></wa-copy-button>
+        </span>
+        <div class="bs-card-actions">
+          <wa-button id="bs-preview-close" variant="neutral" appearance="outlined" size="small">Close</wa-button>
+          <wa-button id="bs-preview-full-link" variant="brand" size="small" href="/">Open Full Page</wa-button>
+        </div>
+      </div>
+    </wa-dialog>
+
+    <!-- Saved Favorites & Offline Backup Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-vault-dialog" class="bs-dialog-width" label="Saved Favorites &amp; Offline Backup" light-dismiss>
+      <div class="bs-studio-stack">
+        <div data-bs-favorites-list="true"></div>
+        <wa-divider></wa-divider>
+        <div class="bs-card-actions">
+          <wa-button id="bs-vault-save-offline" variant="brand" size="small">Save Archive Offline</wa-button>
+          <wa-button id="bs-vault-export" variant="neutral" appearance="outlined" size="small">Export Backup</wa-button>
+          <wa-button id="bs-vault-import-btn" variant="neutral" appearance="outlined" size="small">Restore Backup…</wa-button>
+        </div>
+        <p id="bs-vault-status" class="bs-studio-note" aria-live="polite"></p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button variant="neutral" appearance="outlined" size="small" href="/favorites">Open Full Favorites Page</wa-button>
+        <wa-button id="bs-vault-close" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Install App Guide (<wa-dialog>) -->
+    <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Install <strong>RaggieSoft Backstage</strong> alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong> for instant offline reading:
+        </p>
+        <wa-callout variant="brand">
+          <strong>On iPhone or iPad:</strong> Tap <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong>.
+        </wa-callout>
+        <wa-callout variant="neutral">
+          <strong>On Mac or Windows:</strong> Use your browser&rsquo;s <strong>Add to Dock / Install App</strong> option or install via <strong>RaggieSoft Launcher</strong>.
+        </wa-callout>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-ios-install" variant="brand" size="small">Got It</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- About Backstage & Fiction Notice (<wa-dialog>) -->
+    <wa-dialog id="bs-about-dialog" class="bs-dialog-width" label="About RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          <strong>RaggieSoft Backstage</strong> is the official behind-the-scenes companion to <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>—gathering off-camera bonus scenes, in-universe letters, album liner notes, studio console archives, track stories, and campus field guides in one spoiler-shielded home.
+        </p>
+        <p class="bs-studio-note">
+          All characters, bands, schools, corporations, transit agencies, filings, and events are <strong>100% works of fiction</strong> by Michael P. Ragsdale.
+        </p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-about" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <input id="bs-vault-import-file" type="file" accept="application/json,.json" hidden />
+    
+    <script src="/assets/backstage-client.js?v=20261221a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261221a" defer></script>
+  </body>
+</html>

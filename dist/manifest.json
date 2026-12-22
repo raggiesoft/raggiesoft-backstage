@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "RaggieSoft Backstage — Bonus Features & Story Companion Archive",
+  "name": "RaggieSoft Backstage — Bonus Scenes, Liner Notes & Story Worlds",
   "short_name": "Backstage",
-  "description": "Immersive behind-the-scenes bonus features, The Rachel Narrative & Katie & Nathaniel dossiers, and Commonwealth Polytechnic Institute (CPI) campus guide for RaggieSoft Books and Music.",
+  "description": "Spoiler-shielded behind-the-scenes bonus scenes, album liner booklets, track stories, and campus field guides for RaggieSoft Book Reader and The Listening Room.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -27,31 +27,31 @@
   ],
   "icons": [
     {
-      "src": "/icons/icon-192.png?v=20261214a",
+      "src": "/icons/icon-192.png?v=20261221a",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png?v=20261214a",
+      "src": "/icons/icon-512.png?v=20261221a",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-1024.png?v=20261214a",
+      "src": "/icons/icon-1024.png?v=20261221a",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/manifest-icon-192.maskable.png?v=20261214a",
+      "src": "/icons/manifest-icon-192.maskable.png?v=20261221a",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/manifest-icon-512.maskable.png?v=20261214a",
+      "src": "/icons/manifest-icon-512.maskable.png?v=20261221a",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -59,65 +59,52 @@
   ],
   "shortcuts": [
     {
-      "name": "The Rachel Narrative",
-      "short_name": "Rachel",
-      "description": "Bear & Bug sanctuary dossiers and Ashley & Bonnie’s 1999 briefing",
-      "url": "/books/rachel",
+      "name": "Bonus Features by Book",
+      "short_name": "By Book",
+      "description": "Explore all 11 novel bonus collections with 2:3 book covers",
+      "url": "/books",
       "icons": [
         {
-          "src": "/icons/icon-192.png?v=20261214a",
+          "src": "/icons/icon-192.png?v=20261221a",
           "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "Katie & Nathaniel",
-      "short_name": "Katie & Nate",
-      "description": "Tidewater, Capitol Square, and U.S. Senate companion dossiers",
-      "url": "/books/katie",
+      "name": "Music & Album Liner Notes",
+      "short_name": "Music",
+      "description": "Explore 1:1 album liner booklets, studio archives, and song stories",
+      "url": "/music",
       "icons": [
         {
-          "src": "/icons/icon-192.png?v=20261214a",
+          "src": "/icons/icon-192.png?v=20261221a",
           "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "The Quantum Directive: The Caretakers",
-      "short_name": "The Caretakers",
-      "description": "Mount Hope Bridge Réveillon, Ruby Mountain, Building 33, and U.S. Senate dossiers",
-      "url": "/books/quantum-directive-3-casey",
+      "name": "Story Arc Playlists",
+      "short_name": "Story Arcs",
+      "description": "Follow chronological Director’s Cut reading playlists",
+      "url": "/arcs",
       "icons": [
         {
-          "src": "/icons/icon-192.png?v=20261214a",
+          "src": "/icons/icon-192.png?v=20261221a",
           "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "The Eleventh Child",
-      "short_name": "Eleventh Child",
-      "description": "Suite 214/216 dossiers and CPI administrative dispatches",
-      "url": "/books/aubrie",
+      "name": "Worlds & Field Guides",
+      "short_name": "Worlds",
+      "description": "CPI Blacksburg campus guide, regional transit, and shared worlds",
+      "url": "/worlds",
       "icons": [
         {
-          "src": "/icons/icon-192.png?v=20261214a",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "CPI Campus Guide",
-      "short_name": "CPI Campus",
-      "description": "Commonwealth Polytechnic Institute architecture & Poly Pass transit",
-      "url": "/locations/cpi",
-      "icons": [
-        {
-          "src": "/icons/icon-192.png?v=20261214a",
+          "src": "/icons/icon-192.png?v=20261221a",
           "sizes": "192x192",
           "type": "image/png"
         }

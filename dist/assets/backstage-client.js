@@ -3,36 +3,24 @@
  * ============================================================================
  * /assets/backstage-client.js — RaggieSoft Backstage Progressive Controller
  * ============================================================================
- * Orchestrates Web Awesome Pro 3.16.0 interactive components, the Reading
- * Appearance Studio (themes, palettes, and 3-state lighting), Install App
- * progressive prompts, debounced search live-region announcements, the
- * Archival Ledger data grid, Folder Explorer, and Quick View modal.
- * ============================================================================
  */
-// Wrap all browser code inside an Immediately Invoked Function Expression (IIFE)
-// '(function () { ... })()' so helper variables never leak onto 'window'.
 (function () {
-  // Allowlists of official Web Awesome Pro 3.16.0 theme and color-palette class suffixes
+  var VALID_SCHEMES = ['system', 'light', 'sepia', 'sepia-system', 'dark', 'dark-sepia'];
+  var VALID_FONTS = ['georgia', 'lora', 'system', 'inter', 'atkinson', 'opendyslexic'];
   var VALID_THEMES = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
   var VALID_PALETTES = ['default', 'elegant', 'natural', 'vogue'];
 
-  // Query <meta name="color-scheme"> and OS dark-mode MediaQueryList once up front
+  var FAV_STORAGE_KEY = 'rs_backstage_favorites_v1';
+  var FINISHED_BOOKS_KEY = 'rs_bs_finished_books_v1';
+  var SPOILER_SHIELD_KEY = 'rs_bs_spoiler_shield';
+  var SIDEBAR_KEY = 'rs_bs_sidebar_collapsed';
+  var LAST_READ_KEY = 'rs_bs_last_dossier_v1';
+
+  var desktopWv = window.chrome && window.chrome.webview ? window.chrome.webview : null;
   var metaScheme = document.querySelector('meta[name="color-scheme"]');
   var mqlDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  // Appearance Studio (<wa-drawer> + <wa-radio-group>) DOM references
-  var appearanceBtn = document.getElementById('bs-open-appearance');
-  var appearanceDrawer = document.getElementById('bs-appearance-drawer');
-  var closeAppearanceBtn = document.getElementById('bs-close-appearance');
-  var resetAppearanceBtn = document.getElementById('bs-reset-appearance');
-  var schemeRadios = document.getElementById('bs-scheme-radios');
-  var themeRadios = document.getElementById('bs-theme-radios');
-  var paletteRadios = document.getElementById('bs-palette-radios');
-  var systemHint = document.getElementById('bs-system-hint');
-
-  // Wrap localStorage reads/writes in try/catch so strict Safari Private Browsing
-  // or blocked third-party storage settings never throw an uncaught SecurityError.
-  function safeGetStorage(key) {
+  function safeGet(key) {
     try {
       return localStorage.getItem(key);
     } catch (e) {
@@ -40,107 +28,201 @@
     }
   }
 
-  function safeSetStorage(key, val) {
+  function safeSet(key, val) {
     try {
-      if (val === null) {
-        localStorage.removeItem(key);
-      } else {
-        localStorage.setItem(key, val);
-      }
+      if (val === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, val);
     } catch (e) {}
   }
 
+  function safeJsonArray(key) {
+    try {
+      var raw = safeGet(key);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  // ==========================================================================
+  // 1. APPEARANCE, 6 READING PALETTES & 6 ACCESSIBLE TYPEFACES
+  // ==========================================================================
   function getSystemScheme() {
     return mqlDark && mqlDark.matches ? 'dark' : 'light';
   }
 
-  // Returns 'light', 'dark', or 'system' (when no explicit override is saved)
-  function getStoredSchemeMode() {
-    var s = safeGetStorage('color-scheme');
-    return s === 'light' || s === 'dark' ? s : 'system';
+  function getStoredScheme() {
+    var s = safeGet('color-scheme');
+    return VALID_SCHEMES.indexOf(s) !== -1 ? s : 'system';
+  }
+
+  function getStoredFont() {
+    var f = safeGet('rs_bs_font');
+    return VALID_FONTS.indexOf(f) !== -1 ? f : 'georgia';
+  }
+
+  function getStoredFontSize() {
+    var n = Number(safeGet('rs_bs_font_px') || 17);
+    return n >= 14 && n <= 26 ? n : 17;
   }
 
   function getStoredTheme() {
-    var t = safeGetStorage('bs-wa-theme');
+    var t = safeGet('bs-wa-theme');
     return VALID_THEMES.indexOf(t) !== -1 ? t : 'default';
   }
 
   function getStoredPalette() {
-    var p = safeGetStorage('bs-wa-palette');
+    var p = safeGet('bs-wa-palette');
     return VALID_PALETTES.indexOf(p) !== -1 ? p : 'default';
   }
 
-  /**
-   * Applies the active lighting scheme, Web Awesome Pro theme, and color palette
-   * to <html> and <meta name="color-scheme"> without touching stored values when
-   * reacting to OS preference changes:
-   *   1. Updates <meta name="color-scheme"> ('light dark' | 'light' | 'dark') -> drives CSS light-dark()!
-   *   2. Updates <html class="wa-theme-<t> wa-palette-<p> [wa-dark]"> -> drives Web Awesome Shadow DOM tokens!
-   *   3. Syncs the <wa-radio-group> selected values inside the Appearance Studio drawer.
-   */
-  function syncAppearanceDom(modeOverride, themeOverride, paletteOverride) {
-    var mode = modeOverride || getStoredSchemeMode();
-    var theme = themeOverride || getStoredTheme();
-    var palette = paletteOverride || getStoredPalette();
+  function syncAppearanceDom() {
+    var mode = getStoredScheme();
+    var font = getStoredFont();
+    var fontPx = getStoredFontSize();
+    var theme = getStoredTheme();
+    var palette = getStoredPalette();
     var sys = getSystemScheme();
-    var resolved = mode === 'system' ? sys : mode;
+
+    var isDark = false;
+    var readingPalette = 'standard';
+    if (mode === 'dark') {
+      isDark = true;
+    } else if (mode === 'dark-sepia') {
+      isDark = true;
+      readingPalette = 'dark-sepia';
+    } else if (mode === 'sepia') {
+      isDark = false;
+      readingPalette = 'sepia';
+    } else if (mode === 'sepia-system') {
+      isDark = sys === 'dark';
+      readingPalette = isDark ? 'dark-sepia' : 'sepia';
+    } else if (mode === 'light') {
+      isDark = false;
+    } else {
+      isDark = sys === 'dark';
+    }
 
     if (metaScheme) {
-      metaScheme.content = mode === 'system' ? 'light dark' : mode;
+      metaScheme.content = mode === 'system' ? 'light dark' : (isDark ? 'dark' : 'light');
     }
 
     var root = document.documentElement;
-    // Remove only previous wa-theme-*, wa-palette-*, and wa-dark classes via classList
-    // so seasonal and PWA classes (rs-holiday-season, is-pwa-standalone) stay intact!
-    var existingClasses = Array.prototype.slice.call(root.classList);
-    for (var ci = 0; ci < existingClasses.length; ci++) {
-      var cn = existingClasses[ci];
+    var existing = Array.prototype.slice.call(root.classList);
+    for (var i = 0; i < existing.length; i++) {
+      var cn = existing[i];
       if (cn.indexOf('wa-theme-') === 0 || cn.indexOf('wa-palette-') === 0 || cn === 'wa-dark') {
         root.classList.remove(cn);
       }
     }
     root.classList.add('wa-theme-' + theme);
     root.classList.add('wa-palette-' + palette);
-    if (resolved === 'dark') {
-      root.classList.add('wa-dark');
-    }
-    if (root.getAttribute('data-pwa') === 'standalone') {
-      root.classList.add('is-pwa-standalone');
-    }
-    root.setAttribute('data-theme', resolved);
+    if (isDark) root.classList.add('wa-dark');
+    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    root.setAttribute('data-bs-reading-palette', readingPalette);
+    root.setAttribute('data-bs-font', font);
+    root.style.setProperty('--bs-reading-size', (fontPx / 16).toFixed(3) + 'rem');
 
-    if (systemHint) {
-      systemHint.textContent = sys === 'dark' ? '(Currently Dark)' : '(Currently Light)';
-    }
-    if (schemeRadios && schemeRadios.value !== mode) {
-      schemeRadios.value = mode;
-    }
-    if (themeRadios && themeRadios.value !== theme) {
-      themeRadios.value = theme;
-    }
-    if (paletteRadios && paletteRadios.value !== palette) {
-      paletteRadios.value = palette;
+    var schemeRadios = document.getElementById('bs-scheme-radios');
+    var fontSelect = document.getElementById('bs-font-select');
+    var sizeRange = document.getElementById('bs-size-range');
+    var sizeLabel = document.getElementById('bs-size-value');
+    var themeRadios = document.getElementById('bs-theme-radios');
+    var paletteRadios = document.getElementById('bs-palette-radios');
+
+    if (schemeRadios && schemeRadios.value !== mode) schemeRadios.value = mode;
+    if (fontSelect && fontSelect.value !== font) fontSelect.value = font;
+    if (sizeRange && String(sizeRange.value) !== String(fontPx)) sizeRange.value = String(fontPx);
+    if (sizeLabel) sizeLabel.textContent = fontPx + ' px';
+    if (themeRadios && themeRadios.value !== theme) themeRadios.value = theme;
+    if (paletteRadios && paletteRadios.value !== palette) paletteRadios.value = palette;
+
+    if (desktopWv && typeof desktopWv.postMessage === 'function') {
+      try {
+        desktopWv.postMessage({ type: 'THEME_CHANGED', scheme: isDark ? 'dark' : 'light' });
+      } catch (e) {}
     }
   }
 
   syncAppearanceDom();
-
-  // React to OS dark/light shifts ONLY when in system mode — never clear a pinned choice
   if (mqlDark && typeof mqlDark.addEventListener === 'function') {
-    mqlDark.addEventListener('change', function () {
+    mqlDark.addEventListener('change', syncAppearanceDom);
+  }
+
+  var appearanceDrawer = document.getElementById('bs-appearance-drawer');
+  document.addEventListener('click', function (e) {
+    var openAppBtn = e.target.closest && e.target.closest('[data-bs-open-appearance], #bs-open-appearance');
+    if (openAppBtn && appearanceDrawer) {
+      e.preventDefault();
+      syncAppearanceDom();
+      appearanceDrawer.open = true;
+    }
+  });
+
+  var closeAppearanceBtn = document.getElementById('bs-close-appearance');
+  if (closeAppearanceBtn && appearanceDrawer) {
+    closeAppearanceBtn.addEventListener('click', function () {
+      appearanceDrawer.open = false;
+    });
+  }
+
+  var schemeRadiosEl = document.getElementById('bs-scheme-radios');
+  if (schemeRadiosEl) {
+    schemeRadiosEl.addEventListener('change', function () {
+      var val = VALID_SCHEMES.indexOf(schemeRadiosEl.value) !== -1 ? schemeRadiosEl.value : 'system';
+      safeSet('color-scheme', val === 'system' ? null : val);
       syncAppearanceDom();
     });
   }
 
-  // Keep open tabs synchronized when appearance preferences change in another browser tab or via Unified Settings
-  window.addEventListener('storage', function (e) {
-    if (!e.key || e.key === 'color-scheme' || e.key === 'bs-wa-theme' || e.key === 'bs-wa-palette') {
+  var fontSelectEl = document.getElementById('bs-font-select');
+  if (fontSelectEl) {
+    fontSelectEl.addEventListener('change', function () {
+      var val = VALID_FONTS.indexOf(fontSelectEl.value) !== -1 ? fontSelectEl.value : 'georgia';
+      safeSet('rs_bs_font', val);
       syncAppearanceDom();
-    }
-  });
-  window.addEventListener('rs:preferences-change', function () {
-    syncAppearanceDom();
-  });
+    });
+  }
+
+  var sizeRangeEl = document.getElementById('bs-size-range');
+  if (sizeRangeEl) {
+    sizeRangeEl.addEventListener('input', function () {
+      var val = Math.max(14, Math.min(26, Number(sizeRangeEl.value || 17)));
+      safeSet('rs_bs_font_px', String(val));
+      syncAppearanceDom();
+    });
+  }
+
+  var themeRadiosEl = document.getElementById('bs-theme-radios');
+  if (themeRadiosEl) {
+    themeRadiosEl.addEventListener('change', function () {
+      var val = VALID_THEMES.indexOf(themeRadiosEl.value) !== -1 ? themeRadiosEl.value : 'default';
+      safeSet('bs-wa-theme', val === 'default' ? null : val);
+      syncAppearanceDom();
+    });
+  }
+
+  var paletteRadiosEl = document.getElementById('bs-palette-radios');
+  if (paletteRadiosEl) {
+    paletteRadiosEl.addEventListener('change', function () {
+      var val = VALID_PALETTES.indexOf(paletteRadiosEl.value) !== -1 ? paletteRadiosEl.value : 'default';
+      safeSet('bs-wa-palette', val === 'default' ? null : val);
+      syncAppearanceDom();
+    });
+  }
+
+  var resetAppearanceBtn = document.getElementById('bs-reset-appearance');
+  if (resetAppearanceBtn) {
+    resetAppearanceBtn.addEventListener('click', function () {
+      safeSet('color-scheme', null);
+      safeSet('rs_bs_font', null);
+      safeSet('rs_bs_font_px', null);
+      safeSet('bs-wa-theme', null);
+      safeSet('bs-wa-palette', null);
+      syncAppearanceDom();
+    });
+  }
 
   var openAllSettingsBtn = document.getElementById('bs-open-all-settings');
   if (openAllSettingsBtn) {
@@ -152,287 +234,232 @@
     });
   }
 
-  // Open/close Web Awesome <wa-drawer> by toggling its boolean '.open' property
-  if (appearanceBtn && appearanceDrawer) {
-    appearanceBtn.addEventListener('click', function () {
-      syncAppearanceDom();
-      appearanceDrawer.open = true;
-    });
+  // ==========================================================================
+  // 2. COLLAPSIBLE FLUSH-LEFT SIDEBAR ('[' KEYBOARD SHORTCUT & BUTTONS)
+  // ==========================================================================
+  function isSidebarCollapsed() {
+    return safeGet(SIDEBAR_KEY) === '1';
   }
 
-  if (closeAppearanceBtn && appearanceDrawer) {
-    closeAppearanceBtn.addEventListener('click', function () {
-      appearanceDrawer.open = false;
-    });
+  function applySidebarState(collapsed) {
+    safeSet(SIDEBAR_KEY, collapsed ? '1' : null);
+    if (collapsed) {
+      document.documentElement.setAttribute('data-bs-sidebar', 'collapsed');
+    } else {
+      document.documentElement.removeAttribute('data-bs-sidebar');
+    }
   }
 
-  // Persist user selections from the three <wa-radio-group> controls
-  if (schemeRadios) {
-    schemeRadios.addEventListener('change', function () {
-      var val = schemeRadios.value;
-      if (val === 'light' || val === 'dark') {
-        safeSetStorage('color-scheme', val);
-        syncAppearanceDom(val, null, null);
-      } else {
-        safeSetStorage('color-scheme', null);
-        syncAppearanceDom('system', null, null);
+  applySidebarState(isSidebarCollapsed());
+
+  document.addEventListener('click', function (e) {
+    var toggleSidebar = e.target.closest && e.target.closest('[data-bs-toggle-sidebar]');
+    if (toggleSidebar) {
+      e.preventDefault();
+      applySidebarState(!isSidebarCollapsed());
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '[' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'wa-input' || (e.target && e.target.isContentEditable)) {
+        return;
       }
-      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
-        window.RaggieSoftSettings.set({ backstage: { colorScheme: (val === 'light' || val === 'dark') ? val : 'system' } });
-      }
-    });
-  }
-
-  if (themeRadios) {
-    themeRadios.addEventListener('change', function () {
-      var val = VALID_THEMES.indexOf(themeRadios.value) !== -1 ? themeRadios.value : 'default';
-      safeSetStorage('bs-wa-theme', val === 'default' ? null : val);
-      syncAppearanceDom(null, val, null);
-      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
-        window.RaggieSoftSettings.set({ backstage: { visualStyle: val } });
-      }
-    });
-  }
-
-  if (paletteRadios) {
-    paletteRadios.addEventListener('change', function () {
-      var val = VALID_PALETTES.indexOf(paletteRadios.value) !== -1 ? paletteRadios.value : 'default';
-      safeSetStorage('bs-wa-palette', val === 'default' ? null : val);
-      syncAppearanceDom(null, null, val);
-      if (window.RaggieSoftSettings && typeof window.RaggieSoftSettings.set === 'function') {
-        window.RaggieSoftSettings.set({ backstage: { palette: val } });
-      }
-    });
-  }
-
-  if (resetAppearanceBtn) {
-    resetAppearanceBtn.addEventListener('click', function () {
-      safeSetStorage('color-scheme', null);
-      safeSetStorage('bs-wa-theme', null);
-      safeSetStorage('bs-wa-palette', null);
-      syncAppearanceDom('system', 'default', 'default');
-    });
-  }
+      e.preventDefault();
+      applySidebarState(!isSidebarCollapsed());
+    }
+  });
 
   // ==========================================================================
-  // INSTALL APP & CROSS-PWA HANDOFF CONTROLLER
+  // 3. CHAPTER-ANCHORED SPOILER SHIELD (PER-CARD, PER-BOOK & GLOBAL)
   // ==========================================================================
-  var installBtn = document.getElementById('bs-install-app');
-  var iosInstallDialog = document.getElementById('bs-ios-install-dialog');
-  var closeIosInstallBtn = document.getElementById('bs-close-ios-install');
-  var deferredInstallPrompt = null;
-
-  // Detect whether the user is already running inside an installed standalone PWA window
-  // across standard CSS display-mode, iOS 'navigator.standalone', or Android TWA referrer.
-  var isStandalone =
-    (window.matchMedia &&
-      window.matchMedia(
-        '(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)'
-      ).matches) ||
-    window.navigator.standalone === true ||
-    (document.referrer && document.referrer.indexOf('android-app://') === 0);
-
-  // Cross-PWA Incoming Link Consumer (Launch Handler API: window.launchQueue):
-  // Reuses an already-open RaggieSoft Backstage PWA window when Book Reader or
-  // The Listening Room hands off a dossier or collection URL.
-  if ('launchQueue' in window && window.launchQueue && typeof window.launchQueue.setConsumer === 'function') {
-    window.launchQueue.setConsumer(function (launchParams) {
-      if (!launchParams || !launchParams.targetURL) return;
-      try {
-        var incoming = new URL(launchParams.targetURL, window.location.origin);
-        if (incoming.origin !== window.location.origin) return;
-        var dest = incoming.pathname + incoming.search + incoming.hash;
-        var here = window.location.pathname + window.location.search + window.location.hash;
-        if (dest !== here) {
-          window.location.assign(dest);
-        }
-      } catch (e) {}
-    });
+  function getFinishedBooks() {
+    return safeJsonArray(FINISHED_BOOKS_KEY);
   }
 
-  // Sibling RaggieSoft PWA Outbound Handoff Enhancer:
-  // When running as an installed standalone PWA, stamp target="_blank" rel="noopener"
-  // onto sibling PWA links (books.raggiesoft.com, music.raggiesoft.com) across both
-  // standard <a> tags and Web Awesome <wa-button href="..."> Shadow DOM controls so
-  // Chromium & Android PWA Link Capturing hands them cleanly to the sibling PWA window.
-  if (isStandalone) {
-    var siblingHosts = { 'books.raggiesoft.com': true, 'music.raggiesoft.com': true };
-    var upgradeSiblingControl = function (el) {
-      if (!el || typeof el.getAttribute !== 'function') return;
-      var rawHref = el.getAttribute('href');
-      if (!rawHref) return;
-      try {
-        var parsed = new URL(rawHref, window.location.href);
-        if (parsed.hostname !== window.location.hostname && siblingHosts[parsed.hostname]) {
-          el.setAttribute('target', '_blank');
-          if ('target' in el) el.target = '_blank';
-          var existingRel = (el.getAttribute('rel') || '').trim();
-          var relParts = existingRel ? existingRel.split(/\s+/) : [];
-          if (relParts.indexOf('noopener') === -1) relParts.push('noopener');
-          var nextRel = relParts.join(' ');
-          el.setAttribute('rel', nextRel);
-          if ('rel' in el) el.rel = nextRel;
-        }
-      } catch (e) {}
-    };
-
-    Array.prototype.slice
-      .call(document.querySelectorAll('a[href], wa-button[href]'))
-      .forEach(upgradeSiblingControl);
-
-    // 'event.composedPath()' traverses across Shadow DOM boundaries so dynamically rendered
-    // '<wa-button>' controls inside '<wa-data-grid>' row details are upgraded right before activation!
-    var handleSiblingInteraction = function (event) {
-      if (event.defaultPrevented) return;
-      var path = typeof event.composedPath === 'function' ? event.composedPath() : [];
-      for (var i = 0; i < path.length; i++) {
-        var node = path[i];
-        if (node && node.nodeType === 1) {
-          var tag = node.tagName ? node.tagName.toLowerCase() : '';
-          if (tag === 'a' || tag === 'wa-button') {
-            upgradeSiblingControl(node);
-          }
-        }
-      }
-      var targetNode = event.target && event.target.closest ? event.target.closest('a[href], wa-button[href]') : null;
-      if (targetNode) upgradeSiblingControl(targetNode);
-    };
-
-    document.addEventListener('pointerdown', handleSiblingInteraction, true);
-    document.addEventListener('click', handleSiblingInteraction, true);
+  function isBookMarkedFinished(bookSlug) {
+    if (!bookSlug) return false;
+    return getFinishedBooks().indexOf(bookSlug) !== -1;
   }
 
-  // Detect iOS / iPadOS Safari (including iPadOS desktop-class UA reporting 'MacIntel' + touch points)
-  var ua = window.navigator.userAgent || '';
-  var isIosSafari =
-    (/iPad|iPhone|iPod/.test(ua) ||
-      (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1)) &&
-    !/CriOS|FxiOS|EdgiOS/.test(ua);
+  function toggleBookFinished(bookSlug, finished) {
+    if (!bookSlug) return;
+    var list = getFinishedBooks();
+    var idx = list.indexOf(bookSlug);
+    if (finished && idx === -1) list.push(bookSlug);
+    if (!finished && idx !== -1) list.splice(idx, 1);
+    safeSet(FINISHED_BOOKS_KEY, JSON.stringify(list));
+    syncSpoilerShieldDom();
+  }
 
-  // Chromium fires 'beforeinstallprompt' so we can trigger a native one-click install prompt;
-  // iOS Safari does not fire 'beforeinstallprompt', so we reveal the button and open the step-by-step <wa-dialog>.
-  if (!isStandalone && installBtn) {
-    if (isIosSafari) {
-      installBtn.hidden = false;
+  function isGlobalSpoilerShieldOff() {
+    return safeGet(SPOILER_SHIELD_KEY) === 'off';
+  }
+
+  function setGlobalSpoilerShieldOff(isOff) {
+    safeSet(SPOILER_SHIELD_KEY, isOff ? 'off' : null);
+    syncSpoilerShieldDom();
+  }
+
+  function syncSpoilerShieldDom() {
+    var globalOff = isGlobalSpoilerShieldOff();
+    if (globalOff) {
+      document.documentElement.setAttribute('data-bs-spoiler-shield', 'off');
+    } else {
+      document.documentElement.removeAttribute('data-bs-spoiler-shield');
     }
 
-    window.addEventListener('beforeinstallprompt', function (e) {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      installBtn.hidden = false;
-    });
-
-    window.addEventListener('appinstalled', function () {
-      deferredInstallPrompt = null;
-      installBtn.hidden = true;
-    });
-
-    installBtn.addEventListener('click', function () {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.finally(function () {
-          deferredInstallPrompt = null;
-        });
-      } else if (iosInstallDialog) {
-        iosInstallDialog.open = true;
-      }
-    });
-  }
-
-  if (closeIosInstallBtn && iosInstallDialog) {
-    closeIosInstallBtn.addEventListener('click', function () {
-      iosInstallDialog.open = false;
-    });
-  }
-
-  // Header Collections <wa-dropdown> navigation:
-  // Web Awesome <wa-dropdown> dispatches custom 'wa-select' with 'e.detail.item.value'
-  var navDropdown = document.getElementById('bs-collections-dropdown');
-  if (navDropdown) {
-    navDropdown.addEventListener('wa-select', function (e) {
-      var item = e.detail && e.detail.item;
-      var href = item && item.value;
-      if (!href) return;
-      if (/^https?:\/\//i.test(href)) {
-        var extAnchor = document.createElement('a');
-        extAnchor.href = href;
-        extAnchor.target = '_blank';
-        extAnchor.rel = 'noopener';
-        extAnchor.style.display = 'none';
-        document.body.appendChild(extAnchor);
-        extAnchor.click();
-        extAnchor.remove();
+    var finished = getFinishedBooks();
+    var cards = document.querySelectorAll('[data-bs-card]');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var bSlug = c.getAttribute('data-bs-book') || '';
+      var manual = c.getAttribute('data-bs-manual-unveil') === 'true';
+      if (manual || (bSlug && finished.indexOf(bSlug) !== -1)) {
+        c.setAttribute('data-bs-unveiled', 'true');
       } else {
-        window.location.href = href;
+        c.removeAttribute('data-bs-unveiled');
       }
-    });
+    }
+
+    var bookSwitches = document.querySelectorAll('[data-bs-finish-book-switch]');
+    for (var j = 0; j < bookSwitches.length; j++) {
+      var sw = bookSwitches[j];
+      var slug = sw.getAttribute('data-bs-finish-book-switch') || '';
+      var done = isBookMarkedFinished(slug);
+      sw.checked = done;
+      if (done) sw.setAttribute('checked', '');
+      else sw.removeAttribute('checked');
+    }
+
+    var globalSwitches = document.querySelectorAll('[data-bs-global-spoiler-switch]');
+    for (var k = 0; k < globalSwitches.length; k++) {
+      var gsw = globalSwitches[k];
+      var shieldOn = !globalOff;
+      gsw.checked = shieldOn;
+    }
   }
 
-  // ==========================================================================
-  // INSTANT CLIENT-SIDE SEARCH + DEBOUNCED LIVE-REGION ANNOUNCEMENTS
-  // ==========================================================================
-  // Filtering cards happens synchronously on every keystroke for zero-lag visuals,
-  // while updating '#backstage-search-count' ('aria-live="polite"') is debounced by 220ms
-  // so screen readers announce the final count cleanly instead of reading partial keystrokes!
-  var searchInput = document.getElementById('backstage-search');
-  var searchCount = document.getElementById('backstage-search-count');
-  var mainTabGroup = document.getElementById('bs-main-tabs');
-  var announceTimer = null;
+  syncSpoilerShieldDom();
 
-  if (searchInput) {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-bs-card]'));
-    var runFilter = function (switchToAllTab) {
-      var q = String(searchInput.value || '').toLowerCase().trim();
-      var visible = 0;
-      cards.forEach(function (card) {
-        var hay = (card.getAttribute('data-bs-search') || '').toLowerCase();
-        var match = !q || hay.indexOf(q) !== -1;
-        card.hidden = !match;
-        card.style.display = match ? '' : 'none';
-        if (match && card.getAttribute('data-bs-primary-card') === 'true') {
-          visible++;
+  document.addEventListener('click', function (e) {
+    var revealBtn = e.target.closest && e.target.closest('[data-bs-reveal-card]');
+    if (revealBtn) {
+      e.preventDefault();
+      var parentCard = revealBtn.closest('[data-bs-card]');
+      if (parentCard) {
+        parentCard.setAttribute('data-bs-manual-unveil', 'true');
+        parentCard.setAttribute('data-bs-unveiled', 'true');
+      }
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    var target = e.target;
+    if (!target || typeof target.getAttribute !== 'function') return;
+    var bookSlug = target.getAttribute('data-bs-finish-book-switch');
+    if (bookSlug) {
+      toggleBookFinished(bookSlug, Boolean(target.checked));
+      return;
+    }
+    if (target.hasAttribute('data-bs-global-spoiler-switch')) {
+      setGlobalSpoilerShieldOff(!target.checked);
+    }
+  });
+
+  // ==========================================================================
+  // 4. CONTINUE EXPLORING & RETURN-TO-CHAPTER ROUND-TRIP CONTEXT
+  // ==========================================================================
+  var activeArticleMeta = document.getElementById('bs-current-dossier-meta');
+  if (activeArticleMeta) {
+    try {
+      var curMeta = JSON.parse(activeArticleMeta.textContent || '{}');
+      if (curMeta && curMeta.slug && !curMeta.isCollectionHub) {
+        safeSet(
+          LAST_READ_KEY,
+          JSON.stringify({
+            slug: curMeta.slug,
+            routePath: curMeta.routePath || '/' + curMeta.slug,
+            title: curMeta.title || curMeta.slug,
+            collection: curMeta.collection || 'RaggieSoft Backstage',
+            savedAt: new Date().toISOString()
+          })
+        );
+      }
+    } catch (e) {}
+  }
+
+  var homeContinueBox = document.getElementById('bs-home-continue');
+  if (homeContinueBox) {
+    try {
+      var lastRaw = safeGet(LAST_READ_KEY);
+      var lastObj = lastRaw ? JSON.parse(lastRaw) : null;
+      if (lastObj && lastObj.routePath && lastObj.title) {
+        var titleLink = document.getElementById('bs-home-continue-title');
+        var kickerEl = document.getElementById('bs-home-continue-kicker');
+        var btnEl = document.getElementById('bs-home-continue-btn');
+        if (titleLink) {
+          titleLink.textContent = lastObj.title;
+          titleLink.setAttribute('href', lastObj.routePath);
         }
-      });
-
-      // Automatically switch <wa-tab-group> to the 'All Records' tab when typing a search query
-      if (q && switchToAllTab && mainTabGroup && typeof mainTabGroup.show === 'function') {
-        mainTabGroup.show('all');
+        if (kickerEl) kickerEl.textContent = 'Continue Exploring • ' + (lastObj.collection || 'Backstage');
+        if (btnEl) btnEl.setAttribute('href', lastObj.routePath);
+        homeContinueBox.hidden = false;
       }
+    } catch (e) {}
+  }
 
-      if (searchCount) {
-        clearTimeout(announceTimer);
-        announceTimer = setTimeout(function () {
-          searchCount.textContent = q
-            ? visible + (visible === 1 ? ' matching record' : ' matching records')
-            : 'Showing all ' + visible + ' records';
-        }, 220);
+  // Detect ?return=<booksUrl> when arriving from RaggieSoft Book Reader
+  try {
+    var sp = new URLSearchParams(window.location.search || '');
+    var retParam = sp.get('return') || sp.get('returnUrl') || '';
+    var returnBar = document.getElementById('bs-return-chapter-bar');
+    var returnBtn = document.getElementById('bs-return-chapter-btn');
+    if (retParam && returnBar && returnBtn) {
+      var safeRet = '';
+      if (retParam.indexOf('/') === 0) {
+        safeRet = 'https://books.raggiesoft.com' + retParam;
+      } else if (/^https:\/\/(?:books|music)\.raggiesoft\.com\//i.test(retParam)) {
+        safeRet = retParam;
       }
-    };
-
-    searchInput.addEventListener('input', function () {
-      runFilter(true);
-    });
-    // '<wa-input with-clear>' emits 'wa-clear' when the user clicks its built-in clear button
-    searchInput.addEventListener('wa-clear', function () {
-      searchInput.value = '';
-      runFilter(false);
-    });
-
-    // Event delegation for popular topic filter chips ('data-bs-filter-term="..."')
-    document.addEventListener('click', function (e) {
-      var chip = e.target.closest && e.target.closest('[data-bs-filter-term]');
-      if (!chip) return;
-      var term = chip.getAttribute('data-bs-filter-term') || '';
-      searchInput.value = term;
-      runFilter(true);
-      if (typeof searchInput.focus === 'function') {
-        searchInput.focus();
+      if (safeRet) {
+        returnBtn.setAttribute('href', safeRet);
+        returnBar.hidden = false;
       }
+    }
+  } catch (e) {}
+
+  // ==========================================================================
+  // 5. FULL-SCREEN LIGHTBOX ZOOM FOR HERO & INLINE ILLUSTRATIONS
+  // ==========================================================================
+  var lightboxDialog = document.getElementById('bs-lightbox-dialog');
+  var lightboxImg = document.getElementById('bs-lightbox-img');
+  var lightboxCap = document.getElementById('bs-lightbox-caption');
+  var lightboxClose = document.getElementById('bs-lightbox-close');
+
+  if (lightboxClose && lightboxDialog) {
+    lightboxClose.addEventListener('click', function () {
+      lightboxDialog.open = false;
     });
   }
 
-  // Parse embedded archive JSON dataset ('<script id="bs-archive-dataset" type="application/json">')
-  // shared by both the '<wa-data-grid>' Archival Ledger and '<wa-tree>' Folder Explorer
+  document.addEventListener('click', function (e) {
+    var trig = e.target.closest && e.target.closest('[data-bs-lightbox-src]');
+    if (!trig || !lightboxDialog || !lightboxImg) return;
+    e.preventDefault();
+    var src = trig.getAttribute('data-bs-lightbox-src') || '';
+    var alt = trig.getAttribute('data-bs-lightbox-alt') || '';
+    if (!src) return;
+    lightboxImg.setAttribute('src', src);
+    lightboxImg.setAttribute('alt', alt);
+    if (lightboxCap) lightboxCap.textContent = alt;
+    lightboxDialog.open = true;
+  });
+
+  // ==========================================================================
+  // 6. SAVED FAVORITES, OFFLINE ARCHIVE SAVER & PORTABLE BACKUP
+  // ==========================================================================
   var archiveDataEl = document.getElementById('bs-archive-dataset');
   var archiveRows = [];
   if (archiveDataEl) {
@@ -442,303 +469,21 @@
       archiveRows = [];
     }
   }
-
   var archiveBySlug = {};
   archiveRows.forEach(function (r) {
     archiveBySlug[r.slug] = r;
   });
 
-  // ==========================================================================
-  // WEB AWESOME PRO <wa-data-grid> INTERACTIVE ARCHIVAL LEDGER
-  // ==========================================================================
-  // Rich JavaScript properties like 'columns', 'rowDetail' (a DOM-returning callback),
-  // and 'data' are assigned after 'customElements.whenDefined("wa-data-grid")' resolves
-  // so the upgraded Web Component class setters receive them cleanly.
-  var ledgerGrid = document.getElementById('bs-ledger-grid');
-  if (ledgerGrid && archiveRows.length > 0) {
-    var initLedger = function () {
-      ledgerGrid.columns = [
-        {
-          id: 'date',
-          field: 'date',
-          header: 'Story Date',
-          label: 'Story Date',
-          sortable: true,
-          width: 135,
-          minWidth: 115
-        },
-        {
-          id: 'title',
-          field: 'title',
-          header: 'Dossier / Dispatch Title',
-          label: 'Dossier / Dispatch Title',
-          sortable: true,
-          minWidth: 260
-        },
-        {
-          id: 'collection',
-          field: 'collection',
-          header: 'Collection',
-          label: 'Collection',
-          sortable: true,
-          filterable: true,
-          width: 230,
-          minWidth: 170
-        },
-        {
-          id: 'origin',
-          field: 'origin',
-          header: 'In-Universe Source / Location',
-          label: 'In-Universe Source / Location',
-          sortable: true,
-          minWidth: 220
-        }
-      ];
-
-      // Expandable row detail renderer using safe 'document.createElement' + 'textContent'
-      ledgerGrid.rowDetail = function (row) {
-        var wrap = document.createElement('div');
-        wrap.className = 'bs-grid-detail';
-
-        var summaryP = document.createElement('p');
-        summaryP.textContent = row.summary || '';
-        wrap.appendChild(summaryP);
-
-        var actions = document.createElement('div');
-        actions.className = 'bs-card-actions';
-
-        var openBtn = document.createElement('wa-button');
-        openBtn.setAttribute('variant', 'brand');
-        openBtn.setAttribute('size', 'small');
-        openBtn.setAttribute('href', row.routePath);
-        openBtn.textContent = 'Open Full Dossier';
-        actions.appendChild(openBtn);
-
-        var quickBtn = document.createElement('wa-button');
-        quickBtn.setAttribute('variant', 'neutral');
-        quickBtn.setAttribute('appearance', 'outlined');
-        quickBtn.setAttribute('size', 'small');
-        quickBtn.setAttribute('data-bs-preview-slug', row.slug);
-        quickBtn.textContent = 'Quick View';
-        actions.appendChild(quickBtn);
-
-        wrap.appendChild(actions);
-        return wrap;
-      };
-
-      ledgerGrid.data = archiveRows;
-    };
-
-    if (window.customElements && window.customElements.whenDefined) {
-      window.customElements.whenDefined('wa-data-grid').then(initLedger).catch(initLedger);
-    } else {
-      initLedger();
-    }
-
-    // Wire toolbar buttons to Web Awesome Pro <wa-data-grid> imperative methods:
-    //   - 'groupBy': groups rows into collapsible sections by 'collection'
-    //   - 'sizeColumnsToFit()': auto-scales column widths to fill container
-    //   - 'resetState()': restores default column order, sort, and filters
-    //   - 'exportDataAsCsv({ escapeFormulas: true })': exports CSV while neutralizing
-    //     spreadsheet formula-injection prefixes ('=', '+', '-', '@')!
-    var groupToggleBtn = document.getElementById('bs-ledger-group');
-    var fitColsBtn = document.getElementById('bs-ledger-fit');
-    var resetLedgerBtn = document.getElementById('bs-ledger-reset');
-    var exportCsvBtn = document.getElementById('bs-ledger-csv');
-
-    if (groupToggleBtn) {
-      groupToggleBtn.addEventListener('click', function () {
-        var grouped = Boolean(ledgerGrid.groupBy);
-        ledgerGrid.groupBy = grouped ? null : 'collection';
-        groupToggleBtn.setAttribute('appearance', grouped ? 'outlined' : 'accent');
-      });
-    }
-    if (fitColsBtn) {
-      fitColsBtn.addEventListener('click', function () {
-        if (typeof ledgerGrid.sizeColumnsToFit === 'function') {
-          ledgerGrid.sizeColumnsToFit();
-        }
-      });
-    }
-    if (resetLedgerBtn) {
-      resetLedgerBtn.addEventListener('click', function () {
-        ledgerGrid.groupBy = null;
-        if (groupToggleBtn) groupToggleBtn.setAttribute('appearance', 'outlined');
-        if (typeof ledgerGrid.resetState === 'function') {
-          ledgerGrid.resetState();
-        }
-      });
-    }
-    if (exportCsvBtn) {
-      exportCsvBtn.addEventListener('click', function () {
-        if (typeof ledgerGrid.exportDataAsCsv === 'function') {
-          ledgerGrid.exportDataAsCsv({
-            fileName: 'raggiesoft-backstage-archive.csv',
-            includeHeaders: true,
-            escapeFormulas: true
-          });
-        }
-      });
-    }
-  }
-
-  // ==========================================================================
-  // WEB AWESOME <wa-tree> HIERARCHICAL FOLDER EXPLORER INSPECTOR
-  // ==========================================================================
-  // Listens for 'wa-selection-change' on '#bs-archive-tree' and updates the
-  // right-hand live inspector card with the selected leaf item's metadata.
-  var archiveTree = document.getElementById('bs-archive-tree');
-  var treeTitle = document.getElementById('bs-tree-title');
-  var treeCollection = document.getElementById('bs-tree-collection');
-  var treeDate = document.getElementById('bs-tree-date');
-  var treeOrigin = document.getElementById('bs-tree-origin');
-  var treeSummary = document.getElementById('bs-tree-summary');
-  var treeOpenBtn = document.getElementById('bs-tree-open');
-  var treeQuickBtn = document.getElementById('bs-tree-quick');
-
-  function updateTreeInspector(slug) {
-    var rec = archiveBySlug[slug];
-    if (!rec || !treeTitle) return;
-    treeTitle.textContent = rec.title;
-    if (treeCollection) treeCollection.textContent = rec.collection;
-    if (treeDate) treeDate.textContent = rec.date || 'Archival Record';
-    if (treeOrigin) {
-      treeOrigin.textContent = rec.origin ? 'Source / Setting: ' + rec.origin : '';
-    }
-    if (treeSummary) treeSummary.textContent = rec.summary;
-    if (treeOpenBtn) treeOpenBtn.setAttribute('href', rec.routePath);
-    if (treeQuickBtn) treeQuickBtn.setAttribute('data-bs-preview-slug', rec.slug);
-  }
-
-  if (archiveTree) {
-    archiveTree.addEventListener('wa-selection-change', function (e) {
-      var sel = e.detail && e.detail.selection && e.detail.selection[0];
-      if (!sel) return;
-      var slug = sel.getAttribute('data-slug');
-      if (slug) updateTreeInspector(slug);
-    });
-  }
-
-  // ==========================================================================
-  // QUICK-PREVIEW <wa-dialog> MODAL (CONSUMING STATIC '/api/v1/<slug>.json')
-  // ==========================================================================
-  // Clicking any button with 'data-bs-preview-slug="<slug>"' opens '#bs-preview-dialog'
-  // immediately with '<wa-skeleton effect="sheen">' placeholders, fetches the static
-  // JSON payload '/api/v1/<slug>.json', and hydrates the modal (falling back to full
-  // page navigation '/<slug>' if the network fetch ever fails).
-  var previewDialog = document.getElementById('bs-preview-dialog');
-  var previewMeta = document.getElementById('bs-preview-meta');
-  var previewBody = document.getElementById('bs-preview-body');
-  var previewFullLink = document.getElementById('bs-preview-full-link');
-  var previewCopyBtn = document.getElementById('bs-preview-copy');
-  var previewClose = document.getElementById('bs-preview-close');
-
-  if (previewDialog && previewClose) {
-    previewClose.addEventListener('click', function () {
-      previewDialog.open = false;
-    });
-  }
-
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest && e.target.closest('[data-bs-preview-slug]');
-    if (!btn || !previewDialog) return;
-    e.preventDefault();
-    var slug = btn.getAttribute('data-bs-preview-slug');
-    if (!slug) return;
-
-    previewDialog.label = 'Loading Backstage Dossier…';
-    if (previewMeta) previewMeta.innerHTML = '';
-    if (previewBody) {
-      previewBody.innerHTML =
-        '<div class="bs-skeleton-stack" aria-busy="true">' +
-        '<wa-skeleton effect="sheen"></wa-skeleton>' +
-        '<wa-skeleton effect="sheen"></wa-skeleton>' +
-        '<wa-skeleton effect="sheen"></wa-skeleton>' +
-        '</div>';
-    }
-    if (previewFullLink) previewFullLink.setAttribute('href', '/' + slug);
-    if (previewCopyBtn) {
-      previewCopyBtn.setAttribute('value', 'https://backstage.raggiesoft.com/' + slug);
-    }
-
-    previewDialog.open = true;
-
-    fetch('/api/v1/' + slug + '.json')
-      .then(function (r) {
-        if (!r.ok) throw new Error('Failed to load dossier');
-        return r.json();
-      })
-      .then(function (data) {
-        previewDialog.label = data.title || 'Backstage Dossier';
-        if (previewMeta) {
-          previewMeta.innerHTML = '';
-          var addPill = function (text, variant) {
-            if (!text) return;
-            var badge = document.createElement('wa-badge');
-            badge.setAttribute('variant', variant || 'neutral');
-            badge.setAttribute('appearance', 'filled-outlined');
-            badge.setAttribute('pill', '');
-            badge.textContent = text;
-            previewMeta.appendChild(badge);
-          };
-          addPill(data.category, 'brand');
-          if (data.date) addPill(data.date + (data.time ? ' • ' + data.time : ''), 'neutral');
-          if (data.sender) addPill('From: ' + data.sender, 'neutral');
-          if (data.location) addPill(data.location, 'neutral');
-        }
-        if (previewBody) {
-          var heroHtml = '';
-          if (data.image) {
-            var safeSrc = String(data.image).replace(/"/g, '&quot;');
-            var safeAlt = String(data.imageAlt || data.title || '').replace(/"/g, '&quot;');
-            heroHtml =
-              '<figure class="bs-inline-figure" style="margin-block-start:0">' +
-              '<img src="' + safeSrc + '" alt="' + safeAlt + '" width="1408" height="768" loading="lazy" class="bs-inline-img" />' +
-              '</figure>';
-          }
-          previewBody.innerHTML = heroHtml + '<div class="bs-article-prose">' + (data.html || '') + '</div>';
-        }
-        if (previewFullLink && data.slug) {
-          previewFullLink.setAttribute('href', '/' + data.slug);
-        }
-        if (previewCopyBtn && data.canonicalUrl) {
-          previewCopyBtn.setAttribute('value', data.canonicalUrl);
-        }
-      })
-      .catch(function () {
-        window.location.href = '/' + slug;
-      });
-  });
-
-  // Register Offline-Capable PWA Service Worker after 'window.load' so initial page paint is never contended
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
-    });
-  }
-
-  // ==========================================================================
-  // SWITCHABLE UI SHELL (<rs-ui-shell>), SAVED FAVORITES, PORTABLE BACKUP,
-  // OFFLINE ARCHIVE SAVE & DESKTOP C++20 WebView2 COMPANION BRIDGE
-  // ==========================================================================
-  var FAV_STORAGE_KEY = 'rs_backstage_favorites_v1';
-  var desktopWv = window.chrome && window.chrome.webview ? window.chrome.webview : null;
-
   function loadFavorites() {
-    try {
-      var raw = localStorage.getItem(FAV_STORAGE_KEY);
-      var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string' && x.length > 0; }) : [];
-    } catch (e) {
-      return [];
-    }
+    return safeJsonArray(FAV_STORAGE_KEY).filter(function (x) {
+      return typeof x === 'string' && x.length > 0;
+    });
   }
 
   function saveFavorites(list) {
-    try {
-      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list));
-    } catch (e) {}
+    safeSet(FAV_STORAGE_KEY, JSON.stringify(list));
     syncFavoriteButtonsUi();
+    renderFavoritesContainers();
   }
 
   function toggleFavoriteSlug(slug) {
@@ -746,13 +491,9 @@
     var clean = String(slug).replace(/^\/+|\/+$/g, '');
     var list = loadFavorites();
     var idx = list.indexOf(clean);
-    if (idx >= 0) {
-      list.splice(idx, 1);
-    } else {
-      list.unshift(clean);
-    }
+    if (idx >= 0) list.splice(idx, 1);
+    else list.unshift(clean);
     saveFavorites(list);
-    renderVaultFavoritesList();
   }
 
   function syncFavoriteButtonsUi() {
@@ -766,42 +507,54 @@
       var lbl = b.querySelector('.bs-fav-btn-label');
       if (lbl) lbl.textContent = active ? 'Saved in Favorites' : 'Save to Favorites';
     }
-  }
-
-  var vaultDialog = document.getElementById('bs-vault-dialog');
-  var vaultFavList = document.getElementById('bs-vault-fav-list');
-  var vaultStatusEl = document.getElementById('bs-vault-status');
-
-  function renderVaultFavoritesList() {
-    if (!vaultFavList) return;
-    var favs = loadFavorites();
-    if (favs.length === 0) {
-      vaultFavList.innerHTML =
-        '<p class="bs-studio-note" style="margin:0;">No saved favorite dossiers yet. Use <strong>Save to Favorites</strong> on any dossier page to pin it here.</p>';
-      return;
+    var railBadges = document.querySelectorAll('[data-bs-fav-count]');
+    for (var j = 0; j < railBadges.length; j++) {
+      railBadges[j].textContent = favs.length > 0 ? String(favs.length) : '';
     }
-    var rows = favs.map(function (sl) {
-      var rec = archiveBySlug[sl] || { title: sl, routePath: '/' + sl, collection: 'Saved Dossier' };
-      var safeT = String(rec.title || sl).replace(/</g, '&lt;');
-      var safeC = String(rec.collection || '').replace(/</g, '&lt;');
-      var safeHref = String(rec.routePath || ('/' + sl)).replace(/"/g, '&quot;');
-      var safeSlug = String(sl).replace(/"/g, '&quot;');
-      return (
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.55rem 0.7rem;border:1px solid var(--bs-border,rgba(148,163,184,0.25));border-radius:0.65rem;">' +
-        '<div style="min-width:0;">' +
-        '<a href="' + safeHref + '" class="bs-link" style="font-weight:700;display:block;">' + safeT + '</a>' +
-        '<span style="font-size:0.76rem;opacity:0.75;">' + safeC + '</span>' +
-        '</div>' +
-        '<wa-button size="small" variant="neutral" appearance="outlined" data-bs-remove-fav="' + safeSlug + '">Remove</wa-button>' +
-        '</div>'
-      );
-    });
-    vaultFavList.innerHTML = rows.join('');
   }
 
-  function openVaultModal() {
-    renderVaultFavoritesList();
-    if (vaultDialog) vaultDialog.open = true;
+  function renderFavoritesContainers() {
+    var containers = document.querySelectorAll('[data-bs-favorites-list]');
+    if (!containers.length) return;
+    var favs = loadFavorites();
+    for (var c = 0; c < containers.length; c++) {
+      var el = containers[c];
+      if (favs.length === 0) {
+        el.innerHTML =
+          '<p class="bs-studio-note">You have not saved any favorite bonus scenes or world guides yet. Select <strong>Save to Favorites</strong> on any item to pin it here for quick reading.</p>';
+        continue;
+      }
+      var rowsHtml = favs
+        .map(function (sl) {
+          var rec = archiveBySlug[sl] || { title: sl, routePath: '/' + sl, collection: 'Saved Bonus Item', formatLabel: '' };
+          var safeT = String(rec.title || sl).replace(/</g, '&lt;');
+          var safeC = String(rec.collection || '').replace(/</g, '&lt;');
+          var safeF = String(rec.formatLabel || '').replace(/</g, '&lt;');
+          var safeHref = String(rec.routePath || '/' + sl).replace(/"/g, '&quot;');
+          var safeSlug = String(sl).replace(/"/g, '&quot;');
+          return (
+            '<div class="bs-arc-stop-card" style="padding:0.85rem 1rem;">' +
+            '<div style="min-width:0;flex:1;">' +
+            '<a href="' + safeHref + '" class="bs-link" style="font-weight:800;font-size:1rem;display:block;">' + safeT + '</a>' +
+            '<span style="font-size:0.82rem;color:var(--bs-muted);">' + safeC + (safeF ? ' • ' + safeF : '') + '</span>' +
+            '</div>' +
+            '<div class="bs-card-actions">' +
+            '<wa-button size="small" variant="brand" href="' + safeHref + '">Open</wa-button>' +
+            '<wa-button size="small" variant="neutral" appearance="outlined" data-bs-remove-fav="' + safeSlug + '">Remove</wa-button>' +
+            '</div>' +
+            '</div>'
+          );
+        })
+        .join('');
+      el.innerHTML = rowsHtml;
+    }
+  }
+
+  function setBackupStatus(msg) {
+    var els = document.querySelectorAll('[data-bs-backup-status], #bs-vault-status');
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = msg;
+    }
   }
 
   function exportBackstageBackup() {
@@ -810,13 +563,18 @@
       app: 'raggiesoft-backstage',
       exportedAt: new Date().toISOString(),
       favoriteSlugs: loadFavorites(),
-      appearanceScheme: localStorage.getItem('rs_bs_scheme') || 'system',
-      appearanceTheme: localStorage.getItem('rs_bs_theme') || 'default',
-      appearancePalette: localStorage.getItem('rs_bs_palette') || 'default',
+      finishedBooks: getFinishedBooks(),
+      appearanceScheme: getStoredScheme(),
+      appearanceTheme: getStoredTheme(),
+      appearancePalette: getStoredPalette(),
+      fontChoice: getStoredFont(),
+      fontSizePx: getStoredFontSize(),
       lastVisitedPath: window.location.pathname || '/'
     };
     if (desktopWv && typeof desktopWv.postMessage === 'function') {
-      try { desktopWv.postMessage({ type: 'MIRROR_BACKSTAGE_BACKUP', backup: payload }); } catch (e) {}
+      try {
+        desktopWv.postMessage({ type: 'MIRROR_BACKSTAGE_BACKUP', backup: payload });
+      } catch (e) {}
     }
     var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
@@ -826,15 +584,17 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    if (vaultStatusEl) vaultStatusEl.textContent = 'Saved raggiesoft-backstage-backup.json to your downloads.';
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+    setBackupStatus('Saved raggiesoft-backstage-backup.json to your downloads.');
   }
 
   function importBackstageBackupText(rawText) {
     try {
       var doc = JSON.parse(rawText);
       if (!doc || doc.app !== 'raggiesoft-backstage') {
-        if (vaultStatusEl) vaultStatusEl.textContent = 'Please select a valid raggiesoft-backstage-backup.json file.';
+        setBackupStatus('Please select a valid raggiesoft-backstage-backup.json file.');
         return;
       }
       if (Array.isArray(doc.favoriteSlugs)) {
@@ -844,52 +604,84 @@
         });
         saveFavorites(merged);
       }
-      if (doc.appearanceScheme) localStorage.setItem('rs_bs_scheme', doc.appearanceScheme);
-      if (doc.appearanceTheme) localStorage.setItem('rs_bs_theme', doc.appearanceTheme);
-      if (doc.appearancePalette) localStorage.setItem('rs_bs_palette', doc.appearancePalette);
-      renderVaultFavoritesList();
-      if (vaultStatusEl) vaultStatusEl.textContent = 'Backup restored! Reloading appearance preferences...';
-      setTimeout(function () { window.location.reload(); }, 650);
+      if (Array.isArray(doc.finishedBooks)) {
+        safeSet(FINISHED_BOOKS_KEY, JSON.stringify(doc.finishedBooks));
+      }
+      if (doc.appearanceScheme) safeSet('color-scheme', doc.appearanceScheme === 'system' ? null : doc.appearanceScheme);
+      if (doc.appearanceTheme) safeSet('bs-wa-theme', doc.appearanceTheme === 'default' ? null : doc.appearanceTheme);
+      if (doc.appearancePalette) safeSet('bs-wa-palette', doc.appearancePalette === 'default' ? null : doc.appearancePalette);
+      if (doc.fontChoice) safeSet('rs_bs_font', doc.fontChoice);
+      if (doc.fontSizePx) safeSet('rs_bs_font_px', String(doc.fontSizePx));
+      syncAppearanceDom();
+      syncSpoilerShieldDom();
+      renderFavoritesContainers();
+      setBackupStatus('Backup restored cleanly!');
     } catch (e) {
-      if (vaultStatusEl) vaultStatusEl.textContent = 'Could not read that backup file.';
+      setBackupStatus('Could not read that backup file.');
     }
   }
 
   function triggerOfflineArchiveSave() {
     if (desktopWv && typeof desktopWv.postMessage === 'function') {
-      if (vaultStatusEl) vaultStatusEl.textContent = 'Saving complete Backstage archive & illustrations on this computer...';
-      try { desktopWv.postMessage({ type: 'SAVE_BACKSTAGE_OFFLINE' }); } catch (e) {}
+      setBackupStatus('Saving complete Backstage archive and illustrations on this computer…');
+      try {
+        desktopWv.postMessage({ type: 'SAVE_BACKSTAGE_OFFLINE' });
+      } catch (e) {}
       return;
     }
     if (!('caches' in window)) {
-      if (vaultStatusEl) vaultStatusEl.textContent = 'Offline storage is managed automatically by your browser.';
+      setBackupStatus('Offline storage is managed automatically by your browser.');
       return;
     }
-    if (vaultStatusEl) vaultStatusEl.textContent = 'Saving all Backstage dossiers for offline reading...';
+    setBackupStatus('Saving all Backstage pages and bonus scenes for offline reading…');
     fetch('/api/v1/index.json')
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        return r.json();
+      })
       .then(function (idxData) {
         var rawItems = idxData && idxData.items;
         var records = Array.isArray(rawItems)
           ? rawItems
-          : (rawItems && typeof rawItems === 'object' ? Object.keys(rawItems).map(function (k) { return rawItems[k]; }) : []);
-        return caches.open('raggiesoft-backstage-offline-user-v1').then(function (cache) {
-          var urls = ['/', '/arcs', '/api/v1/index.json', '/api/v1/story-arcs.json'];
+          : rawItems && typeof rawItems === 'object'
+            ? Object.keys(rawItems).map(function (k) {
+                return rawItems[k];
+              })
+            : [];
+        return caches.open('raggiesoft-backstage-offline-user-v2').then(function (cache) {
+          var urls = [
+            '/',
+            '/books',
+            '/arcs',
+            '/music',
+            '/worlds',
+            '/favorites',
+            '/search',
+            '/stats',
+            '/api/v1/index.json',
+            '/api/v1/story-arcs.json'
+          ];
           records.forEach(function (it) {
-            if (it && it.routePath) urls.push(it.routePath);
-            if (it && it.slug) urls.push('/api/v1/' + it.slug + '.json');
+            if (it && it.slug) {
+              urls.push('/' + it.slug);
+              urls.push('/api/v1/' + it.slug + '.json');
+            }
           });
-          return Promise.all(urls.map(function (u) { return cache.add(u).catch(function () {}); }));
+          return Promise.all(
+            urls.map(function (u) {
+              return cache.add(u).catch(function () {});
+            })
+          );
         });
       })
       .then(function () {
-        if (vaultStatusEl) vaultStatusEl.textContent = 'Complete Backstage archive saved for offline reading!';
+        setBackupStatus('Complete Backstage archive saved for offline reading!');
       })
       .catch(function () {
-        if (vaultStatusEl) vaultStatusEl.textContent = 'Could not finish offline save. Please check your connection.';
+        setBackupStatus('Could not finish offline save. Please check your connection.');
       });
   }
 
+  var vaultDialog = document.getElementById('bs-vault-dialog');
   document.addEventListener('click', function (e) {
     var favBtn = e.target.closest && e.target.closest('[data-bs-fav-slug]');
     if (favBtn) {
@@ -904,9 +696,29 @@
       return;
     }
     var openVaultBtn = e.target.closest && e.target.closest('[data-bs-open-vault]');
-    if (openVaultBtn) {
+    if (openVaultBtn && vaultDialog) {
       e.preventDefault();
-      openVaultModal();
+      renderFavoritesContainers();
+      vaultDialog.open = true;
+      return;
+    }
+    var expBtn = e.target.closest && e.target.closest('[data-bs-export-backup], #bs-vault-export');
+    if (expBtn) {
+      e.preventDefault();
+      exportBackstageBackup();
+      return;
+    }
+    var offBtn = e.target.closest && e.target.closest('[data-bs-save-offline], #bs-vault-save-offline');
+    if (offBtn) {
+      e.preventDefault();
+      triggerOfflineArchiveSave();
+      return;
+    }
+    var impTrigger = e.target.closest && e.target.closest('[data-bs-import-backup-trigger], #bs-vault-import-btn');
+    if (impTrigger) {
+      e.preventDefault();
+      var fileInp = document.getElementById('bs-vault-import-file');
+      if (fileInp) fileInp.click();
       return;
     }
     var compLink = e.target.closest && e.target.closest('[data-bs-companion]');
@@ -927,57 +739,249 @@
           albumSlug: segs[1] || '',
           trackSlug: segs[2] || ''
         });
-        return;
       }
     }
   });
 
-  var btnExportBk = document.getElementById('bs-vault-export');
-  var btnImportBk = document.getElementById('bs-vault-import-btn');
-  var fileImportBk = document.getElementById('bs-vault-import-file');
-  var btnOfflineBk = document.getElementById('bs-vault-save-offline');
-  var btnVaultClose = document.getElementById('bs-vault-close');
-  if (btnExportBk) btnExportBk.addEventListener('click', exportBackstageBackup);
-  if (btnOfflineBk) btnOfflineBk.addEventListener('click', triggerOfflineArchiveSave);
-  if (btnVaultClose && vaultDialog) {
-    btnVaultClose.addEventListener('click', function () { vaultDialog.open = false; });
-  }
-  if (btnImportBk && fileImportBk) {
-    btnImportBk.addEventListener('click', function () { fileImportBk.click(); });
-    fileImportBk.addEventListener('change', function () {
-      var f = fileImportBk.files && fileImportBk.files[0];
+  var fileImportInput = document.getElementById('bs-vault-import-file');
+  if (fileImportInput) {
+    fileImportInput.addEventListener('change', function () {
+      var f = fileImportInput.files && fileImportInput.files[0];
       if (!f) return;
       var reader = new FileReader();
-      reader.onload = function () { importBackstageBackupText(String(reader.result || '')); };
+      reader.onload = function () {
+        importBackstageBackupText(String(reader.result || ''));
+      };
       reader.readAsText(f);
-      fileImportBk.value = '';
+      fileImportInput.value = '';
     });
   }
 
-  // Bind <rs-ui-shell> Consumer commands
+  var btnVaultClose = document.getElementById('bs-vault-close');
+  if (btnVaultClose && vaultDialog) {
+    btnVaultClose.addEventListener('click', function () {
+      vaultDialog.open = false;
+    });
+  }
+
+  syncFavoriteButtonsUi();
+  renderFavoritesContainers();
+
+  // ==========================================================================
+  // 7. DEDICATED /SEARCH SPOILER-SAFE FILTER CONTROLLER
+  // ==========================================================================
+  var searchPageInput = document.getElementById('bs-search-page-input');
+  var searchBookSelect = document.getElementById('bs-search-book-filter');
+  var searchFormatSelect = document.getElementById('bs-search-format-filter');
+  var searchCountEl = document.getElementById('bs-search-results-count');
+
+  if (searchPageInput) {
+    try {
+      var qInit = new URLSearchParams(window.location.search || '').get('q') || '';
+      if (qInit) searchPageInput.value = qInit;
+      var bInit = new URLSearchParams(window.location.search || '').get('book') || '';
+      if (bInit && searchBookSelect) searchBookSelect.value = bInit;
+      var fInit = new URLSearchParams(window.location.search || '').get('format') || '';
+      if (fInit && searchFormatSelect) searchFormatSelect.value = fInit;
+    } catch (e) {}
+
+    var searchCards = Array.prototype.slice.call(document.querySelectorAll('[data-bs-search-card]'));
+    var runSearchPageFilter = function () {
+      var q = String(searchPageInput.value || '').toLowerCase().trim();
+      var bVal = searchBookSelect ? String(searchBookSelect.value || '') : '';
+      var fVal = searchFormatSelect ? String(searchFormatSelect.value || '') : '';
+      var visible = 0;
+
+      searchCards.forEach(function (card) {
+        var hay = (card.getAttribute('data-bs-search') || '').toLowerCase();
+        var cBook = card.getAttribute('data-bs-book') || '';
+        var cFmt = card.getAttribute('data-bs-format') || '';
+        var okQ = !q || hay.indexOf(q) !== -1;
+        var okB = !bVal || cBook === bVal;
+        var okF = !fVal || cFmt === fVal;
+        var show = okQ && okB && okF;
+        card.hidden = !show;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      if (searchCountEl) {
+        searchCountEl.textContent =
+          visible + (visible === 1 ? ' matching bonus item' : ' matching bonus items');
+      }
+    };
+
+    searchPageInput.addEventListener('input', runSearchPageFilter);
+    searchPageInput.addEventListener('wa-clear', function () {
+      searchPageInput.value = '';
+      runSearchPageFilter();
+    });
+    if (searchBookSelect) searchBookSelect.addEventListener('change', runSearchPageFilter);
+    if (searchFormatSelect) searchFormatSelect.addEventListener('change', runSearchPageFilter);
+    setTimeout(runSearchPageFilter, 0);
+  }
+
+  // ==========================================================================
+  // 8. DEDICATED /STATS WEB AWESOME PRO <wa-data-grid> & <wa-tree> HYDRATION
+  // ==========================================================================
+  var ledgerGrid = document.getElementById('bs-ledger-grid');
+  if (ledgerGrid && archiveRows.length > 0) {
+    var initLedger = function () {
+      ledgerGrid.columns = [
+        { id: 'date', field: 'date', header: 'Story Date', label: 'Story Date', sortable: true, width: 130, minWidth: 110 },
+        { id: 'title', field: 'title', header: 'Title', label: 'Title', sortable: true, minWidth: 250 },
+        { id: 'collection', field: 'collection', header: 'Book / World', label: 'Book / World', sortable: true, filterable: true, width: 215, minWidth: 160 },
+        { id: 'formatLabel', field: 'formatLabel', header: 'Format', label: 'Format', sortable: true, filterable: true, width: 160, minWidth: 130 },
+        { id: 'readAfterLabel', field: 'readAfterLabel', header: 'Reading Spot', label: 'Reading Spot', sortable: true, minWidth: 185 }
+      ];
+      ledgerGrid.rowDetail = function (row) {
+        var wrap = document.createElement('div');
+        wrap.style.padding = '0.85rem 1rem';
+        var p = document.createElement('p');
+        p.style.margin = '0 0 0.6rem';
+        p.textContent = row.summary || '';
+        wrap.appendChild(p);
+        var btn = document.createElement('wa-button');
+        btn.setAttribute('variant', 'brand');
+        btn.setAttribute('size', 'small');
+        btn.setAttribute('href', row.routePath);
+        btn.textContent = 'Open Item';
+        wrap.appendChild(btn);
+        return wrap;
+      };
+      ledgerGrid.data = archiveRows;
+    };
+
+    if (window.customElements && window.customElements.whenDefined) {
+      window.customElements.whenDefined('wa-data-grid').then(initLedger).catch(initLedger);
+    } else {
+      initLedger();
+    }
+
+    var groupToggleBtn = document.getElementById('bs-ledger-group');
+    var fitColsBtn = document.getElementById('bs-ledger-fit');
+    var resetLedgerBtn = document.getElementById('bs-ledger-reset');
+    var exportCsvBtn = document.getElementById('bs-ledger-csv');
+
+    if (groupToggleBtn) {
+      groupToggleBtn.addEventListener('click', function () {
+        var grouped = Boolean(ledgerGrid.groupBy);
+        ledgerGrid.groupBy = grouped ? null : 'collection';
+        groupToggleBtn.setAttribute('appearance', grouped ? 'outlined' : 'accent');
+      });
+    }
+    if (fitColsBtn) {
+      fitColsBtn.addEventListener('click', function () {
+        if (typeof ledgerGrid.sizeColumnsToFit === 'function') ledgerGrid.sizeColumnsToFit();
+      });
+    }
+    if (resetLedgerBtn) {
+      resetLedgerBtn.addEventListener('click', function () {
+        ledgerGrid.groupBy = null;
+        if (groupToggleBtn) groupToggleBtn.setAttribute('appearance', 'outlined');
+        if (typeof ledgerGrid.resetState === 'function') ledgerGrid.resetState();
+      });
+    }
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener('click', function () {
+        if (typeof ledgerGrid.exportDataAsCsv === 'function') {
+          ledgerGrid.exportDataAsCsv({
+            fileName: 'raggiesoft-backstage-index.csv',
+            includeHeaders: true,
+            escapeFormulas: true
+          });
+        }
+      });
+    }
+  }
+
+  var archiveTree = document.getElementById('bs-archive-tree');
+  if (archiveTree) {
+    archiveTree.addEventListener('wa-selection-change', function (e) {
+      var sel = e.detail && e.detail.selection && e.detail.selection[0];
+      if (!sel) return;
+      var slug = sel.getAttribute('data-slug');
+      var rec = slug && archiveBySlug[slug];
+      if (!rec) return;
+      var tTitle = document.getElementById('bs-tree-title');
+      var tCol = document.getElementById('bs-tree-collection');
+      var tDate = document.getElementById('bs-tree-date');
+      var tSum = document.getElementById('bs-tree-summary');
+      var tOpen = document.getElementById('bs-tree-open');
+      if (tTitle) tTitle.textContent = rec.title;
+      if (tCol) tCol.textContent = rec.collection;
+      if (tDate) tDate.textContent = rec.readAfterLabel || rec.date || 'Bonus Item';
+      if (tSum) tSum.textContent = rec.summary;
+      if (tOpen) tOpen.setAttribute('href', rec.routePath);
+    });
+  }
+
+  // ==========================================================================
+  // 9. QUICK VIEW MODAL, <rs-ui-shell> BRIDGE, LED SIGNS, & PWA SERVICE WORKER
+  // ==========================================================================
+  var previewDialog = document.getElementById('bs-preview-dialog');
+  var previewMeta = document.getElementById('bs-preview-meta');
+  var previewBody = document.getElementById('bs-preview-body');
+  var previewFullLink = document.getElementById('bs-preview-full-link');
+  var previewCopyBtn = document.getElementById('bs-preview-copy');
+  var previewClose = document.getElementById('bs-preview-close');
+
+  if (previewDialog && previewClose) {
+    previewClose.addEventListener('click', function () {
+      previewDialog.open = false;
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-bs-preview-slug]');
+    if (!btn || !previewDialog) return;
+    e.preventDefault();
+    var slug = btn.getAttribute('data-bs-preview-slug');
+    if (!slug) return;
+    previewDialog.label = 'Opening Bonus Feature…';
+    if (previewMeta) previewMeta.innerHTML = '';
+    if (previewBody) {
+      previewBody.innerHTML = '<wa-skeleton effect="sheen"></wa-skeleton><wa-skeleton effect="sheen"></wa-skeleton>';
+    }
+    if (previewFullLink) previewFullLink.setAttribute('href', '/' + slug);
+    if (previewCopyBtn) previewCopyBtn.setAttribute('value', 'https://backstage.raggiesoft.com/' + slug);
+    previewDialog.open = true;
+
+    fetch('/api/v1/' + slug + '.json')
+      .then(function (r) {
+        if (!r.ok) throw new Error('Not found');
+        return r.json();
+      })
+      .then(function (data) {
+        previewDialog.label = data.title || 'Backstage';
+        if (previewBody) {
+          previewBody.innerHTML = '<div class="bs-article-prose">' + (data.html || '') + '</div>';
+        }
+      })
+      .catch(function () {
+        window.location.href = '/' + slug;
+      });
+  });
+
+  // Wire <rs-ui-shell> Consumer commands
   var shellEl = document.getElementById('rs-backstage-ui-shell');
   if (shellEl) {
     shellEl.addEventListener('rs-shell-command', function (ev) {
       var detail = (ev && ev.detail) || {};
       var cid = detail.id || '';
-      if (cid === 'bs-favorites' || cid === 'bs-backup') {
-        openVaultModal();
+      if (cid === 'bs-appearance') {
+        if (appearanceDrawer) appearanceDrawer.open = true;
+      } else if (cid === 'bs-toggle-sidebar') {
+        applySidebarState(!isSidebarCollapsed());
       } else if (cid === 'bs-offline') {
-        openVaultModal();
+        if (vaultDialog) vaultDialog.open = true;
         triggerOfflineArchiveSave();
-      } else if (cid === 'bs-appearance') {
-        var dr = document.getElementById('bs-appearance-drawer');
-        if (dr) dr.open = true;
-      } else if (cid === 'bs-search') {
-        var sb = document.getElementById('backstage-search');
-        if (sb && typeof sb.focus === 'function') {
-          sb.focus();
-        } else {
-          window.location.href = '/#backstage-search';
-        }
       } else if (cid === 'bs-install') {
         var inst = document.getElementById('bs-ios-install-dialog');
         if (inst) inst.open = true;
+      } else if (cid === 'bs-about') {
+        var aboutDlg = document.getElementById('bs-about-dialog');
+        if (aboutDlg) aboutDlg.open = true;
       } else if (cid === 'comp-books' && desktopWv && typeof desktopWv.postMessage === 'function') {
         ev.preventDefault();
         desktopWv.postMessage({ type: 'OPEN_IN_BOOK_READER', bookSlug: '', partPath: '' });
@@ -988,90 +992,57 @@
     });
   }
 
-  syncFavoriteButtonsUi();
-
-  // Multi-Screen <led> Destination Sign Cycling & Unrolling ("||" -> .bs-led-sign-group)
-  var bsLedCycleTimer = 0;
-  function shouldUnrollBsSigns() {
-    var root = document.documentElement;
-    if (root.getAttribute('data-rs-unroll-signs') === 'true') return true;
-    if (root.getAttribute('data-rs-motion') === 'reduce') return true;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-    return false;
+  var closeIosBtn = document.getElementById('bs-close-ios-install');
+  var iosDlg = document.getElementById('bs-ios-install-dialog');
+  if (closeIosBtn && iosDlg) {
+    closeIosBtn.addEventListener('click', function () {
+      iosDlg.open = false;
+    });
   }
-  function syncBsMultiScreenSigns() {
-    if (bsLedCycleTimer) {
-      clearInterval(bsLedCycleTimer);
-      bsLedCycleTimer = 0;
-    }
+
+  var closeAboutBtn = document.getElementById('bs-close-about');
+  var aboutDialogEl = document.getElementById('bs-about-dialog');
+  if (closeAboutBtn && aboutDialogEl) {
+    closeAboutBtn.addEventListener('click', function () {
+      aboutDialogEl.open = false;
+    });
+  }
+
+  // Multi-frame transit <led> sign cycling (pauses automatically when prefers-reduced-motion is active)
+  var ledTimer = 0;
+  function syncLedSigns() {
+    if (ledTimer) clearInterval(ledTimer);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var groups = document.querySelectorAll('.bs-led-sign-group[data-led-group]');
-    if (!groups.length) return;
-    var unroll = shouldUnrollBsSigns();
-    for (var gi = 0; gi < groups.length; gi++) {
-      var g = groups[gi];
-      if (unroll) {
-        g.classList.remove('is-cycling');
-        g.removeAttribute('title');
-      } else {
-        g.classList.add('is-cycling');
-        g.setAttribute('title', 'Tap to switch destination sign screen');
-        if (!g.dataset.ledBound) {
-          g.dataset.ledBound = '1';
-          g.addEventListener('click', function () {
-            if (shouldUnrollBsSigns()) return;
-            var screens = this.querySelectorAll('.bs-led-sign[data-led-screen]');
-            if (screens.length < 2) return;
-            var cur = 0;
-            for (var s = 0; s < screens.length; s++) {
-              if (screens[s].classList.contains('is-active')) cur = s;
-              screens[s].classList.remove('is-active');
-            }
-            screens[(cur + 1) % screens.length].classList.add('is-active');
-            this.dataset.pausedUntil = String(Date.now() + 6400);
-          });
-        }
-      }
+    for (var i = 0; i < groups.length; i++) {
+      if (reduce) groups[i].classList.remove('is-cycling');
+      else groups[i].classList.add('is-cycling');
     }
-    if (!unroll) {
-      bsLedCycleTimer = setInterval(function () {
-        if (shouldUnrollBsSigns()) {
-          syncBsMultiScreenSigns();
-          return;
-        }
-        var now = Date.now();
+    if (!reduce && groups.length > 0) {
+      ledTimer = setInterval(function () {
         var live = document.querySelectorAll('.bs-led-sign-group.is-cycling');
-        for (var li = 0; li < live.length; li++) {
-          var lg = live[li];
-          if (lg.matches(':hover') || Number(lg.dataset.pausedUntil || 0) > now) continue;
-          var frames = lg.querySelectorAll('.bs-led-sign[data-led-screen]');
+        for (var j = 0; j < live.length; j++) {
+          var frames = live[j].querySelectorAll('.bs-led-sign[data-led-screen]');
           if (frames.length < 2) continue;
-          var activeIdx = 0;
-          for (var fi = 0; fi < frames.length; fi++) {
-            if (frames[fi].classList.contains('is-active')) activeIdx = fi;
-            frames[fi].classList.remove('is-active');
+          var cur = 0;
+          for (var k = 0; k < frames.length; k++) {
+            if (frames[k].classList.contains('is-active')) cur = k;
+            frames[k].classList.remove('is-active');
           }
-          frames[(activeIdx + 1) % frames.length].classList.add('is-active');
+          frames[(cur + 1) % frames.length].classList.add('is-active');
         }
       }, 3200);
     }
   }
-  syncBsMultiScreenSigns();
-  window.addEventListener('rs:preferences-change', syncBsMultiScreenSigns);
-  if (window.matchMedia) {
-    try { window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncBsMultiScreenSigns); } catch (e) {}
-  }
-  var pvBodyEl = document.getElementById('bs-preview-body');
-  if (pvBodyEl && typeof MutationObserver !== 'undefined') {
-    new MutationObserver(syncBsMultiScreenSigns).observe(pvBodyEl, { childList: true });
-  }
+  syncLedSigns();
 
-  // Desktop Windows Backstage.exe (WebView2) lifecycle & IPC receiver
+  // Desktop Windows Backstage.exe (WebView2) lifecycle notifications
   if (desktopWv) {
     var onHostMessage = function (ev) {
       var d = ev && ev.data;
       if (!d || typeof d !== 'object') return;
-      if (d.type === 'BACKSTAGE_OFFLINE_PROGRESS' && vaultStatusEl) {
-        vaultStatusEl.textContent = d.status || '';
+      if (d.type === 'BACKSTAGE_OFFLINE_PROGRESS') {
+        setBackupStatus(d.status || '');
       } else if (d.type === 'NAVIGATE_BACKSTAGE' && d.path) {
         window.location.href = d.path;
       }
@@ -1084,14 +1055,17 @@
       try {
         desktopWv.postMessage({ type: 'WEB_READY' });
         desktopWv.postMessage({
-          type: 'THEME_CHANGED',
-          scheme: document.documentElement.classList.contains('wa-dark') ? 'dark' : 'light'
-        });
-        desktopWv.postMessage({
           type: 'UPDATE_WINDOW_TITLE',
           title: document.title.replace(/\s*[—|-]\s*RaggieSoft Backstage.*$/i, '').trim()
         });
       } catch (e) {}
     }
+  }
+
+  // Register PWA Service Worker (/sw.js) on HTTPS / localhost
+  if ('serviceWorker' in navigator && !desktopWv && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
   }
 })();
