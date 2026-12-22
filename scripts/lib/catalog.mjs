@@ -630,6 +630,7 @@ export function loadBackstageItems(projectRoot, booksMap) {
         sender: frontmatter.sender || '',
         recipient: frontmatter.recipient || '',
         subject: frontmatter.subject || '',
+        relatedAlbum: String(frontmatter.relatedAlbum || '').trim(),
         relatedBookUrl: canonicalizeRaggieSoftUrlsInText(frontmatter.relatedBookUrl || ''),
         relatedBookLabel: frontmatter.relatedBookLabel || 'Open Companion Chapter in Book Reader',
         image,
@@ -953,7 +954,10 @@ export function loadMusicBackstageCatalog(projectRoot) {
         entry.socialPreview || `/engine-room-records/artists/${artistSlug}/social-preview.jpg`
       );
       const cleanDesc = sanitizeMusicBackstageText(entry.description || '');
-      const cleanLinerMd = sanitizeMusicBackstageText(entry.linerNotes || '');
+      const rawLinerNotes = Array.isArray(entry.linerNotes)
+        ? entry.linerNotes.join('\n\n')
+        : entry.linerNotes || '';
+      const cleanLinerMd = sanitizeMusicBackstageText(rawLinerNotes);
       const linerNotesHtml = cleanLinerMd ? renderMarkdownToHtml(cleanLinerMd, null, '') : '';
 
       const studioArchives = (Array.isArray(entry.studioArchives) ? entry.studioArchives : []).map((sa) => {

@@ -360,7 +360,7 @@ function buildBackstageSite() {
     for (const album of artist.albums) {
       writeDistFile(
         `music/${artist.artistSlug}/${album.albumSlug}/index.html`,
-        renderAlbumBackstagePage({ album, artist, groups, musicCatalog })
+        renderAlbumBackstagePage({ album, artist, items, groups, musicCatalog, booksMap })
       );
     }
   }
@@ -467,6 +467,7 @@ function buildBackstageSite() {
       sender: item.sender,
       recipient: item.recipient,
       subject: item.subject,
+      relatedAlbum: item.relatedAlbum || '',
       relatedBookUrl: item.relatedBookUrl,
       relatedBookLabel: item.relatedBookLabel,
       image: item.image,
@@ -508,6 +509,7 @@ function buildBackstageSite() {
       sender: item.sender,
       recipient: item.recipient,
       subject: item.subject,
+      relatedAlbum: item.relatedAlbum || '',
       relatedBookUrl: item.relatedBookUrl,
       relatedBookLabel: item.relatedBookLabel,
       image: item.image,

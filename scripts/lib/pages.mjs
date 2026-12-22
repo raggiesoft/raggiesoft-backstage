@@ -1682,7 +1682,7 @@ export function renderBandBackstagePage({ artist, items, groups, musicCatalog, b
  *   - Live Stage Transcript (when present)
  *   - Track-by-Track Story Behind the Songs with 1-click "Play Song ↗" buttons!
  */
-export function renderAlbumBackstagePage({ album, artist, groups, musicCatalog }) {
+export function renderAlbumBackstagePage({ album, artist, items = [], groups, musicCatalog, booksMap = {} }) {
   const subheaderHtml = `
     <div class="bs-subheader">
       <div class="bs-container bs-subheader-inner">
@@ -1810,6 +1810,36 @@ export function renderAlbumBackstagePage({ album, artist, groups, musicCatalog }
       </section>`
       : '';
 
+  const albumKey = `${album.artistSlug}/${album.albumSlug}`;
+  const albumDossiers = items.filter(
+    (it) =>
+      !it.isCollectionHub &&
+      (it.relatedAlbum === albumKey ||
+        (it.slug.startsWith('music/') &&
+          !it.relatedAlbum &&
+          Array.isArray(it.companionSongs) &&
+          it.companionSongs.some((s) => s.artistSlug === album.artistSlug && s.albumSlug === album.albumSlug)))
+  );
+
+  const albumDossiersHtml =
+    albumDossiers.length > 0
+      ? `
+      <section class="bs-shelf-section" aria-labelledby="album-dossiers-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-dossiers-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="folder-open" aria-hidden="true"></wa-icon>
+              Behind the Album — Extended Backstage Dossiers (${albumDossiers.length})
+            </h2>
+            <p class="bs-shelf-lead">Deep-dive archival studio stories, tour documents, and historical exhibits connected to <em>${escapeHtml(album.title)}</em>.</p>
+          </div>
+        </div>
+        <div class="bs-grid">
+          ${albumDossiers.map((it) => renderBonusCard(it, booksMap)).join('\n')}
+        </div>
+      </section>`
+      : '';
+
   const loreLinksHtml =
     album.loreLinks && album.loreLinks.length > 0
       ? `
@@ -1819,15 +1849,21 @@ export function renderAlbumBackstagePage({ album, artist, groups, musicCatalog }
         </div>
         <div class="bs-grid">
           ${album.loreLinks
-            .map(
-              (ll) => `
+            .map((ll) => {
+              const isInternalBackstage = /^https:\/\/backstage\.raggiesoft\.com\//i.test(ll.url || '');
+              const resolvedHref = isInternalBackstage
+                ? ll.url.replace(/^https:\/\/backstage\.raggiesoft\.com/i, '') || '/'
+                : ll.url;
+              const targetAttrs = isInternalBackstage ? '' : ' target="_blank" rel="noopener"';
+              const arrowGlyph = isInternalBackstage ? '→' : '↗';
+              return `
             <wa-card class="bs-card">
               <div>
-                <h3 class="bs-card-title"><a href="${escapeHtml(ll.url)}" target="_blank" rel="noopener">${escapeHtml(ll.label)} ↗</a></h3>
+                <h3 class="bs-card-title"><a href="${escapeHtml(resolvedHref)}"${targetAttrs}>${escapeHtml(ll.label)} ${arrowGlyph}</a></h3>
                 ${ll.description ? `<p class="bs-card-summary">${escapeHtml(ll.description)}</p>` : ''}
               </div>
-            </wa-card>`
-            )
+            </wa-card>`;
+            })
             .join('\n')}
         </div>
       </section>`
@@ -1883,6 +1919,7 @@ export function renderAlbumBackstagePage({ album, artist, groups, musicCatalog }
 
       ${linerHtml}
       ${studioHtml}
+      ${albumDossiersHtml}
       ${liveTranscriptHtml}
       ${tracksHtml}
       ${loreLinksHtml}
