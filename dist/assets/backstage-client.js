@@ -257,6 +257,22 @@
     if (toggleSidebar) {
       e.preventDefault();
       applySidebarState(!isSidebarCollapsed());
+      return;
+    }
+
+    // Offline-safe fallback for mobile hamburger toggle (< 768px) when raggiesoft-network.js is offline
+    var mobBtn = e.target.closest && e.target.closest('[data-rs-mobile-toggle]');
+    if (mobBtn) {
+      var prevExp = mobBtn.getAttribute('aria-expanded');
+      setTimeout(function () {
+        if (mobBtn.getAttribute('aria-expanded') === prevExp) {
+          var panel = document.getElementById('header-navigation-panel');
+          if (!panel) return;
+          var nextOpen = !panel.classList.contains('is-open');
+          panel.classList.toggle('is-open', nextOpen);
+          mobBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        }
+      }, 0);
     }
   });
 

@@ -4,7 +4,7 @@
  * sw.js — Tiered Progressive Web App Service Worker for backstage.raggiesoft.com
  * ============================================================================
  */
-const CACHE_NAME = 'raggiesoft-backstage-v20261221a';
+const CACHE_NAME = 'raggiesoft-backstage-v20261221b';
 const PRECACHE_URLS = [
   "/",
   "/books",
@@ -14,14 +14,14 @@ const PRECACHE_URLS = [
   "/favorites",
   "/search",
   "/stats",
-  "/favicon.ico?v=20261221a",
-  "/icons/icon.svg?v=20261221a",
-  "/icons/icon-192.png?v=20261221a",
-  "/icons/icon-512.png?v=20261221a",
-  "/shell/raggiesoft-ui-shell.css?v=20261221a",
-  "/shell/raggiesoft-ui-shell.js?v=20261221a",
-  "/assets/backstage.css?v=20261221a",
-  "/assets/backstage-client.js?v=20261221a",
+  "/favicon.ico?v=20261221b",
+  "/icons/icon.svg?v=20261221b",
+  "/icons/icon-192.png?v=20261221b",
+  "/icons/icon-512.png?v=20261221b",
+  "/shell/raggiesoft-ui-shell.css?v=20261221b",
+  "/shell/raggiesoft-ui-shell.js?v=20261221b",
+  "/assets/backstage.css?v=20261221b",
+  "/assets/backstage-client.js?v=20261221b",
   "/api/v1/index.json",
   "/api/v1/story-arcs.json",
   "/api/v1/music-backstage.json",
@@ -67,6 +67,7 @@ const PRECACHE_URLS = [
   "/locations/cpi",
   "/music/stardust-engine-origins",
   "/universal/seondu-and-the-seonduwon",
+  "/music/neon-hearts-the-promise-and-cydele-worship-1989",
   "/music/live-in-chicago-opening-act-crowd-and-dual-editions",
   "/music/live-in-chicago-vip-skybox-press-kit-and-radio-directors",
   "/books/rachel/spring-1988-professional-place-and-the-lax-gate-intercept",

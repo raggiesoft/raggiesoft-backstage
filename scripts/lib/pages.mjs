@@ -32,7 +32,7 @@
 import { OG_CDN_BASE, describeCollection, resolveOgImageForSlug } from './catalog.mjs';
 import { clampMetaText, escapeHtml, safeJsonForScript } from './markdown.mjs';
 
-export const ASSET_VERSION = '20261221a';
+export const ASSET_VERSION = '20261221b';
 export const WA_PRO_BASE = 'https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0';
 export const FA_PRO_KIT_CODE = 'ec060982d4';
 export const PWA_CDN_BASE = 'https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons';
