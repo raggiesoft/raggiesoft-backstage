@@ -78,6 +78,7 @@ const PRECACHE_URLS = [
   "/books/rachel/confidential-school-nurse-briefing-and-tiered-iep-addenda",
   "/books/rachel/seonduwon-diplomatic-shield-and-pamyun-verdict",
   "/books/quantum-directive-3-casey/catalyst-judging-room-and-the-disabled-486-rig",
+  "/music/american-dream-1996-daleville-quick-pick-and-fortress-trust",
   "/books/pieralta/sherbrooke-to-paris-the-thibault-bilingual-lexicon",
   "/books/samantha/zero-fulcrum-torque-and-the-fern-lake-cellar",
   "/books/samantha/nine-hours-east-extraction-shifts-and-sanctuary-protocols",

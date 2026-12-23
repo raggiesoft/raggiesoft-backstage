@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T20:50:48.763Z",
+  "generatedAt": "2026-12-23T21:26:39.594Z",
   "siteName": "RaggieSoft Backstage — Music Liner Notes & Studio Vaults",
   "totals": {
     "artistCount": 8,
@@ -1790,6 +1790,11 @@
       ],
       "liveTranscript": null,
       "loreLinks": [
+        {
+          "label": "Read \"The 1996 'American Dream' Event\" Archive",
+          "url": "https://stardust.raggiesoft.com/story/american-dream-1996",
+          "description": "Daleville Exit 150, Cassidy's Quick Pick (03–09–18–27–36 + Dream Ball 12), and Holly's $980M Treasury-ladder shield."
+        },
         {
           "label": "Read \"The Nine-Figure Refusal\" Archive",
           "url": "https://stardust.raggiesoft.com/story/nine-figure-refusal",
