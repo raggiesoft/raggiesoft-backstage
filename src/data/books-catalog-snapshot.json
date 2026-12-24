@@ -9695,10 +9695,10 @@
     "slug": "rebecca",
     "title": "Rebecca to the Rescue",
     "shortDescription": "Rescued from a mountain cult, Preston heals with his sister Rebecca in a sky-cottage 2,850 feet up.",
-    "description": "Out in a secluded rainforest hollow on the outer fringe of Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher has built an off-grid sanctuary two thousand eight hundred fifty feet in the clouds—complete with a commercial traction elevator inside a colossal ancient beanstalk-tree, whole-home visual smart-light alerts, honeybee hives, and a warm geothermal mineral spring pond. When her nineteen-year-old brother Preston Fletcher places a desperate call from four stories underground inside Mount Horeb Tabernacle up State Route 20—where his high-school classmate Kendra Sloane lured him at eighteen under the guise of an affordable church apartment before his family's adult guardianship and conservatorship were finalized—Rebecca races into early-season mountain snow to bring him home. Halfway up the six-and-a-half-minute beanstalk ascent, a tearful confession reveals a stunning double betrayal: Kendra is pregnant inside an underground procreation cult, and the father is none other than Rebecca's estranged husband, Matt Caldwell. Air-gapped high above the clouds and connected by an hourly Meridian Transit Authority bus and Metro train straight to Meridian Community College inside Sterling Plaza, brother and sister lock out the people who used them and launch Preston's fresh start.",
+    "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston places a desperate distress call ahead of a coerced procreation ceremony—sending Rebecca racing into early-season mountain snow to bring him home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname and enrolls right alongside Preston at Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 7,
+    "totalChapters": 10,
     "chapters": [
       {
         "idx": 1,
@@ -9740,6 +9740,24 @@
         "idx": 7,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
         "date": "2024-09-28",
+        "label": ""
+      },
+      {
+        "idx": 8,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/warm-springs-and-joint-authority/warm-springs-and-joint-authority",
+        "date": "2024-09-29",
+        "label": ""
+      },
+      {
+        "idx": 9,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/the-subpoenaed-ledger-and-the-maiden-name/the-subpoenaed-ledger-and-the-maiden-name",
+        "date": "2024-11-12",
+        "label": ""
+      },
+      {
+        "idx": 10,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/bank-a-to-floor-eight/bank-a-to-floor-eight",
+        "date": "2025-01-06",
         "label": ""
       }
     ]
