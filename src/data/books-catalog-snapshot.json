@@ -9691,6 +9691,23 @@
       }
     ]
   },
+  "rebecca": {
+    "slug": "rebecca",
+    "title": "Rebecca to the Rescue",
+    "shortDescription": "Rescued from an abusive relationship, Preston heals with his sister Rebecca in a cottage 2,850 feet up.",
+    "description": "Deep in a secluded Appalachian mountain hollow west of Roanoke, twenty-three-year-old Rebecca Fletcher has built an off-grid sanctuary two thousand eight hundred fifty feet in the clouds—complete with a commercial traction elevator inside a colossal ancient beanstalk-tree, whole-home visual smart-light alerts, honeybee hives, and a warm geothermal mineral spring pond. When she rescues her nineteen-year-old brother Preston Fletcher from an abusive relationship on a pouring September evening, a tearful confession halfway up the six-and-a-half-minute elevator ascent reveals a stunning connection: Preston was treated as a secret sidepiece by Kendra Sloane, whose real partner in Roanoke is none other than Rebecca's estranged husband, Matt Caldwell. Air-gapped high above the storm clouds, brother and sister lock out the people who hurt them—soothing Preston's cerebral palsy in warm mineral spring water, trading his isolated flip phone for an mPhone digital wallet key, and launching his fresh start at Roanoke Valley Community College.",
+    "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
+    "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
+    "totalChapters": 1,
+    "chapters": [
+      {
+        "idx": 1,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-1-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
+        "date": "2024-09-28",
+        "label": ""
+      }
+    ]
+  },
   "ruby-mountain": {
     "slug": "ruby-mountain",
     "title": "Ruby Mountain",
