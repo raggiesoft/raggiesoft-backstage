@@ -9694,15 +9694,51 @@
   "rebecca": {
     "slug": "rebecca",
     "title": "Rebecca to the Rescue",
-    "shortDescription": "Rescued from an abusive relationship, Preston heals with his sister Rebecca in a cottage 2,850 feet up.",
-    "description": "Deep in a secluded Appalachian mountain hollow west of Roanoke, twenty-three-year-old Rebecca Fletcher has built an off-grid sanctuary two thousand eight hundred fifty feet in the clouds—complete with a commercial traction elevator inside a colossal ancient beanstalk-tree, whole-home visual smart-light alerts, honeybee hives, and a warm geothermal mineral spring pond. When she rescues her nineteen-year-old brother Preston Fletcher from an abusive relationship on a pouring September evening, a tearful confession halfway up the six-and-a-half-minute elevator ascent reveals a stunning connection: Preston was treated as a secret sidepiece by Kendra Sloane, whose real partner in Roanoke is none other than Rebecca's estranged husband, Matt Caldwell. Air-gapped high above the storm clouds, brother and sister lock out the people who hurt them—soothing Preston's cerebral palsy in warm mineral spring water, trading his isolated flip phone for an mPhone digital wallet key, and launching his fresh start at Roanoke Valley Community College.",
+    "shortDescription": "Rescued from a mountain cult, Preston heals with his sister Rebecca in a sky-cottage 2,850 feet up.",
+    "description": "Out in a secluded rainforest hollow on the outer fringe of Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher has built an off-grid sanctuary two thousand eight hundred fifty feet in the clouds—complete with a commercial traction elevator inside a colossal ancient beanstalk-tree, whole-home visual smart-light alerts, honeybee hives, and a warm geothermal mineral spring pond. When her nineteen-year-old brother Preston Fletcher places a desperate call from four stories underground inside Mount Horeb Tabernacle up State Route 20—where his high-school classmate Kendra Sloane lured him at eighteen under the guise of an affordable church apartment before his family's adult guardianship and conservatorship were finalized—Rebecca races into early-season mountain snow to bring him home. Halfway up the six-and-a-half-minute beanstalk ascent, a tearful confession reveals a stunning double betrayal: Kendra is pregnant inside an underground procreation cult, and the father is none other than Rebecca's estranged husband, Matt Caldwell. Air-gapped high above the clouds and connected by an hourly Meridian Transit Authority bus and Metro train straight to Meridian Community College inside Sterling Plaza, brother and sister lock out the people who used them and launch Preston's fresh start.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 1,
+    "totalChapters": 7,
     "chapters": [
       {
         "idx": 1,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-1-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/raised-beds-and-thunder/raised-beds-and-thunder",
+        "date": "2019-06-15",
+        "label": ""
+      },
+      {
+        "idx": 2,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-1-lab-partners/front-table-by-the-aisle",
+        "date": "2020-10-15",
+        "label": ""
+      },
+      {
+        "idx": 3,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-affordable-apartments/part-1-eighteen-and-moving-out",
+        "date": "2023-09-16",
+        "label": ""
+      },
+      {
+        "idx": 4,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-affordable-apartments/part-2-behind-the-brass-key",
+        "date": "2023-09-17",
+        "label": ""
+      },
+      {
+        "idx": 5,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-star-recall/part-1-the-first-of-the-high-honors",
+        "date": "2024-09-28",
+        "label": ""
+      },
+      {
+        "idx": 6,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-star-recall/part-2-star-recall",
+        "date": "2024-09-28",
+        "label": ""
+      },
+      {
+        "idx": 7,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
         "date": "2024-09-28",
         "label": ""
       }
