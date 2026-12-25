@@ -3179,6 +3179,53 @@
       }
     ]
   },
+  "bare-rock": {
+    "slug": "bare-rock",
+    "title": "Bare Rock",
+    "shortDescription": "Locked barefoot below their family's cult, four siblings inherit the granite bunker and rebuild it.",
+    "description": "Four stories beneath the snow-swept North Cascades granite of State Route 20 at Milepost 124, sisters Taylor, Cindy, and Cassie Dougan and their non-verbal, autistic wheelchair-using brother Andy have spent eighteen months locked barefoot behind a hazard-striped steel detention door—surviving on stale banquet junk-food scraps and canned starch for refusing their parents' and seventy-six-year-old grandparents' underground procreation church. When an overnight black-ice crash sixteen miles down the highway claims both older generations, the founders' greed backfires: because they held the five-level mid-century building inside a private family property company rather than the church charity, all four grandchildren wake up owning one hundred percent of the concrete above their heads. Evicting the elders, stripping the brass keylocks off the gold elevator so Andy can roll freely across every floor, handing certified paternity ledgers to departing single mothers, glazing the open-air 1960s concrete breeze blocks, shutting down four power-hungry 1964 escalators, and rebuilding Level B3 around a wheelchair-accessible family home gym and a shared nine-by-nine-foot Alaskan King bed, the four siblings reclaim their health and turn Mount Horeb Tabernacle into Milepost 124 Outpost.",
+    "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/bare-rock.jpg",
+    "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/bare-rock.jpg",
+    "totalChapters": 6,
+    "chapters": [
+      {
+        "idx": 1,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-1-milepost-one-hundred-eight/milepost-one-hundred-eight",
+        "date": "2024-12-06",
+        "label": ""
+      },
+      {
+        "idx": 2,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-2-notice-to-quit/notice-to-quit",
+        "date": "2024-12-06",
+        "label": ""
+      },
+      {
+        "idx": 3,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-3-certified-copies-and-child-support/certified-copies-and-child-support",
+        "date": "2024-12-10",
+        "label": ""
+      },
+      {
+        "idx": 4,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-4-tiger-fur-in-the-freight-shaft/tiger-fur-in-the-freight-shaft",
+        "date": "2024-12-14",
+        "label": ""
+      },
+      {
+        "idx": 5,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-5-glazed-concrete-and-nine-feet-by-nine/glazed-concrete-and-nine-feet-by-nine",
+        "date": "2025-01-18",
+        "label": ""
+      },
+      {
+        "idx": 6,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-6-real-strawberries-under-level-b2/real-strawberries-under-level-b2",
+        "date": "2025-03-29",
+        "label": ""
+      }
+    ]
+  },
   "beth": {
     "slug": "beth",
     "title": "Synchronized",
