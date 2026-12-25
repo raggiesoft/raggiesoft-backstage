@@ -119,6 +119,16 @@ export function resolveOgImageForSlug(slug, explicitOg = '') {
     'books/samantha/number-one-in-the-city-why-heron-lakes-panicked': `${OG_CDN_BASE}/samantha-magnet-showdown-og.jpg`,
     'books/samantha/the-forty-two-thousand-dollar-flagpole-truth-stranger-than-fiction': `${OG_CDN_BASE}/samantha-flagpole-truth-og.jpg`,
     'books/samantha/critic-free-hypocrisy-the-brute-siren-and-fairlawn-sanctuary': `${OG_CDN_BASE}/samantha-galaxy-fairlawn-og.jpg`,
+    'books/rebecca': `${OG_CDN_BASE}/rebecca-collection-og.jpg`,
+    'books/rebecca/beanstalk-traction-hoistway-and-smart-light-architecture': `${OG_CDN_BASE}/rebecca-beanstalk-architecture-og.jpg`,
+    'books/rebecca/ssa-oig-zero-dollar-fraud-and-rcw-11-130-filings': `${OG_CDN_BASE}/rebecca-ssa-oig-guardianship-og.jpg`,
+    'books/rebecca/august-2024-leaving-meridian-and-the-pobox-firewall': `${OG_CDN_BASE}/rebecca-august-walkout-pobox-og.jpg`,
+    'books/rebecca/august-24-2024-the-other-side-of-the-wire-grate': `${OG_CDN_BASE}/dougan-wire-grate-pov-og.jpg`,
+    'books/rebecca/dougan-llc-lease-termination-and-dshs-paternity-cascade': `${OG_CDN_BASE}/dougan-lease-termination-dshs-og.jpg`,
+    'books/ashley-tower': `${OG_CDN_BASE}/ashley-tower-collection-og.jpg`,
+    'books/ashley-tower/sterling-plaza-135-story-bundled-tube-and-day-one-elevators': `${OG_CDN_BASE}/ashley-tower-collection-og.jpg`,
+    'locations/mount-horeb-to-milepost-124': `${OG_CDN_BASE}/milepost-124-outpost-og.jpg`,
+    'locations/eldridge-county-emta-and-sterling-plaza': `${OG_CDN_BASE}/emta-sterling-plaza-og.jpg`,
     'locations/cpi': `${OG_CDN_BASE}/cpi-campus-og.jpg`,
     'music/stardust-engine-origins': `${OG_CDN_BASE}/stardust-origins-og.jpg`,
     'corporations/vectron-question-the-rules': `${OG_CDN_BASE}/vectron-archive-og.jpg`,
@@ -517,7 +527,10 @@ export function describeCollection(item, booksMap = {}) {
       pieralta: { icon: 'chess-rook', variant: 'brand' },
       nichole: { icon: 'compass-drafting', variant: 'brand' },
       'crimson-node': { icon: 'sliders', variant: 'danger' },
-      'luna-leo': { icon: 'people-roof', variant: 'brand' }
+      'luna-leo': { icon: 'people-roof', variant: 'brand' },
+      rebecca: { icon: 'seedling', variant: 'success' },
+      'bare-rock': { icon: 'mountain', variant: 'warning' },
+      'ashley-tower': { icon: 'building', variant: 'brand' }
     };
     const meta = booksMap[bSlug];
     const style = bookIcons[bSlug] || { icon: 'book-open-cover', variant: 'brand' };

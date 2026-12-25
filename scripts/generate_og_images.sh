@@ -281,4 +281,16 @@ make_og_with_sips "${BOOKS_SCENES}/samantha/e002-c004-p001-wallace-desperate-ple
 make_og_with_sips "${SCENES_DIR}/samantha-heron-lakes-flagpole-crane-1994.jpg" "${OG_DIR}/samantha-flagpole-truth-og.jpg"
 make_og_with_sips "${BOOKS_SCENES}/samantha/e003-c001-p002-galaxy-fitness-lobby-mutiny.jpg" "${OG_DIR}/samantha-galaxy-fairlawn-og.jpg"
 
-echo "All 23 OpenGraph cards generated and verified at 1200x630 via macOS sips!"
+# 5. Generate 1200x630 OpenGraph cards for `Rebecca to the Rescue`, `Bare Rock / Milepost 124 Outpost`,
+#    `EMTA (Eldridge-Meridian Transit Authority)`, and `Fortress in the Clouds` (`Sterling Plaza`)
+make_og_with_sips "${SCENES_DIR}/rebecca-sky-cottage-2850ft-exterior.jpg" "${OG_DIR}/rebecca-collection-og.jpg"
+make_og_with_sips "${SCENES_DIR}/rebecca-taproot-grotto-smart-vault.jpg" "${OG_DIR}/rebecca-beanstalk-architecture-og.jpg"
+make_og_with_sips "${BOOKS_SCENES}/rebecca/e001-c007-p001-superior-court-emergency-joint-guardianship.jpg" "${OG_DIR}/rebecca-ssa-oig-guardianship-og.jpg"
+make_og_with_sips "${BOOKS_SCENES}/rebecca/e001-c008-p001-courthouse-plaza-fletcher-name-restored.jpg" "${OG_DIR}/rebecca-august-walkout-pobox-og.jpg"
+make_og_with_sips "${SCENES_DIR}/milepost-124-b4-hazard-door-detention-cell.jpg" "${OG_DIR}/dougan-wire-grate-pov-og.jpg"
+make_og_with_sips "${SCENES_DIR}/milepost-124-b4-filing-cabinets-office.jpg" "${OG_DIR}/dougan-lease-termination-dshs-og.jpg"
+make_og_with_sips "${SCENES_DIR}/milepost-124-b2-tall-escalators-and-banquet-glass.jpg" "${OG_DIR}/milepost-124-outpost-og.jpg"
+make_og_with_sips "${SCENES_DIR}/emta-mt-eldridge-zone1-terminal-buffers.jpg" "${OG_DIR}/emta-sterling-plaza-og.jpg"
+make_og_with_sips "${SCENES_DIR}/sterling-plaza-meridian-bay-skyline-135-story.jpg" "${OG_DIR}/ashley-tower-collection-og.jpg"
+
+echo "All 32 OpenGraph cards generated and verified at 1200x630 via macOS sips!"
