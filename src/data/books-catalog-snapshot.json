@@ -9698,65 +9698,83 @@
     "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston places a desperate distress call ahead of a coerced procreation ceremony—sending Rebecca racing into early-season mountain snow to bring him home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname and enrolls right alongside Preston at Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 10,
+    "totalChapters": 13,
     "chapters": [
       {
         "idx": 1,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/raised-beds-and-thunder/raised-beds-and-thunder",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-1-raised-beds-and-thunder/raised-beds-and-thunder",
         "date": "2019-06-15",
         "label": ""
       },
       {
         "idx": 2,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-1-lab-partners/front-table-by-the-aisle",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners/front-table-by-the-aisle",
         "date": "2020-10-15",
         "label": ""
       },
       {
         "idx": 3,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-affordable-apartments/part-1-eighteen-and-moving-out",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-affordable-apartments/part-1-eighteen-and-moving-out",
         "date": "2023-09-16",
         "label": ""
       },
       {
         "idx": 4,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-affordable-apartments/part-2-behind-the-brass-key",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-affordable-apartments/part-2-behind-the-brass-key",
         "date": "2023-09-17",
         "label": ""
       },
       {
         "idx": 5,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-star-recall/part-1-the-first-of-the-high-honors",
-        "date": "2024-09-28",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-plastic-daisies-and-brass-keys/part-1-zero-dollars-and-checkerboard-tile",
+        "date": "2023-10-30",
         "label": ""
       },
       {
         "idx": 6,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-star-recall/part-2-star-recall",
-        "date": "2024-09-28",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-plastic-daisies-and-brass-keys/part-2-plastic-daisies-under-fluorescent-cans",
+        "date": "2024-02-18",
         "label": ""
       },
       {
         "idx": 7,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
-        "date": "2024-09-28",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-plastic-daisies-and-brass-keys/part-3-the-door-with-the-hazard-stripes",
+        "date": "2024-08-24",
         "label": ""
       },
       {
         "idx": 8,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/warm-springs-and-joint-authority/warm-springs-and-joint-authority",
-        "date": "2024-09-29",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-5-star-recall/part-1-the-first-of-the-high-honors",
+        "date": "2024-09-28",
         "label": ""
       },
       {
         "idx": 9,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/the-subpoenaed-ledger-and-the-maiden-name/the-subpoenaed-ledger-and-the-maiden-name",
-        "date": "2024-11-12",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-5-star-recall/part-2-star-recall",
+        "date": "2024-09-28",
         "label": ""
       },
       {
         "idx": 10,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/bank-a-to-floor-eight/bank-a-to-floor-eight",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-6-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
+        "date": "2024-09-28",
+        "label": ""
+      },
+      {
+        "idx": 11,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/warm-springs-and-joint-authority",
+        "date": "2024-09-29",
+        "label": ""
+      },
+      {
+        "idx": 12,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/the-subpoenaed-ledger-and-the-maiden-name",
+        "date": "2024-11-12",
+        "label": ""
+      },
+      {
+        "idx": 13,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-9-bank-a-to-floor-eight/bank-a-to-floor-eight",
         "date": "2025-01-06",
         "label": ""
       }
@@ -10330,7 +10348,7 @@
     "description": "The forty-year story of The Stardust Engine (1978–2018), told in third-person limited perspective through the eyes of lead guitarist Ryan O'Connell—from the sonic frequencies of Blacksburg High School and Aunt Martha Wright's farmhouse on Progress Street NE, through the 1990 highway crash at Mile Marker 98 and the 1992 Friction catastrophe in Los Angeles, to the 2016 homecoming concert inside The Crucible and the 2018 Nine-Figure Refusal.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/stardust-engine.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/stardust-engine.jpg",
-    "totalChapters": 34,
+    "totalChapters": 37,
     "chapters": [
       {
         "idx": 1,
@@ -10448,90 +10466,108 @@
       },
       {
         "idx": 20,
-        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-1-our-own-frequency-the-blue-ridge-regional-aquatic-center-virginia-transit-legislative-day-2008-2016/part-1-the-blue-ridge-regional-aquatic-center-the-150m-refusal-the-birth-of-neon-on-the-huckleberry-trail",
-        "date": "2014-10-21",
+        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-1-cutting-the-bridges-unbundling-the-catalog-the-ironwood-collective-buying-century-city-2005-2009/part-1-forty-five-thousand-pounds-of-steel-unbundling-engine-room-records-the-ironwood-collective-2005-2007",
+        "date": "2005-03-14",
         "label": ""
       },
       {
         "idx": 21,
-        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-1-our-own-frequency-the-blue-ridge-regional-aquatic-center-virginia-transit-legislative-day-2008-2016/part-2-forty-one-degrees-in-the-rain-the-rlfd30-kneeling-ramp-ninety-five-point-five-in-the-cove",
-        "date": "2014-11-18",
+        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-1-cutting-the-bridges-unbundling-the-catalog-the-ironwood-collective-buying-century-city-2005-2009/part-2-our-own-frequency-the-2009-crash-forty-stories-on-avenue-of-the-stars",
+        "date": "2009-05-19",
         "label": ""
       },
       {
         "idx": 22,
-        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-1-our-own-frequency-the-blue-ridge-regional-aquatic-center-virginia-transit-legislative-day-2008-2016/part-3-virginia-transit-legislative-day-protocol-t-10-vs-house-bill-663-seven-wheelchairs-in-room-518",
-        "date": "2016-02-04",
+        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-2-the-aquatic-center-the-150m-warning-shot-submerging-the-iceberg-in-delaware-2014-2015/part-1-the-blue-ridge-regional-aquatic-center-the-150m-warning-shot-the-birth-of-neon-on-the-huckleberry-trail",
+        "date": "2014-10-21",
         "label": ""
       },
       {
         "idx": 23,
+        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-2-the-aquatic-center-the-150m-warning-shot-submerging-the-iceberg-in-delaware-2014-2015/part-2-forty-one-degrees-in-the-rain-the-rlfd30-kneeling-ramp-ninety-five-point-five-in-the-cove",
+        "date": "2014-11-18",
+        "label": ""
+      },
+      {
+        "idx": 24,
+        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-2-the-aquatic-center-the-150m-warning-shot-submerging-the-iceberg-in-delaware-2014-2015/part-3-the-bridge-at-stardust-studios-aethelgard-holdings-the-delaware-migration",
+        "date": "2015-08-12",
+        "label": ""
+      },
+      {
+        "idx": 25,
+        "urlPath": "/stardust-engine/book-5-burnout-hiatus-our-own-frequency-neon-on-the-huckleberry-trail-2005-2016/chapter-3-virginia-transit-legislative-day-protocol-t-10-vs-house-bill-663-seven-wheelchairs-in-room-518-february-4-2016/virginia-transit-legislative-day-protocol-t-10-vs-house-bill-663-seven-wheelchairs-in-room-518",
+        "date": "2016-02-04",
+        "label": ""
+      },
+      {
+        "idx": 26,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-1-protocol-t-10-the-15m-lockout-operation-anvil",
         "date": "2016-05-21",
         "label": ""
       },
       {
-        "idx": 24,
+        "idx": 27,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-2-act-i-the-anvil-strike-the-marching-forgers",
         "date": "2016-05-21",
         "label": ""
       },
       {
-        "idx": 25,
+        "idx": 28,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-3-act-ii-the-orbital-crew-not-your-doll-fifty-two-to-nothing",
         "date": "2016-05-21",
         "label": ""
       },
       {
-        "idx": 26,
+        "idx": 29,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-4-acts-iii-iv-ad-astra-cosmic-tidal-lock-mile-marker-98",
         "date": "2016-05-21",
         "label": ""
       },
       {
-        "idx": 27,
+        "idx": 30,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-5-act-v-our-own-frequency-brother-s-keeper-the-summer-festival",
         "date": "2016-05-21",
         "label": ""
       },
       {
-        "idx": 28,
+        "idx": 31,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-6-act-vi-neon-on-the-huckleberry-trail-saturday-night-lights",
         "date": "2016-05-21",
         "label": ""
       },
       {
-        "idx": 29,
+        "idx": 32,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-7-act-vii-electric-color-lights-out-on-progress-street",
         "date": "2016-05-21",
         "label": ""
       },
       {
-        "idx": 30,
+        "idx": 33,
         "urlPath": "/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-8-the-morning-after-95-5-f-at-the-blue-ridge-regional-aquatic-center",
         "date": "2016-05-22",
         "label": ""
       },
       {
-        "idx": 31,
+        "idx": 34,
         "urlPath": "/stardust-engine/book-7-the-nine-figure-refusal-the-jessica-miller-center-2018-2019/chapter-1-the-approach-vector-september-13-2018/the-approach-vector-september-13-2018",
         "date": "2018-09-13",
         "label": ""
       },
       {
-        "idx": 32,
+        "idx": 35,
         "urlPath": "/stardust-engine/book-7-the-nine-figure-refusal-the-jessica-miller-center-2018-2019/chapter-2-omni-global-media-clause-88-the-twin-protocol-september-14-19-2018/omni-global-media-clause-88-the-twin-protocol-september-14-19-2018",
         "date": "2018-09-14",
         "label": ""
       },
       {
-        "idx": 33,
+        "idx": 36,
         "urlPath": "/stardust-engine/book-7-the-nine-figure-refusal-the-jessica-miller-center-2018-2019/chapter-3-the-summit-the-retrofit-the-sting-operation-september-14-25-2018/the-summit-the-retrofit-the-sting-the-arts-sleeper-problem-september-14-27-2018",
         "date": "2018-09-14",
         "label": ""
       },
       {
-        "idx": 34,
+        "idx": 37,
         "urlPath": "/stardust-engine/book-7-the-nine-figure-refusal-the-jessica-miller-center-2018-2019/chapter-4-the-jessica-miller-center-the-frost-interview-december-2018-february-2019/the-jessica-miller-center-the-frost-interview-december-2018-february-2019",
         "date": "2019-02-14",
         "label": ""
