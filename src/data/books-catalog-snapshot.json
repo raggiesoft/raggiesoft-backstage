@@ -9742,10 +9742,10 @@
     "slug": "rebecca",
     "title": "Rebecca to the Rescue",
     "shortDescription": "Rescued from a mountain cult, Preston heals with his sister Rebecca in a sky-cottage 2,850 feet up.",
-    "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston places a desperate distress call ahead of a coerced procreation ceremony—sending Rebecca racing into early-season mountain snow to bring him home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname and enrolls right alongside Preston at Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza.",
+    "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her non-verbal younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston signals a desperate six-tap distress call ahead of a coerced procreation ceremony—sending Rebecca racing into early-season mountain snow to bring him home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, an APS-compliant converted sunroom second bedroom, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname across every card in her wallet, upgrades Preston to a custom scissor-arm manual wheelchair and MagnaBook Pro direct AAC voice, and enrolls right alongside him at Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 17,
+    "totalChapters": 19,
     "chapters": [
       {
         "idx": 1,
@@ -9847,6 +9847,18 @@
         "idx": 17,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-9-bank-a-to-floor-eight/bank-a-to-floor-eight",
         "date": "2025-01-06",
+        "label": ""
+      },
+      {
+        "idx": 18,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-10-scissor-arm-and-direct-voice/part-1-a-desktop-in-the-clouds-and-two-queen-beds",
+        "date": "2025-01-11",
+        "label": ""
+      },
+      {
+        "idx": 19,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-10-scissor-arm-and-direct-voice/part-2-scissor-arm-and-direct-voice",
+        "date": "2025-01-13",
         "label": ""
       }
     ]
