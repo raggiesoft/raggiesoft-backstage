@@ -9745,7 +9745,7 @@
     "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston places a desperate distress call ahead of a coerced procreation ceremony—sending Rebecca racing into early-season mountain snow to bring him home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname and enrolls right alongside Preston at Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 13,
+    "totalChapters": 17,
     "chapters": [
       {
         "idx": 1,
@@ -9809,18 +9809,42 @@
       },
       {
         "idx": 11,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/warm-springs-and-joint-authority",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-1-ninety-eight-degrees-and-emergency-letters",
         "date": "2024-09-29",
         "label": ""
       },
       {
         "idx": 12,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/the-subpoenaed-ledger-and-the-maiden-name",
-        "date": "2024-11-12",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-2-a-door-and-curtains-on-the-sunroom",
+        "date": "2024-10-05",
         "label": ""
       },
       {
         "idx": 13,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-3-unfounded-in-the-clouds",
+        "date": "2024-10-17",
+        "label": ""
+      },
+      {
+        "idx": 14,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-1-seven-names-below-level-b2",
+        "date": "2024-11-12",
+        "label": ""
+      },
+      {
+        "idx": 15,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-2-decree-of-dissolution-and-the-iron-door",
+        "date": "2024-11-18",
+        "label": ""
+      },
+      {
+        "idx": 16,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-3-every-card-in-her-wallet",
+        "date": "2024-11-20",
+        "label": ""
+      },
+      {
+        "idx": 17,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-9-bank-a-to-floor-eight/bank-a-to-floor-eight",
         "date": "2025-01-06",
         "label": ""
