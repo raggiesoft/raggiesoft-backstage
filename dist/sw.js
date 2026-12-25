@@ -161,6 +161,7 @@ const PRECACHE_URLS = [
   "/locations/mount-horeb-to-milepost-124",
   "/books/rachel/code-susquehanna-and-the-bear-and-bug-vault",
   "/universal/the-great-beyond-and-grand-concourse-zero",
+  "/universal/rail-transit-modes-and-station-architecture",
   "/books/katie/dscc-holloway-primary-and-senate-wheelchair-caucus",
   "/books/katie/dirksen-room-511-sterling-and-cross-panic",
   "/books/katie/brenda-walsh-suite-756-and-the-2044-route-15-primary",
