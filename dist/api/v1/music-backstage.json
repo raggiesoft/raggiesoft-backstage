@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T06:21:53.452Z",
+  "generatedAt": "2026-12-26T14:57:11.699Z",
   "siteName": "RaggieSoft Backstage — Music Liner Notes & Studio Vaults",
   "totals": {
     "artistCount": 8,
     "albumCount": 44,
     "linerNotesAlbums": 34,
     "studioArchiveEntries": 88,
-    "trackStoriesCount": 577
+    "trackStoriesCount": 575
   },
   "artists": [
     {
@@ -19,7 +19,7 @@
       "albumCount": 26,
       "linerCount": 26,
       "studioCount": 76,
-      "trackNotesCount": 439
+      "trackNotesCount": 437
     },
     {
       "artistSlug": "the-paper-wall",
@@ -6077,9 +6077,9 @@
       "albumTypeLabel": "Studio Album",
       "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/album-art.jpg?v=4aa36306",
       "socialPreview": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/social-preview.jpg?v=10b1d566",
-      "description": "Released on September 19, 2012 during The Stardust Engine's Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their masters from Apex Records, this 2-disc, 36-track Deluxe Edition pairs the original 1987 debut album with twenty-three uncensored studio restorations, twelve-inch club mixes, promo radio edits, Draper Road upright-piano blueprints, Progress Street cousin transition takes, and rejected basement outtakes.",
-      "linerNotes": "When Electric Color first arrived in August 1987, the world heard a bright, infectious synth-pop debut propelled by its #2 title single. Inside Sunset Boulevard's Studio A, however, the sessions had been a quiet tug-of-war: producer Vance Sterling and A&R executive Arthur Pembrook barred Ryan O'Connell's guitar from 'Another Night', replaced Cassidy O'Connell's ferocious punk-rock lead vocal on 'Out of Time' with a varisped 95-second surfer-band novelty cut dropped from the vinyl LP, and buried Cassidy's gleaming chime-bell synthesizer response underneath the chorus mix of 'The Stardust Engine'.\n\nReleased on September 19, 2012—twenty years to the day after Band Manager and General Counsel Holly O'Connell walked out of Apex Records with signed transfer deeds handing 100% of the band's master tapes over to Engine Room Records—this two-disc Deluxe Edition pairs the untouched thirteen-track 1987 album on Disc 1 with twenty-three archival recordings on Disc 2.\n\nDisc 2 opens by restoring the family's original full-band master of 'Another Night' and Cassidy's uncut 2:56 garage-rock blitz on 'Out of Time', gathers Sunset Boulevard's extended twelve-inch dance mixes and promotional radio singles, and traces the band's private two-stage songwriting architecture—beginning with four pre-synth upright-piano and acoustic-guitar takes of 'The Stardust Engine' on Draper Road (culminating in Take 9 for parents Daniel and Sarah O'Connell and Take 10 for all four parents together, prompting Aunt Martha and Uncle Jack to insist Evan and Tyler come listen), continuing through Ryan and Cassidy's August 1985 sibling showcase for the twins, the cousins' first Progress Street rehearsals, and the 1986 rejected demos, before closing on two intimate brother-and-sister upright-piano blueprint takes of 'Electric Color'.",
-      "linerNotesHtml": "<p>When Electric Color first arrived in August 1987, the world heard a bright, infectious synth-pop debut propelled by its #2 title single. Inside Sunset Boulevard&#39;s Studio A, however, the sessions had been a quiet tug-of-war: producer Vance Sterling and A&amp;R executive Arthur Pembrook barred Ryan O&#39;Connell&#39;s guitar from &#39;Another Night&#39;, replaced Cassidy O&#39;Connell&#39;s ferocious punk-rock lead vocal on &#39;Out of Time&#39; with a varisped 95-second surfer-band novelty cut dropped from the vinyl LP, and buried Cassidy&#39;s gleaming chime-bell synthesizer response underneath the chorus mix of &#39;The Stardust Engine&#39;.</p>\n<p>Released on September 19, 2012—twenty years to the day after Band Manager and General Counsel Holly O&#39;Connell walked out of Apex Records with signed transfer deeds handing 100% of the band&#39;s master tapes over to Engine Room Records—this two-disc Deluxe Edition pairs the untouched thirteen-track 1987 album on Disc 1 with twenty-three archival recordings on Disc 2.</p>\n<p>Disc 2 opens by restoring the family&#39;s original full-band master of &#39;Another Night&#39; and Cassidy&#39;s uncut 2:56 garage-rock blitz on &#39;Out of Time&#39;, gathers Sunset Boulevard&#39;s extended twelve-inch dance mixes and promotional radio singles, and traces the band&#39;s private two-stage songwriting architecture—beginning with four pre-synth upright-piano and acoustic-guitar takes of &#39;The Stardust Engine&#39; on Draper Road (culminating in Take 9 for parents Daniel and Sarah O&#39;Connell and Take 10 for all four parents together, prompting Aunt Martha and Uncle Jack to insist Evan and Tyler come listen), continuing through Ryan and Cassidy&#39;s August 1985 sibling showcase for the twins, the cousins&#39; first Progress Street rehearsals, and the 1986 rejected demos, before closing on two intimate brother-and-sister upright-piano blueprint takes of &#39;Electric Color&#39;.</p>",
+      "description": "Released on September 19, 2012 during The Stardust Engine's Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their masters from Apex Records, this 2-disc, 35-track Deluxe Edition pairs the original 1987 debut album with twenty-two uncensored studio restorations, twelve-inch club mixes, promo radio edits, Draper Road upright-piano blueprints, Progress Street cousin transition takes, and rejected basement outtakes.",
+      "linerNotes": "When Electric Color first arrived in August 1987, the world heard a bright, infectious synth-pop debut propelled by its #2 title single. Inside Sunset Boulevard's Studio A, however, the sessions had been a quiet tug-of-war: producer Vance Sterling and A&R executive Arthur Pembrook barred Ryan O'Connell's guitar from 'Another Night', replaced Cassidy O'Connell's ferocious punk-rock lead vocal on 'Out of Time' with a varisped 95-second surfer-band novelty cut dropped from the vinyl LP, and buried Cassidy's gleaming chime-bell synthesizer response underneath the chorus mix of 'The Stardust Engine'.\n\nReleased on September 19, 2012—twenty years to the day after Band Manager and General Counsel Holly O'Connell walked out of Apex Records with signed transfer deeds handing 100% of the band's master tapes over to Engine Room Records—this two-disc Deluxe Edition pairs the untouched thirteen-track 1987 album on Disc 1 with twenty-two archival recordings on Disc 2.\n\nDisc 2 opens by restoring the family's original full-band master of 'Another Night' and Cassidy's uncut 2:56 garage-rock blitz on 'Out of Time', gathers Sunset Boulevard's extended twelve-inch dance mixes and promotional radio singles, and traces the band's private two-stage songwriting architecture—beginning with four pre-synth upright-piano and acoustic-guitar takes of 'The Stardust Engine' on Draper Road (culminating in Take 9 for parents Daniel and Sarah O'Connell and Take 10 for all four parents together, prompting Aunt Martha and Uncle Jack to insist Evan and Tyler come listen), continuing through Ryan and Cassidy's August 1985 sibling showcase for the twins, the cousins' first Progress Street rehearsals, and the 1986 rejected demos, before closing on two intimate brother-and-sister upright-piano blueprint takes of 'Electric Color'.",
+      "linerNotesHtml": "<p>When Electric Color first arrived in August 1987, the world heard a bright, infectious synth-pop debut propelled by its #2 title single. Inside Sunset Boulevard&#39;s Studio A, however, the sessions had been a quiet tug-of-war: producer Vance Sterling and A&amp;R executive Arthur Pembrook barred Ryan O&#39;Connell&#39;s guitar from &#39;Another Night&#39;, replaced Cassidy O&#39;Connell&#39;s ferocious punk-rock lead vocal on &#39;Out of Time&#39; with a varisped 95-second surfer-band novelty cut dropped from the vinyl LP, and buried Cassidy&#39;s gleaming chime-bell synthesizer response underneath the chorus mix of &#39;The Stardust Engine&#39;.</p>\n<p>Released on September 19, 2012—twenty years to the day after Band Manager and General Counsel Holly O&#39;Connell walked out of Apex Records with signed transfer deeds handing 100% of the band&#39;s master tapes over to Engine Room Records—this two-disc Deluxe Edition pairs the untouched thirteen-track 1987 album on Disc 1 with twenty-two archival recordings on Disc 2.</p>\n<p>Disc 2 opens by restoring the family&#39;s original full-band master of &#39;Another Night&#39; and Cassidy&#39;s uncut 2:56 garage-rock blitz on &#39;Out of Time&#39;, gathers Sunset Boulevard&#39;s extended twelve-inch dance mixes and promotional radio singles, and traces the band&#39;s private two-stage songwriting architecture—beginning with four pre-synth upright-piano and acoustic-guitar takes of &#39;The Stardust Engine&#39; on Draper Road (culminating in Take 9 for parents Daniel and Sarah O&#39;Connell and Take 10 for all four parents together, prompting Aunt Martha and Uncle Jack to insist Evan and Tyler come listen), continuing through Ryan and Cassidy&#39;s August 1985 sibling showcase for the twins, the cousins&#39; first Progress Street rehearsals, and the 1986 rejected demos, before closing on two intimate brother-and-sister upright-piano blueprint takes of &#39;Electric Color&#39;.</p>",
       "studioArchives": [
         {
           "title": "Restoring 'Another Night' & Cassidy's Uncut 'Out of Time'",
@@ -6107,8 +6107,8 @@
           "description": "Follow Ryan, Cassidy, Holly, Evan, and Tyler from Draper Road and Holloway's pawn shop window to Aunt Martha's Progress Street NE basement."
         }
       ],
-      "totalTracks": 36,
-      "tracksWithNotesCount": 36,
+      "totalTracks": 35,
+      "tracksWithNotesCount": 35,
       "tracks": [
         {
           "disc": 1,
@@ -6461,18 +6461,6 @@
         {
           "disc": 2,
           "track": 17,
-          "slug": "ignition-the-forgers-call-demo-take-3",
-          "title": "Ignition: The Forger's Call",
-          "version": "Demo Take 3",
-          "duration": "4:31",
-          "hasStoryCinema": false,
-          "loreNote": "Engineered and recorded onto four-track cassette by Holly O'Connell in October 1986 inside the unheated garage on Progress Street NE ('Holly, is the four-track rolling?')—complete with vocalized anvil strikes—and deliberately kept out of the demo package sent to Sunset Boulevard so Apex Records could never touch a note of their Commonwealth Polytechnic stadium anthem.",
-          "loreNoteHtml": "<p>Engineered and recorded onto four-track cassette by Holly O&#39;Connell in October 1986 inside the unheated garage on Progress Street NE (&#39;Holly, is the four-track rolling?&#39;)—complete with vocalized anvil strikes—and deliberately kept out of the demo package sent to Sunset Boulevard so Apex Records could never touch a note of their Commonwealth Polytechnic stadium anthem.</p>",
-          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/ignition-the-forgers-call-demo-take-3"
-        },
-        {
-          "disc": 2,
-          "track": 18,
           "slug": "radio-silence",
           "title": "Radio Silence",
           "version": "",
@@ -6484,7 +6472,7 @@
         },
         {
           "disc": 2,
-          "track": 19,
+          "track": 18,
           "slug": "sanctuary-in-the-storm",
           "title": "Sanctuary in the Storm",
           "version": "",
@@ -6496,7 +6484,7 @@
         },
         {
           "disc": 2,
-          "track": 20,
+          "track": 19,
           "slug": "not-her",
           "title": "Not Her",
           "version": "",
@@ -6508,7 +6496,7 @@
         },
         {
           "disc": 2,
-          "track": 21,
+          "track": 20,
           "slug": "midnight-drivers-demo",
           "title": "Midnight Drivers",
           "version": "Basement Demo",
@@ -6520,7 +6508,7 @@
         },
         {
           "disc": 2,
-          "track": 22,
+          "track": 21,
           "slug": "electric-color-upright-piano-blueprint-take-1",
           "title": "Electric Color",
           "version": "Upright Piano Blueprint Take 1",
@@ -6532,7 +6520,7 @@
         },
         {
           "disc": 2,
-          "track": 23,
+          "track": 22,
           "slug": "electric-color-upright-piano-blueprint-take-2",
           "title": "Electric Color",
           "version": "Upright Piano Blueprint Take 2",
@@ -6559,7 +6547,7 @@
       "albumTypeLabel": "Box Set",
       "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-from-plastic-sky-to-emancipation/album-art.jpg?v=56d2b731",
       "socialPreview": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-from-plastic-sky-to-emancipation/social-preview.jpg?v=879ac0e3",
-      "description": "Released on September 19, 2012 to mark the 20th Anniversary of The Stardust Engine reclaiming 100% of their major-label masters from Apex Records, this 7-disc, 73-track archival box set documents the complete 1979–1992 songwriting and Sunset Boulevard cold-war arc—from Ryan and Cassidy's 1979 Draper Road pre-synth upright-piano sketches, their August–December 1985 Progress Street cousin transitions, and the original sequences of Electric Color, Neon Hearts, and Live in Chicago to commercial club mixes, uncensored studio restorations, and the previously unreleased October 17, 1989 concert Live in Minneapolis.",
+      "description": "Released on September 19, 2012 to mark the 20th Anniversary of The Stardust Engine reclaiming 100% of their major-label masters from Apex Records, this 7-disc, 72-track archival box set documents the complete 1979–1992 songwriting and Sunset Boulevard cold-war arc—from Ryan and Cassidy's 1979 Draper Road pre-synth upright-piano sketches, their August–December 1985 Progress Street cousin transitions, and the original sequences of Electric Color, Neon Hearts, and Live in Chicago to commercial club mixes, uncensored studio restorations, and the previously unreleased October 17, 1989 concert Live in Minneapolis.",
       "linerNotes": "On September 19, 1992—twenty-four hours after walking out of a Beverly Hills soundstage during the infamous 'Shot 12' ambush on the canceled Friction sessions—twenty-three-year-old manager and law clerk Holly O'Connell walked out of Apex Records' executive suite with signed transfer deeds handing 100% of The Stardust Engine's master tapes, publishing, trademarks, and vault reels over to a brand-new Virginia family imprint called Engine Room Records.\n\nTwenty years later to the day—on September 19, 2012, while resting quietly at home in Blacksburg during the middle of their ten-year Burnout Hiatus (2004–2014) with zero new studio material being recorded—Holly, Ryan, Cassidy, Evan, and Tyler opened every steel tape canister that came home on that freight pallet to assemble From Plastic Sky to Emancipation: a seven-disc historical portrait contrasting how Sunset Boulevard packaged the band on the outside against what the five cousins actually created behind closed doors.\n\nDiscs 1 through 3 preserve the three original Apex-era albums untouched—including restoring April 1989's Neon Hearts to its pure ten-track vinyl/CD sequence. Disc 4 gathers the glossy extended club mixes and razor-edited promo singles Apex shipped to urban dancefloors and Top 40 radio. Disc 5 opens back in 1979 on Draper Road—where youngest sister Holly O'Connell was officially in charge of recording every take of every song throughout the band's Draper Road (1979–1985) and Progress Street NE (1985–1990) years—tracing four pre-synth upright-piano and acoustic-guitar takes of 'The Stardust Engine' (culminating in Take 9 when Daniel and Sarah O'Connell first heard their kids' music and Take 10 played for Aunt Martha and Uncle Jack Wright, who promptly insisted Evan and Tyler come hear what their cousins had built), followed by their August 1985 sibling showcase for the twins and the cousins' first acoustic-and-electric basement takes leading into 1986's 'The Rejected Mix'—alongside the 1986–1989 Progress Street blueprints and rejected songs, while Disc 6 reverses Apex's most notorious studio bans ('No guitar allowed' on Another Night, no electric guitars on Shadow Dancing, no pounding drums on After the Show) before closing with the post-crash and 1992 walkout demos.\n\nCrowning the box set on Disc 7 (and released simultaneously as a standalone concert album) is the holy grail of the family's legal vault: Live in Minneapolis, recorded Tuesday, October 17, 1989 at Northern Lakes Arena—seventy-two hours after Live in Chicago. Refused commercial release by bruised Apex executives who couldn't bear admitting Iron Ridge's engineer Gordy beat their $45,000 Chicago mobile truck without playing 'If You Walked Away', Minneapolis instead hit Midwestern FM airwaves in late 1989 via attorney David Gideon's promotional broadcast clearance—becoming the most bootlegged concert in The Stardust Engine's history for twenty-three years until its 36-minute first-generation master finally surfaced here.",
       "linerNotesHtml": "<p>On September 19, 1992—twenty-four hours after walking out of a Beverly Hills soundstage during the infamous &#39;Shot 12&#39; ambush on the canceled Friction sessions—twenty-three-year-old manager and law clerk Holly O&#39;Connell walked out of Apex Records&#39; executive suite with signed transfer deeds handing 100% of The Stardust Engine&#39;s master tapes, publishing, trademarks, and vault reels over to a brand-new Virginia family imprint called Engine Room Records.</p>\n<p>Twenty years later to the day—on September 19, 2012, while resting quietly at home in Blacksburg during the middle of their ten-year Burnout Hiatus (2004–2014) with zero new studio material being recorded—Holly, Ryan, Cassidy, Evan, and Tyler opened every steel tape canister that came home on that freight pallet to assemble From Plastic Sky to Emancipation: a seven-disc historical portrait contrasting how Sunset Boulevard packaged the band on the outside against what the five cousins actually created behind closed doors.</p>\n<p>Discs 1 through 3 preserve the three original Apex-era albums untouched—including restoring April 1989&#39;s Neon Hearts to its pure ten-track vinyl/CD sequence. Disc 4 gathers the glossy extended club mixes and razor-edited promo singles Apex shipped to urban dancefloors and Top 40 radio. Disc 5 opens back in 1979 on Draper Road—where youngest sister Holly O&#39;Connell was officially in charge of recording every take of every song throughout the band&#39;s Draper Road (1979–1985) and Progress Street NE (1985–1990) years—tracing four pre-synth upright-piano and acoustic-guitar takes of &#39;The Stardust Engine&#39; (culminating in Take 9 when Daniel and Sarah O&#39;Connell first heard their kids&#39; music and Take 10 played for Aunt Martha and Uncle Jack Wright, who promptly insisted Evan and Tyler come hear what their cousins had built), followed by their August 1985 sibling showcase for the twins and the cousins&#39; first acoustic-and-electric basement takes leading into 1986&#39;s &#39;The Rejected Mix&#39;—alongside the 1986–1989 Progress Street blueprints and rejected songs, while Disc 6 reverses Apex&#39;s most notorious studio bans (&#39;No guitar allowed&#39; on Another Night, no electric guitars on Shadow Dancing, no pounding drums on After the Show) before closing with the post-crash and 1992 walkout demos.</p>\n<p>Crowning the box set on Disc 7 (and released simultaneously as a standalone concert album) is the holy grail of the family&#39;s legal vault: Live in Minneapolis, recorded Tuesday, October 17, 1989 at Northern Lakes Arena—seventy-two hours after Live in Chicago. Refused commercial release by bruised Apex executives who couldn&#39;t bear admitting Iron Ridge&#39;s engineer Gordy beat their $45,000 Chicago mobile truck without playing &#39;If You Walked Away&#39;, Minneapolis instead hit Midwestern FM airwaves in late 1989 via attorney David Gideon&#39;s promotional broadcast clearance—becoming the most bootlegged concert in The Stardust Engine&#39;s history for twenty-three years until its 36-minute first-generation master finally surfaced here.</p>",
       "studioArchives": [
@@ -6587,7 +6575,7 @@
         {
           "label": "Open the Complete 7-Disc Box Set Dossier (stardust.raggiesoft.com)",
           "url": "https://stardust.raggiesoft.com/emancipation-box-set",
-          "description": "Explore the full disc-by-disc, track-by-track historical dossier covering all 7 discs and 73 recordings in From Plastic Sky to Emancipation."
+          "description": "Explore the full disc-by-disc, track-by-track historical dossier covering all 7 discs and 72 recordings in From Plastic Sky to Emancipation."
         },
         {
           "label": "Read Book 2: Live in Chicago, The Midwest Fifteen & The Northern Lakes Arena Triumph",
@@ -6595,8 +6583,8 @@
           "description": "Experience Tuesday night, October 17, 1989 in Minneapolis—when Uncle Ray, Gordy, and David Gideon kept a packed 15,000-seat arena secret behind the wing curtain and Channels 9 through 14 rang wide open."
         }
       ],
-      "totalTracks": 73,
-      "tracksWithNotesCount": 73,
+      "totalTracks": 72,
+      "tracksWithNotesCount": 72,
       "tracks": [
         {
           "disc": 1,
@@ -7153,18 +7141,6 @@
         {
           "disc": 5,
           "track": 9,
-          "slug": "ignition-the-forgers-call-demo-take-3",
-          "title": "Ignition: The Forger's Call",
-          "version": "Demo Take 3",
-          "duration": "4:31",
-          "hasStoryCinema": false,
-          "loreNote": "Engineered and recorded onto four-track cassette by Holly O'Connell in October 1986 inside the unheated garage on Progress Street NE ('Holly, is the four-track rolling?')—complete with vocalized anvil strikes—and deliberately kept out of the demo package sent to Sunset Boulevard so Apex Records could never touch a note of their Commonwealth Polytechnic stadium anthem.",
-          "loreNoteHtml": "<p>Engineered and recorded onto four-track cassette by Holly O&#39;Connell in October 1986 inside the unheated garage on Progress Street NE (&#39;Holly, is the four-track rolling?&#39;)—complete with vocalized anvil strikes—and deliberately kept out of the demo package sent to Sunset Boulevard so Apex Records could never touch a note of their Commonwealth Polytechnic stadium anthem.</p>",
-          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-from-plastic-sky-to-emancipation/ignition-the-forgers-call-demo-take-3"
-        },
-        {
-          "disc": 5,
-          "track": 10,
           "slug": "radio-silence",
           "title": "Radio Silence",
           "version": "",
@@ -7176,7 +7152,7 @@
         },
         {
           "disc": 5,
-          "track": 11,
+          "track": 10,
           "slug": "sanctuary-in-the-storm",
           "title": "Sanctuary in the Storm",
           "version": "",
@@ -7188,7 +7164,7 @@
         },
         {
           "disc": 5,
-          "track": 12,
+          "track": 11,
           "slug": "not-her",
           "title": "Not Her",
           "version": "",
@@ -7200,7 +7176,7 @@
         },
         {
           "disc": 5,
-          "track": 13,
+          "track": 12,
           "slug": "electric-color-upright-piano-blueprint-take-1",
           "title": "Electric Color",
           "version": "Upright Piano Blueprint Take 1",
@@ -7212,7 +7188,7 @@
         },
         {
           "disc": 5,
-          "track": 14,
+          "track": 13,
           "slug": "electric-color-upright-piano-blueprint-take-2",
           "title": "Electric Color",
           "version": "Upright Piano Blueprint Take 2",
@@ -7224,7 +7200,7 @@
         },
         {
           "disc": 5,
-          "track": 15,
+          "track": 14,
           "slug": "midnight-drivers-demo",
           "title": "Midnight Drivers",
           "version": "Basement Demo",
@@ -7236,7 +7212,7 @@
         },
         {
           "disc": 5,
-          "track": 16,
+          "track": 15,
           "slug": "the-promise-corporate-demo",
           "title": "The Promise",
           "version": "Corporate Demo",
@@ -7248,7 +7224,7 @@
         },
         {
           "disc": 5,
-          "track": 17,
+          "track": 16,
           "slug": "the-promise-sabotage-demo",
           "title": "The Promise",
           "version": "Sabotage Demo",
@@ -7260,7 +7236,7 @@
         },
         {
           "disc": 5,
-          "track": 18,
+          "track": 17,
           "slug": "neon-hearts-acoustic",
           "title": "Neon Hearts",
           "version": "Acoustic Sketch",
