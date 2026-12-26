@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T17:57:41.828Z",
+  "generatedAt": "2026-12-26T18:49:59.076Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
   "totalItems": 119,
@@ -178,7 +178,7 @@
     "albumCount": 52,
     "linerNotesAlbums": 42,
     "studioArchiveEntries": 91,
-    "trackStoriesCount": 694
+    "trackStoriesCount": 696
   },
   "items": {
     "books/crimson-node": {
@@ -464,7 +464,7 @@
       "spoilerTier": "none",
       "readAfterLabel": "Collection Overview",
       "chapterIndex": 0,
-      "totalChapters": 31,
+      "totalChapters": 32,
       "chapterProgressPct": 0,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca.json"
@@ -3024,8 +3024,8 @@
       "spoilerTier": "mid",
       "readAfterLabel": "Best after Book 1, Chapter 6",
       "chapterIndex": 18,
-      "totalChapters": 31,
-      "chapterProgressPct": 58,
+      "totalChapters": 32,
+      "chapterProgressPct": 56,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/august-2024-leaving-meridian-and-the-pobox-firewall",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/august-2024-leaving-meridian-and-the-pobox-firewall.json"
     },
@@ -3056,8 +3056,8 @@
       "spoilerTier": "mid",
       "readAfterLabel": "Best after Book 1, Chapter 4, Part 3",
       "chapterIndex": 19,
-      "totalChapters": 31,
-      "chapterProgressPct": 61,
+      "totalChapters": 32,
+      "chapterProgressPct": 59,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/august-24-2024-the-other-side-of-the-wire-grate",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/august-24-2024-the-other-side-of-the-wire-grate.json"
     },
@@ -3087,9 +3087,9 @@
       "formatLabel": "World & Field Guide",
       "spoilerTier": "mid",
       "readAfterLabel": "Best after Book 1, Chapter 6",
-      "chapterIndex": 22,
-      "totalChapters": 31,
-      "chapterProgressPct": 71,
+      "chapterIndex": 23,
+      "totalChapters": 32,
+      "chapterProgressPct": 72,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/beanstalk-traction-hoistway-and-smart-light-architecture",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/beanstalk-traction-hoistway-and-smart-light-architecture.json"
     },
@@ -3567,8 +3567,8 @@
       "formatLabel": "Letters & Filings",
       "spoilerTier": "late",
       "readAfterLabel": "Best after Book 1, Chapter 8",
-      "chapterIndex": 26,
-      "totalChapters": 31,
+      "chapterIndex": 27,
+      "totalChapters": 32,
       "chapterProgressPct": 84,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/ssa-oig-zero-dollar-fraud-and-rcw-11-130-filings",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/ssa-oig-zero-dollar-fraud-and-rcw-11-130-filings.json"
@@ -3599,9 +3599,9 @@
       "formatLabel": "Bonus Scene",
       "spoilerTier": "late",
       "readAfterLabel": "Best after Book 1, Chapter 8, Part 3",
-      "chapterIndex": 28,
-      "totalChapters": 31,
-      "chapterProgressPct": 90,
+      "chapterIndex": 29,
+      "totalChapters": 32,
+      "chapterProgressPct": 91,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/maiden-name-restoration-and-aps-sunroom-fortress",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/maiden-name-restoration-and-aps-sunroom-fortress.json"
     },
@@ -3631,9 +3631,9 @@
       "formatLabel": "Letters & Filings",
       "spoilerTier": "late",
       "readAfterLabel": "Best after Book 1, Chapter 8",
-      "chapterIndex": 28,
-      "totalChapters": 31,
-      "chapterProgressPct": 90,
+      "chapterIndex": 29,
+      "totalChapters": 32,
+      "chapterProgressPct": 91,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/dougan-llc-lease-termination-and-dshs-paternity-cascade",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/dougan-llc-lease-termination-and-dshs-paternity-cascade.json"
     },
