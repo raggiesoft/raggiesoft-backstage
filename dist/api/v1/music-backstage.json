@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T14:57:11.699Z",
+  "generatedAt": "2026-12-26T15:08:27.720Z",
   "siteName": "RaggieSoft Backstage — Music Liner Notes & Studio Vaults",
   "totals": {
     "artistCount": 8,
-    "albumCount": 44,
-    "linerNotesAlbums": 34,
-    "studioArchiveEntries": 88,
-    "trackStoriesCount": 575
+    "albumCount": 47,
+    "linerNotesAlbums": 37,
+    "studioArchiveEntries": 94,
+    "trackStoriesCount": 610
   },
   "artists": [
     {
@@ -16,10 +16,10 @@
       "routePath": "/music/the-stardust-engine",
       "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine",
       "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1987-electric-color/album-art.jpg?v=afa27879",
-      "albumCount": 26,
-      "linerCount": 26,
-      "studioCount": 76,
-      "trackNotesCount": 437
+      "albumCount": 29,
+      "linerCount": 29,
+      "studioCount": 82,
+      "trackNotesCount": 472
     },
     {
       "artistSlug": "the-paper-wall",
@@ -6065,6 +6065,260 @@
     {
       "artistSlug": "the-stardust-engine",
       "artistName": "The Stardust Engine",
+      "albumSlug": "2012-draper-and-progress-blueprints",
+      "routePath": "/music/the-stardust-engine/2012-draper-and-progress-blueprints",
+      "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints",
+      "title": "Draper & Progress Blueprints",
+      "subtitle": "Draper Road & Progress Street Early Worktapes & Rejected Songs (20th-Anniversary Emancipation Release)",
+      "year": "2012",
+      "temporalCoverage": "2012-09-19",
+      "genre": "80s Synth-Rock",
+      "isRockOpera": false,
+      "albumTypeLabel": "Compilation",
+      "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-draper-and-progress-blueprints/album-art.jpg?v=7d94200e",
+      "socialPreview": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-draper-and-progress-blueprints/social-preview.jpg?v=1456683a",
+      "description": "Released on September 19, 2012 during The Stardust Engine's Burnout Hiatus for the 20th Anniversary of Master Reclamation Day (both as a standalone album and as Disc 5 of From Plastic Sky to Emancipation), Draper & Progress Blueprints opens Holly O'Connell's complete 1979–1989 home cassette ledger—tracing seven evolutionary Draper Road and Progress Street takes of 'The Stardust Engine' straight into 1986's Sunset Strip glam-rock misfire ('The Rejected Mix'), rejected Blacksburg rock demos, both brother-and-sister upright-piano vocal duet blueprints of 'Electric Color', and the February 1989 'The Promise' reels.",
+      "linerNotes": "Every single song in The Stardust Engine's catalog begins privately in Stage 1 with Cassidy O'Connell at the scarred walnut upright piano and Ryan O'Connell on steel-string acoustic guitar—and every single home worktape across these seventeen tracks survived for one reason: from age ten on Draper Road (1979–1985) through the Progress Street NE basement years (1985–1990), youngest sister Holly O'Connell was officially in charge of recording every take of every song, setting microphone levels, pressing Record and Stop, and hand-lettering every cassette J-card.\n\nBecause 'The Stardust Engine' was the very first song Ryan and Cassidy ever created—and carried a six-year span before twin cousins Evan and Tyler Wright joined the band—Tracks 1 through 7 let listeners hear their namesake anthem grow up take by take: slow 78 BPM First Draft Take 1 after visiting Holloway's pawn shop; Take 4 sketching an early seed of Cassidy's Pride and Joy; full-speed Take 9 when parents Daniel and Sarah O'Connell came home early and stood silently in the foyer in awe; Take 10 played minutes later for all four parents once Aunt Martha and Uncle Jack Wright joined Mom and Dad in the parlor (prompting Martha and Jack to insist Evan and Tyler hear it next!); August 1985's Sibling Showcase Take 12 for the twins on the basement stairs; First Cousins Jam Take 13 twenty minutes later; and December 12, 1985's 1:15 AM electric rock breakthrough on Take 16.\n\nTrack 8 ('The Stardust Engine [The Rejected Mix]') immediately reveals what happened in late 1986 when Apex's rock desk threw the newly signed band into a West Hollywood Sunset Strip glam-rock test booth that erased Cassidy's four-second chorus chime pocket—before Tracks 9 through 17 open the rest of Holly's 1986–1989 Progress Street vault, including 'Radio Silence', the John-and-Erin duets 'Sanctuary in the Storm' and 'Not Her', Takes 1 and 2 of 'Electric Color' as a brother-and-sister upright-piano vocal duet (before Los Angeles decreed 'Cassidy only'), 1987's 'Midnight Drivers (Basement Demo)', both February 1989 reels of 'The Promise', and the Stage-1 acoustic sketch of 'Neon Hearts'.",
+      "linerNotesHtml": "<p>Every single song in The Stardust Engine&#39;s catalog begins privately in Stage 1 with Cassidy O&#39;Connell at the scarred walnut upright piano and Ryan O&#39;Connell on steel-string acoustic guitar—and every single home worktape across these seventeen tracks survived for one reason: from age ten on Draper Road (1979–1985) through the Progress Street NE basement years (1985–1990), youngest sister Holly O&#39;Connell was officially in charge of recording every take of every song, setting microphone levels, pressing Record and Stop, and hand-lettering every cassette J-card.</p>\n<p>Because &#39;The Stardust Engine&#39; was the very first song Ryan and Cassidy ever created—and carried a six-year span before twin cousins Evan and Tyler Wright joined the band—Tracks 1 through 7 let listeners hear their namesake anthem grow up take by take: slow 78 BPM First Draft Take 1 after visiting Holloway&#39;s pawn shop; Take 4 sketching an early seed of Cassidy&#39;s Pride and Joy; full-speed Take 9 when parents Daniel and Sarah O&#39;Connell came home early and stood silently in the foyer in awe; Take 10 played minutes later for all four parents once Aunt Martha and Uncle Jack Wright joined Mom and Dad in the parlor (prompting Martha and Jack to insist Evan and Tyler hear it next!); August 1985&#39;s Sibling Showcase Take 12 for the twins on the basement stairs; First Cousins Jam Take 13 twenty minutes later; and December 12, 1985&#39;s 1:15 AM electric rock breakthrough on Take 16.</p>\n<p>Track 8 (&#39;The Stardust Engine [The Rejected Mix]&#39;) immediately reveals what happened in late 1986 when Apex&#39;s rock desk threw the newly signed band into a West Hollywood Sunset Strip glam-rock test booth that erased Cassidy&#39;s four-second chorus chime pocket—before Tracks 9 through 17 open the rest of Holly&#39;s 1986–1989 Progress Street vault, including &#39;Radio Silence&#39;, the John-and-Erin duets &#39;Sanctuary in the Storm&#39; and &#39;Not Her&#39;, Takes 1 and 2 of &#39;Electric Color&#39; as a brother-and-sister upright-piano vocal duet (before Los Angeles decreed &#39;Cassidy only&#39;), 1987&#39;s &#39;Midnight Drivers (Basement Demo)&#39;, both February 1989 reels of &#39;The Promise&#39;, and the Stage-1 acoustic sketch of &#39;Neon Hearts&#39;.</p>",
+      "studioArchives": [
+        {
+          "title": "Holly O'Connell's Early-Years Recording Authority (1979–1990)",
+          "icon": "cassette-tape",
+          "content": "Nobody in the family touched the Draper Road shoebox recorder or the Progress Street four-track cassette deck unless Holly was running the session. Even the audible button click at the end of Takes 9 and 10 is ten-year-old Holly's thumb stopping the tape right before Dad placed a $10 overtime bill beside her $141.85 keyboard jar.",
+          "contentHtml": "<p>Nobody in the family touched the Draper Road shoebox recorder or the Progress Street four-track cassette deck unless Holly was running the session. Even the audible button click at the end of Takes 9 and 10 is ten-year-old Holly&#39;s thumb stopping the tape right before Dad placed a $10 overtime bill beside her $141.85 keyboard jar.</p>"
+        },
+        {
+          "title": "Two Parents -> Four Parents -> Twins on the Basement Stairs",
+          "icon": "music",
+          "content": "Tracks 3 through 7 preserve the exact family chain reaction that built the band: Mom and Dad discovering Ryan and Cassidy on Take 9, all four parents listening together on Take 10 so Aunt Martha and Uncle Jack send Evan and Tyler over, Take 12 showcasing the rough-draft Pride and Joy melody for the twins, Take 13's first four-cousin jam, and Take 16's electric chime-bell chorus pocket.",
+          "contentHtml": "<p>Tracks 3 through 7 preserve the exact family chain reaction that built the band: Mom and Dad discovering Ryan and Cassidy on Take 9, all four parents listening together on Take 10 so Aunt Martha and Uncle Jack send Evan and Tyler over, Take 12 showcasing the rough-draft Pride and Joy melody for the twins, Take 13&#39;s first four-cousin jam, and Take 16&#39;s electric chime-bell chorus pocket.</p>"
+        }
+      ],
+      "liveTranscript": null,
+      "loreLinks": [
+        {
+          "label": "Open Disc 5 Historical Dossier (stardust.raggiesoft.com)",
+          "url": "https://stardust.raggiesoft.com/emancipation-box-set/disc-5-draper-progress-blueprints",
+          "description": "Explore the full story behind all 17 Draper Road and Progress Street recordings."
+        },
+        {
+          "label": "Read Book 1, Chapter 2: Draper Road, Holloway's & Take 16",
+          "url": "https://books.raggiesoft.com/stardust-engine/book-1-analog-heart-teenager-in-the-valley-1978-1989/chapter-2-the-analog-years-the-sonic-signature-1979-1985/the-analog-years-the-sonic-signature-1979-1985",
+          "description": "Experience the 1979–1985 Draper Road and Progress Street NE chapters in The Stardust Engine novel."
+        }
+      ],
+      "totalTracks": 17,
+      "tracksWithNotesCount": 17,
+      "tracks": [
+        {
+          "disc": 1,
+          "track": 1,
+          "slug": "the-stardust-engine-first-draft-take-1",
+          "title": "The Stardust Engine",
+          "version": "First Draft Take 1",
+          "duration": "3:25",
+          "hasStoryCinema": false,
+          "loreNote": "'The Stardust Engine' was the very first song Ryan and Cassidy O'Connell ever created together—and like every early Draper Road and Progress Street recording on this collection, it survived because youngest sister Holly O'Connell was officially in charge of recording every take of every song throughout those early years, setting microphone placement, pressing Record and Stop on the cassette deck, and logging every J-card by hand from age ten onward. Recorded on Draper Road in February 1979 right after twelve-year-old Cassidy touched the $150 Vektron Z-1 in Holloway's pawn shop window (months before saving enough bottle-deposit nickels and odd-job cash to buy her first synth, and six years before Evan and Tyler joined the band), Take 1 captures an unfinished, slow-tempo draft on bare upright piano and fingerpicked acoustic guitar—before Verse 3 or the bridge even existed.",
+          "loreNoteHtml": "<p>&#39;The Stardust Engine&#39; was the very first song Ryan and Cassidy O&#39;Connell ever created together—and like every early Draper Road and Progress Street recording on this collection, it survived because youngest sister Holly O&#39;Connell was officially in charge of recording every take of every song throughout those early years, setting microphone placement, pressing Record and Stop on the cassette deck, and logging every J-card by hand from age ten onward. Recorded on Draper Road in February 1979 right after twelve-year-old Cassidy touched the $150 Vektron Z-1 in Holloway&#39;s pawn shop window (months before saving enough bottle-deposit nickels and odd-job cash to buy her first synth, and six years before Evan and Tyler joined the band), Take 1 captures an unfinished, slow-tempo draft on bare upright piano and fingerpicked acoustic guitar—before Verse 3 or the bridge even existed.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-first-draft-take-1"
+        },
+        {
+          "disc": 1,
+          "track": 2,
+          "slug": "the-stardust-engine-upright-piano-take-4",
+          "title": "The Stardust Engine",
+          "version": "Upright Piano Take 4",
+          "duration": "4:23",
+          "hasStoryCinema": false,
+          "loreNote": "Cut onto cassette by ten-year-old Holly on Draper Road in May 1979 halfway through their six-month savings push toward Cassidy's pawn-shop synthesizer—still strictly brother and sister on upright piano and strummed acoustic guitar with zero bass or drums. By Take 4, fifteen-year-old Ryan and twelve-year-old Cassidy had written Verse 3 ('They tried to ground us, keep us small') and the 'We are the cosmos, we are the fire' bridge—and right in the pauses after 'brand new light' and 'shining so bright', Ryan's flatpicked steel-string acoustic guitar and Cassidy's upright piano can already be heard sketching an embryonic early build of the melodic turnaround that would eventually blossom into Cassidy's Pride and Joy synthesizer leitmotif.",
+          "loreNoteHtml": "<p>Cut onto cassette by ten-year-old Holly on Draper Road in May 1979 halfway through their six-month savings push toward Cassidy&#39;s pawn-shop synthesizer—still strictly brother and sister on upright piano and strummed acoustic guitar with zero bass or drums. By Take 4, fifteen-year-old Ryan and twelve-year-old Cassidy had written Verse 3 (&#39;They tried to ground us, keep us small&#39;) and the &#39;We are the cosmos, we are the fire&#39; bridge—and right in the pauses after &#39;brand new light&#39; and &#39;shining so bright&#39;, Ryan&#39;s flatpicked steel-string acoustic guitar and Cassidy&#39;s upright piano can already be heard sketching an embryonic early build of the melodic turnaround that would eventually blossom into Cassidy&#39;s Pride and Joy synthesizer leitmotif.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-upright-piano-take-4"
+        },
+        {
+          "disc": 1,
+          "track": 3,
+          "slug": "the-stardust-engine-acoustic-duo-take-9",
+          "title": "The Stardust Engine",
+          "version": "Acoustic Duo Take 9",
+          "duration": "3:31",
+          "hasStoryCinema": false,
+          "loreNote": "Recorded by ten-year-old Holly in July 1979 right before the family brought Cassidy's $150.00 Vektron Z-1 synthesizer home from Holloway's Music & Pawn—and famous inside the family as the very first time Ryan and Cassidy's parents, Daniel and Sarah O'Connell, ever heard their kids' original music. Unaware that Mom and Dad had arrived home early from Saturday errands, caught the screen door spring so it wouldn't slam, and stood silently in the Draper Road foyer holding their grocery sacks in awe, Ryan drove full-speed percussive steel-string strumming and wooden body-taps while Cassidy hammered bright upper-register upright piano octaves—moving Daniel to lay a ten-dollar overtime bill beside Holly's $141.85 savings pouch the moment Holly clicked stop.",
+          "loreNoteHtml": "<p>Recorded by ten-year-old Holly in July 1979 right before the family brought Cassidy&#39;s $150.00 Vektron Z-1 synthesizer home from Holloway&#39;s Music &amp; Pawn—and famous inside the family as the very first time Ryan and Cassidy&#39;s parents, Daniel and Sarah O&#39;Connell, ever heard their kids&#39; original music. Unaware that Mom and Dad had arrived home early from Saturday errands, caught the screen door spring so it wouldn&#39;t slam, and stood silently in the Draper Road foyer holding their grocery sacks in awe, Ryan drove full-speed percussive steel-string strumming and wooden body-taps while Cassidy hammered bright upper-register upright piano octaves—moving Daniel to lay a ten-dollar overtime bill beside Holly&#39;s $141.85 savings pouch the moment Holly clicked stop.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-acoustic-duo-take-9"
+        },
+        {
+          "disc": 1,
+          "track": 4,
+          "slug": "the-stardust-engine-acoustic-duo-take-10",
+          "title": "The Stardust Engine",
+          "version": "Acoustic Duo Take 10",
+          "duration": "3:29",
+          "hasStoryCinema": false,
+          "loreNote": "Cut onto cassette by Holly later that same July 1979 afternoon on Draper Road right after Daniel and Sarah O'Connell heard Take 9 and invited Sarah's sister Aunt Martha and Uncle Jack Wright into the front parlor to listen alongside them—putting all four parents together in the room with twin cousins Evan and Tyler still out across town and completely unaware of the song. Playing from the top with bright Blue Ridge flatpicked steel-string bounce and rolling upright piano chords for all four parents, Ryan and Cassidy stunned Martha and Jack so thoroughly that their aunt and uncle wanted Evan and Tyler to hear it next—lighting the fuse that eventually brought all four cousins together into one band.",
+          "loreNoteHtml": "<p>Cut onto cassette by Holly later that same July 1979 afternoon on Draper Road right after Daniel and Sarah O&#39;Connell heard Take 9 and invited Sarah&#39;s sister Aunt Martha and Uncle Jack Wright into the front parlor to listen alongside them—putting all four parents together in the room with twin cousins Evan and Tyler still out across town and completely unaware of the song. Playing from the top with bright Blue Ridge flatpicked steel-string bounce and rolling upright piano chords for all four parents, Ryan and Cassidy stunned Martha and Jack so thoroughly that their aunt and uncle wanted Evan and Tyler to hear it next—lighting the fuse that eventually brought all four cousins together into one band.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-acoustic-duo-take-10"
+        },
+        {
+          "disc": 1,
+          "track": 5,
+          "slug": "the-stardust-engine-sibling-showcase-take-12",
+          "title": "The Stardust Engine",
+          "version": "Sibling Showcase Take 12",
+          "duration": "3:52",
+          "hasStoryCinema": false,
+          "loreNote": "Recorded onto four-track cassette by sixteen-year-old Holly in Aunt Martha's Progress Street NE basement during August 1985 move-in weekend—after Aunt Martha and Uncle Jack Wright insisted their twin sons Evan and Tyler hear what Cassidy and Ryan had built. Before the twins picked up their bass or drumsticks, twenty-one-year-old Ryan and eighteen-year-old Cassidy played one final pure brother-and-sister duo run-through pairing Cassidy's warm pawn-shop Vektron Z-1 sawtooth pads with Ryan's steel-string acoustic guitar—where Ryan's flatpicking locks in a distinct rough-draft version of the chorus turnaround melody he would soon hand over to Cassidy's right hand on Chime_EP_Lead_04 as her Pride and Joy synthesizer response.",
+          "loreNoteHtml": "<p>Recorded onto four-track cassette by sixteen-year-old Holly in Aunt Martha&#39;s Progress Street NE basement during August 1985 move-in weekend—after Aunt Martha and Uncle Jack Wright insisted their twin sons Evan and Tyler hear what Cassidy and Ryan had built. Before the twins picked up their bass or drumsticks, twenty-one-year-old Ryan and eighteen-year-old Cassidy played one final pure brother-and-sister duo run-through pairing Cassidy&#39;s warm pawn-shop Vektron Z-1 sawtooth pads with Ryan&#39;s steel-string acoustic guitar—where Ryan&#39;s flatpicking locks in a distinct rough-draft version of the chorus turnaround melody he would soon hand over to Cassidy&#39;s right hand on Chime_EP_Lead_04 as her Pride and Joy synthesizer response.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-sibling-showcase-take-12"
+        },
+        {
+          "disc": 1,
+          "track": 6,
+          "slug": "the-stardust-engine-first-cousins-jam-take-13",
+          "title": "The Stardust Engine",
+          "version": "First Cousins Jam Take 13",
+          "duration": "3:53",
+          "hasStoryCinema": false,
+          "loreNote": "Tracked onto the four-track cassette deck by Holly twenty minutes after Take 12 in August 1985, capturing the very first moment Evan and Tyler Wright ever stepped inside Ryan and Cassidy's six-year-old anthem. Ryan remains on strummed steel-string acoustic guitar and Cassidy layers warm upright piano with soft Vektron Z-1 sawtooth chords while Tyler keeps light hi-hat and rim-click time across Verse 1, Evan slides in on warm fingerstyle electric bass on Verse 2, and the raw basement drum kit lifts off at the first chorus—preserving the exact instant a sibling duo became a four-cousin band.",
+          "loreNoteHtml": "<p>Tracked onto the four-track cassette deck by Holly twenty minutes after Take 12 in August 1985, capturing the very first moment Evan and Tyler Wright ever stepped inside Ryan and Cassidy&#39;s six-year-old anthem. Ryan remains on strummed steel-string acoustic guitar and Cassidy layers warm upright piano with soft Vektron Z-1 sawtooth chords while Tyler keeps light hi-hat and rim-click time across Verse 1, Evan slides in on warm fingerstyle electric bass on Verse 2, and the raw basement drum kit lifts off at the first chorus—preserving the exact instant a sibling duo became a four-cousin band.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-first-cousins-jam-take-13"
+        },
+        {
+          "disc": 1,
+          "track": 7,
+          "slug": "the-stardust-engine-progress-street-basement-take-16",
+          "title": "The Stardust Engine",
+          "version": "Progress Street Basement Take 16",
+          "duration": "4:37",
+          "hasStoryCinema": false,
+          "loreNote": "Captured on four-track cassette by sixteen-year-old Holly at 1:15 AM during CPI finals week in December 1985 under the bare lightbulb of Aunt Martha's concrete basement on Progress Street NE. Trading acoustic guitar for a cranked tube-amp electric rig over Evan's eighth-note root bass and Tyler's pounding four-on-the-floor kick drum, Ryan opens a four-second pocket in the chorus as Cassidy flips her pawn-shop Vektron Z-1 to Chime_EP_Lead_04—firing the gleaming chime-bell synthesizer call-and-response that gave The Stardust Engine its permanent sonic signature and band name.",
+          "loreNoteHtml": "<p>Captured on four-track cassette by sixteen-year-old Holly at 1:15 AM during CPI finals week in December 1985 under the bare lightbulb of Aunt Martha&#39;s concrete basement on Progress Street NE. Trading acoustic guitar for a cranked tube-amp electric rig over Evan&#39;s eighth-note root bass and Tyler&#39;s pounding four-on-the-floor kick drum, Ryan opens a four-second pocket in the chorus as Cassidy flips her pawn-shop Vektron Z-1 to Chime_EP_Lead_04—firing the gleaming chime-bell synthesizer call-and-response that gave The Stardust Engine its permanent sonic signature and band name.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-progress-street-basement-take-16"
+        },
+        {
+          "disc": 1,
+          "track": 8,
+          "slug": "the-stardust-engine-alternate",
+          "title": "The Stardust Engine",
+          "version": "The Rejected Mix",
+          "duration": "4:14",
+          "hasStoryCinema": true,
+          "loreNote": "When Apex Records signed four college kids out of Blacksburg in late 1986 off their Progress Street basement tape, Sunset Boulevard executives had no idea what box to put a cosmic-synth-and-rock-guitar family band into—because 1986 corporate LA only knew two extreme templates: Sunset Strip glam rock or mall synth-pop. Before Vance Sterling's pop desk took over, Apex's rock division threw the band into a West Hollywood test session with a Sunset Strip glam-rock engineer who spliced out Cassidy's four-second Pride and Joy chorus pocket as 'dead air,' muted Ryan's duet trade-offs, and piled on pinch-harmonic chugs, double-kick drums, and a 35-second shred marathon. Apex's executive board rejected their own rock desk's playback and swung 180 degrees to 'No guitar allowed' plastic synth-pop—while the band hated the glam-rock test reel even more for erasing Cassidy's chorus response, fighting to restore their true Blacksburg call-and-response arrangement at Track 13 of Electric Color and later releasing this LA misfire on Lost Sounds under the dry subtitle '(The Rejected Mix)'.",
+          "loreNoteHtml": "<p>When Apex Records signed four college kids out of Blacksburg in late 1986 off their Progress Street basement tape, Sunset Boulevard executives had no idea what box to put a cosmic-synth-and-rock-guitar family band into—because 1986 corporate LA only knew two extreme templates: Sunset Strip glam rock or mall synth-pop. Before Vance Sterling&#39;s pop desk took over, Apex&#39;s rock division threw the band into a West Hollywood test session with a Sunset Strip glam-rock engineer who spliced out Cassidy&#39;s four-second Pride and Joy chorus pocket as &#39;dead air,&#39; muted Ryan&#39;s duet trade-offs, and piled on pinch-harmonic chugs, double-kick drums, and a 35-second shred marathon. Apex&#39;s executive board rejected their own rock desk&#39;s playback and swung 180 degrees to &#39;No guitar allowed&#39; plastic synth-pop—while the band hated the glam-rock test reel even more for erasing Cassidy&#39;s chorus response, fighting to restore their true Blacksburg call-and-response arrangement at Track 13 of Electric Color and later releasing this LA misfire on Lost Sounds under the dry subtitle &#39;(The Rejected Mix)&#39;.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-stardust-engine-alternate"
+        },
+        {
+          "disc": 1,
+          "track": 9,
+          "slug": "radio-silence",
+          "title": "Radio Silence",
+          "version": "",
+          "duration": "4:29",
+          "hasStoryCinema": false,
+          "loreNote": "Tracked onto the Progress Street four-track cassette deck by Holly O'Connell in 1986, this moody, synthesizer-driven rock cut was thrown out by Apex Records A&R during pre-production for Electric Color as 'too heavy on the synths and too light on the pop.'",
+          "loreNoteHtml": "<p>Tracked onto the Progress Street four-track cassette deck by Holly O&#39;Connell in 1986, this moody, synthesizer-driven rock cut was thrown out by Apex Records A&amp;R during pre-production for Electric Color as &#39;too heavy on the synths and too light on the pop.&#39;</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/radio-silence"
+        },
+        {
+          "disc": 1,
+          "track": 10,
+          "slug": "sanctuary-in-the-storm",
+          "title": "Sanctuary in the Storm",
+          "version": "",
+          "duration": "5:19",
+          "hasStoryCinema": false,
+          "loreNote": "Written in 1986 and recorded onto the Progress Street four-track deck by Holly O'Connell as Part IV of the band's fraternal-twins narrative arc of John and Erin along Commonwealth Mall and Progress Street NE, this sweeping sibling power ballad was rejected by Apex A&R during pre-production for Electric Color because it refused to masquerade as a romantic breakup song.",
+          "loreNoteHtml": "<p>Written in 1986 and recorded onto the Progress Street four-track deck by Holly O&#39;Connell as Part IV of the band&#39;s fraternal-twins narrative arc of John and Erin along Commonwealth Mall and Progress Street NE, this sweeping sibling power ballad was rejected by Apex A&amp;R during pre-production for Electric Color because it refused to masquerade as a romantic breakup song.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/sanctuary-in-the-storm"
+        },
+        {
+          "disc": 1,
+          "track": 11,
+          "slug": "not-her",
+          "title": "Not Her",
+          "version": "",
+          "duration": "4:24",
+          "hasStoryCinema": false,
+          "loreNote": "Recorded by Holly O'Connell onto the Progress Street four-track cassette deck right behind 'Sanctuary in the Storm' as the fierce fifth and concluding chapter of the 1986 John and Erin narrative suite—shelved when Apex ordered lighter pop material for the debut LP.",
+          "loreNoteHtml": "<p>Recorded by Holly O&#39;Connell onto the Progress Street four-track cassette deck right behind &#39;Sanctuary in the Storm&#39; as the fierce fifth and concluding chapter of the 1986 John and Erin narrative suite—shelved when Apex ordered lighter pop material for the debut LP.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/not-her"
+        },
+        {
+          "disc": 1,
+          "track": 12,
+          "slug": "electric-color-upright-piano-blueprint-take-1",
+          "title": "Electric Color",
+          "version": "Upright Piano Blueprint Take 1",
+          "duration": "2:56",
+          "hasStoryCinema": false,
+          "loreNote": "Because every Stardust Engine song starts privately with Cassidy on Aunt Martha's walnut upright piano and Ryan on acoustic guitar—with youngest sister Holly O'Connell officially in charge of recording every take of every song on the Progress Street cassette deck before Evan and Tyler are waved in for full-band takes—even their 1987 #2 synth-pop breakthrough began right here as a true brother-and-sister vocal duet. Stripped of drum machines and brass sequencers down to luminous upright piano arpeggios and steel-string acoustic guitar, Take 1 captures Cassidy and Ryan trading lead and harmony vocals throughout—an arrangement Sunset Boulevard promptly vetoed in Studio A ('No—Cassidy only!'), cutting Ryan's voice out of both the 1987 album single and the commercial club mix.",
+          "loreNoteHtml": "<p>Because every Stardust Engine song starts privately with Cassidy on Aunt Martha&#39;s walnut upright piano and Ryan on acoustic guitar—with youngest sister Holly O&#39;Connell officially in charge of recording every take of every song on the Progress Street cassette deck before Evan and Tyler are waved in for full-band takes—even their 1987 #2 synth-pop breakthrough began right here as a true brother-and-sister vocal duet. Stripped of drum machines and brass sequencers down to luminous upright piano arpeggios and steel-string acoustic guitar, Take 1 captures Cassidy and Ryan trading lead and harmony vocals throughout—an arrangement Sunset Boulevard promptly vetoed in Studio A (&#39;No—Cassidy only!&#39;), cutting Ryan&#39;s voice out of both the 1987 album single and the commercial club mix.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/electric-color-upright-piano-blueprint-take-1"
+        },
+        {
+          "disc": 1,
+          "track": 13,
+          "slug": "electric-color-upright-piano-blueprint-take-2",
+          "title": "Electric Color",
+          "version": "Upright Piano Blueprint Take 2",
+          "duration": "3:07",
+          "hasStoryCinema": false,
+          "loreNote": "Tracked onto cassette by Holly right after Take 1 in Aunt Martha's Progress Street NE basement, this companion upright-piano and steel-string acoustic guitar run-through preserves a second joyful brother-and-sister duet pass of 'Electric Color' before Evan and Tyler joined in or Sunset Boulevard stripped Ryan's vocals off the 1987 lead single.",
+          "loreNoteHtml": "<p>Tracked onto cassette by Holly right after Take 1 in Aunt Martha&#39;s Progress Street NE basement, this companion upright-piano and steel-string acoustic guitar run-through preserves a second joyful brother-and-sister duet pass of &#39;Electric Color&#39; before Evan and Tyler joined in or Sunset Boulevard stripped Ryan&#39;s vocals off the 1987 lead single.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/electric-color-upright-piano-blueprint-take-2"
+        },
+        {
+          "disc": 1,
+          "track": 14,
+          "slug": "midnight-drivers-demo",
+          "title": "Midnight Drivers",
+          "version": "Basement Demo",
+          "duration": "3:10",
+          "hasStoryCinema": false,
+          "loreNote": "Every Stardust Engine song begins with Cassidy on Aunt Martha's walnut upright piano and Ryan on acoustic guitar—with Holly O'Connell in charge of recording every take on the cassette deck—before cousins Evan and Tyler Wright join in on later takes once the siblings like what they are producing. Captured by Holly on Progress Street in 1987 with zero bass or drum kit—only upright piano, fingerpicked acoustic guitar, and gentle wooden guitar-body taps—this Stage-1 sibling worktape became the blueprint for their 2001 title track.",
+          "loreNoteHtml": "<p>Every Stardust Engine song begins with Cassidy on Aunt Martha&#39;s walnut upright piano and Ryan on acoustic guitar—with Holly O&#39;Connell in charge of recording every take on the cassette deck—before cousins Evan and Tyler Wright join in on later takes once the siblings like what they are producing. Captured by Holly on Progress Street in 1987 with zero bass or drum kit—only upright piano, fingerpicked acoustic guitar, and gentle wooden guitar-body taps—this Stage-1 sibling worktape became the blueprint for their 2001 title track.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/midnight-drivers-demo"
+        },
+        {
+          "disc": 1,
+          "track": 15,
+          "slug": "the-promise-corporate-demo",
+          "title": "The Promise",
+          "version": "Corporate Demo",
+          "duration": "3:48",
+          "hasStoryCinema": false,
+          "loreNote": "February 1989's 'Reel One' from the aborted Cobalt Cola / Cydele gospel-pop scramble: five non-religious Virginia science and pre-law students toeing the contractual line in Sunset Boulevard's Studio A to avoid delivery default, complete with Ryan's squeaky-clean eight-bar direct-box guitar solo.",
+          "loreNoteHtml": "<p>February 1989&#39;s &#39;Reel One&#39; from the aborted Cobalt Cola / Cydele gospel-pop scramble: five non-religious Virginia science and pre-law students toeing the contractual line in Sunset Boulevard&#39;s Studio A to avoid delivery default, complete with Ryan&#39;s squeaky-clean eight-bar direct-box guitar solo.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-promise-corporate-demo"
+        },
+        {
+          "disc": 1,
+          "track": 16,
+          "slug": "the-promise-sabotage-demo",
+          "title": "The Promise",
+          "version": "Sabotage Demo",
+          "duration": "3:38",
+          "hasStoryCinema": false,
+          "loreNote": "February 1989's legendary 'Reel Two': asked for 'a little more conviction out of the bridge,' Ryan stepped on a hidden overdrive box, hit a flattened-fifth blues tritone, and unleashed sixty bars of roaring rock-and-roll guitar straight through Apex's choir arrangement until Vance Sterling cut the tape and locked his pedals in the office safe.",
+          "loreNoteHtml": "<p>February 1989&#39;s legendary &#39;Reel Two&#39;: asked for &#39;a little more conviction out of the bridge,&#39; Ryan stepped on a hidden overdrive box, hit a flattened-fifth blues tritone, and unleashed sixty bars of roaring rock-and-roll guitar straight through Apex&#39;s choir arrangement until Vance Sterling cut the tape and locked his pedals in the office safe.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/the-promise-sabotage-demo"
+        },
+        {
+          "disc": 1,
+          "track": 17,
+          "slug": "neon-hearts-acoustic",
+          "title": "Neon Hearts",
+          "version": "Acoustic Sketch",
+          "duration": "3:22",
+          "hasStoryCinema": false,
+          "loreNote": "A pure Stage-1 Progress Street songwriting draft recorded onto four-track cassette by Holly O'Connell before Evan and Tyler joined in for full-band takes or Sunset Boulevard buried the melody under club sequencers—stripping 'Neon Hearts' back to how Ryan and Cassidy always write first: acoustic guitar, upright piano phrasing, and close sibling harmony.",
+          "loreNoteHtml": "<p>A pure Stage-1 Progress Street songwriting draft recorded onto four-track cassette by Holly O&#39;Connell before Evan and Tyler joined in for full-band takes or Sunset Boulevard buried the melody under club sequencers—stripping &#39;Neon Hearts&#39; back to how Ryan and Cassidy always write first: acoustic guitar, upright piano phrasing, and close sibling harmony.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-draper-and-progress-blueprints/neon-hearts-acoustic"
+        }
+      ]
+    },
+    {
+      "artistSlug": "the-stardust-engine",
+      "artistName": "The Stardust Engine",
       "albumSlug": "2012-electric-color-deluxe-edition",
       "routePath": "/music/the-stardust-engine/2012-electric-color-deluxe-edition",
       "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition",
@@ -7921,6 +8175,322 @@
           "loreNote": "The legendary 1992 punk-rock vent track. Recorded entirely in secret during their bitter legal dispute with Apex Records, the band absolutely shreds their former label for their suffocating creative control. The sheer anger in Ryan's guitar work makes this a standout deep cut. It was never intended for public release, serving strictly as a therapeutic middle finger to the studio executives.",
           "loreNoteHtml": "<p>The legendary 1992 punk-rock vent track. Recorded entirely in secret during their bitter legal dispute with Apex Records, the band absolutely shreds their former label for their suffocating creative control. The sheer anger in Ryan&#39;s guitar work makes this a standout deep cut. It was never intended for public release, serving strictly as a therapeutic middle finger to the studio executives.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-neon-hearts-deluxe-edition/the-contract"
+        }
+      ]
+    },
+    {
+      "artistSlug": "the-stardust-engine",
+      "artistName": "The Stardust Engine",
+      "albumSlug": "2012-sunset-boulevard-neon",
+      "routePath": "/music/the-stardust-engine/2012-sunset-boulevard-neon",
+      "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon",
+      "title": "Sunset Boulevard Neon",
+      "subtitle": "Singles, Radio Edits & Extended Mixes (20th-Anniversary Emancipation Release)",
+      "year": "2012",
+      "temporalCoverage": "2012-09-19",
+      "genre": "80s Synth-Pop",
+      "isRockOpera": false,
+      "albumTypeLabel": "Compilation",
+      "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-sunset-boulevard-neon/album-art.jpg?v=3b50be12",
+      "socialPreview": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-sunset-boulevard-neon/social-preview.jpg?v=70602ff2",
+      "description": "Released on September 19, 2012 during The Stardust Engine's Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their major-label masters from Apex Records (both as a standalone album and as Disc 4 of From Plastic Sky to Emancipation), Sunset Boulevard Neon gathers eight 1987–1989 twelve-inch nightclub remixes, B-side tape-delay dubs, promotional FM radio edits, and the six-minute Extended Arena Mix of 'Chain Reaction'.",
+      "linerNotes": "Between August 1987 and November 1989, Apex Records' Sunset Boulevard promotion desks commissioned a steady stream of twelve-inch 45 RPM nightclub remixes and razor-spliced seven-inch radio promo reels designed to market The Stardust Engine to urban dancefloors and daytime Top-40 programmers—almost always stripping Ryan O'Connell's guitar and co-lead vocals down to keep Cassidy O'Connell framed solo out front.\n\nReleased on September 19, 2012—twenty years to the day after Band Manager and General Counsel Holly O'Connell walked out of Apex Records with signed transfer deeds handing every 12-inch dub master and promotional broadcast cart over to Engine Room Records—Sunset Boulevard Neon presents Disc 4 of From Plastic Sky to Emancipation as its own eight-track standalone album.\n\nOpening with Los Angeles's Cassidy-only 4:20 Extended Club Mix of 'Electric Color' and the coastal nightclub expansion of 'Dancing in the Neon', the collection pairs Apex National Promotion's costly cold-open Promo Radio Edit of 'Light Up the Night' directly beside Cassidy's beloved B-side 'Neon Dub Mix', visits the Adult Contemporary Radio Edit of 'My Anchor Holds' and spring 1989's 'Neon Hearts (Extended Club Mix)', unseals junior A&R's confiscated 3:08 razor-blade chop of Ryan's protest song 'Hollow Sound', and closes on the roaring 5:59 'Chain Reaction (Extended Arena Mix)' whose two-minute stadium intro vamp became a permanent concert opener.",
+      "linerNotesHtml": "<p>Between August 1987 and November 1989, Apex Records&#39; Sunset Boulevard promotion desks commissioned a steady stream of twelve-inch 45 RPM nightclub remixes and razor-spliced seven-inch radio promo reels designed to market The Stardust Engine to urban dancefloors and daytime Top-40 programmers—almost always stripping Ryan O&#39;Connell&#39;s guitar and co-lead vocals down to keep Cassidy O&#39;Connell framed solo out front.</p>\n<p>Released on September 19, 2012—twenty years to the day after Band Manager and General Counsel Holly O&#39;Connell walked out of Apex Records with signed transfer deeds handing every 12-inch dub master and promotional broadcast cart over to Engine Room Records—Sunset Boulevard Neon presents Disc 4 of From Plastic Sky to Emancipation as its own eight-track standalone album.</p>\n<p>Opening with Los Angeles&#39;s Cassidy-only 4:20 Extended Club Mix of &#39;Electric Color&#39; and the coastal nightclub expansion of &#39;Dancing in the Neon&#39;, the collection pairs Apex National Promotion&#39;s costly cold-open Promo Radio Edit of &#39;Light Up the Night&#39; directly beside Cassidy&#39;s beloved B-side &#39;Neon Dub Mix&#39;, visits the Adult Contemporary Radio Edit of &#39;My Anchor Holds&#39; and spring 1989&#39;s &#39;Neon Hearts (Extended Club Mix)&#39;, unseals junior A&amp;R&#39;s confiscated 3:08 razor-blade chop of Ryan&#39;s protest song &#39;Hollow Sound&#39;, and closes on the roaring 5:59 &#39;Chain Reaction (Extended Arena Mix)&#39; whose two-minute stadium intro vamp became a permanent concert opener.</p>",
+      "studioArchives": [
+        {
+          "title": "Club Mixes, Dance Mixes & Why Cassidy Loved the 'Neon Dub Mix'",
+          "icon": "compact-disc",
+          "content": "Apex poured six figures into Track 3's beat-one Promo Radio Edit of 'Light Up the Night' convinced it would be their #1 money maker. Radio listeners shrugged—yet Cassidy genuinely loved its twelve-inch B-side 'Neon Dub Mix' (Track 4) because stripping away the plastic verses let the single word 'stars' bounce across spacious multi-tap tape delay while her 2:17 analog arpeggiator solo took center stage.",
+          "contentHtml": "<p>Apex poured six figures into Track 3&#39;s beat-one Promo Radio Edit of &#39;Light Up the Night&#39; convinced it would be their #1 money maker. Radio listeners shrugged—yet Cassidy genuinely loved its twelve-inch B-side &#39;Neon Dub Mix&#39; (Track 4) because stripping away the plastic verses let the single word &#39;stars&#39; bounce across spacious multi-tap tape delay while her 2:17 analog arpeggiator solo took center stage.</p>"
+        },
+        {
+          "title": "The Confiscated 'Hollow Sound' Splice & The 'Chain Reaction' Arena Vamp",
+          "icon": "radio",
+          "content": "Track 7 unseals a gray Sunset Boulevard tape box marked 'VERSE 3 EXCISED PER BIZ AFFAIRS'—proving junior A&R secretly razor-spliced out Ryan's burning-cross third verse to cut his 5:31 protest down to 3:08. Five months later, after the Midwest Fifteen broke 'Chain Reaction' on FM rock radio without label permission, Rock Promotion rushed out Track 8's 5:59 Extended Arena Mix with a massive two-minute intro vamp that the band adopted for future live concerts.",
+          "contentHtml": "<p>Track 7 unseals a gray Sunset Boulevard tape box marked &#39;VERSE 3 EXCISED PER BIZ AFFAIRS&#39;—proving junior A&amp;R secretly razor-spliced out Ryan&#39;s burning-cross third verse to cut his 5:31 protest down to 3:08. Five months later, after the Midwest Fifteen broke &#39;Chain Reaction&#39; on FM rock radio without label permission, Rock Promotion rushed out Track 8&#39;s 5:59 Extended Arena Mix with a massive two-minute intro vamp that the band adopted for future live concerts.</p>"
+        }
+      ],
+      "liveTranscript": null,
+      "loreLinks": [
+        {
+          "label": "Open Disc 4 Historical Dossier (stardust.raggiesoft.com)",
+          "url": "https://stardust.raggiesoft.com/emancipation-box-set/disc-4-sunset-boulevard-neon",
+          "description": "Read the full track-by-track Sunset Boulevard Neon liner notes and compare all 7 discs of From Plastic Sky to Emancipation."
+        },
+        {
+          "label": "Explore the Complete 7-Disc Emancipation Box Set",
+          "url": "https://stardust.raggiesoft.com/emancipation-box-set",
+          "description": "Browse all 72 recordings across From Plastic Sky to Emancipation."
+        }
+      ],
+      "totalTracks": 8,
+      "tracksWithNotesCount": 8,
+      "tracks": [
+        {
+          "disc": 1,
+          "track": 1,
+          "slug": "electric-color-extended-club-mix",
+          "title": "Electric Color",
+          "version": "Extended Club Mix",
+          "duration": "4:20",
+          "hasStoryCinema": false,
+          "loreNote": "After shelving Cassidy and Ryan's self-produced 4:24 club mix because Ryan sang on Verse 2, Apex Records' Dance Promotion desk hired an outside Los Angeles remix engineer to build and ship this 4:20 twelve-inch promo single to nightclubs—keeping only Cassidy's lead vocals over thirty-two bars of four-on-the-floor electronic kick, pulsing octave synth bass, and a sixteen-bar DJ beat-match outro.",
+          "loreNoteHtml": "<p>After shelving Cassidy and Ryan&#39;s self-produced 4:24 club mix because Ryan sang on Verse 2, Apex Records&#39; Dance Promotion desk hired an outside Los Angeles remix engineer to build and ship this 4:20 twelve-inch promo single to nightclubs—keeping only Cassidy&#39;s lead vocals over thirty-two bars of four-on-the-floor electronic kick, pulsing octave synth bass, and a sixteen-bar DJ beat-match outro.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/electric-color-extended-club-mix"
+        },
+        {
+          "disc": 1,
+          "track": 2,
+          "slug": "dancing-in-the-neon-extended-dance-mix",
+          "title": "Dancing in the Neon",
+          "version": "Extended Dance Mix",
+          "duration": "4:23",
+          "hasStoryCinema": false,
+          "loreNote": "Expanded from its brisk 2:24 album sprint into a full-length 1987 coastal nightclub showcase, highlighting Cassidy's polyphonic synthesizer solos over an extended drum-machine and synth-bass dub break.",
+          "loreNoteHtml": "<p>Expanded from its brisk 2:24 album sprint into a full-length 1987 coastal nightclub showcase, highlighting Cassidy&#39;s polyphonic synthesizer solos over an extended drum-machine and synth-bass dub break.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/dancing-in-the-neon-extended-dance-mix"
+        },
+        {
+          "disc": 1,
+          "track": 3,
+          "slug": "light-up-the-night-promo-radio-edit",
+          "title": "Light Up the Night",
+          "version": "Promo Radio Edit",
+          "duration": "3:02",
+          "hasStoryCinema": false,
+          "loreNote": "Convinced 'Light Up the Night' was going to be their #1 'Big Money Maker' crowning Cassidy solo as a Top-40 pop superstar, Apex National Promotion poured six figures into this high-gloss FM broadcast single mix—engineering a beat-one cold-open chorus hook tease so car-radio commuters couldn't touch the tuning dial, cutting the album's 20-second trailing fade-out for a crisp cold DJ ending, and keeping 100% solo Cassidy vocals up front.",
+          "loreNoteHtml": "<p>Convinced &#39;Light Up the Night&#39; was going to be their #1 &#39;Big Money Maker&#39; crowning Cassidy solo as a Top-40 pop superstar, Apex National Promotion poured six figures into this high-gloss FM broadcast single mix—engineering a beat-one cold-open chorus hook tease so car-radio commuters couldn&#39;t touch the tuning dial, cutting the album&#39;s 20-second trailing fade-out for a crisp cold DJ ending, and keeping 100% solo Cassidy vocals up front.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/light-up-the-night-promo-radio-edit"
+        },
+        {
+          "disc": 1,
+          "track": 4,
+          "slug": "light-up-the-night-neon-dub-mix",
+          "title": "Light Up the Night",
+          "version": "Neon Dub Mix",
+          "duration": "3:29",
+          "hasStoryCinema": false,
+          "loreNote": "Pressed onto the B-side of Apex's costly 1987 twelve-inch promotional vinyl mailer, stripping away the verses in favor of spacious stereo tape-delay percussion, hypnotic analog arpeggiators, and echoing chorus vocal hooks.",
+          "loreNoteHtml": "<p>Pressed onto the B-side of Apex&#39;s costly 1987 twelve-inch promotional vinyl mailer, stripping away the verses in favor of spacious stereo tape-delay percussion, hypnotic analog arpeggiators, and echoing chorus vocal hooks.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/light-up-the-night-neon-dub-mix"
+        },
+        {
+          "disc": 1,
+          "track": 5,
+          "slug": "my-anchor-holds-radio-edit",
+          "title": "My Anchor Holds",
+          "version": "Radio Edit",
+          "duration": "3:26",
+          "hasStoryCinema": false,
+          "loreNote": "Prepared for Adult Contemporary radio rotation in late 1987, trimming Ryan's electric guitar solo down to a brief four-bar swell and pushing warm digital electric piano up front to market the sibling anthem as a soft-focus love song.",
+          "loreNoteHtml": "<p>Prepared for Adult Contemporary radio rotation in late 1987, trimming Ryan&#39;s electric guitar solo down to a brief four-bar swell and pushing warm digital electric piano up front to market the sibling anthem as a soft-focus love song.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/my-anchor-holds-radio-edit"
+        },
+        {
+          "disc": 1,
+          "track": 6,
+          "slug": "neon-hearts-extended-club-mix",
+          "title": "Neon Hearts",
+          "version": "Extended Club Mix",
+          "duration": "4:46",
+          "hasStoryCinema": false,
+          "loreNote": "Sunset Boulevard's spring 1989 twelve-inch club push for the band's sophomore title single, propelled by sixteenth-note sequenced synth bass, dancefloor percussion breakdowns, and an extended synthesizer lead.",
+          "loreNoteHtml": "<p>Sunset Boulevard&#39;s spring 1989 twelve-inch club push for the band&#39;s sophomore title single, propelled by sixteenth-note sequenced synth bass, dancefloor percussion breakdowns, and an extended synthesizer lead.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/neon-hearts-extended-club-mix"
+        },
+        {
+          "disc": 1,
+          "track": 7,
+          "slug": "hollow-sound-promo-radio-edit",
+          "title": "Hollow Sound",
+          "version": "Promo Radio Edit",
+          "duration": "3:08",
+          "hasStoryCinema": false,
+          "loreNote": "Ryan deliberately stretched the album version of 'Hollow Sound' to 5:31 and placed 'They're all afraid of the burning cross' in Verse 3 so Apex couldn't ship it to radio. Behind the band's back in May 1989, junior A&R razor-spliced out Verse 3 entirely to manufacture a three-minute promo reel—confiscated by Holly O'Connell during the September 19, 1992 master reclamation.",
+          "loreNoteHtml": "<p>Ryan deliberately stretched the album version of &#39;Hollow Sound&#39; to 5:31 and placed &#39;They&#39;re all afraid of the burning cross&#39; in Verse 3 so Apex couldn&#39;t ship it to radio. Behind the band&#39;s back in May 1989, junior A&amp;R razor-spliced out Verse 3 entirely to manufacture a three-minute promo reel—confiscated by Holly O&#39;Connell during the September 19, 1992 master reclamation.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/hollow-sound-promo-radio-edit"
+        },
+        {
+          "disc": 1,
+          "track": 8,
+          "slug": "chain-reaction-extended-arena-mix",
+          "title": "Chain Reaction",
+          "version": "Extended Arena Mix",
+          "duration": "5:59",
+          "hasStoryCinema": false,
+          "loreNote": "After fifteen Midwestern FM rock stations began spinning 'Chain Reaction' without label approval in October 1989, Apex's rock promotion desk scrambled to issue this extended arena remix featuring a sixteen-bar stadium drum-and-sequencer intro and an expanded twin-guitar breakdown.",
+          "loreNoteHtml": "<p>After fifteen Midwestern FM rock stations began spinning &#39;Chain Reaction&#39; without label approval in October 1989, Apex&#39;s rock promotion desk scrambled to issue this extended arena remix featuring a sixteen-bar stadium drum-and-sequencer intro and an expanded twin-guitar breakdown.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-sunset-boulevard-neon/chain-reaction-extended-arena-mix"
+        }
+      ]
+    },
+    {
+      "artistSlug": "the-stardust-engine",
+      "artistName": "The Stardust Engine",
+      "albumSlug": "2012-without-the-leash",
+      "routePath": "/music/the-stardust-engine/2012-without-the-leash",
+      "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash",
+      "title": "Without the Leash",
+      "subtitle": "Uncensored Mixes & The Emancipation Vault (20th-Anniversary Emancipation Release)",
+      "year": "2012",
+      "temporalCoverage": "2012-09-19",
+      "genre": "80s Arena Rock",
+      "isRockOpera": false,
+      "albumTypeLabel": "Compilation",
+      "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-without-the-leash/album-art.jpg?v=d3c6db80",
+      "socialPreview": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-without-the-leash/social-preview.jpg?v=38e003a3",
+      "description": "Released on September 19, 2012 during The Stardust Engine's Burnout Hiatus for the 20th Anniversary of Master Reclamation Day (both as a standalone album and as Disc 6 of From Plastic Sky to Emancipation), Without the Leash un-mutes every guitar amplifier, drum kit, fierce Cassidy rock vocal, and sibling duet Sunset Boulevard suppressed between 1987 and 1992—from the band's beloved 3:17 rock ballad master of 'Another Night' and Cassidy's uncut 2:56 'Out of Time' to the stadium-shaking 1989 guitar restorations, the shelved Band Club Mix of 'Electric Color', both 1990 and 2004 halves of 'Empty Arenas' back-to-back, and the 1992 walkout demos.",
+      "linerNotes": "Across six contentious years on Sunset Boulevard, producer Vance Sterling and Apex Records A&R tried every console trick imaginable to keep an eighties Blacksburg arena-rock band tucked neatly inside a synth-pop box: scrawling 'NO GUITAR ALLOWED' across the mixing console on 'Another Night', pulling nineteen-year-old Cassidy off the microphone after her ferocious punk-rock pass on 'Out of Time', muting Ryan's nocturnal electric guitar channels on 'Shadow Dancing', banning pounding drums from 'After the Show', and shelving the siblings' self-produced 12-inch club mix of 'Electric Color' because Ryan sang Verse 2.\n\nReleased on September 19, 2012—twenty years to the day after Holly O'Connell reclaimed every multitrack safety reel from Apex Records—Without the Leash presents Disc 6 of From Plastic Sky to Emancipation as its own ten-track standalone rock album, reversing every studio ban one by one. Track 1 restores the soaring 3:17 full-band master of 'Another Night' that the family genuinely loved (and made their permanent live version), complete with Ryan's weeping bridge solo and Cassidy belting 'FOR GOODNESS SAKE!' three times. Track 2 unleashes Cassidy's uncut 2:56 garage-rock blitz on 'Out of Time', followed by the April 6, 1989 after-hours rock masters of 'Same Old Song', 'Shadow Dancing', and the slower stadium anthem 'After the Show', plus Cassidy and Ryan's 4:23 'Electric Color (Original Band Club Mix)'.\n\nAt Cassidy's personal request, Track 7's fragile late-1990 acoustic-and-piano 'Empty Arenas (Early Demo)'—recorded quietly by Holly on Progress Street when tour venues went dark—is answered immediately on Track 8 by 2004's thunderous full-band Progress Street stadium master ('reaching back through the tape and telling our younger selves that everything turned out okay'), leading straight into summer 1992's innocent orbital-shuttle demo 'Atmosphere' and the three-minute emancipation punk slam of 'The Contract'.",
+      "linerNotesHtml": "<p>Across six contentious years on Sunset Boulevard, producer Vance Sterling and Apex Records A&amp;R tried every console trick imaginable to keep an eighties Blacksburg arena-rock band tucked neatly inside a synth-pop box: scrawling &#39;NO GUITAR ALLOWED&#39; across the mixing console on &#39;Another Night&#39;, pulling nineteen-year-old Cassidy off the microphone after her ferocious punk-rock pass on &#39;Out of Time&#39;, muting Ryan&#39;s nocturnal electric guitar channels on &#39;Shadow Dancing&#39;, banning pounding drums from &#39;After the Show&#39;, and shelving the siblings&#39; self-produced 12-inch club mix of &#39;Electric Color&#39; because Ryan sang Verse 2.</p>\n<p>Released on September 19, 2012—twenty years to the day after Holly O&#39;Connell reclaimed every multitrack safety reel from Apex Records—Without the Leash presents Disc 6 of From Plastic Sky to Emancipation as its own ten-track standalone rock album, reversing every studio ban one by one. Track 1 restores the soaring 3:17 full-band master of &#39;Another Night&#39; that the family genuinely loved (and made their permanent live version), complete with Ryan&#39;s weeping bridge solo and Cassidy belting &#39;FOR GOODNESS SAKE!&#39; three times. Track 2 unleashes Cassidy&#39;s uncut 2:56 garage-rock blitz on &#39;Out of Time&#39;, followed by the April 6, 1989 after-hours rock masters of &#39;Same Old Song&#39;, &#39;Shadow Dancing&#39;, and the slower stadium anthem &#39;After the Show&#39;, plus Cassidy and Ryan&#39;s 4:23 &#39;Electric Color (Original Band Club Mix)&#39;.</p>\n<p>At Cassidy&#39;s personal request, Track 7&#39;s fragile late-1990 acoustic-and-piano &#39;Empty Arenas (Early Demo)&#39;—recorded quietly by Holly on Progress Street when tour venues went dark—is answered immediately on Track 8 by 2004&#39;s thunderous full-band Progress Street stadium master (&#39;reaching back through the tape and telling our younger selves that everything turned out okay&#39;), leading straight into summer 1992&#39;s innocent orbital-shuttle demo &#39;Atmosphere&#39; and the three-minute emancipation punk slam of &#39;The Contract&#39;.</p>",
+      "studioArchives": [
+        {
+          "title": "'For Goodness Sake!' & Reversing Sunset Boulevard's Guitar Bans",
+          "icon": "guitar",
+          "content": "Unlike 1989's 'If You Walked Away', the 1980s breakup lyrics of 'Another Night' never bothered Cassidy at all—she only hated the 1987 album cut because Apex muted Ryan's guitar. Restoring their original 3:17 master alongside Cassidy's fierce 2:56 'Out of Time' and the uncensored 1989 rock mixes of 'Same Old Song', 'Shadow Dancing', and 'After the Show' reveals the stadium rock band that was inside Studio A the entire time.",
+          "contentHtml": "<p>Unlike 1989&#39;s &#39;If You Walked Away&#39;, the 1980s breakup lyrics of &#39;Another Night&#39; never bothered Cassidy at all—she only hated the 1987 album cut because Apex muted Ryan&#39;s guitar. Restoring their original 3:17 master alongside Cassidy&#39;s fierce 2:56 &#39;Out of Time&#39; and the uncensored 1989 rock mixes of &#39;Same Old Song&#39;, &#39;Shadow Dancing&#39;, and &#39;After the Show&#39; reveals the stadium rock band that was inside Studio A the entire time.</p>"
+        },
+        {
+          "title": "Pairing Both Halves of 'Empty Arenas' Fourteen Years Apart",
+          "icon": "sliders",
+          "content": "Sequencing late 1990's haunted acoustic 'Early Demo' directly ahead of 2004's soaring AOR stadium master turns fourteen years of survival and recovery into a single ten-and-a-half-minute emotional arc before 'Atmosphere' and 'The Contract' slam the door on Apex Records forever.",
+          "contentHtml": "<p>Sequencing late 1990&#39;s haunted acoustic &#39;Early Demo&#39; directly ahead of 2004&#39;s soaring AOR stadium master turns fourteen years of survival and recovery into a single ten-and-a-half-minute emotional arc before &#39;Atmosphere&#39; and &#39;The Contract&#39; slam the door on Apex Records forever.</p>"
+        }
+      ],
+      "liveTranscript": null,
+      "loreLinks": [
+        {
+          "label": "Open Disc 6 Historical Dossier (stardust.raggiesoft.com)",
+          "url": "https://stardust.raggiesoft.com/emancipation-box-set/disc-6-without-the-leash",
+          "description": "Read the full track-by-track historical dossier for Without the Leash."
+        },
+        {
+          "label": "Read Book 3: The Walkout & Master Reclamation Day",
+          "url": "https://books.raggiesoft.com/stardust-engine/book-3-emancipation-the-warehouse-years-1991-1995/chapter-1-beverly-hills-the-friction-ambush-september-1992/part-2-shot-12-she-s-my-sister-the-september-18-walkout",
+          "description": "Follow the September 18–19, 1992 emancipation chapters in The Stardust Engine novel."
+        }
+      ],
+      "totalTracks": 10,
+      "tracksWithNotesCount": 10,
+      "tracks": [
+        {
+          "disc": 1,
+          "track": 1,
+          "slug": "another-night-restored-guitar-mix",
+          "title": "Another Night",
+          "version": "Restored Guitar Mix",
+          "duration": "3:17",
+          "hasStoryCinema": false,
+          "loreNote": "This is the original full-band version of 'Another Night' that the family presented to Apex Records during the 1987 Electric Color sessions—before Sunset Boulevard ordered them to get rid of the guitar and wrote 'No guitar allowed' across the Track 10 call sheet, forcing Cassidy to re-cut the vocal alone over a bare 2:42 keyboard track. Unlike 1989's 'If You Walked Away' (which Apex later poisoned with fake tabloid breakup rumors), the 1980s heartbreak lyrics of 'Another Night' never bothered Cassidy in the slightest; with Ryan's soaring chorus-drenched guitar, harmony vocals, and 22-second bridge solo right beside her—and Cassidy belting 'For goodness sake!' at full rock power—this original band master is the version the family genuinely loved, what should have been on Electric Color all along, and the arrangement used for every future live performance.",
+          "loreNoteHtml": "<p>This is the original full-band version of &#39;Another Night&#39; that the family presented to Apex Records during the 1987 Electric Color sessions—before Sunset Boulevard ordered them to get rid of the guitar and wrote &#39;No guitar allowed&#39; across the Track 10 call sheet, forcing Cassidy to re-cut the vocal alone over a bare 2:42 keyboard track. Unlike 1989&#39;s &#39;If You Walked Away&#39; (which Apex later poisoned with fake tabloid breakup rumors), the 1980s heartbreak lyrics of &#39;Another Night&#39; never bothered Cassidy in the slightest; with Ryan&#39;s soaring chorus-drenched guitar, harmony vocals, and 22-second bridge solo right beside her—and Cassidy belting &#39;For goodness sake!&#39; at full rock power—this original band master is the version the family genuinely loved, what should have been on Electric Color all along, and the arrangement used for every future live performance.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/another-night-restored-guitar-mix"
+        },
+        {
+          "disc": 1,
+          "track": 2,
+          "slug": "out-of-time-uncut-garage-take",
+          "title": "Out of Time",
+          "version": "Uncut Garage Take",
+          "duration": "2:56",
+          "hasStoryCinema": false,
+          "loreNote": "Originally fronted by twenty-year-old Cassidy with full punk-rock ferocity ('This ain't your product, this life is mine!') and engineered onto four-track tape by Holly O'Connell on Progress Street, this 2:56 uncut garage take terrified Sunset Boulevard—who feared hearing their pastel-marketed pop sweetheart snarl like a rock insurgent on Album One. Apex banned Cassidy from the Track 11 mic, forced a rushed male vocal pass from Ryan, cranked the tape varispeed up with Venice Beach spring-reverb slapback so he didn't even sound like himself, buried Verse 2 ('You want another ballad, soft and slow') under surf-guitar wash, chopped out the entire bridge and jam down to a 1:35 surfer-band novelty throwaway, and dropped it off the 12-track vinyl LP altogether.",
+          "loreNoteHtml": "<p>Originally fronted by twenty-year-old Cassidy with full punk-rock ferocity (&#39;This ain&#39;t your product, this life is mine!&#39;) and engineered onto four-track tape by Holly O&#39;Connell on Progress Street, this 2:56 uncut garage take terrified Sunset Boulevard—who feared hearing their pastel-marketed pop sweetheart snarl like a rock insurgent on Album One. Apex banned Cassidy from the Track 11 mic, forced a rushed male vocal pass from Ryan, cranked the tape varispeed up with Venice Beach spring-reverb slapback so he didn&#39;t even sound like himself, buried Verse 2 (&#39;You want another ballad, soft and slow&#39;) under surf-guitar wash, chopped out the entire bridge and jam down to a 1:35 surfer-band novelty throwaway, and dropped it off the 12-track vinyl LP altogether.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/out-of-time-uncut-garage-take"
+        },
+        {
+          "disc": 1,
+          "track": 3,
+          "slug": "same-old-song-raw-guitar-mix",
+          "title": "Same Old Song",
+          "version": "Raw Guitar Mix",
+          "duration": "4:07",
+          "hasStoryCinema": false,
+          "loreNote": "On Neon Hearts, Ryan hid a scathing critique of formulaic A&R inside 'Same Old Song', singing 'I'm dreaming of a feedback wail / A drum kit hit like a hammer on a nail' over polite studio sheen. This uncensored band mix fulfills Verse 2 literally—opening on soaring harmonic feedback and unleashing Tyler's heaviest drums and Ryan's high-gain guitar.",
+          "loreNoteHtml": "<p>On Neon Hearts, Ryan hid a scathing critique of formulaic A&amp;R inside &#39;Same Old Song&#39;, singing &#39;I&#39;m dreaming of a feedback wail / A drum kit hit like a hammer on a nail&#39; over polite studio sheen. This uncensored band mix fulfills Verse 2 literally—opening on soaring harmonic feedback and unleashing Tyler&#39;s heaviest drums and Ryan&#39;s high-gain guitar.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/same-old-song-raw-guitar-mix"
+        },
+        {
+          "disc": 1,
+          "track": 4,
+          "slug": "shadow-dancing-restored-guitar-mix",
+          "title": "Shadow Dancing",
+          "version": "Restored Guitar Mix",
+          "duration": "4:37",
+          "hasStoryCinema": false,
+          "loreNote": "To crush the rock momentum of Side B on Neon Hearts, Apex banned electric guitars from Track 9. Restoring Ryan's delay-drenched nocturnal guitar leads and crying bridge solo alongside Cassidy's dark synthesizers reveals the brooding AOR duet the band actually cut.",
+          "loreNoteHtml": "<p>To crush the rock momentum of Side B on Neon Hearts, Apex banned electric guitars from Track 9. Restoring Ryan&#39;s delay-drenched nocturnal guitar leads and crying bridge solo alongside Cassidy&#39;s dark synthesizers reveals the brooding AOR duet the band actually cut.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/shadow-dancing-restored-guitar-mix"
+        },
+        {
+          "disc": 1,
+          "track": 5,
+          "slug": "after-the-show-full-band-rehearsal",
+          "title": "After the Show",
+          "version": "Full Band Rehearsal",
+          "duration": "3:28",
+          "hasStoryCinema": false,
+          "loreNote": "Forbidden from using 'pounding drums' on the closing track of Neon Hearts, Ryan famously slapped the wooden body of his acoustic guitar to smuggle a rhythm onto the master. Captured in full before the restriction, this rehearsal opens in the siblings' classic Stage-1 songwriting formation—Cassidy at the upright piano and Ryan on percussive acoustic guitar—before Tyler's massive gated drum fill brings Evan and Tyler crashing in for Stage 2.",
+          "loreNoteHtml": "<p>Forbidden from using &#39;pounding drums&#39; on the closing track of Neon Hearts, Ryan famously slapped the wooden body of his acoustic guitar to smuggle a rhythm onto the master. Captured in full before the restriction, this rehearsal opens in the siblings&#39; classic Stage-1 songwriting formation—Cassidy at the upright piano and Ryan on percussive acoustic guitar—before Tyler&#39;s massive gated drum fill brings Evan and Tyler crashing in for Stage 2.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/after-the-show-full-band-rehearsal"
+        },
+        {
+          "disc": 1,
+          "track": 6,
+          "slug": "electric-color-original-band-club-mix",
+          "title": "Electric Color",
+          "version": "Original Band Club Mix",
+          "duration": "4:23",
+          "hasStoryCinema": false,
+          "loreNote": "When Apex Records ordered a twelve-inch 45 RPM dance remix of 'Electric Color' in the summer of 1987, Cassidy and Ryan O'Connell excitedly stayed late to program and cut this 4:24 Original Band Club Mix themselves—locking the 122 BPM turntable grid to Cassidy's cascading bell arpeggios and letting Ryan's high tenor step into Verse 2 and the second chorus (1:53–2:15). Because Sunset Boulevard wanted ONLY Cassidy's voice marketed to nightclubs, Apex Dance Promotion shelved the family's 4:24 master and hired an outside Los Angeles remix engineer to press the Cassidy-only 4:20 Extended Club Mix instead.",
+          "loreNoteHtml": "<p>When Apex Records ordered a twelve-inch 45 RPM dance remix of &#39;Electric Color&#39; in the summer of 1987, Cassidy and Ryan O&#39;Connell excitedly stayed late to program and cut this 4:24 Original Band Club Mix themselves—locking the 122 BPM turntable grid to Cassidy&#39;s cascading bell arpeggios and letting Ryan&#39;s high tenor step into Verse 2 and the second chorus (1:53–2:15). Because Sunset Boulevard wanted ONLY Cassidy&#39;s voice marketed to nightclubs, Apex Dance Promotion shelved the family&#39;s 4:24 master and hired an outside Los Angeles remix engineer to press the Cassidy-only 4:20 Extended Club Mix instead.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/electric-color-original-band-club-mix"
+        },
+        {
+          "disc": 1,
+          "track": 7,
+          "slug": "empty-arenas-early-demo",
+          "title": "Empty Arenas",
+          "version": "Early Demo",
+          "duration": "4:57",
+          "hasStoryCinema": false,
+          "loreNote": "Quietly recorded onto the Progress Street four-track cassette deck by Holly O'Connell in late 1990 shortly after Ryan's Interstate 81 crash, capturing the band's raw acoustic-and-piano fear that the lights had gone out forever—paired directly ahead of Track 6-08 so their triumphant 2004 full-band stadium completion answers it immediately.",
+          "loreNoteHtml": "<p>Quietly recorded onto the Progress Street four-track cassette deck by Holly O&#39;Connell in late 1990 shortly after Ryan&#39;s Interstate 81 crash, capturing the band&#39;s raw acoustic-and-piano fear that the lights had gone out forever—paired directly ahead of Track 6-08 so their triumphant 2004 full-band stadium completion answers it immediately.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/empty-arenas-early-demo"
+        },
+        {
+          "disc": 1,
+          "track": 8,
+          "slug": "empty-arenas",
+          "title": "Empty Arenas",
+          "version": "",
+          "duration": "5:33",
+          "hasStoryCinema": false,
+          "loreNote": "Originally tracked as a stripped-down, heartbroken acoustic sketch in late 1990 right after The Crash (*\"Empty Arenas (Early Demo)\"*, later released on 2007's *Lost Sounds*), the band resurrected the song in 2004 for *Progress Street* and transformed it into a massive, full-band 1980s Album-Oriented Rock (AOR) stadium anthem. Driven by Tyler's thunderous gated-reverb acoustic drum kit, Evan's locked-in bass, Cassidy's 1984 analog synth swells and backing harmonies, and Ryan's crying overdriven electric guitar, the polished 2004 lyrics reframe the empty arena: what began in 1990 as a young man's terror that the lights had gone out forever becomes a triumphant post-encore reflection after filling stadiums across North America, bridging the high-speed exhaustion of *\"Running on Redline\"* directly into the farewell of *\"Last Bus Home (Lights Out on Progress Street)\"*.",
+          "loreNoteHtml": "<p>Originally tracked as a stripped-down, heartbroken acoustic sketch in late 1990 right after The Crash (<em>&quot;Empty Arenas (Early Demo)&quot;</em>, later released on 2007&#39;s <em>Lost Sounds</em>), the band resurrected the song in 2004 for <em>Progress Street</em> and transformed it into a massive, full-band 1980s Album-Oriented Rock (AOR) stadium anthem. Driven by Tyler&#39;s thunderous gated-reverb acoustic drum kit, Evan&#39;s locked-in bass, Cassidy&#39;s 1984 analog synth swells and backing harmonies, and Ryan&#39;s crying overdriven electric guitar, the polished 2004 lyrics reframe the empty arena: what began in 1990 as a young man&#39;s terror that the lights had gone out forever becomes a triumphant post-encore reflection after filling stadiums across North America, bridging the high-speed exhaustion of <em>&quot;Running on Redline&quot;</em> directly into the farewell of <em>&quot;Last Bus Home (Lights Out on Progress Street)&quot;</em>.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/empty-arenas"
+        },
+        {
+          "disc": 1,
+          "track": 9,
+          "slug": "atmosphere-warehouse-demo",
+          "title": "Atmosphere",
+          "version": "Warehouse Demo",
+          "duration": "5:01",
+          "hasStoryCinema": false,
+          "loreNote": "Recorded in late summer 1992 when newly assigned Apex executive Julian Vance pitched the album title 'Friction' and the unsuspecting Blacksburg cousins poured their hearts into an earnest space-rock demo about an orbital shuttle glowing white-hot during atmospheric re-entry—having zero clue what Sunset Boulevard was actually staging until September 18.",
+          "loreNoteHtml": "<p>Recorded in late summer 1992 when newly assigned Apex executive Julian Vance pitched the album title &#39;Friction&#39; and the unsuspecting Blacksburg cousins poured their hearts into an earnest space-rock demo about an orbital shuttle glowing white-hot during atmospheric re-entry—having zero clue what Sunset Boulevard was actually staging until September 18.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/atmosphere-warehouse-demo"
+        },
+        {
+          "disc": 1,
+          "track": 10,
+          "slug": "the-contract",
+          "title": "The Contract",
+          "version": "",
+          "duration": "3:18",
+          "hasStoryCinema": false,
+          "loreNote": "Three minutes and eighteen seconds of raw, cathartic emancipation punk-rock slamming the door on sixty-two pages of Sunset Boulevard boilerplate forever.",
+          "loreNoteHtml": "<p>Three minutes and eighteen seconds of raw, cathartic emancipation punk-rock slamming the door on sixty-two pages of Sunset Boulevard boilerplate forever.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2012-without-the-leash/the-contract"
         }
       ]
     },

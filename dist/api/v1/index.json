@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T14:57:11.644Z",
+  "generatedAt": "2026-12-26T15:08:27.659Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
   "totalItems": 119,
@@ -175,10 +175,10 @@
   ],
   "musicTotals": {
     "artistCount": 8,
-    "albumCount": 44,
-    "linerNotesAlbums": 34,
-    "studioArchiveEntries": 88,
-    "trackStoriesCount": 575
+    "albumCount": 47,
+    "linerNotesAlbums": 37,
+    "studioArchiveEntries": 94,
+    "trackStoriesCount": 610
   },
   "items": {
     "books/crimson-node": {
@@ -2553,7 +2553,7 @@
       "slug": "music/from-plastic-sky-to-emancipation-and-2012-deluxe-editions",
       "routePath": "/music/from-plastic-sky-to-emancipation-and-2012-deluxe-editions",
       "title": "From Plastic Sky to Emancipation (2012): Complete 7-Disc Box Set Dossier, Two-Stage Upright Piano Blueprints & The 1987–1992 Apex Vaults",
-      "subtitle": "Every Disc, Session Battle, Club Remix, Confiscated Promo Reel, and Draper Road Worktape Across All 72 Tracks—Plus the Companion Deluxe Editions and Live in Minneapolis",
+      "subtitle": "Every Disc, Session Battle, Club Remix, Confiscated Promo Reel, and Draper Road Worktape Across All 72 Tracks—Plus the Companion Deluxe Editions, Standalone Bonus Discs & Live in Minneapolis",
       "category": "Engine Room Records & Music",
       "date": "2012-09-19",
       "time": "",
@@ -2566,7 +2566,7 @@
       "image": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-from-plastic-sky-to-emancipation/album-art.jpg",
       "imageAlt": "From Plastic Sky to Emancipation (2012) 7-disc archival box set artwork by The Stardust Engine — reclaiming every note from Draper Road to Master Reclamation Day.",
       "ogImage": "https://assets.raggiesoft.com/raggiesoft-backstage/images/og/stardust-origins-og.jpg",
-      "summary": "Complete behind-the-scenes disc-by-disc and track-by-track dossier for The Stardust Engine's 7-disc, 72-track 20th-Anniversary Emancipation box set From Plastic Sky to Emancipation—alongside Live in Minneapolis, Electric Color (Deluxe Edition), and Neon Hearts (Deluxe Edition).",
+      "summary": "Complete behind-the-scenes disc-by-disc and track-by-track dossier for The Stardust Engine's 7-disc, 72-track 20th-Anniversary Emancipation box set From Plastic Sky to Emancipation—alongside Live in Minneapolis, Electric Color (Deluxe Edition), Neon Hearts (Deluxe Edition), and the standalone bonus-disc albums Sunset Boulevard Neon, Draper & Progress Blueprints, and Without the Leash.",
       "isCollectionHub": false,
       "bookSlug": "",
       "bookTitle": "",
