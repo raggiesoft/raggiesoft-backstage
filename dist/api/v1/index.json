@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T17:35:09.195Z",
+  "generatedAt": "2026-12-26T17:57:41.828Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
   "totalItems": 119,
@@ -175,10 +175,10 @@
   ],
   "musicTotals": {
     "artistCount": 8,
-    "albumCount": 47,
-    "linerNotesAlbums": 37,
+    "albumCount": 52,
+    "linerNotesAlbums": 42,
     "studioArchiveEntries": 91,
-    "trackStoriesCount": 635
+    "trackStoriesCount": 694
   },
   "items": {
     "books/crimson-node": {
