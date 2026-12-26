@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T17:30:50.105Z",
+  "generatedAt": "2026-12-26T17:35:09.256Z",
   "siteName": "RaggieSoft Backstage — Music Liner Notes & Studio Vaults",
   "totals": {
     "artistCount": 8,
     "albumCount": 47,
     "linerNotesAlbums": 37,
-    "studioArchiveEntries": 94,
-    "trackStoriesCount": 610
+    "studioArchiveEntries": 91,
+    "trackStoriesCount": 635
   },
   "artists": [
     {
@@ -18,8 +18,8 @@
       "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1987-electric-color/album-art.jpg?v=afa27879",
       "albumCount": 29,
       "linerCount": 29,
-      "studioCount": 82,
-      "trackNotesCount": 472
+      "studioCount": 79,
+      "trackNotesCount": 497
     },
     {
       "artistSlug": "the-paper-wall",
@@ -8569,8 +8569,8 @@
           "version": "",
           "duration": "4:46",
           "hasStoryCinema": false,
-          "loreNote": "A sleek, driving 126 BPM 1980s melodic synth-rocker celebrating younger sister and CEO Holly O'Connell passing the Delaware Bar in August 2015 and executing \"The Delaware Migration\"—folding *Engine Room Records, LLC*, *Artists First Management, LLC*, *Stardust Properties, LLC*, *Pacific Rim Properties, LLC*, and *Aethelgard Holdings, LLC* into anonymous Delaware corporate structures beneath *The O'Connell Family Revocable Trust*. As Cassidy sings over a sequenced analog bassline, nine-tenths of the family's $2.4B+ fortress sits permanently beneath the waterline where the outside world can never see it.",
-          "loreNoteHtml": "<p>A sleek, driving 126 BPM 1980s melodic synth-rocker celebrating younger sister and CEO Holly O&#39;Connell passing the Delaware Bar in August 2015 and executing &quot;The Delaware Migration&quot;—folding <em>Engine Room Records, LLC</em>, <em>Artists First Management, LLC</em>, <em>Stardust Properties, LLC</em>, <em>Pacific Rim Properties, LLC</em>, and <em>Aethelgard Holdings, LLC</em> into anonymous Delaware corporate structures beneath <em>The O&#39;Connell Family Revocable Trust</em>. As Cassidy sings over a sequenced analog bassline, nine-tenths of the family&#39;s $2.4B+ fortress sits permanently beneath the waterline where the outside world can never see it.</p>",
+          "loreNote": "A sleek, driving 126 BPM 1980s melodic synth-rocker celebrating younger sister and CEO Holly O'Connell passing the Delaware Bar in August 2015 and executing \"The Delaware Migration\"—folding *Engine Room Records, LLC*, *Artists First Management, LLC*, *Stardust Properties, LLC*, *Pacific Rim Properties, LLC*, and *Aethelgard Holdings, LLC* into anonymous Delaware corporate structures beneath *The O'Connell Family Revocable Trust*. As Cassidy sings over a sequenced analog bassline, nine-tenths of the family's $2.4B+ fortress sits permanently beneath the waterline where the outside world can never see it. During the `4:12–4:45` coda, identical twins **Evan** (bass) and **Tyler Wright** (drums) spontaneously locked into a transient-aligned sixteenth-note kick-and-bass **one-instrument rhythmic unison** and synchronized stop-time ensemble punch where bass and drums fuse into a single composite instrument—instantly adopting it as their official twin signature on Track 7 (*\"Twin Frequency\"*) and future releases.",
+          "loreNoteHtml": "<p>A sleek, driving 126 BPM 1980s melodic synth-rocker celebrating younger sister and CEO Holly O&#39;Connell passing the Delaware Bar in August 2015 and executing &quot;The Delaware Migration&quot;—folding <em>Engine Room Records, LLC</em>, <em>Artists First Management, LLC</em>, <em>Stardust Properties, LLC</em>, <em>Pacific Rim Properties, LLC</em>, and <em>Aethelgard Holdings, LLC</em> into anonymous Delaware corporate structures beneath <em>The O&#39;Connell Family Revocable Trust</em>. As Cassidy sings over a sequenced analog bassline, nine-tenths of the family&#39;s $2.4B+ fortress sits permanently beneath the waterline where the outside world can never see it. During the <code class=\"bs-inline-code\">4:12–4:45</code> coda, identical twins <strong>Evan</strong> (bass) and <strong>Tyler Wright</strong> (drums) spontaneously locked into a transient-aligned sixteenth-note kick-and-bass <strong>one-instrument rhythmic unison</strong> and synchronized stop-time ensemble punch where bass and drums fuse into a single composite instrument—instantly adopting it as their official twin signature on Track 7 (<em>&quot;Twin Frequency&quot;</em>) and future releases.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2015-reignition/the-iceberg-submerged"
         },
         {
@@ -8617,8 +8617,8 @@
           "version": "",
           "duration": "4:52",
           "hasStoryCinema": false,
-          "loreNote": "A high-energy, groove-driven 130 BPM 1980s arena rocker spotlighting Ryan, Cassidy, and Holly's maternal cousins, identical twin brothers **Evan** (bass guitar) and **Tyler Wright** (drums)—the unshakeable rhythmic engine of The Stardust Engine since 1986. Built around a syncopated slap-and-fingerstyle bass groove locked to Tyler's booming octoban fills and gated-reverb snare, the track celebrates the twins' telepathic connection both on stage and behind the wheel of *The Iron Horse*.",
-          "loreNoteHtml": "<p>A high-energy, groove-driven 130 BPM 1980s arena rocker spotlighting Ryan, Cassidy, and Holly&#39;s maternal cousins, identical twin brothers <strong>Evan</strong> (bass guitar) and <strong>Tyler Wright</strong> (drums)—the unshakeable rhythmic engine of The Stardust Engine since 1986. Built around a syncopated slap-and-fingerstyle bass groove locked to Tyler&#39;s booming octoban fills and gated-reverb snare, the track celebrates the twins&#39; telepathic connection both on stage and behind the wheel of <em>The Iron Horse</em>.</p>",
+          "loreNote": "A high-energy, groove-driven 130 BPM 1980s arena rocker spotlighting Ryan, Cassidy, and Holly's maternal cousins, identical twin brothers **Evan** (bass guitar) and **Tyler Wright** (drums)—the unshakeable rhythmic engine of The Stardust Engine since 1986. Built around the signature **one-instrument rhythmic unison** (transient-locked sixteenth-note kick-and-bass attacks and synchronized stop-time ensemble punches where four-string bass and acoustic drums sound like one single massive instrument) that the twins discovered during the `4:12–4:45` finale of Track 3 (*\"The Iceberg: Submerged\"*), the track celebrates their telepathic connection both on stage and behind the wheel of *The Iron Horse*.",
+          "loreNoteHtml": "<p>A high-energy, groove-driven 130 BPM 1980s arena rocker spotlighting Ryan, Cassidy, and Holly&#39;s maternal cousins, identical twin brothers <strong>Evan</strong> (bass guitar) and <strong>Tyler Wright</strong> (drums)—the unshakeable rhythmic engine of The Stardust Engine since 1986. Built around the signature <strong>one-instrument rhythmic unison</strong> (transient-locked sixteenth-note kick-and-bass attacks and synchronized stop-time ensemble punches where four-string bass and acoustic drums sound like one single massive instrument) that the twins discovered during the <code class=\"bs-inline-code\">4:12–4:45</code> finale of Track 3 (<em>&quot;The Iceberg: Submerged&quot;</em>), the track celebrates their telepathic connection both on stage and behind the wheel of <em>The Iron Horse</em>.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2015-reignition/twin-frequency-the-rhythm-section"
         },
         {
@@ -8678,65 +8678,58 @@
       "routePath": "/music/the-stardust-engine/2016-live-at-the-crucible",
       "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible",
       "title": "Live at the Crucible",
-      "subtitle": "3-Disc Live Box Set • Recorded Live Inside The Crucible (May 21, 2016) • Released Homecoming Weekend at the CPI Campus Bookstore (October 15, 2016)",
+      "subtitle": "5-Disc Live Album • Recorded Live Inside The Crucible (May 21, 2016) • Released Homecoming Weekend at the CPI Campus Bookstore (October 15, 2016)",
       "year": "2016",
       "temporalCoverage": "2016-10-15",
       "genre": "Live Stadium Rock / 1980s AOR / Progressive Symphonic Space-Rock / Collegiate Marching Band Rock",
       "isRockOpera": false,
-      "albumTypeLabel": "Box Set",
+      "albumTypeLabel": "Live Album",
       "cover1x1": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/album-art.jpg?v=d045e6f8",
       "socialPreview": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2016-live-at-the-crucible/social-preview.jpg?v=648ed895",
-      "description": "The band's most important live album. Recorded live on Saturday, May 21, 2016 inside The Crucible in Blacksburg, Virginia—Commonwealth Polytechnic Institute's 65,000-seat stadium and the loudest house in all of college football—and released commercially during CPI Homecoming Weekend on October 15, 2016. With no opening act, CPI Alumni (Class of 1989) return home for a seven-act, 34-track career-spanning stadium show marking the final concert of a touring The Stardust Engine before launching their annual Forger Nation Summer Festival residency in Blacksburg in August 2017. Opens with the 300-piece CPI Marching Forgers ('Ignition: The Forger's Call', 'CPI Tech Triumph', and 'The Stardust Engine'), includes the ONLY recorded live performance of Cassidy's 13-minute magnum opus 'Escape Velocity (Ad Astra)' anchoring the 10-song Twin Moons cosmic journey (Act III: Cosmic Tidal Lock + Act IV: Roche Limit & Mile Marker 98), an intimate four-song acoustic block pairing Our Own Frequency with a stripped-down piano-and-acoustic-guitar rendition of 'Still Your Safe Person', the live concert debut of 'Saturday Night Lights: The Crucible', a hometown singalong on 'Neon on the Huckleberry Trail', a false ending on 'Last Bus Home: Lights Out on Progress Street', and the secret 5:26 1980s Stadium Rock (AOR) closing reclamation of 'Electric Color'.",
-      "linerNotes": "Thirty years after four CPI undergraduates and their sixteen-year-old younger sister in a Progress Street garage won a 1986 student contest with a raw cassette tape—and sixteen-year-old Holly O'Connell protected it with her famous $1.00 Perpetual Mutual Cross-License—The Stardust Engine returned home to Blacksburg on Saturday, May 21, 2016 to take the stage inside The Crucible, the 65,000-seat concrete-and-Ironstone fortress of Commonwealth Polytechnic Institute (CPI) football. There was no opening act—just CPI Alumni (Class of 1989) coming home to play a full seven-act, 34-track career retrospective for their alma mater.\n\nAt the heart of the stadium show is the 10-song Twin Moons cosmic centerpiece (Acts III & IV), turning the open-air bowl of The Crucible into the Engine Room Records Planetarium under the Appalachian stars. Act III (Cosmic Tidal Lock — Cassidy's Zero-G Orbit) opens in astrophysical launch order with the 13-minute-3-second Live Album Premiere of Cassidy O'Connell's four-movement magnum opus, 'Escape Velocity (Ad Astra)'—making Live at the Crucible the ONLY live album where you can experience 'Escape Velocity (Ad Astra)' live—followed by 'Apoapsis', 'Second Apoapsis', 'The Spectrum (True Color)', and 'Moon 1: Tidal Lock'. Act IV (Roche Limit & Mile Marker 98 — Ryan's Heavy-Friction Orbit) answers with a matching 5-song counterbalance ('Moon 2: Roche Limit', 'Impact [Mile Marker 98]', 'Mayday: The Intercept', 'Star City: Orbital Ward', and 'Twin Moons: Touchdown') before Evan and Tyler step offstage for Act V's Our Own Frequency living-room acoustic block, where Ryan and Cassidy introduce 'Brother's Keeper' by announcing the end of global road touring and the launch of the annual Forger Nation Summer Festival residency in Blacksburg in August 2017, and flow from 2008's 'Safe Person' directly into a stripped-down piano-and-acoustic-guitar rendition of 2015's 'Still Your Safe Person'.\n\nPressed as a flagship 3-Disc Red Book Digital Audio CD Box Set (164:35 base musical runtime across 34 tracks, plus live stage transitions and ovations) and 4K Concert Blu-ray for CPI Homecoming Weekend on October 15, 2016—with pallet stacks debuting at midnight inside the CPI Campus Bookstore and bundled with the bonus 16-track 30th-Anniversary archival companion compilation The Forger's Call (bookended by the 1986 Crucible Stadium Version and 1986 Progress Street 'Demo Take 3' of 'Ignition: The Forger's Call', also available separately)—each disc is engineered around the 74-minute Red Book CD standard so no continuous musical suite is ever interrupted: Disc 1 ('Terrestrial Velocity: The Alma Mater Opening & Reignition', Tracks 1–11, 44:01 base runtime) captures the 300-piece CPI Marching Forgers opener and the high-energy Reignition/Vault block up to the stadium floodlight blackout after 'Steel and Synthetics'; Disc 2 ('Ad Astra: The Twin Moons Live Suite', Tracks 1–10, 60:59 base runtime) houses the entire unbroken 10-track progressive space-opera from 'Escape Velocity (Ad Astra)' through 'Twin Moons: Touchdown'; and Disc 3 ('Our Own Frequency & Saturday Night Lights: The Homecoming Finale', Tracks 1–13, 59:35 base runtime) opens in pin-drop silence with the four-song acoustic sanctuary set and Forger Nation Summer Festival announcement before roaring through 'Saturday Night Lights', 'Progress Street', 'Neon on the Huckleberry Trail', 'My Anchor Holds', the 'Last Bus Home' false ending, and the 300-piece Marching Forgers stadium-rock finale of 'Electric Color'.",
-      "linerNotesHtml": "<p>Thirty years after four CPI undergraduates and their sixteen-year-old younger sister in a Progress Street garage won a 1986 student contest with a raw cassette tape—and sixteen-year-old Holly O&#39;Connell protected it with her famous $1.00 Perpetual Mutual Cross-License—The Stardust Engine returned home to Blacksburg on Saturday, May 21, 2016 to take the stage inside The Crucible, the 65,000-seat concrete-and-Ironstone fortress of Commonwealth Polytechnic Institute (CPI) football. There was no opening act—just CPI Alumni (Class of 1989) coming home to play a full seven-act, 34-track career retrospective for their alma mater.</p>\n<p>At the heart of the stadium show is the 10-song Twin Moons cosmic centerpiece (Acts III &amp; IV), turning the open-air bowl of The Crucible into the Engine Room Records Planetarium under the Appalachian stars. Act III (Cosmic Tidal Lock — Cassidy&#39;s Zero-G Orbit) opens in astrophysical launch order with the 13-minute-3-second Live Album Premiere of Cassidy O&#39;Connell&#39;s four-movement magnum opus, &#39;Escape Velocity (Ad Astra)&#39;—making Live at the Crucible the ONLY live album where you can experience &#39;Escape Velocity (Ad Astra)&#39; live—followed by &#39;Apoapsis&#39;, &#39;Second Apoapsis&#39;, &#39;The Spectrum (True Color)&#39;, and &#39;Moon 1: Tidal Lock&#39;. Act IV (Roche Limit &amp; Mile Marker 98 — Ryan&#39;s Heavy-Friction Orbit) answers with a matching 5-song counterbalance (&#39;Moon 2: Roche Limit&#39;, &#39;Impact [Mile Marker 98]&#39;, &#39;Mayday: The Intercept&#39;, &#39;Star City: Orbital Ward&#39;, and &#39;Twin Moons: Touchdown&#39;) before Evan and Tyler step offstage for Act V&#39;s Our Own Frequency living-room acoustic block, where Ryan and Cassidy introduce &#39;Brother&#39;s Keeper&#39; by announcing the end of global road touring and the launch of the annual Forger Nation Summer Festival residency in Blacksburg in August 2017, and flow from 2008&#39;s &#39;Safe Person&#39; directly into a stripped-down piano-and-acoustic-guitar rendition of 2015&#39;s &#39;Still Your Safe Person&#39;.</p>\n<p>Pressed as a flagship 3-Disc Red Book Digital Audio CD Box Set (164:35 base musical runtime across 34 tracks, plus live stage transitions and ovations) and 4K Concert Blu-ray for CPI Homecoming Weekend on October 15, 2016—with pallet stacks debuting at midnight inside the CPI Campus Bookstore and bundled with the bonus 16-track 30th-Anniversary archival companion compilation The Forger&#39;s Call (bookended by the 1986 Crucible Stadium Version and 1986 Progress Street &#39;Demo Take 3&#39; of &#39;Ignition: The Forger&#39;s Call&#39;, also available separately)—each disc is engineered around the 74-minute Red Book CD standard so no continuous musical suite is ever interrupted: Disc 1 (&#39;Terrestrial Velocity: The Alma Mater Opening &amp; Reignition&#39;, Tracks 1–11, 44:01 base runtime) captures the 300-piece CPI Marching Forgers opener and the high-energy Reignition/Vault block up to the stadium floodlight blackout after &#39;Steel and Synthetics&#39;; Disc 2 (&#39;Ad Astra: The Twin Moons Live Suite&#39;, Tracks 1–10, 60:59 base runtime) houses the entire unbroken 10-track progressive space-opera from &#39;Escape Velocity (Ad Astra)&#39; through &#39;Twin Moons: Touchdown&#39;; and Disc 3 (&#39;Our Own Frequency &amp; Saturday Night Lights: The Homecoming Finale&#39;, Tracks 1–13, 59:35 base runtime) opens in pin-drop silence with the four-song acoustic sanctuary set and Forger Nation Summer Festival announcement before roaring through &#39;Saturday Night Lights&#39;, &#39;Progress Street&#39;, &#39;Neon on the Huckleberry Trail&#39;, &#39;My Anchor Holds&#39;, the &#39;Last Bus Home&#39; false ending, and the 300-piece Marching Forgers stadium-rock finale of &#39;Electric Color&#39;.</p>",
+      "description": "The band's definitive 5-disc, 10-act, 59-track career-spanning live stadium concert album. Recorded live on Saturday, May 21, 2016 from 6:00 PM to 11:00 PM inside The Crucible in Blacksburg, Virginia—Commonwealth Polytechnic Institute's 65,000-seat stadium—with a scheduled 35-minute Sunset Halftime Intermission at the two-hour mark for Ryan O'Connell's Protocol T-10 care and brother-and-sister autistic sensory reset, and released Homecoming Weekend (October 15, 2016). Opens with the 300-piece CPI Marching Forgers, unleashes the uncensored Without the Leash rock restorations and a three-song tribute to Holly O'Connell, premieres the complete 5-song Story of John & Erin in chronological order alongside Evan and Tyler Wright's one-instrument rhythmic-unison showcase on 'Twin Frequency' and Forger Nation's 65,000-voice vow on 'Empty Arenas', journeys after dark through the unbroken 12-song Twin Moons Planetarium Suite ('Escape Velocity [Ad Astra]', 'Plastic Sky', and 'Atmosphere'), strips down to grand piano and acoustic guitar for a 6-song Our Own Frequency sanctuary block bridging out via 'After the Show', and roars through 'Saturday Night Lights', 'Route 1', 'Neon on the Huckleberry Trail', and the secret 300-horn Operation Anvil 1980s Stadium Rock reclamation of 'Electric Color'.",
+      "linerNotes": "Thirty years after four CPI undergraduates and their sixteen-year-old younger sister won a 1986 student anthem contest with a cassette protected by Holly O'Connell's famous $1.00 Perpetual Mutual Cross-License, The Stardust Engine came home to Blacksburg on Saturday, May 21, 2016 for the final concert of their global touring career: a monumental four-and-a-half-hour, ten-act, fifty-nine-song stadium celebration inside The Crucible. With the Forger Nation Tailgate Plaza opening at 4:00 PM ($5.00 Smokin' Anvil BBQ plates and zero-fare Blue Ridge Transit Crucible Shuttles), bowl gates at 5:00 PM, and downbeat at 6:00 PM in warm Appalachian sunlight, Holly engineered a scheduled 35-minute Sunset Halftime Intermission right at the 8:05 PM two-hour mark—giving 52-year-old Ryan an unhurried Protocol T-10 and pressure-relief reset, 49-year-old Cassidy twenty-five minutes of dim sensory quiet with her safe person, and all 65,000 fans an accessible halftime break as the 8:28 PM sun dropped behind the Blue Ridge.\n\nHalf 1 spans Discs 1 and 2 (28 tracks, ~2 hours live). Disc 1 opens with all 300 members of the CPI Marching Forgers ('Ignition', 'CPI Tech Triumph', and 'The Stardust Engine') before unleashing the uncensored Without the Leash restorations ('Same Old Song', Cassidy's fierce 'Out of Time' into 'Not Your Doll', 'Another Night', 'Shadow Dancing'), 1986's 'Radio Silence', 'Break the Walls', and a three-song salute to Holly O'Connell ('The Contract', 'Fifth Gear: The Architect's Shield', and 'The Iceberg: Submerged'—closing on Evan and Tyler's newly discovered one-instrument rhythmic unison). Disc 2 kicks off with the massive two-minute Arena Mix stadium vamp of 'Chain Reaction', premieres the complete five-song Blacksburg campus saga Before the Distance: The Story of John & Erin in chronological order for the very first time (with young Ryan-and-Cassidy-lookalike actors projected on the 120-foot screen), spotlights Evan and Tyler's bass-and-drum rhythmic-unison clinic on 'Twin Frequency', roars through 'Fifty-Two to Nothing', and closes Half 1 at golden-hour dusk on 'Empty Arenas'—where 65,000 Forgers hijack the chorus to promise they have the family's back forever.\n\nHalf 2 spans Discs 3, 4, and 5 (31 tracks) under pitch-black Appalachian starlight. Disc 3 houses the unbroken 12-song Twin Moons Planetarium Suite (70:13)—balancing Cassidy's six-song Zero-G orbit ('Escape Velocity [Ad Astra]', 'Apoapsis', 'Second Apoapsis', 'The Spectrum', Starfield Calibration's 'Plastic Sky', and 'Moon 1: Tidal Lock') with Ryan's six-song Heavy-Friction orbit ('Moon 2: Roche Limit', 'Impact', 'Mayday', 'Star City: Orbital Ward', Starfield Calibration's finalized 'Atmosphere' re-entry burn, and 'Twin Moons: Touchdown'). Disc 4 dims to two warm living-room spotlights for a six-song acoustic grand-piano and six-string Our Own Frequency block ('Our Own Frequency', 'Upright & Amplifier', 'Ten Years in the Quiet', 'Brother's Keeper' with the August 2017 Blacksburg Summer Festival announcement, 'Safe Person', and 'Still Your Safe Person') before 'After the Show' bridges from 44 seconds of bare piano and acoustic guitar straight into Tyler's thunderous gated drum fill and the full band's return on 'Echoes in the Wire' and 'Worlds Apart'. Disc 5 blazes all four floodlight towers to 100% power for 'Saturday Night Lights: The Crucible', 'Progress Street', 'Route 1: Midnight Headlights', Forger Nation's spontaneous takeover of 'Neon on the Huckleberry Trail', 'Where the Stars Still Burn', the 'Last Bus Home' blackout false ending, and Operation Anvil's 300-horn 1980s Stadium Rock reclamation of 'Electric Color'.",
+      "linerNotesHtml": "<p>Thirty years after four CPI undergraduates and their sixteen-year-old younger sister won a 1986 student anthem contest with a cassette protected by Holly O&#39;Connell&#39;s famous $1.00 Perpetual Mutual Cross-License, The Stardust Engine came home to Blacksburg on Saturday, May 21, 2016 for the final concert of their global touring career: a monumental four-and-a-half-hour, ten-act, fifty-nine-song stadium celebration inside The Crucible. With the Forger Nation Tailgate Plaza opening at 4:00 PM ($5.00 Smokin&#39; Anvil BBQ plates and zero-fare Blue Ridge Transit Crucible Shuttles), bowl gates at 5:00 PM, and downbeat at 6:00 PM in warm Appalachian sunlight, Holly engineered a scheduled 35-minute Sunset Halftime Intermission right at the 8:05 PM two-hour mark—giving 52-year-old Ryan an unhurried Protocol T-10 and pressure-relief reset, 49-year-old Cassidy twenty-five minutes of dim sensory quiet with her safe person, and all 65,000 fans an accessible halftime break as the 8:28 PM sun dropped behind the Blue Ridge.</p>\n<p>Half 1 spans Discs 1 and 2 (28 tracks, ~2 hours live). Disc 1 opens with all 300 members of the CPI Marching Forgers (&#39;Ignition&#39;, &#39;CPI Tech Triumph&#39;, and &#39;The Stardust Engine&#39;) before unleashing the uncensored Without the Leash restorations (&#39;Same Old Song&#39;, Cassidy&#39;s fierce &#39;Out of Time&#39; into &#39;Not Your Doll&#39;, &#39;Another Night&#39;, &#39;Shadow Dancing&#39;), 1986&#39;s &#39;Radio Silence&#39;, &#39;Break the Walls&#39;, and a three-song salute to Holly O&#39;Connell (&#39;The Contract&#39;, &#39;Fifth Gear: The Architect&#39;s Shield&#39;, and &#39;The Iceberg: Submerged&#39;—closing on Evan and Tyler&#39;s newly discovered one-instrument rhythmic unison). Disc 2 kicks off with the massive two-minute Arena Mix stadium vamp of &#39;Chain Reaction&#39;, premieres the complete five-song Blacksburg campus saga Before the Distance: The Story of John &amp; Erin in chronological order for the very first time (with young Ryan-and-Cassidy-lookalike actors projected on the 120-foot screen), spotlights Evan and Tyler&#39;s bass-and-drum rhythmic-unison clinic on &#39;Twin Frequency&#39;, roars through &#39;Fifty-Two to Nothing&#39;, and closes Half 1 at golden-hour dusk on &#39;Empty Arenas&#39;—where 65,000 Forgers hijack the chorus to promise they have the family&#39;s back forever.</p>\n<p>Half 2 spans Discs 3, 4, and 5 (31 tracks) under pitch-black Appalachian starlight. Disc 3 houses the unbroken 12-song Twin Moons Planetarium Suite (70:13)—balancing Cassidy&#39;s six-song Zero-G orbit (&#39;Escape Velocity [Ad Astra]&#39;, &#39;Apoapsis&#39;, &#39;Second Apoapsis&#39;, &#39;The Spectrum&#39;, Starfield Calibration&#39;s &#39;Plastic Sky&#39;, and &#39;Moon 1: Tidal Lock&#39;) with Ryan&#39;s six-song Heavy-Friction orbit (&#39;Moon 2: Roche Limit&#39;, &#39;Impact&#39;, &#39;Mayday&#39;, &#39;Star City: Orbital Ward&#39;, Starfield Calibration&#39;s finalized &#39;Atmosphere&#39; re-entry burn, and &#39;Twin Moons: Touchdown&#39;). Disc 4 dims to two warm living-room spotlights for a six-song acoustic grand-piano and six-string Our Own Frequency block (&#39;Our Own Frequency&#39;, &#39;Upright &amp; Amplifier&#39;, &#39;Ten Years in the Quiet&#39;, &#39;Brother&#39;s Keeper&#39; with the August 2017 Blacksburg Summer Festival announcement, &#39;Safe Person&#39;, and &#39;Still Your Safe Person&#39;) before &#39;After the Show&#39; bridges from 44 seconds of bare piano and acoustic guitar straight into Tyler&#39;s thunderous gated drum fill and the full band&#39;s return on &#39;Echoes in the Wire&#39; and &#39;Worlds Apart&#39;. Disc 5 blazes all four floodlight towers to 100% power for &#39;Saturday Night Lights: The Crucible&#39;, &#39;Progress Street&#39;, &#39;Route 1: Midnight Headlights&#39;, Forger Nation&#39;s spontaneous takeover of &#39;Neon on the Huckleberry Trail&#39;, &#39;Where the Stars Still Burn&#39;, the &#39;Last Bus Home&#39; blackout false ending, and Operation Anvil&#39;s 300-horn 1980s Stadium Rock reclamation of &#39;Electric Color&#39;.</p>",
       "studioArchives": [
         {
-          "title": "Act I: The 3-Song Alma Mater Opening with the CPI Marching Forgers",
+          "title": "The 8:05 PM Sunset Halftime Intermission: Protocol T-10, Sensory Reset & Accessible Dignity",
+          "icon": "clock",
+          "content": "Rather than forcing 52-year-old Ryan O'Connell (T10 paraplegia) and 49-year-old Cassidy O'Connell (autistic sensory load & CP spasticity) through a reckless four-hour marathon against Ryan's strict four-hour Protocol T-10 hydration/catheterization clock, Holly built a 35-minute Sunset Halftime Intermission (8:05–8:40 PM, straddling Blacksburg's 8:28 PM May 21 sunset) right between Disc 2 and Disc 3—giving Ryan and Cassidy a private reset in their 70°F green room, giving every fan in Accessible Section 104 an unhurried concourse break without missing a single note, and ensuring Half 2's Ad Astra Planetarium Suite began in true astronomical darkness.",
+          "contentHtml": "<p>Rather than forcing 52-year-old Ryan O&#39;Connell (T10 paraplegia) and 49-year-old Cassidy O&#39;Connell (autistic sensory load &amp; CP spasticity) through a reckless four-hour marathon against Ryan&#39;s strict four-hour Protocol T-10 hydration/catheterization clock, Holly built a 35-minute Sunset Halftime Intermission (8:05–8:40 PM, straddling Blacksburg&#39;s 8:28 PM May 21 sunset) right between Disc 2 and Disc 3—giving Ryan and Cassidy a private reset in their 70°F green room, giving every fan in Accessible Section 104 an unhurried concourse break without missing a single note, and ensuring Half 2&#39;s Ad Astra Planetarium Suite began in true astronomical darkness.</p>"
+        },
+        {
+          "title": "Without the Leash Live, The Holly Trilogy & Evan and Tyler's One-Instrument Rhythmic Unison",
           "icon": "drum",
-          "content": "Before May 21, 2016, the only way to hear 'Ignition: The Forger's Call' was to attend a CPI Home Football Game in person inside The Crucible. For the opening of Live at the Crucible, all 300 members of the CPI Marching Forgers ('The Engine Room' Kevlar snare battery and full brass line) take the field with the band for (1) the first-ever recorded live concert performance of 'Ignition: The Forger's Call', (2) the CPI Fight Song 'CPI Tech Triumph: The Marching Forgers', and (3) a massive brass-and-synth rendition of the band's traditional concert opener, 'The Stardust Engine', before the Marching Forgers exit the tunnel—seemingly for the night.",
-          "contentHtml": "<p>Before May 21, 2016, the only way to hear &#39;Ignition: The Forger&#39;s Call&#39; was to attend a CPI Home Football Game in person inside The Crucible. For the opening of Live at the Crucible, all 300 members of the CPI Marching Forgers (&#39;The Engine Room&#39; Kevlar snare battery and full brass line) take the field with the band for (1) the first-ever recorded live concert performance of &#39;Ignition: The Forger&#39;s Call&#39;, (2) the CPI Fight Song &#39;CPI Tech Triumph: The Marching Forgers&#39;, and (3) a massive brass-and-synth rendition of the band&#39;s traditional concert opener, &#39;The Stardust Engine&#39;, before the Marching Forgers exit the tunnel—seemingly for the night.</p>"
+          "content": "Four years after the 2012 Emancipation Box Set unsealed Without the Leash, Disc 1 brings those uncensored rock restorations home to 65,000 Forgers ('Same Old Song', 'Out of Time', 'Another Night', 'Shadow Dancing') and closes on a three-song tribute to Holly ('The Contract' -> 'Fifth Gear' -> 'The Iceberg: Submerged'). During the 2015 studio sessions for 'The Iceberg: Submerged', twins Evan and Tyler Wright discovered a transient-locked sixteenth-note kick-and-bass rhythmic unison and stop-time ensemble punch where bass and drums sound like one single composite instrument—unleashing it as their new twin signature on Disc 2's 'Twin Frequency: The Rhythm Section'.",
+          "contentHtml": "<p>Four years after the 2012 Emancipation Box Set unsealed Without the Leash, Disc 1 brings those uncensored rock restorations home to 65,000 Forgers (&#39;Same Old Song&#39;, &#39;Out of Time&#39;, &#39;Another Night&#39;, &#39;Shadow Dancing&#39;) and closes on a three-song tribute to Holly (&#39;The Contract&#39; -&gt; &#39;Fifth Gear&#39; -&gt; &#39;The Iceberg: Submerged&#39;). During the 2015 studio sessions for &#39;The Iceberg: Submerged&#39;, twins Evan and Tyler Wright discovered a transient-locked sixteenth-note kick-and-bass rhythmic unison and stop-time ensemble punch where bass and drums sound like one single composite instrument—unleashing it as their new twin signature on Disc 2&#39;s &#39;Twin Frequency: The Rhythm Section&#39;.</p>"
         },
         {
-          "title": "Act III: \"Cosmic Tidal Lock\" & The 13:03 Live Premiere of \"Escape Velocity (Ad Astra)\"",
+          "title": "First-Ever Complete 5-Song Live Performance of 'The Story of John & Erin' & Forger Nation's Vow",
+          "icon": "book-open",
+          "content": "Because 'Sanctuary in the Storm' and 'Not Her' remained locked in Holly's vault until 2007's Lost Sounds, Disc 2 marks the first time The Stardust Engine ever performed all five chapters of Before the Distance: The Story of John & Erin in chronological order—accompanied on the 120-foot screen by narrative scenes starring two young college-age actors resembling a 1986 Ryan and Cassidy two blocks from Kincaid Hall and Commonwealth Mall. At the end of Disc 2, 'Empty Arenas' sheds every trace of 1990 fear as 65,000 Forgers hijack the chorus to promise they have the family's back forever—priming the crowd for their spontaneous takeover of 'Neon on the Huckleberry Trail' on Disc 5.",
+          "contentHtml": "<p>Because &#39;Sanctuary in the Storm&#39; and &#39;Not Her&#39; remained locked in Holly&#39;s vault until 2007&#39;s Lost Sounds, Disc 2 marks the first time The Stardust Engine ever performed all five chapters of Before the Distance: The Story of John &amp; Erin in chronological order—accompanied on the 120-foot screen by narrative scenes starring two young college-age actors resembling a 1986 Ryan and Cassidy two blocks from Kincaid Hall and Commonwealth Mall. At the end of Disc 2, &#39;Empty Arenas&#39; sheds every trace of 1990 fear as 65,000 Forgers hijack the chorus to promise they have the family&#39;s back forever—priming the crowd for their spontaneous takeover of &#39;Neon on the Huckleberry Trail&#39; on Disc 5.</p>"
+        },
+        {
+          "title": "12-Song Twin Moons Suite ('Plastic Sky' & 'Atmosphere'), 'After the Show' Bridge & Operation Anvil",
           "icon": "shuttle-space",
-          "content": "Live at the Crucible is the ONLY live album in The Stardust Engine's catalog to feature Cassidy O'Connell's four-movement progressive symphonic rock suite, 'Escape Velocity (Ad Astra)' (13:03). Sequenced in Astrophysical Launch Order to open Act III: Cosmic Tidal Lock, all four stadium floodlight towers cut to black as Cassidy leads 65,000 fans from the trauma of the 1992 Friction trial ('Part I: The Cage') through the roaring rocket liftoff of 'Part II: Ignition (Ad Astra)', across the mid-track Main Engine Cutoff ovation at 06:30 into the weightless nebula of 'Part III: The Cosmos', and finally into the splashdown of 'Part IV: Re-entry (The New World)'—where 65,000 Forgers roar 'HELD BY THE SUN!' in unison before Cassidy whispers a breathless 'Thank you so much...' (bringing her 1990 'If You Walked Away' journey full circle). From there, the vessel coasts upward through 'Apoapsis', 'Second Apoapsis', and 'The Spectrum (True Color)' before locking into 'Moon 1: Tidal Lock'.",
-          "contentHtml": "<p>Live at the Crucible is the ONLY live album in The Stardust Engine&#39;s catalog to feature Cassidy O&#39;Connell&#39;s four-movement progressive symphonic rock suite, &#39;Escape Velocity (Ad Astra)&#39; (13:03). Sequenced in Astrophysical Launch Order to open Act III: Cosmic Tidal Lock, all four stadium floodlight towers cut to black as Cassidy leads 65,000 fans from the trauma of the 1992 Friction trial (&#39;Part I: The Cage&#39;) through the roaring rocket liftoff of &#39;Part II: Ignition (Ad Astra)&#39;, across the mid-track Main Engine Cutoff ovation at 06:30 into the weightless nebula of &#39;Part III: The Cosmos&#39;, and finally into the splashdown of &#39;Part IV: Re-entry (The New World)&#39;—where 65,000 Forgers roar &#39;HELD BY THE SUN!&#39; in unison before Cassidy whispers a breathless &#39;Thank you so much...&#39; (bringing her 1990 &#39;If You Walked Away&#39; journey full circle). From there, the vessel coasts upward through &#39;Apoapsis&#39;, &#39;Second Apoapsis&#39;, and &#39;The Spectrum (True Color)&#39; before locking into &#39;Moon 1: Tidal Lock&#39;.</p>"
-        },
-        {
-          "title": "Act IV: \"Roche Limit & Mile Marker 98\" — Ryan's 5-Song Heavy-Friction Counterbalance",
-          "icon": "meteor",
-          "content": "Directly answering Cassidy's five-song Zero-G orbit in Act III, Ryan O'Connell takes the helm for a matching five-song hard-rock block drawn from Disc 2 of 1997's Hard Reset and his 2003 solo-led concept album Mile Marker 98 ('Moon 2: Roche Limit', 'Impact [Mile Marker 98]', 'Mayday: The Intercept', 'Star City: Orbital Ward', and 'Twin Moons: Touchdown'). Translating the December 10, 1990 Interstate 81 Mile Marker 98 crash, his complete T10 spinal cord injury, and the strict 4-hour survival clock of 'Protocol T-10' into a high-friction cosmic collision and family rescue mission, Act IV brings both Twin Moons safely down on solid ground in Blacksburg right before the acoustic living-room block.",
-          "contentHtml": "<p>Directly answering Cassidy&#39;s five-song Zero-G orbit in Act III, Ryan O&#39;Connell takes the helm for a matching five-song hard-rock block drawn from Disc 2 of 1997&#39;s Hard Reset and his 2003 solo-led concept album Mile Marker 98 (&#39;Moon 2: Roche Limit&#39;, &#39;Impact [Mile Marker 98]&#39;, &#39;Mayday: The Intercept&#39;, &#39;Star City: Orbital Ward&#39;, and &#39;Twin Moons: Touchdown&#39;). Translating the December 10, 1990 Interstate 81 Mile Marker 98 crash, his complete T10 spinal cord injury, and the strict 4-hour survival clock of &#39;Protocol T-10&#39; into a high-friction cosmic collision and family rescue mission, Act IV brings both Twin Moons safely down on solid ground in Blacksburg right before the acoustic living-room block.</p>"
-        },
-        {
-          "title": "Act V: The \"Our Own Frequency\" Acoustic Block, \"Brother's Keeper\", \"Still Your Safe Person\" & The Forger Nation Summer Festival Residency",
-          "icon": "house-chimney-heart",
-          "content": "In 2008, during the middle of their Burnout Hiatus, Ryan and Cassidy recorded Our Own Frequency in complete secrecy in the living room of the Blacksburg house with just an acoustic guitar, a piano, and two microphones—never touring it, simply uploading it on a Tuesday morning with the one-sentence note: 'We're still here, and we're okay.' In Act V, Evan and Tyler leave the stage so brother and sister can share those deeply private songs live for the very first time ('Our Own Frequency', 'Brother's Keeper', and 'Safe Person'), followed immediately by a stripped-down acoustic grand piano and fingerpicked guitar rendition of 2015's 'Still Your Safe Person' as the seven-year living-room sequel to 'Safe Person'. Introducing the centerpiece 'Brother's Keeper'—an unflinchingly intimate look at how Cassidy and the family perform Ryan's daily ADLs (toileting, morning anti-atrophy leg stretches, and Cassidy sleeping on the outside edge of the bed pushed against the wall as a human bed-rail so Ryan doesn't roll off) while Ryan acts as her emotional anchor—Ryan explains why twenty-six years after the 1990 crash, the physical toll of those daily routines on the road makes tonight the last concert of a touring The Stardust Engine, and Cassidy unveils the annual Forger Nation Summer Festival launching in August 2017.",
-          "contentHtml": "<p>In 2008, during the middle of their Burnout Hiatus, Ryan and Cassidy recorded Our Own Frequency in complete secrecy in the living room of the Blacksburg house with just an acoustic guitar, a piano, and two microphones—never touring it, simply uploading it on a Tuesday morning with the one-sentence note: &#39;We&#39;re still here, and we&#39;re okay.&#39; In Act V, Evan and Tyler leave the stage so brother and sister can share those deeply private songs live for the very first time (&#39;Our Own Frequency&#39;, &#39;Brother&#39;s Keeper&#39;, and &#39;Safe Person&#39;), followed immediately by a stripped-down acoustic grand piano and fingerpicked guitar rendition of 2015&#39;s &#39;Still Your Safe Person&#39; as the seven-year living-room sequel to &#39;Safe Person&#39;. Introducing the centerpiece &#39;Brother&#39;s Keeper&#39;—an unflinchingly intimate look at how Cassidy and the family perform Ryan&#39;s daily ADLs (toileting, morning anti-atrophy leg stretches, and Cassidy sleeping on the outside edge of the bed pushed against the wall as a human bed-rail so Ryan doesn&#39;t roll off) while Ryan acts as her emotional anchor—Ryan explains why twenty-six years after the 1990 crash, the physical toll of those daily routines on the road makes tonight the last concert of a touring The Stardust Engine, and Cassidy unveils the annual Forger Nation Summer Festival launching in August 2017.</p>"
-        },
-        {
-          "title": "The Sacred Rule of \"Saturday Night Lights: The Crucible\" & How Forger Nation Claimed \"Neon on the Huckleberry Trail\"",
-          "icon": "football-helmet",
-          "content": "Although the studio master of 'Saturday Night Lights: The Crucible' premiered over the stadium PA between the 3rd and 4th quarters on October 8, 2004, The Stardust Engine never performed the song on a concert stage until this May 21, 2016 homecoming—honoring their permanent vow that 'Saturday Night Lights: The Crucible' will ONLY ever be played live when performing inside The Crucible. That fourth-quarter sprint flows straight into 'Progress Street: Where the Fire Began' and 'Neon on the Huckleberry Trail'—a deep album cut from 2015's Reignition that cuts so close to home that the Crucible audience spontaneously hijacks it and makes the decision for the band. While out-of-towners in the stands don't know the local geography, every Forger knows the six-mile paved path from the Pendleton Library lawn to Christiansburg, and older alumni who fondly remember the historic Huckleberry Train (which ran until 1958) join 20-year-old undergrads in drowning out the stage monitors; completely caught off guard by the unexpected roar, Ryan and Cassidy go with the flow as Ryan screams 'Take it, Forger Nation! It's yours!' and both step back from their microphones in awe.",
-          "contentHtml": "<p>Although the studio master of &#39;Saturday Night Lights: The Crucible&#39; premiered over the stadium PA between the 3rd and 4th quarters on October 8, 2004, The Stardust Engine never performed the song on a concert stage until this May 21, 2016 homecoming—honoring their permanent vow that &#39;Saturday Night Lights: The Crucible&#39; will ONLY ever be played live when performing inside The Crucible. That fourth-quarter sprint flows straight into &#39;Progress Street: Where the Fire Began&#39; and &#39;Neon on the Huckleberry Trail&#39;—a deep album cut from 2015&#39;s Reignition that cuts so close to home that the Crucible audience spontaneously hijacks it and makes the decision for the band. While out-of-towners in the stands don&#39;t know the local geography, every Forger knows the six-mile paved path from the Pendleton Library lawn to Christiansburg, and older alumni who fondly remember the historic Huckleberry Train (which ran until 1958) join 20-year-old undergrads in drowning out the stage monitors; completely caught off guard by the unexpected roar, Ryan and Cassidy go with the flow as Ryan screams &#39;Take it, Forger Nation! It&#39;s yours!&#39; and both step back from their microphones in awe.</p>"
-        },
-        {
-          "title": "Operation Anvil: The \"Last Bus Home\" False Ending & The 1:40 Reveal of \"Electric Color\"",
-          "icon": "file-shield",
-          "content": "At the close of Act VI, the band staged 'Last Bus Home: Lights Out on Progress Street' as a convincing false ending—turning the stage switches off and plunging the stadium into darkness so the audience believed the stadium show was over. Then, in the pitch dark, all 300 members of the CPI Marching Forgers marched back onto the stage to join the band for Act VII: a secret 5-minute-26-second 1980s AOR Stadium Rock reclamation of 'Electric Color' (protected all semester by Holly's $300,000 student escrow and Cassidy's 'Exercise 87-B' decoy charts). Because the 77-second AOR guitar and 300-horn brass overture sounds nothing like the 1987 Dance Synth-Pop single, not even fans in Section 104, Row A recognized the song until 1:40 on the dot, when Cassidy belted: 'Woke up this morning, the world was gray...'",
-          "contentHtml": "<p>At the close of Act VI, the band staged &#39;Last Bus Home: Lights Out on Progress Street&#39; as a convincing false ending—turning the stage switches off and plunging the stadium into darkness so the audience believed the stadium show was over. Then, in the pitch dark, all 300 members of the CPI Marching Forgers marched back onto the stage to join the band for Act VII: a secret 5-minute-26-second 1980s AOR Stadium Rock reclamation of &#39;Electric Color&#39; (protected all semester by Holly&#39;s $300,000 student escrow and Cassidy&#39;s &#39;Exercise 87-B&#39; decoy charts). Because the 77-second AOR guitar and 300-horn brass overture sounds nothing like the 1987 Dance Synth-Pop single, not even fans in Section 104, Row A recognized the song until 1:40 on the dot, when Cassidy belted: &#39;Woke up this morning, the world was gray...&#39;</p>"
-        },
-        {
-          "title": "For Forgers, By Forgers: The $15M Scalper Lockout & Zero Backing Tracks",
-          "icon": "id-card-clip",
-          "content": "Under Addendum No. 3 to her 1986 Cross-License, Holly O'Connell walked away from an estimated $12M–$15M+ in dynamic-pricing stadium gross by buying out all ~35,000 Field Level and Lower Bowl seats upfront and selling them AT COST through CPI's Zero-Knowledge SAML 2.0 Poly Pass portal. On stage, because the band strictly refuses to use pre-recorded backing tracks, the core four-piece family is backed on the stage-left riser by their 5-piece 'Orbital Crew' stadium touring section: Marcus Vance (rhythm guitar/12-string/pedal steel), Darius 'Doc' Holloway (second drum kit/percussion), Claire Lindqvist (auxiliary analog polyphonic synthesizers and tonewheel organ), and CPI Jazz soloists Prof. Julian Vance (trumpet/flugelhorn) and Elena Rostova (tenor/baritone sax).",
-          "contentHtml": "<p>Under Addendum No. 3 to her 1986 Cross-License, Holly O&#39;Connell walked away from an estimated $12M–$15M+ in dynamic-pricing stadium gross by buying out all ~35,000 Field Level and Lower Bowl seats upfront and selling them AT COST through CPI&#39;s Zero-Knowledge SAML 2.0 Poly Pass portal. On stage, because the band strictly refuses to use pre-recorded backing tracks, the core four-piece family is backed on the stage-left riser by their 5-piece &#39;Orbital Crew&#39; stadium touring section: Marcus Vance (rhythm guitar/12-string/pedal steel), Darius &#39;Doc&#39; Holloway (second drum kit/percussion), Claire Lindqvist (auxiliary analog polyphonic synthesizers and tonewheel organ), and CPI Jazz soloists Prof. Julian Vance (trumpet/flugelhorn) and Elena Rostova (tenor/baritone sax).</p>"
+          "content": "Disc 3 expands the unbroken Twin Moons Planetarium Suite to a symmetrical 6+6 songs (70:13) by adding Starfield Calibration's 'Plastic Sky' to Cassidy's Zero-G orbit and the finalized Starfield Calibration arrangement of 'Atmosphere' between 'Star City: Orbital Ward' and 'Twin Moons: Touchdown' as literal atmospheric re-entry fire. On Disc 4, 'After the Show' follows the six-song acoustic Our Own Frequency block—playing 44 seconds on bare piano and acoustic guitar before Tyler's gated drum fill crashes the full band back in toward Disc 5's fourth-quarter sprint and 300-horn Operation Anvil finale.",
+          "contentHtml": "<p>Disc 3 expands the unbroken Twin Moons Planetarium Suite to a symmetrical 6+6 songs (70:13) by adding Starfield Calibration&#39;s &#39;Plastic Sky&#39; to Cassidy&#39;s Zero-G orbit and the finalized Starfield Calibration arrangement of &#39;Atmosphere&#39; between &#39;Star City: Orbital Ward&#39; and &#39;Twin Moons: Touchdown&#39; as literal atmospheric re-entry fire. On Disc 4, &#39;After the Show&#39; follows the six-song acoustic Our Own Frequency block—playing 44 seconds on bare piano and acoustic guitar before Tyler&#39;s gated drum fill crashes the full band back in toward Disc 5&#39;s fourth-quarter sprint and 300-horn Operation Anvil finale.</p>"
         }
       ],
       "liveTranscript": null,
-      "loreLinks": [],
-      "totalTracks": 34,
-      "tracksWithNotesCount": 34,
+      "loreLinks": [
+        {
+          "label": "Open Complete 5-Disc Live at the Crucible Dossier (stardust.raggiesoft.com)",
+          "url": "https://stardust.raggiesoft.com/live-at-the-crucible",
+          "description": "Explore the full disc-by-disc, act-by-act homecoming dossier and individual disc pages for all 5 discs and 59 recordings."
+        },
+        {
+          "label": "Read Book 6: Live at the Crucible (May 21, 2016) in The Stardust Engine",
+          "url": "https://books.raggiesoft.com/stardust-engine/book-6-reignition-live-at-the-crucible-2015-2016/chapter-1-live-at-the-crucible-may-21-2016/part-1-protocol-t-10-the-15m-lockout-operation-anvil",
+          "description": "Experience all ten acts, the 8:05 PM Sunset Halftime reset, and Operation Anvil from Ryan O'Connell's onstage perspective."
+        }
+      ],
+      "totalTracks": 59,
+      "tracksWithNotesCount": 59,
       "tracks": [
         {
           "disc": 1,
@@ -8745,7 +8738,7 @@
           "title": "Ignition: The Forger's Call",
           "version": "Live at the Crucible",
           "duration": "4:55",
-          "hasStoryCinema": false,
+          "hasStoryCinema": true,
           "loreNote": "The very first time in history that **\"Ignition: The Forger's Call\"** was ever played and recorded for a live concert release (previously, the only way to hear *Ignition* was to attend a CPI Home Football Game in person inside **The Crucible**). With no opening act—just CPI Alumni (*Class of 1989*) coming home to play for their alma mater—Ryan O'Connell rolls out to the edge of the stage in his manual chair, recalls the 1986 student contest cassette protected by 16-year-old Holly O'Connell's `$1.00` Perpetual Mutual Cross-License, and cues the stadium blackout. As Tyler strikes his steel brake drum and 65,000 Ironheads execute **The Stomp** on the galvanized bleachers of **The Anvil** until the Copernicus Hall seismographs spike, the four-piece rock band and the 300-piece **CPI Marching Forgers** erupt into a deafening call-and-response of **\"IGNITION!\"**",
           "loreNoteHtml": "<p>The very first time in history that <strong>&quot;Ignition: The Forger&#39;s Call&quot;</strong> was ever played and recorded for a live concert release (previously, the only way to hear <em>Ignition</em> was to attend a CPI Home Football Game in person inside <strong>The Crucible</strong>). With no opening act—just CPI Alumni (<em>Class of 1989</em>) coming home to play for their alma mater—Ryan O&#39;Connell rolls out to the edge of the stage in his manual chair, recalls the 1986 student contest cassette protected by 16-year-old Holly O&#39;Connell&#39;s <code class=\"bs-inline-code\">$1.00</code> Perpetual Mutual Cross-License, and cues the stadium blackout. As Tyler strikes his steel brake drum and 65,000 Ironheads execute <strong>The Stomp</strong> on the galvanized bleachers of <strong>The Anvil</strong> until the Copernicus Hall seismographs spike, the four-piece rock band and the 300-piece <strong>CPI Marching Forgers</strong> erupt into a deafening call-and-response of <strong>&quot;IGNITION!&quot;</strong></p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/ignition-the-forgers-call"
@@ -8769,7 +8762,7 @@
           "title": "The Stardust Engine",
           "version": "Live at the Crucible",
           "duration": "4:55",
-          "hasStoryCinema": false,
+          "hasStoryCinema": true,
           "loreNote": "While standard Stardust Engine concerts open directly with **\"The Stardust Engine\"**, here at their alma mater it serves as the culminating third movement of the opening sequence—performed with all 300 members of the **CPI Marching Forgers** still on the stage! Harmonizing 300 collegiate brass instruments and sousaphones with Cassidy's iconic 1986 **\"Stardust\"** analog synthesizer leitmotif and locking the Kevlar snare battery to Ryan's **\"Engine\"** guitar and Tyler's gated drums, the performance brings the stadium to a fever pitch before the Marching Forgers march off through the field tunnel—convincing everyone in the building that their guest appearance for the night is over.",
           "loreNoteHtml": "<p>While standard Stardust Engine concerts open directly with <strong>&quot;The Stardust Engine&quot;</strong>, here at their alma mater it serves as the culminating third movement of the opening sequence—performed with all 300 members of the <strong>CPI Marching Forgers</strong> still on the stage! Harmonizing 300 collegiate brass instruments and sousaphones with Cassidy&#39;s iconic 1986 <strong>&quot;Stardust&quot;</strong> analog synthesizer leitmotif and locking the Kevlar snare battery to Ryan&#39;s <strong>&quot;Engine&quot;</strong> guitar and Tyler&#39;s gated drums, the performance brings the stadium to a fever pitch before the Marching Forgers march off through the field tunnel—convincing everyone in the building that their guest appearance for the night is over.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-stardust-engine"
@@ -8789,18 +8782,30 @@
         {
           "disc": 1,
           "track": 5,
-          "slug": "hard-reset",
-          "title": "Hard Reset",
+          "slug": "same-old-song",
+          "title": "Same Old Song",
           "version": "Live at the Crucible",
-          "duration": "3:44",
+          "duration": "4:07",
           "hasStoryCinema": false,
-          "loreNote": "Rewinding to the 1997 title track that launched their independent stadium era after buying out their masters in 1996, Ryan and Cassidy trade blistering verses over Evan and Tyler's pounding arena rhythm section.",
-          "loreNoteHtml": "<p>Rewinding to the 1997 title track that launched their independent stadium era after buying out their masters in 1996, Ryan and Cassidy trade blistering verses over Evan and Tyler&#39;s pounding arena rhythm section.</p>",
-          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/hard-reset"
+          "loreNote": "Unleashing the uncensored April 6, 1989 *Without the Leash* (*Raw Guitar Mix*) arrangement live inside The Crucible! Singing *\"Turn on the keyboard, keep the guitar low... I'm dreaming of a feedback wail / A drum kit hit like a hammer on a nail\"* in front of 65,000 hometown Forgers with Ryan's 100-watt tube stacks wide open turns a 1989 studio Trojan Horse into a roof-less stadium victory lap.",
+          "loreNoteHtml": "<p>Unleashing the uncensored April 6, 1989 <em>Without the Leash</em> (<em>Raw Guitar Mix</em>) arrangement live inside The Crucible! Singing <em>&quot;Turn on the keyboard, keep the guitar low... I&#39;m dreaming of a feedback wail / A drum kit hit like a hammer on a nail&quot;</em> in front of 65,000 hometown Forgers with Ryan&#39;s 100-watt tube stacks wide open turns a 1989 studio Trojan Horse into a roof-less stadium victory lap.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/same-old-song"
         },
         {
           "disc": 1,
           "track": 6,
+          "slug": "out-of-time",
+          "title": "Out of Time",
+          "version": "Live at the Crucible",
+          "duration": "2:56",
+          "hasStoryCinema": false,
+          "loreNote": "Setting up a blistering sister-fronted one-two rock punch straight into *\"Not Your Doll\"*, Cassidy throws on her black leather stage jacket early and tears into the ferocious `2:56` *Without the Leash* (*Uncut Garage Take*) arrangement of **\"Out of Time\"** (*\"This ain't your product, this life is mine!\"*)—reclaiming on home turf the exact 1987 vocal pass that terrified Sunset Boulevard into varispeeding a 95-second surfer-band camouflage cut.",
+          "loreNoteHtml": "<p>Setting up a blistering sister-fronted one-two rock punch straight into <em>&quot;Not Your Doll&quot;</em>, Cassidy throws on her black leather stage jacket early and tears into the ferocious <code class=\"bs-inline-code\">2:56</code> <em>Without the Leash</em> (<em>Uncut Garage Take</em>) arrangement of <strong>&quot;Out of Time&quot;</strong> (<em>&quot;This ain&#39;t your product, this life is mine!&quot;</em>)—reclaiming on home turf the exact 1987 vocal pass that terrified Sunset Boulevard into varispeeding a 95-second surfer-band camouflage cut.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/out-of-time"
+        },
+        {
+          "disc": 1,
+          "track": 7,
           "slug": "not-your-doll",
           "title": "Not Your Doll",
           "version": "Live at the Crucible",
@@ -8812,7 +8817,175 @@
         },
         {
           "disc": 1,
+          "track": 8,
+          "slug": "another-night",
+          "title": "Another Night",
+          "version": "Live at the Crucible",
+          "duration": "3:17",
+          "hasStoryCinema": false,
+          "loreNote": "Seeded directly from the family's beloved `3:17` *Without the Leash* (*Restored Guitar Mix*)—the band's permanent live concert arrangement of **\"Another Night\"**. Unlike 1989's permanently retired *\"If You Walked Away\"*, this classic 1987 heartbreak power ballad never bothered Cassidy in the slightest; backed by Ryan's soaring chorus-drenched guitar and weeping 22-second bridge solo, 49-year-old Cassidy belts ***\"FOR GOODNESS SAKE!\"*** three times to the upper Ironstone catwalks to a roaring ovation.",
+          "loreNoteHtml": "<p>Seeded directly from the family&#39;s beloved <code class=\"bs-inline-code\">3:17</code> <em>Without the Leash</em> (<em>Restored Guitar Mix</em>)—the band&#39;s permanent live concert arrangement of <strong>&quot;Another Night&quot;</strong>. Unlike 1989&#39;s permanently retired <em>&quot;If You Walked Away&quot;</em>, this classic 1987 heartbreak power ballad never bothered Cassidy in the slightest; backed by Ryan&#39;s soaring chorus-drenched guitar and weeping 22-second bridge solo, 49-year-old Cassidy belts <strong><em>&quot;FOR GOODNESS SAKE!&quot;</em></strong> three times to the upper Ironstone catwalks to a roaring ovation.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/another-night"
+        },
+        {
+          "disc": 1,
+          "track": 9,
+          "slug": "radio-silence",
+          "title": "Radio Silence",
+          "version": "Live at the Crucible",
+          "duration": "4:29",
+          "hasStoryCinema": false,
+          "loreNote": "First tracked onto four-track cassette by seventeen-year-old Holly O'Connell on Progress Street in 1986 and rejected by Apex A&R during *Electric Color* pre-production, **\"Radio Silence\"** (from *Lost Sounds* and *Draper & Progress Blueprints*) roars across the open-air bowl as a brooding synth-and-guitar showcase.",
+          "loreNoteHtml": "<p>First tracked onto four-track cassette by seventeen-year-old Holly O&#39;Connell on Progress Street in 1986 and rejected by Apex A&amp;R during <em>Electric Color</em> pre-production, <strong>&quot;Radio Silence&quot;</strong> (from <em>Lost Sounds</em> and <em>Draper &amp; Progress Blueprints</em>) roars across the open-air bowl as a brooding synth-and-guitar showcase.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/radio-silence"
+        },
+        {
+          "disc": 1,
+          "track": 10,
+          "slug": "shadow-dancing",
+          "title": "Shadow Dancing",
+          "version": "Live at the Crucible",
+          "duration": "4:37",
+          "hasStoryCinema": false,
+          "loreNote": "Performed in its full `4:37` *Without the Leash* (*Restored Guitar Mix*) glory as the May sun begins dipping toward the Blue Ridge Mountains—restoring Ryan's delay-drenched nocturnal guitar leads and 36-second crying bridge solo that Vance Sterling had muted on Side B of *Neon Hearts*.",
+          "loreNoteHtml": "<p>Performed in its full <code class=\"bs-inline-code\">4:37</code> <em>Without the Leash</em> (<em>Restored Guitar Mix</em>) glory as the May sun begins dipping toward the Blue Ridge Mountains—restoring Ryan&#39;s delay-drenched nocturnal guitar leads and 36-second crying bridge solo that Vance Sterling had muted on Side B of <em>Neon Hearts</em>.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/shadow-dancing"
+        },
+        {
+          "disc": 1,
+          "track": 11,
+          "slug": "break-the-walls",
+          "title": "Break the Walls",
+          "version": "Live at the Crucible",
+          "duration": "5:30",
+          "hasStoryCinema": false,
+          "loreNote": "Reprising the legendary Twin Cities liberation arrangement from *Live in Minneapolis*, Ryan and Cassidy tear through *Electric Color*'s Side B pressure-valve rocker (*\"Smiling for the cameras on a plastic stage\"*), with Cassidy stepping forward to sing *\"They turned the synths up, drowned the sound!\"* before locking her synthesizer lead in tight harmony with Ryan's neoclassical guitar solo.",
+          "loreNoteHtml": "<p>Reprising the legendary Twin Cities liberation arrangement from <em>Live in Minneapolis</em>, Ryan and Cassidy tear through <em>Electric Color</em>&#39;s Side B pressure-valve rocker (<em>&quot;Smiling for the cameras on a plastic stage&quot;</em>), with Cassidy stepping forward to sing <em>&quot;They turned the synths up, drowned the sound!&quot;</em> before locking her synthesizer lead in tight harmony with Ryan&#39;s neoclassical guitar solo.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/break-the-walls"
+        },
+        {
+          "disc": 1,
+          "track": 12,
+          "slug": "the-contract",
+          "title": "The Contract",
+          "version": "Live at the Crucible",
+          "duration": "3:18",
+          "hasStoryCinema": false,
+          "loreNote": "Kicking off Disc 1's closing three-song tribute to younger sister, Band Manager, and General Counsel **Holly O'Connell** (*\"The Contract\"* -> *\"Fifth Gear: The Architect's Shield\"* -> *\"The Iceberg: Submerged\"*), the band digs into their 1992 emancipation punk-rock slam from *Lost Sounds* and *Without the Leash* while pointing straight over at Holly's Stage-Left console.",
+          "loreNoteHtml": "<p>Kicking off Disc 1&#39;s closing three-song tribute to younger sister, Band Manager, and General Counsel <strong>Holly O&#39;Connell</strong> (<em>&quot;The Contract&quot;</em> -&gt; <em>&quot;Fifth Gear: The Architect&#39;s Shield&quot;</em> -&gt; <em>&quot;The Iceberg: Submerged&quot;</em>), the band digs into their 1992 emancipation punk-rock slam from <em>Lost Sounds</em> and <em>Without the Leash</em> while pointing straight over at Holly&#39;s Stage-Left console.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-contract"
+        },
+        {
+          "disc": 1,
+          "track": 13,
+          "slug": "fifth-gear-the-architects-shield",
+          "title": "Fifth Gear: The Architect's Shield",
+          "version": "Live at the Crucible",
+          "duration": "4:39",
+          "hasStoryCinema": false,
+          "loreNote": "Part 2 of Disc 1's closing three-song salute to younger sister, Band Manager, and General Counsel **Holly O'Connell** (*\"The Contract\"* -> *\"Fifth Gear: The Architect's Shield\"* -> *\"The Iceberg: Submerged\"*). Pointing straight over at 47-year-old Holly blushing beside her Stage-Left operations desk, Cassidy leads 65,000 fellow CPI alumni in 2004's *Progress Street* tribute to the sister who schooled corporate executives, earned her Class A CDL and heavy-vehicle mechanic certifications, and kept every wheel on the road.",
+          "loreNoteHtml": "<p>Part 2 of Disc 1&#39;s closing three-song salute to younger sister, Band Manager, and General Counsel <strong>Holly O&#39;Connell</strong> (<em>&quot;The Contract&quot;</em> -&gt; <em>&quot;Fifth Gear: The Architect&#39;s Shield&quot;</em> -&gt; <em>&quot;The Iceberg: Submerged&quot;</em>). Pointing straight over at 47-year-old Holly blushing beside her Stage-Left operations desk, Cassidy leads 65,000 fellow CPI alumni in 2004&#39;s <em>Progress Street</em> tribute to the sister who schooled corporate executives, earned her Class A CDL and heavy-vehicle mechanic certifications, and kept every wheel on the road.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/fifth-gear-the-architects-shield"
+        },
+        {
+          "disc": 1,
+          "track": 14,
+          "slug": "the-iceberg-submerged",
+          "title": "The Iceberg: Submerged",
+          "version": "Live at the Crucible",
+          "duration": "4:46",
+          "hasStoryCinema": false,
+          "loreNote": "Closing Disc 1 and completing the three-song tribute to Holly O'Connell, Cassidy unleashes 2015's *Reignition* favorite celebrating Holly passing the Delaware Bar in August 2015 and executing \"The Delaware Migration\" (*\"Like an iceberg—nine-tenths underneath the sea!\"*). In the `4:12–4:46` coda—right under Cassidy's spoken *\"Submerged and untouchable... Thank you, Holly\"*—identical twins **Evan** and **Tyler Wright** lock into the exact **one-instrument rhythmic unison** (transient-locked sixteenth-note kick-and-bass ostinato culminating in synchronized stop-time unison punches) that they first discovered during the 2015 studio sessions for this very song, directly foreshadowing their expanded hometown showcase on Disc 2's *\"Twin Frequency: The Rhythm Section\"*!",
+          "loreNoteHtml": "<p>Closing Disc 1 and completing the three-song tribute to Holly O&#39;Connell, Cassidy unleashes 2015&#39;s <em>Reignition</em> favorite celebrating Holly passing the Delaware Bar in August 2015 and executing &quot;The Delaware Migration&quot; (<em>&quot;Like an iceberg—nine-tenths underneath the sea!&quot;</em>). In the <code class=\"bs-inline-code\">4:12–4:46</code> coda—right under Cassidy&#39;s spoken <em>&quot;Submerged and untouchable... Thank you, Holly&quot;</em>—identical twins <strong>Evan</strong> and <strong>Tyler Wright</strong> lock into the exact <strong>one-instrument rhythmic unison</strong> (transient-locked sixteenth-note kick-and-bass ostinato culminating in synchronized stop-time unison punches) that they first discovered during the 2015 studio sessions for this very song, directly foreshadowing their expanded hometown showcase on Disc 2&#39;s <em>&quot;Twin Frequency: The Rhythm Section&quot;</em>!</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-iceberg-submerged"
+        },
+        {
+          "disc": 2,
+          "track": 1,
+          "slug": "chain-reaction",
+          "title": "Chain Reaction",
+          "version": "Live at the Crucible",
+          "duration": "5:59",
+          "hasStoryCinema": false,
+          "loreNote": "Kicking off Disc 2 and Act III using the band's canonical set-starter seed—the `5:59` *Extended Arena Mix* from *Sunset Boulevard Neon*! Across a thrilling two-minute building stadium drum, bass, and sequencer intro vamp (`0:00–1:58`), 65,000 claps echo off the Ironstone tiers of The Crucible before Ryan and Cassidy detonate the 1989 \"Side B Rebellion\" breakout that fifteen Midwestern FM stations broke without label permission.",
+          "loreNoteHtml": "<p>Kicking off Disc 2 and Act III using the band&#39;s canonical set-starter seed—the <code class=\"bs-inline-code\">5:59</code> <em>Extended Arena Mix</em> from <em>Sunset Boulevard Neon</em>! Across a thrilling two-minute building stadium drum, bass, and sequencer intro vamp (<code class=\"bs-inline-code\">0:00–1:58</code>), 65,000 claps echo off the Ironstone tiers of The Crucible before Ryan and Cassidy detonate the 1989 &quot;Side B Rebellion&quot; breakout that fifteen Midwestern FM stations broke without label permission.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/chain-reaction"
+        },
+        {
+          "disc": 2,
+          "track": 2,
+          "slug": "seconds-into-forever",
+          "title": "Seconds Into Forever",
+          "version": "Live at the Crucible",
+          "duration": "2:32",
+          "hasStoryCinema": false,
+          "loreNote": "**HISTORIC LIVE PREMIERE — PART I OF V (*BEFORE THE DISTANCE: THE STORY OF JOHN & ERIN*).** For the first time in band history, The Stardust Engine performs all five chapters of their Blacksburg campus narrative in chronological order—standing literally two blocks from Kincaid Hall, Keystone Bridge, Commonwealth Mall, and Progress Street NE! As *Engine Room Films* illuminates the 120-foot curved LED screen with newly shot narrative scenes starring two young college-age actors who could pass for a 1986 Ryan and Cassidy portraying fraternal twins John and Erin, Ryan sings the 85 BPM Kincaid Hall speed-dating ballad that was *supposed* to be playing when John sat down across from a stranger—right before the student organizer accidentally bumped the skip button into Track 2-03.",
+          "loreNoteHtml": "<p><strong>HISTORIC LIVE PREMIERE — PART I OF V (<em>BEFORE THE DISTANCE: THE STORY OF JOHN &amp; ERIN</em>).</strong> For the first time in band history, The Stardust Engine performs all five chapters of their Blacksburg campus narrative in chronological order—standing literally two blocks from Kincaid Hall, Keystone Bridge, Commonwealth Mall, and Progress Street NE! As <em>Engine Room Films</em> illuminates the 120-foot curved LED screen with newly shot narrative scenes starring two young college-age actors who could pass for a 1986 Ryan and Cassidy portraying fraternal twins John and Erin, Ryan sings the 85 BPM Kincaid Hall speed-dating ballad that was <em>supposed</em> to be playing when John sat down across from a stranger—right before the student organizer accidentally bumped the skip button into Track 2-03.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/seconds-into-forever"
+        },
+        {
+          "disc": 2,
+          "track": 3,
+          "slug": "thunder-in-the-rain",
+          "title": "Thunder in the Rain",
+          "version": "Live at the Crucible",
+          "duration": "4:34",
+          "hasStoryCinema": false,
+          "loreNote": "**PART II OF V (*THE STORY OF JOHN & ERIN*).** Flowing gaplessly out of *\"Seconds Into Forever\"* with a deceptive ten-second analog brass-synth swell before exploding at `150 BPM` in C minor, **\"Thunder in the Rain\"** dramatizes the skipped speed-dating track at Kincaid Hall (*\"The neon signs are flashing 'Danger' in red\"*) as John mistakes high-voltage manipulation for romance on the overhead cinema screen.",
+          "loreNoteHtml": "<p><strong>PART II OF V (<em>THE STORY OF JOHN &amp; ERIN</em>).</strong> Flowing gaplessly out of <em>&quot;Seconds Into Forever&quot;</em> with a deceptive ten-second analog brass-synth swell before exploding at <code class=\"bs-inline-code\">150 BPM</code> in C minor, <strong>&quot;Thunder in the Rain&quot;</strong> dramatizes the skipped speed-dating track at Kincaid Hall (<em>&quot;The neon signs are flashing &#39;Danger&#39; in red&quot;</em>) as John mistakes high-voltage manipulation for romance on the overhead cinema screen.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/thunder-in-the-rain"
+        },
+        {
+          "disc": 2,
+          "track": 4,
+          "slug": "before-the-distance",
+          "title": "Before the Distance",
+          "version": "Live at the Crucible",
+          "duration": "5:01",
+          "hasStoryCinema": false,
+          "loreNote": "**PART III OF V (*THE STORY OF JOHN & ERIN* — EMOTIONAL CENTERPIECE).** Cassidy steps to the center microphone for the sweeping 1980s stadium power anthem from 2004's *Progress Street* (*\"When the steel doors close and the platform clears...\"*). On the 120-foot screen behind the band, young Erin drives her power wheelchair through the November rain along **Commonwealth Mall** under **The Keystone Bridge** to block the front wheelchair ramp of a departing bus—refusing to let her brother's abuser isolate him for the weekend (the exact song and story that later hits Jessica like a thunderbolt aboard her commuter train from Kent Station to Seattle King Street Station in November 2006).",
+          "loreNoteHtml": "<p><strong>PART III OF V (<em>THE STORY OF JOHN &amp; ERIN</em> — EMOTIONAL CENTERPIECE).</strong> Cassidy steps to the center microphone for the sweeping 1980s stadium power anthem from 2004&#39;s <em>Progress Street</em> (<em>&quot;When the steel doors close and the platform clears...&quot;</em>). On the 120-foot screen behind the band, young Erin drives her power wheelchair through the November rain along <strong>Commonwealth Mall</strong> under <strong>The Keystone Bridge</strong> to block the front wheelchair ramp of a departing bus—refusing to let her brother&#39;s abuser isolate him for the weekend (the exact song and story that later hits Jessica like a thunderbolt aboard her commuter train from Kent Station to Seattle King Street Station in November 2006).</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/before-the-distance"
+        },
+        {
+          "disc": 2,
+          "track": 5,
+          "slug": "sanctuary-in-the-storm",
+          "title": "Sanctuary in the Storm",
+          "version": "Live at the Crucible",
+          "duration": "5:19",
+          "hasStoryCinema": false,
+          "loreNote": "**PART IV OF V (*THE STORY OF JOHN & ERIN* — LIVE CONCERT PREMIERE).** Written in 1986 and rejected by Apex Records because an unconditional brother-and-sister healing anthem refused to masquerade as a romance song (remaining vaulted until 2007's *Lost Sounds* and 2012's *Draper & Progress Blueprints*), **\"Sanctuary in the Storm\"** receives its first-ever live performance right after *\"Before the Distance\"* as Erin brings John the two blocks home down Progress Street NE.",
+          "loreNoteHtml": "<p><strong>PART IV OF V (<em>THE STORY OF JOHN &amp; ERIN</em> — LIVE CONCERT PREMIERE).</strong> Written in 1986 and rejected by Apex Records because an unconditional brother-and-sister healing anthem refused to masquerade as a romance song (remaining vaulted until 2007&#39;s <em>Lost Sounds</em> and 2012&#39;s <em>Draper &amp; Progress Blueprints</em>), <strong>&quot;Sanctuary in the Storm&quot;</strong> receives its first-ever live performance right after <em>&quot;Before the Distance&quot;</em> as Erin brings John the two blocks home down Progress Street NE.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/sanctuary-in-the-storm"
+        },
+        {
+          "disc": 2,
+          "track": 6,
+          "slug": "not-her",
+          "title": "Not Her",
+          "version": "Live at the Crucible",
+          "duration": "4:24",
+          "hasStoryCinema": false,
+          "loreNote": "**PART V OF V (*THE STORY OF JOHN & ERIN* — LIVE CONCERT PREMIERE).** Completing the five-song campus saga in unbroken sequence for the first time in history, **\"Not Her\"** jumps to the following spring at CPI when a slick male predator (*\"that easy charm, that practiced smile\"*) tries to corner Erin—and John immediately recognizes every manipulation tactic he survived, stepping between them as 65,000 Forgers roar ***\"NOT HER! NOT TODAY! NOT EVER AGAIN!\"***",
+          "loreNoteHtml": "<p><strong>PART V OF V (<em>THE STORY OF JOHN &amp; ERIN</em> — LIVE CONCERT PREMIERE).</strong> Completing the five-song campus saga in unbroken sequence for the first time in history, <strong>&quot;Not Her&quot;</strong> jumps to the following spring at CPI when a slick male predator (<em>&quot;that easy charm, that practiced smile&quot;</em>) tries to corner Erin—and John immediately recognizes every manipulation tactic he survived, stepping between them as 65,000 Forgers roar <strong><em>&quot;NOT HER! NOT TODAY! NOT EVER AGAIN!&quot;</em></strong></p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/not-her"
+        },
+        {
+          "disc": 2,
           "track": 7,
+          "slug": "hard-reset",
+          "title": "Hard Reset",
+          "version": "Live at the Crucible",
+          "duration": "3:44",
+          "hasStoryCinema": false,
+          "loreNote": "Rewinding to the 1997 title track that launched their independent stadium era after buying out their masters in 1996, Ryan and Cassidy trade blistering verses over Evan and Tyler's pounding arena rhythm section.",
+          "loreNoteHtml": "<p>Rewinding to the 1997 title track that launched their independent stadium era after buying out their masters in 1996, Ryan and Cassidy trade blistering verses over Evan and Tyler&#39;s pounding arena rhythm section.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/hard-reset"
+        },
+        {
+          "disc": 2,
+          "track": 8,
           "slug": "static",
           "title": "Static",
           "version": "Live at the Crucible",
@@ -8823,8 +8996,32 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/static"
         },
         {
-          "disc": 1,
-          "track": 8,
+          "disc": 2,
+          "track": 9,
+          "slug": "twin-frequency-the-rhythm-section",
+          "title": "Twin Frequency: The Rhythm Section",
+          "version": "Live at the Crucible",
+          "duration": "5:15",
+          "hasStoryCinema": false,
+          "loreNote": "**EVAN & TYLER WRIGHT'S SIGNATURE \"ONE-INSTRUMENT\" RHYTHMIC-UNISON HOMETOWN SHOWCASE.** After discovering their signature **kick-bass rhythmic unison & stop-time ensemble punch** during the `4:12–4:45` finale of *\"The Iceberg: Submerged\"* in the 2015 *Reignition* sessions—where Evan's sixteenth-note bass attacks and Tyler's kick, gated snare, and octoban chokes fuse so tightly they sound like a single composite instrument—the identical twin brothers expand **\"Twin Frequency: The Rhythm Section\"** into a five-minute hometown clinic! Halfway through the song, Ryan and Cassidy mute their guitar and synthesizers completely and roll back from center stage so ONLY Evan's four-string bass and Tyler's drum kit trade slap-and-octoban phrases before locking into thunderous sixteenth-note rhythmic unison and stop-time stadium punches that make the Copernicus Hall seismographs jump.",
+          "loreNoteHtml": "<p><strong>EVAN &amp; TYLER WRIGHT&#39;S SIGNATURE &quot;ONE-INSTRUMENT&quot; RHYTHMIC-UNISON HOMETOWN SHOWCASE.</strong> After discovering their signature <strong>kick-bass rhythmic unison &amp; stop-time ensemble punch</strong> during the <code class=\"bs-inline-code\">4:12–4:45</code> finale of <em>&quot;The Iceberg: Submerged&quot;</em> in the 2015 <em>Reignition</em> sessions—where Evan&#39;s sixteenth-note bass attacks and Tyler&#39;s kick, gated snare, and octoban chokes fuse so tightly they sound like a single composite instrument—the identical twin brothers expand <strong>&quot;Twin Frequency: The Rhythm Section&quot;</strong> into a five-minute hometown clinic! Halfway through the song, Ryan and Cassidy mute their guitar and synthesizers completely and roll back from center stage so ONLY Evan&#39;s four-string bass and Tyler&#39;s drum kit trade slap-and-octoban phrases before locking into thunderous sixteenth-note rhythmic unison and stop-time stadium punches that make the Copernicus Hall seismographs jump.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/twin-frequency-the-rhythm-section"
+        },
+        {
+          "disc": 2,
+          "track": 10,
+          "slug": "no-strings-on-the-master",
+          "title": "No Strings on the Master",
+          "version": "Live at the Crucible",
+          "duration": "5:31",
+          "hasStoryCinema": false,
+          "loreNote": "Riding the adrenaline straight out of Evan and Tyler's rhythm-section clinic, Ryan kicks into the 146 BPM *Reignition* barnburner celebrating thirty years since the 1986 `$1.00` Cross-License and twenty-four years since reclaiming 100% of their masters (*\"There are no strings on the master! Every single note is in the family vault!\"*).",
+          "loreNoteHtml": "<p>Riding the adrenaline straight out of Evan and Tyler&#39;s rhythm-section clinic, Ryan kicks into the 146 BPM <em>Reignition</em> barnburner celebrating thirty years since the 1986 <code class=\"bs-inline-code\">$1.00</code> Cross-License and twenty-four years since reclaiming 100% of their masters (<em>&quot;There are no strings on the master! Every single note is in the family vault!&quot;</em>).</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/no-strings-on-the-master"
+        },
+        {
+          "disc": 2,
+          "track": 11,
           "slug": "midnight-drivers",
           "title": "Midnight Drivers",
           "version": "Live at the Crucible",
@@ -8835,8 +9032,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/midnight-drivers"
         },
         {
-          "disc": 1,
-          "track": 9,
+          "disc": 2,
+          "track": 12,
           "slug": "fifty-two-to-nothing-the-norfolk-reckoning",
           "title": "Fifty-Two to Nothing: The Norfolk Reckoning",
           "version": "Live at the Crucible",
@@ -8847,20 +9044,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/fifty-two-to-nothing-the-norfolk-reckoning"
         },
         {
-          "disc": 1,
-          "track": 10,
-          "slug": "the-contract",
-          "title": "The Contract",
-          "version": "Live at the Crucible",
-          "duration": "3:18",
-          "hasStoryCinema": false,
-          "loreNote": "Because they are playing at home for their alma mater, the band digs deep into 2007's archival vault compilation *Lost Sounds*—performing **\"The Contract\"** live as a tribute to younger sister and CEO **Holly O'Connell** watching from the side of the stage.",
-          "loreNoteHtml": "<p>Because they are playing at home for their alma mater, the band digs deep into 2007&#39;s archival vault compilation <em>Lost Sounds</em>—performing <strong>&quot;The Contract&quot;</strong> live as a tribute to younger sister and CEO <strong>Holly O&#39;Connell</strong> watching from the side of the stage.</p>",
-          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-contract"
-        },
-        {
-          "disc": 1,
-          "track": 11,
+          "disc": 2,
+          "track": 13,
           "slug": "steel-and-synthetics",
           "title": "Steel and Synthetics",
           "version": "Live at the Crucible",
@@ -8872,6 +9057,18 @@
         },
         {
           "disc": 2,
+          "track": 14,
+          "slug": "empty-arenas",
+          "title": "Empty Arenas",
+          "version": "Live at the Crucible",
+          "duration": "5:33",
+          "hasStoryCinema": false,
+          "loreNote": "**HALF 1 GRAND FINALE (`19:58 – 20:05` GOLDEN-HOUR SUNSET) — FORGER NATION'S 65,000-VOICE VOW.** Closing the two-hour First Half right before the 35-minute Sunset Halftime Intermission (`Protocol T-10` & Cassidy's sensory reset), Ryan and Cassidy perform the full-band 2004 *Progress Street* / *Without the Leash* stadium master of **\"Empty Arenas\"** completely free of the fear that haunted their late-1990 acoustic cassette demo. Moved by Ryan's spoken remembrance, all 65,000 Forgers turn the song into a thunderous, rafters-shaking stadium pledge—roaring every chorus word back to promise they will always have the family's back! Dramaturgically, this unforgettable crowd swell at the end of Half 1 plants the exact spark that emboldens the audience two hours later to hijack *\"Neon on the Huckleberry Trail\"*, sending Ryan and Cassidy down the stage-left ramp into their Halftime reset wrapped in a 65,000-person embrace.",
+          "loreNoteHtml": "<p><strong>HALF 1 GRAND FINALE (<code class=\"bs-inline-code\">19:58 – 20:05</code> GOLDEN-HOUR SUNSET) — FORGER NATION&#39;S 65,000-VOICE VOW.</strong> Closing the two-hour First Half right before the 35-minute Sunset Halftime Intermission (<code class=\"bs-inline-code\">Protocol T-10</code> &amp; Cassidy&#39;s sensory reset), Ryan and Cassidy perform the full-band 2004 <em>Progress Street</em> / <em>Without the Leash</em> stadium master of <strong>&quot;Empty Arenas&quot;</strong> completely free of the fear that haunted their late-1990 acoustic cassette demo. Moved by Ryan&#39;s spoken remembrance, all 65,000 Forgers turn the song into a thunderous, rafters-shaking stadium pledge—roaring every chorus word back to promise they will always have the family&#39;s back! Dramaturgically, this unforgettable crowd swell at the end of Half 1 plants the exact spark that emboldens the audience two hours later to hijack <em>&quot;Neon on the Huckleberry Trail&quot;</em>, sending Ryan and Cassidy down the stage-left ramp into their Halftime reset wrapped in a 65,000-person embrace.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/empty-arenas"
+        },
+        {
+          "disc": 3,
           "track": 1,
           "slug": "escape-velocity-ad-astra",
           "title": "Escape Velocity (Ad Astra)",
@@ -8883,7 +9080,7 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/escape-velocity-ad-astra"
         },
         {
-          "disc": 2,
+          "disc": 3,
           "track": 2,
           "slug": "apoapsis",
           "title": "Apoapsis",
@@ -8895,7 +9092,7 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/apoapsis"
         },
         {
-          "disc": 2,
+          "disc": 3,
           "track": 3,
           "slug": "second-apoapsis",
           "title": "Second Apoapsis",
@@ -8907,7 +9104,7 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/second-apoapsis"
         },
         {
-          "disc": 2,
+          "disc": 3,
           "track": 4,
           "slug": "the-spectrum-true-color",
           "title": "The Spectrum (True Color)",
@@ -8919,20 +9116,32 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/the-spectrum-true-color"
         },
         {
-          "disc": 2,
+          "disc": 3,
           "track": 5,
+          "slug": "plastic-sky",
+          "title": "Plastic Sky",
+          "version": "Live at the Crucible",
+          "duration": "4:47",
+          "hasStoryCinema": false,
+          "loreNote": "Performed in its liberated 2011 *Starfield Calibration* (**The Cosmic Tidal Lock Sound™**) arrangement right between *\"The Spectrum (True Color)\"* and *\"Moon 1: Tidal Lock\"*! Four years after *From Plastic Sky to Emancipation* chronicled their escape from Sunset Boulevard's artificial studio ceiling, Cassidy gazes straight up at the real pitch-black Appalachian constellations above the open bowl of The Crucible (*\"Now we're breaking through the plastic sky! / Drifting out where the real stars shine\"*) and delivers a weightless keytar solo across 65,000 glowing LED wristbands.",
+          "loreNoteHtml": "<p>Performed in its liberated 2011 <em>Starfield Calibration</em> (<strong>The Cosmic Tidal Lock Sound™</strong>) arrangement right between <em>&quot;The Spectrum (True Color)&quot;</em> and <em>&quot;Moon 1: Tidal Lock&quot;</em>! Four years after <em>From Plastic Sky to Emancipation</em> chronicled their escape from Sunset Boulevard&#39;s artificial studio ceiling, Cassidy gazes straight up at the real pitch-black Appalachian constellations above the open bowl of The Crucible (<em>&quot;Now we&#39;re breaking through the plastic sky! / Drifting out where the real stars shine&quot;</em>) and delivers a weightless keytar solo across 65,000 glowing LED wristbands.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/plastic-sky"
+        },
+        {
+          "disc": 3,
+          "track": 6,
           "slug": "moon-1-tidal-lock",
           "title": "Moon 1: Tidal Lock",
           "version": "Live at the Crucible",
           "duration": "5:34",
-          "hasStoryCinema": false,
+          "hasStoryCinema": true,
           "loreNote": "Culminating **Act III: *Cosmic Tidal Lock*** in astrophysical sequence (Escape Velocity → Apoapsis → Stable Orbital Capture), the stadium floodlights glow a deep cosmic indigo as Cassidy bathes all 65,000 fans in the signature anthem of **The Cosmic Tidal Lock Sound™** (from 1997's *Hard Reset* and 2003's *Sanctuary [Zero-G]*), turning the entire bowl of The Crucible into a weightless planetarium under the Blacksburg stars.",
           "loreNoteHtml": "<p>Culminating <strong>Act III: <em>Cosmic Tidal Lock</em></strong> in astrophysical sequence (Escape Velocity → Apoapsis → Stable Orbital Capture), the stadium floodlights glow a deep cosmic indigo as Cassidy bathes all 65,000 fans in the signature anthem of <strong>The Cosmic Tidal Lock Sound™</strong> (from 1997&#39;s <em>Hard Reset</em> and 2003&#39;s <em>Sanctuary [Zero-G]</em>), turning the entire bowl of The Crucible into a weightless planetarium under the Blacksburg stars.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/moon-1-tidal-lock"
         },
         {
-          "disc": 2,
-          "track": 6,
+          "disc": 3,
+          "track": 7,
           "slug": "moon-2-roche-limit",
           "title": "Moon 2: Roche Limit",
           "version": "Live at the Crucible",
@@ -8943,8 +9152,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/moon-2-roche-limit"
         },
         {
-          "disc": 2,
-          "track": 7,
+          "disc": 3,
+          "track": 8,
           "slug": "impact-mile-marker-98",
           "title": "Impact (Mile Marker 98)",
           "version": "Live at the Crucible",
@@ -8955,8 +9164,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/impact-mile-marker-98"
         },
         {
-          "disc": 2,
-          "track": 8,
+          "disc": 3,
+          "track": 9,
           "slug": "mayday-the-intercept",
           "title": "Mayday: The Intercept",
           "version": "Live at the Crucible",
@@ -8967,8 +9176,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/mayday-the-intercept"
         },
         {
-          "disc": 2,
-          "track": 9,
+          "disc": 3,
+          "track": 10,
           "slug": "star-city-orbital-ward",
           "title": "Star City: Orbital Ward",
           "version": "Live at the Crucible",
@@ -8979,8 +9188,20 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/star-city-orbital-ward"
         },
         {
-          "disc": 2,
-          "track": 10,
+          "disc": 3,
+          "track": 11,
+          "slug": "atmosphere",
+          "title": "Atmosphere",
+          "version": "Live at the Crucible",
+          "duration": "4:22",
+          "hasStoryCinema": false,
+          "loreNote": "**COMPLETING THE ASTROPHYSICAL FLIGHT PLAN — LITERAL ATMOSPHERIC RE-ENTRY.** While the raw 1992 warehouse demo of **\"Atmosphere\"** appeared on *Lost Sounds* and *Without the Leash*, the band considers their shimmering 2011 *Starfield Calibration* recording to be the definitive, finalized version of the song. Placed directly between *\"Star City: Orbital Ward\"* (stabilizing the damaged vessel in orbit) and *\"Twin Moons: Touchdown\"* (wheels down on Blacksburg ground), *\"Atmosphere\"* bathes the 120-foot screen and all 65,000 wristbands in a halo of solar gold and crimson re-entry plasma—reclaiming the word *\"friction\"* forever as pure thermal fire bringing the family home (*\"Here comes the friction, feel the fire! / A halo of gold, a crimson glow / We're coming home, we're breaking through / This atmosphere with you!\"*).",
+          "loreNoteHtml": "<p><strong>COMPLETING THE ASTROPHYSICAL FLIGHT PLAN — LITERAL ATMOSPHERIC RE-ENTRY.</strong> While the raw 1992 warehouse demo of <strong>&quot;Atmosphere&quot;</strong> appeared on <em>Lost Sounds</em> and <em>Without the Leash</em>, the band considers their shimmering 2011 <em>Starfield Calibration</em> recording to be the definitive, finalized version of the song. Placed directly between <em>&quot;Star City: Orbital Ward&quot;</em> (stabilizing the damaged vessel in orbit) and <em>&quot;Twin Moons: Touchdown&quot;</em> (wheels down on Blacksburg ground), <em>&quot;Atmosphere&quot;</em> bathes the 120-foot screen and all 65,000 wristbands in a halo of solar gold and crimson re-entry plasma—reclaiming the word <em>&quot;friction&quot;</em> forever as pure thermal fire bringing the family home (<em>&quot;Here comes the friction, feel the fire! / A halo of gold, a crimson glow / We&#39;re coming home, we&#39;re breaking through / This atmosphere with you!&quot;</em>).</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/atmosphere"
+        },
+        {
+          "disc": 3,
+          "track": 12,
           "slug": "twin-moons-touchdown",
           "title": "Twin Moons: Touchdown",
           "version": "Live at the Crucible",
@@ -8991,68 +9212,116 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/twin-moons-touchdown"
         },
         {
-          "disc": 3,
+          "disc": 4,
           "track": 1,
           "slug": "our-own-frequency",
           "title": "Our Own Frequency",
           "version": "Live at the Crucible",
           "duration": "3:24",
           "hasStoryCinema": false,
-          "loreNote": "**Act V: *Our Own Frequency* — The Intimate Brother & Sister Acoustic Block (Part 1 of 4).** Recorded in complete secrecy in the living room of the Blacksburg house during the middle of the band's decade-long Burnout Hiatus, 2008's *Our Own Frequency* was never toured, promoted, or accompanied by press interviews—Ryan and Cassidy simply uploaded it to the Engine Room Records website on a Tuesday morning with a one-sentence note: *\"We're still here, and we're okay.\"* Following the grand cosmic touchdown of *\"Twin Moons: Touchdown\"*, Evan and Tyler leave the stage completely, and the towering stadium light rigs dim to two solitary warm spotlights at center stage: Ryan in his wheelchair with an acoustic guitar, Cassidy at the piano, and two microphones. For the first time in front of a live audience, brother and sister strip away the stadium walls of sound to share their most private living-room conversation with their CPI family.",
-          "loreNoteHtml": "<p><strong>Act V: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 1 of 4).</strong> Recorded in complete secrecy in the living room of the Blacksburg house during the middle of the band&#39;s decade-long Burnout Hiatus, 2008&#39;s <em>Our Own Frequency</em> was never toured, promoted, or accompanied by press interviews—Ryan and Cassidy simply uploaded it to the Engine Room Records website on a Tuesday morning with a one-sentence note: <em>&quot;We&#39;re still here, and we&#39;re okay.&quot;</em> Following the grand cosmic touchdown of <em>&quot;Twin Moons: Touchdown&quot;</em>, Evan and Tyler leave the stage completely, and the towering stadium light rigs dim to two solitary warm spotlights at center stage: Ryan in his wheelchair with an acoustic guitar, Cassidy at the piano, and two microphones. For the first time in front of a live audience, brother and sister strip away the stadium walls of sound to share their most private living-room conversation with their CPI family.</p>",
+          "loreNote": "**Act VII: *Our Own Frequency* — The Intimate Brother & Sister Acoustic Block (Part 1 of 6).** Recorded in complete secrecy in the living room of the Blacksburg house during the middle of the band's decade-long Burnout Hiatus, 2008's *Our Own Frequency* was never toured, promoted, or accompanied by press interviews—Ryan and Cassidy simply uploaded it to the Engine Room Records website on a Tuesday morning with a one-sentence note: *\"We're still here, and we're okay.\"* Following the grand cosmic touchdown of *\"Twin Moons: Touchdown\"*, Evan and Tyler leave the stage completely, and the towering stadium light rigs dim to two solitary warm spotlights at center stage: Ryan in his wheelchair with an acoustic guitar, Cassidy at the piano, and two microphones. For the first time in front of a live audience, brother and sister strip away the stadium walls of sound to share their most private living-room conversation with their CPI family.",
+          "loreNoteHtml": "<p><strong>Act VII: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 1 of 6).</strong> Recorded in complete secrecy in the living room of the Blacksburg house during the middle of the band&#39;s decade-long Burnout Hiatus, 2008&#39;s <em>Our Own Frequency</em> was never toured, promoted, or accompanied by press interviews—Ryan and Cassidy simply uploaded it to the Engine Room Records website on a Tuesday morning with a one-sentence note: <em>&quot;We&#39;re still here, and we&#39;re okay.&quot;</em> Following the grand cosmic touchdown of <em>&quot;Twin Moons: Touchdown&quot;</em>, Evan and Tyler leave the stage completely, and the towering stadium light rigs dim to two solitary warm spotlights at center stage: Ryan in his wheelchair with an acoustic guitar, Cassidy at the piano, and two microphones. For the first time in front of a live audience, brother and sister strip away the stadium walls of sound to share their most private living-room conversation with their CPI family.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/our-own-frequency"
         },
         {
-          "disc": 3,
+          "disc": 4,
           "track": 2,
+          "slug": "upright-and-amplifier",
+          "title": "Upright & Amplifier",
+          "version": "Live at the Crucible",
+          "duration": "6:07",
+          "hasStoryCinema": false,
+          "loreNote": "Sitting hip-to-hip under two warm amber spotlights at center stage while Evan, Tyler, and the Orbital Crew rest backstage, Cassidy at the grand piano and Ryan on his cedar-top acoustic guitar strip 2004's *Progress Street* origin ballad **\"Upright & Amplifier\"** all the way down to the exact Stage-1 formation it celebrates—looking back to Draper Road, Holloway's pawn shop window, and Aunt Martha's Progress Street basement.",
+          "loreNoteHtml": "<p>Sitting hip-to-hip under two warm amber spotlights at center stage while Evan, Tyler, and the Orbital Crew rest backstage, Cassidy at the grand piano and Ryan on his cedar-top acoustic guitar strip 2004&#39;s <em>Progress Street</em> origin ballad <strong>&quot;Upright &amp; Amplifier&quot;</strong> all the way down to the exact Stage-1 formation it celebrates—looking back to Draper Road, Holloway&#39;s pawn shop window, and Aunt Martha&#39;s Progress Street basement.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/upright-and-amplifier"
+        },
+        {
+          "disc": 4,
+          "track": 3,
+          "slug": "ten-years-in-the-quiet",
+          "title": "Ten Years in the Quiet",
+          "version": "Live at the Crucible",
+          "duration": "6:00",
+          "hasStoryCinema": false,
+          "loreNote": "Performed as an intimate piano-and-acoustic-guitar living-room duet right before *\"Brother's Keeper\"*, 2015's **\"Ten Years in the Quiet\"** reflects honestly on how stepping away from the stadium spotlight during the **2005–2014 Burnout Hiatus**—protecting their autistic routines, cooking family dinners on Progress Street, and swimming afternoon laps in Christiansburg—kept the five of them whole, setting up Ryan's end-of-touring announcement moments later.",
+          "loreNoteHtml": "<p>Performed as an intimate piano-and-acoustic-guitar living-room duet right before <em>&quot;Brother&#39;s Keeper&quot;</em>, 2015&#39;s <strong>&quot;Ten Years in the Quiet&quot;</strong> reflects honestly on how stepping away from the stadium spotlight during the <strong>2005–2014 Burnout Hiatus</strong>—protecting their autistic routines, cooking family dinners on Progress Street, and swimming afternoon laps in Christiansburg—kept the five of them whole, setting up Ryan&#39;s end-of-touring announcement moments later.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/ten-years-in-the-quiet"
+        },
+        {
+          "disc": 4,
+          "track": 4,
           "slug": "brothers-keeper",
           "title": "Brother's Keeper",
           "version": "Live at the Crucible",
           "duration": "4:29",
           "hasStoryCinema": false,
-          "loreNote": "**Act V Centerpiece: *\"Brother's Keeper\"* — The Intimate Reality of Ryan's ADLs & The End of Touring / Forger Nation Summer Festival Announcement (Part 2 of 4).** The emotional centerpiece of 2008's *Our Own Frequency* and the most private, vulnerable song Ryan and Cassidy have ever written. *\"Brother's Keeper\"* is an unflinchingly intimate look at the life-or-death mutual protection between brother and sister and what Cassidy and the family go through every single day taking care of Ryan's **ADLs (Activities of Daily Living)** due to his T10 paralysis from the 1990 crash—performing his daily toileting requirements and morning anti-atrophy leg stretches, pushing his wheelchair when the road is steep, and sharing a bed pushed against the wall at night with Ryan on the inside and Cassidy sleeping on the outside edge to act as a **human bed-rail** so he doesn't roll off, while Ryan serves as Cassidy's emotional anchor against the overwhelming sensory and psychological toll of the world. Before playing the song in the pin-drop silence of The Crucible, Ryan explains that twenty-six years after the 1990 crash, the daily physical toll of those ADLs on the road has gotten too hard on his body and family—revealing that tonight's *Reignition* Tour finale at The Crucible is the **last concert a touring The Stardust Engine will ever play**. When the stadium gasps, Cassidy immediately reassures the crowd that they aren't retiring: to give the Town of Blacksburg and CPI time to plan, starting in **August 2017** (the first weekend of August), The Stardust Engine will stay home in Blacksburg to headline the annual **Forger Nation Summer Festival**—combining a campus-wide CPI Open House, a massive downtown Blacksburg block party for signed and unsigned bands, and The Stardust Engine's permanent annual residency concert + fireworks inside The Crucible.",
-          "loreNoteHtml": "<p><strong>Act V Centerpiece: <em>&quot;Brother&#39;s Keeper&quot;</em> — The Intimate Reality of Ryan&#39;s ADLs &amp; The End of Touring / Forger Nation Summer Festival Announcement (Part 2 of 4).</strong> The emotional centerpiece of 2008&#39;s <em>Our Own Frequency</em> and the most private, vulnerable song Ryan and Cassidy have ever written. <em>&quot;Brother&#39;s Keeper&quot;</em> is an unflinchingly intimate look at the life-or-death mutual protection between brother and sister and what Cassidy and the family go through every single day taking care of Ryan&#39;s <strong>ADLs (Activities of Daily Living)</strong> due to his T10 paralysis from the 1990 crash—performing his daily toileting requirements and morning anti-atrophy leg stretches, pushing his wheelchair when the road is steep, and sharing a bed pushed against the wall at night with Ryan on the inside and Cassidy sleeping on the outside edge to act as a <strong>human bed-rail</strong> so he doesn&#39;t roll off, while Ryan serves as Cassidy&#39;s emotional anchor against the overwhelming sensory and psychological toll of the world. Before playing the song in the pin-drop silence of The Crucible, Ryan explains that twenty-six years after the 1990 crash, the daily physical toll of those ADLs on the road has gotten too hard on his body and family—revealing that tonight&#39;s <em>Reignition</em> Tour finale at The Crucible is the <strong>last concert a touring The Stardust Engine will ever play</strong>. When the stadium gasps, Cassidy immediately reassures the crowd that they aren&#39;t retiring: to give the Town of Blacksburg and CPI time to plan, starting in <strong>August 2017</strong> (the first weekend of August), The Stardust Engine will stay home in Blacksburg to headline the annual <strong>Forger Nation Summer Festival</strong>—combining a campus-wide CPI Open House, a massive downtown Blacksburg block party for signed and unsigned bands, and The Stardust Engine&#39;s permanent annual residency concert + fireworks inside The Crucible.</p>",
+          "loreNote": "**Act VII Centerpiece: *\"Brother's Keeper\"* — The Intimate Reality of Ryan's ADLs & The End of Touring / Forger Nation Summer Festival Announcement (Part 4 of 6).** The emotional centerpiece of 2008's *Our Own Frequency* and the most private, vulnerable song Ryan and Cassidy have ever written. *\"Brother's Keeper\"* is an unflinchingly intimate look at the life-or-death mutual protection between brother and sister and what Cassidy and the family go through every single day taking care of Ryan's **ADLs (Activities of Daily Living)** due to his T10 paralysis from the 1990 crash—performing his daily toileting requirements and morning anti-atrophy leg stretches, pushing his wheelchair when the road is steep, and sharing a bed pushed against the wall at night with Ryan on the inside and Cassidy sleeping on the outside edge to act as a **human bed-rail** so he doesn't roll off, while Ryan serves as Cassidy's emotional anchor against the overwhelming sensory and psychological toll of the world. Before playing the song in the pin-drop silence of The Crucible, Ryan explains that twenty-six years after the 1990 crash, the daily physical toll of those ADLs on the road has gotten too hard on his body and family—revealing that tonight's *Reignition* Tour finale at The Crucible is the **last concert a touring The Stardust Engine will ever play**. When the stadium gasps, Cassidy immediately reassures the crowd that they aren't retiring: to give the Town of Blacksburg and CPI time to plan, starting in **August 2017** (the first weekend of August), The Stardust Engine will stay home in Blacksburg to headline the annual **Forger Nation Summer Festival**—combining a campus-wide CPI Open House, a massive downtown Blacksburg block party for signed and unsigned bands, and The Stardust Engine's permanent annual residency concert + fireworks inside The Crucible.",
+          "loreNoteHtml": "<p><strong>Act VII Centerpiece: <em>&quot;Brother&#39;s Keeper&quot;</em> — The Intimate Reality of Ryan&#39;s ADLs &amp; The End of Touring / Forger Nation Summer Festival Announcement (Part 4 of 6).</strong> The emotional centerpiece of 2008&#39;s <em>Our Own Frequency</em> and the most private, vulnerable song Ryan and Cassidy have ever written. <em>&quot;Brother&#39;s Keeper&quot;</em> is an unflinchingly intimate look at the life-or-death mutual protection between brother and sister and what Cassidy and the family go through every single day taking care of Ryan&#39;s <strong>ADLs (Activities of Daily Living)</strong> due to his T10 paralysis from the 1990 crash—performing his daily toileting requirements and morning anti-atrophy leg stretches, pushing his wheelchair when the road is steep, and sharing a bed pushed against the wall at night with Ryan on the inside and Cassidy sleeping on the outside edge to act as a <strong>human bed-rail</strong> so he doesn&#39;t roll off, while Ryan serves as Cassidy&#39;s emotional anchor against the overwhelming sensory and psychological toll of the world. Before playing the song in the pin-drop silence of The Crucible, Ryan explains that twenty-six years after the 1990 crash, the daily physical toll of those ADLs on the road has gotten too hard on his body and family—revealing that tonight&#39;s <em>Reignition</em> Tour finale at The Crucible is the <strong>last concert a touring The Stardust Engine will ever play</strong>. When the stadium gasps, Cassidy immediately reassures the crowd that they aren&#39;t retiring: to give the Town of Blacksburg and CPI time to plan, starting in <strong>August 2017</strong> (the first weekend of August), The Stardust Engine will stay home in Blacksburg to headline the annual <strong>Forger Nation Summer Festival</strong>—combining a campus-wide CPI Open House, a massive downtown Blacksburg block party for signed and unsigned bands, and The Stardust Engine&#39;s permanent annual residency concert + fireworks inside The Crucible.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/brothers-keeper"
         },
         {
-          "disc": 3,
-          "track": 3,
+          "disc": 4,
+          "track": 5,
           "slug": "safe-person",
           "title": "Safe Person",
           "version": "Live at the Crucible",
           "duration": "3:07",
           "hasStoryCinema": false,
-          "loreNote": "**Act V: *Our Own Frequency* — The Intimate Brother & Sister Acoustic Block (Part 3 of 4).** Drawn from 2008's *Our Own Frequency* living-room sessions, **\"Safe Person\"** answers the physical devotion of *\"Brother's Keeper\"* by revealing the other half of their unbreakable bond: how Ryan acts as Cassidy's safe person and emotional anchor when the flashing cameras, press questions, and autistic sensory overload threaten to overwhelm her. Performed strictly by Ryan on acoustic guitar and Cassidy at the piano with zero electric amps or stadium lights, sixty-five thousand Forgers hold up quiet white phone lights across the dark bowl of The Crucible.",
-          "loreNoteHtml": "<p><strong>Act V: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 3 of 4).</strong> Drawn from 2008&#39;s <em>Our Own Frequency</em> living-room sessions, <strong>&quot;Safe Person&quot;</strong> answers the physical devotion of <em>&quot;Brother&#39;s Keeper&quot;</em> by revealing the other half of their unbreakable bond: how Ryan acts as Cassidy&#39;s safe person and emotional anchor when the flashing cameras, press questions, and autistic sensory overload threaten to overwhelm her. Performed strictly by Ryan on acoustic guitar and Cassidy at the piano with zero electric amps or stadium lights, sixty-five thousand Forgers hold up quiet white phone lights across the dark bowl of The Crucible.</p>",
+          "loreNote": "**Act VII: *Our Own Frequency* — The Intimate Brother & Sister Acoustic Block (Part 5 of 6).** Drawn from 2008's *Our Own Frequency* living-room sessions, **\"Safe Person\"** answers the physical devotion of *\"Brother's Keeper\"* by revealing the other half of their unbreakable bond: how Ryan acts as Cassidy's safe person and emotional anchor when the flashing cameras, press questions, and autistic sensory overload threaten to overwhelm her. Performed strictly by Ryan on acoustic guitar and Cassidy at the piano with zero electric amps or stadium lights, sixty-five thousand Forgers hold up quiet white phone lights across the dark bowl of The Crucible.",
+          "loreNoteHtml": "<p><strong>Act VII: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 5 of 6).</strong> Drawn from 2008&#39;s <em>Our Own Frequency</em> living-room sessions, <strong>&quot;Safe Person&quot;</strong> answers the physical devotion of <em>&quot;Brother&#39;s Keeper&quot;</em> by revealing the other half of their unbreakable bond: how Ryan acts as Cassidy&#39;s safe person and emotional anchor when the flashing cameras, press questions, and autistic sensory overload threaten to overwhelm her. Performed strictly by Ryan on acoustic guitar and Cassidy at the piano with zero electric amps or stadium lights, sixty-five thousand Forgers hold up quiet white phone lights across the dark bowl of The Crucible.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/safe-person"
         },
         {
-          "disc": 3,
-          "track": 4,
+          "disc": 4,
+          "track": 6,
           "slug": "still-your-safe-person",
           "title": "Still Your Safe Person",
           "version": "Live at the Crucible",
           "duration": "4:15",
           "hasStoryCinema": false,
-          "loreNote": "**Act V Finale: *Our Own Frequency* — The Intimate Brother & Sister Acoustic Block (Part 4 of 4 — Stripped-Down Piano & Acoustic Guitar Rendition).** Originally recorded as a full-band 1980s AOR studio power ballad on 2015's *Reignition*, Ryan and Cassidy strip **\"Still Your Safe Person\"** all the way down to strictly Cassidy's acoustic grand piano and Ryan's fingerpicked acoustic guitar—matching the living-room sanctuary of 2008's *Our Own Frequency*. Flowing directly out of *\"Safe Person\"* with zero drums, bass, or electric amps, brother and sister sing the seven-year sequel to their 2008 living-room vow (*\"When the static hits a hundred and the room begins to spin / I am still your safe person—let the quiet in! / Put your headphones on or lean against my shoulder tight / I will hold the perimeter throughout the longest night!\"*) as 65,000 fans hold up quiet white lights across the dark bowl of The Crucible.",
-          "loreNoteHtml": "<p><strong>Act V Finale: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 4 of 4 — Stripped-Down Piano &amp; Acoustic Guitar Rendition).</strong> Originally recorded as a full-band 1980s AOR studio power ballad on 2015&#39;s <em>Reignition</em>, Ryan and Cassidy strip <strong>&quot;Still Your Safe Person&quot;</strong> all the way down to strictly Cassidy&#39;s acoustic grand piano and Ryan&#39;s fingerpicked acoustic guitar—matching the living-room sanctuary of 2008&#39;s <em>Our Own Frequency</em>. Flowing directly out of <em>&quot;Safe Person&quot;</em> with zero drums, bass, or electric amps, brother and sister sing the seven-year sequel to their 2008 living-room vow (<em>&quot;When the static hits a hundred and the room begins to spin / I am still your safe person—let the quiet in! / Put your headphones on or lean against my shoulder tight / I will hold the perimeter throughout the longest night!&quot;</em>) as 65,000 fans hold up quiet white lights across the dark bowl of The Crucible.</p>",
+          "loreNote": "**Act VII Finale: *Our Own Frequency* — The Intimate Brother & Sister Acoustic Block (Part 6 of 6 — Stripped-Down Piano & Acoustic Guitar Rendition).** Originally recorded as a full-band 1980s AOR studio power ballad on 2015's *Reignition*, Ryan and Cassidy strip **\"Still Your Safe Person\"** all the way down to strictly Cassidy's acoustic grand piano and Ryan's fingerpicked acoustic guitar—matching the living-room sanctuary of 2008's *Our Own Frequency*. Flowing directly out of *\"Safe Person\"* with zero drums, bass, or electric amps, brother and sister sing the seven-year sequel to their 2008 living-room vow (*\"When the static hits a hundred and the room begins to spin / I am still your safe person—let the quiet in! / Put your headphones on or lean against my shoulder tight / I will hold the perimeter throughout the longest night!\"*) as 65,000 fans hold up quiet white lights across the dark bowl of The Crucible.",
+          "loreNoteHtml": "<p><strong>Act VII Finale: <em>Our Own Frequency</em> — The Intimate Brother &amp; Sister Acoustic Block (Part 6 of 6 — Stripped-Down Piano &amp; Acoustic Guitar Rendition).</strong> Originally recorded as a full-band 1980s AOR studio power ballad on 2015&#39;s <em>Reignition</em>, Ryan and Cassidy strip <strong>&quot;Still Your Safe Person&quot;</strong> all the way down to strictly Cassidy&#39;s acoustic grand piano and Ryan&#39;s fingerpicked acoustic guitar—matching the living-room sanctuary of 2008&#39;s <em>Our Own Frequency</em>. Flowing directly out of <em>&quot;Safe Person&quot;</em> with zero drums, bass, or electric amps, brother and sister sing the seven-year sequel to their 2008 living-room vow (<em>&quot;When the static hits a hundred and the room begins to spin / I am still your safe person—let the quiet in! / Put your headphones on or lean against my shoulder tight / I will hold the perimeter throughout the longest night!&quot;</em>) as 65,000 fans hold up quiet white lights across the dark bowl of The Crucible.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/still-your-safe-person"
         },
         {
-          "disc": 3,
-          "track": 5,
+          "disc": 4,
+          "track": 7,
+          "slug": "after-the-show",
+          "title": "After the Show",
+          "version": "Live at the Crucible",
+          "duration": "3:28",
+          "hasStoryCinema": false,
+          "loreNote": "**THE `0:44` STAGE-1 $\\rightarrow$ STAGE-2 THEATRICAL RE-ENTRY (\"AFTER THE SHOW\" OF BROTHER & SISTER'S ACOUSTIC ACT).** Minutes after announcing that tonight is the final touring concert The Stardust Engine will ever play, Cassidy stays at the grand piano and Ryan taps the spruce body of his acoustic guitar to begin **\"After the Show\"** (seeded from the `3:28` *Without the Leash* *Full Band Rehearsal*). Across the opening `44 seconds`, 65,000 fans believe it is a seventh quiet acoustic duo song—unaware that Evan, Tyler, and the Orbital Crew have quietly retaken their risers in the dark behind them. Right at **`0:44`**, Tyler's thunderous gated stadium drum fill detonates, warm golden stage floodlights bloom, and The Stardust Engine's lifelong Stage-1-into-Stage-2 songwriting architecture unfolds live before 65,000 eyes!",
+          "loreNoteHtml": "<p><strong>THE <code class=\"bs-inline-code\">0:44</code> STAGE-1 → STAGE-2 THEATRICAL RE-ENTRY (&quot;AFTER THE SHOW&quot; OF BROTHER &amp; SISTER&#39;S ACOUSTIC ACT).</strong> Minutes after announcing that tonight is the final touring concert The Stardust Engine will ever play, Cassidy stays at the grand piano and Ryan taps the spruce body of his acoustic guitar to begin <strong>&quot;After the Show&quot;</strong> (seeded from the <code class=\"bs-inline-code\">3:28</code> <em>Without the Leash</em> <em>Full Band Rehearsal</em>). Across the opening <code class=\"bs-inline-code\">44 seconds</code>, 65,000 fans believe it is a seventh quiet acoustic duo song—unaware that Evan, Tyler, and the Orbital Crew have quietly retaken their risers in the dark behind them. Right at <strong><code class=\"bs-inline-code\">0:44</code></strong>, Tyler&#39;s thunderous gated stadium drum fill detonates, warm golden stage floodlights bloom, and The Stardust Engine&#39;s lifelong Stage-1-into-Stage-2 songwriting architecture unfolds live before 65,000 eyes!</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/after-the-show"
+        },
+        {
+          "disc": 4,
+          "track": 8,
           "slug": "echoes-in-the-wire",
           "title": "Echoes in the Wire",
           "version": "Live at the Crucible",
           "duration": "4:41",
           "hasStoryCinema": false,
-          "loreNote": "**Act VI Opener: Full-Band Electric Return (Permanently Replacing *\"If You Walked Away\"*).** Following the four-song *Our Own Frequency* brother-and-sister acoustic block, Evan and Tyler walk back onto the stage and strap on their electric bass and drum kit. Because 1989's *\"If You Walked Away\"* is permanently banned from all post-1990 Stardust Engine concerts to protect Cassidy from autistic sensory and abandonment overload, **\"Echoes in the Wire\"** (from 1997's *Hard Reset*) holds the emotional power-ballad spotlight—beginning at Cassidy's grand piano before Evan, Tyler, and Ryan's full electric stadium rig roars back to life.",
-          "loreNoteHtml": "<p><strong>Act VI Opener: Full-Band Electric Return (Permanently Replacing <em>&quot;If You Walked Away&quot;</em>).</strong> Following the four-song <em>Our Own Frequency</em> brother-and-sister acoustic block, Evan and Tyler walk back onto the stage and strap on their electric bass and drum kit. Because 1989&#39;s <em>&quot;If You Walked Away&quot;</em> is permanently banned from all post-1990 Stardust Engine concerts to protect Cassidy from autistic sensory and abandonment overload, <strong>&quot;Echoes in the Wire&quot;</strong> (from 1997&#39;s <em>Hard Reset</em>) holds the emotional power-ballad spotlight—beginning at Cassidy&#39;s grand piano before Evan, Tyler, and Ryan&#39;s full electric stadium rig roars back to life.</p>",
+          "loreNote": "**Act VIII Spotlight: Full-Band Stadium Ballad (Permanently Replacing *\"If You Walked Away\"*).** Following the six-song *Our Own Frequency* brother-and-sister acoustic block, Evan and Tyler walk back onto the stage and strap on their electric bass and drum kit. Because 1989's *\"If You Walked Away\"* is permanently banned from all post-1990 Stardust Engine concerts to protect Cassidy from autistic sensory and abandonment overload, **\"Echoes in the Wire\"** (from 1997's *Hard Reset*) holds the emotional power-ballad spotlight—beginning at Cassidy's grand piano before Evan, Tyler, and Ryan's full electric stadium rig roars back to life.",
+          "loreNoteHtml": "<p><strong>Act VIII Spotlight: Full-Band Stadium Ballad (Permanently Replacing <em>&quot;If You Walked Away&quot;</em>).</strong> Following the six-song <em>Our Own Frequency</em> brother-and-sister acoustic block, Evan and Tyler walk back onto the stage and strap on their electric bass and drum kit. Because 1989&#39;s <em>&quot;If You Walked Away&quot;</em> is permanently banned from all post-1990 Stardust Engine concerts to protect Cassidy from autistic sensory and abandonment overload, <strong>&quot;Echoes in the Wire&quot;</strong> (from 1997&#39;s <em>Hard Reset</em>) holds the emotional power-ballad spotlight—beginning at Cassidy&#39;s grand piano before Evan, Tyler, and Ryan&#39;s full electric stadium rig roars back to life.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/echoes-in-the-wire"
         },
         {
-          "disc": 3,
-          "track": 6,
+          "disc": 4,
+          "track": 9,
+          "slug": "worlds-apart",
+          "title": "Worlds Apart",
+          "version": "Live at the Crucible",
+          "duration": "4:35",
+          "hasStoryCinema": false,
+          "loreNote": "Closing Disc 4 before the fourth-quarter stadium lights blaze on for Disc 5, Ryan and Cassidy harmonize across *Electric Color*'s sweeping sibling centerpiece **\"Worlds Apart\"**—celebrating how two thousand miles of West Coast highway and three decades of music only brought all five cousins closer home to the Blue Ridge skyline.",
+          "loreNoteHtml": "<p>Closing Disc 4 before the fourth-quarter stadium lights blaze on for Disc 5, Ryan and Cassidy harmonize across <em>Electric Color</em>&#39;s sweeping sibling centerpiece <strong>&quot;Worlds Apart&quot;</strong>—celebrating how two thousand miles of West Coast highway and three decades of music only brought all five cousins closer home to the Blue Ridge skyline.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/worlds-apart"
+        },
+        {
+          "disc": 5,
+          "track": 1,
           "slug": "saturday-night-lights-the-crucible",
           "title": "Saturday Night Lights: The Crucible",
           "version": "Live at the Crucible",
@@ -9063,8 +9332,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/saturday-night-lights-the-crucible"
         },
         {
-          "disc": 3,
-          "track": 7,
+          "disc": 5,
+          "track": 2,
           "slug": "progress-street-where-the-fire-began",
           "title": "Progress Street: Where the Fire Began",
           "version": "Live at the Crucible",
@@ -9075,20 +9344,32 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/progress-street-where-the-fire-began"
         },
         {
-          "disc": 3,
-          "track": 8,
+          "disc": 5,
+          "track": 3,
+          "slug": "route-1-midnight-headlights",
+          "title": "Route 1: Midnight Headlights",
+          "version": "Live at the Crucible",
+          "duration": "5:09",
+          "hasStoryCinema": false,
+          "loreNote": "Placed directly between *\"Progress Street: Where the Fire Began\"* and *\"Neon on the Huckleberry Trail\"* as a Valley geography triptych, **\"Route 1: Midnight Headlights\"** salutes the Blue Ridge Transit operators who carried the cousins between Blacksburg and Christiansburg as students—and whose zero-fare articulated *Crucible Shuttles* are parked outside the stadium arches waiting to carry everyone safely home.",
+          "loreNoteHtml": "<p>Placed directly between <em>&quot;Progress Street: Where the Fire Began&quot;</em> and <em>&quot;Neon on the Huckleberry Trail&quot;</em> as a Valley geography triptych, <strong>&quot;Route 1: Midnight Headlights&quot;</strong> salutes the Blue Ridge Transit operators who carried the cousins between Blacksburg and Christiansburg as students—and whose zero-fare articulated <em>Crucible Shuttles</em> are parked outside the stadium arches waiting to carry everyone safely home.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/route-1-midnight-headlights"
+        },
+        {
+          "disc": 5,
+          "track": 4,
           "slug": "neon-on-the-huckleberry-trail",
           "title": "Neon on the Huckleberry Trail",
           "version": "Live at the Crucible",
           "duration": "5:31",
-          "hasStoryCinema": false,
-          "loreNote": "Right after *\"Progress Street: Where the Fire Began\"*, without a single word of spoken introduction, the band simply starts playing the shimmering 12-string arpeggio of **\"Neon on the Huckleberry Trail\"** (from 2015's *Reignition*, known affectionately to locals and Forgers simply as **\"Huckleberry Trail\"**)—and it becomes the unexpected standout number of the entire night inside **The Crucible**: **the moment the audience makes the decision for the band and claims the song as their own**. Because concerts do not publish their setlists in advance, nobody expected an unheralded deep cut about a six-mile local rail-trail to be played live. For the first couple of bars, all 65,000 people in the stadium are in stunned disbelief that The Stardust Engine is playing something so hyperlocal (*\"Wait—no way! Are they seriously playing 'Huckleberry Trail' right now?!\"*) before erupting into a massive wave of hometown cheers. Throughout the *Reignition* Tour in arenas far from Virginia, 99% of concertgoers gave it a warm, polite response while isolated pockets of CPI alumni and former New River Valley residents in the stands lost their minds. Inside **The Crucible**, however, the reverse happens: the 1% of out-of-town fans who drove into Blacksburg for the show look around in bewildered amazement wondering what is going on, while to the 65,000 **Forgers** and Blacksburg/Christiansburg residents in attendance, **it's HOME**—celebrating the six-mile paved rail-trail from the **Pendleton Library** lawn to Christiansburg where Cassidy pushes Ryan's manual chair while Holly, Evan, and Tyler walk alongside them at 5:30 PM as students in CPI hoodies jog past with a neighborly wave. Even more poignantly, older alumni and lifelong valley residents in the crowd who fondly remember riding or watching the historic **Huckleberry Train** (which ran between Christiansburg's Cambria Depot and Blacksburg until 1958) erupt with emotion at the line *\"Six miles of asphalt from the library lawn / Where the old Huckleberry train used to roll on.\"* The band had never planned or rehearsed a crowd singalong break for the song, expecting to simply play it straight through—but going into the second chorus, the multi-generational roar drowning out the stage monitors makes the decision for them. Going right with the flow, Ryan screams, *\"Take it, Forger Nation! It's yours!\"* into his microphone and steps back alongside Cassidy to let 65,000 Forgers take over *\"Huckleberry Trail\"* as their own hometown anthem.",
-          "loreNoteHtml": "<p>Right after <em>&quot;Progress Street: Where the Fire Began&quot;</em>, without a single word of spoken introduction, the band simply starts playing the shimmering 12-string arpeggio of <strong>&quot;Neon on the Huckleberry Trail&quot;</strong> (from 2015&#39;s <em>Reignition</em>, known affectionately to locals and Forgers simply as <strong>&quot;Huckleberry Trail&quot;</strong>)—and it becomes the unexpected standout number of the entire night inside <strong>The Crucible</strong>: <strong>the moment the audience makes the decision for the band and claims the song as their own</strong>. Because concerts do not publish their setlists in advance, nobody expected an unheralded deep cut about a six-mile local rail-trail to be played live. For the first couple of bars, all 65,000 people in the stadium are in stunned disbelief that The Stardust Engine is playing something so hyperlocal (<em>&quot;Wait—no way! Are they seriously playing &#39;Huckleberry Trail&#39; right now?!&quot;</em>) before erupting into a massive wave of hometown cheers. Throughout the <em>Reignition</em> Tour in arenas far from Virginia, 99% of concertgoers gave it a warm, polite response while isolated pockets of CPI alumni and former New River Valley residents in the stands lost their minds. Inside <strong>The Crucible</strong>, however, the reverse happens: the 1% of out-of-town fans who drove into Blacksburg for the show look around in bewildered amazement wondering what is going on, while to the 65,000 <strong>Forgers</strong> and Blacksburg/Christiansburg residents in attendance, <strong>it&#39;s HOME</strong>—celebrating the six-mile paved rail-trail from the <strong>Pendleton Library</strong> lawn to Christiansburg where Cassidy pushes Ryan&#39;s manual chair while Holly, Evan, and Tyler walk alongside them at 5:30 PM as students in CPI hoodies jog past with a neighborly wave. Even more poignantly, older alumni and lifelong valley residents in the crowd who fondly remember riding or watching the historic <strong>Huckleberry Train</strong> (which ran between Christiansburg&#39;s Cambria Depot and Blacksburg until 1958) erupt with emotion at the line <em>&quot;Six miles of asphalt from the library lawn / Where the old Huckleberry train used to roll on.&quot;</em> The band had never planned or rehearsed a crowd singalong break for the song, expecting to simply play it straight through—but going into the second chorus, the multi-generational roar drowning out the stage monitors makes the decision for them. Going right with the flow, Ryan screams, <em>&quot;Take it, Forger Nation! It&#39;s yours!&quot;</em> into his microphone and steps back alongside Cassidy to let 65,000 Forgers take over <em>&quot;Huckleberry Trail&quot;</em> as their own hometown anthem.</p>",
+          "hasStoryCinema": true,
+          "loreNote": "Right after *\"Progress Street: Where the Fire Began\"*, without a single word of spoken introduction, the band simply starts playing the shimmering 12-string arpeggio of **\"Neon on the Huckleberry Trail\"** (from 2015's *Reignition*, known affectionately to locals and Forgers simply as **\"Huckleberry Trail\"**)—and it becomes the unexpected standout number of the entire night inside **The Crucible**: **the moment the audience makes the decision for the band and claims the song as their own**. Because concerts do not publish their setlists in advance, nobody expected an unheralded deep cut about a six-mile local rail-trail to be played live. For the first couple of bars, all 65,000 people in the stadium are in stunned disbelief that The Stardust Engine is playing something so hyperlocal (*\"Wait—no way! Are they seriously playing 'Huckleberry Trail' right now?!\"*) before erupting into a massive wave of hometown cheers. Throughout the *Reignition* Tour in arenas far from Virginia, 99% of concertgoers gave it a warm, polite response while isolated pockets of CPI alumni and former New River Valley residents in the stands lost their minds. Inside **The Crucible**, however, the reverse happens: the 1% of out-of-town fans who drove into Blacksburg for the show look around in bewildered amazement wondering what is going on, while to the 65,000 **Forgers** and Blacksburg/Christiansburg residents in attendance, **it's HOME**—celebrating the six-mile paved rail-trail from the **Pendleton Library** lawn to Christiansburg where Cassidy pushes Ryan's manual chair while Holly, Evan, and Tyler walk alongside them at 5:30 PM as students in CPI hoodies jog past with a neighborly wave. Even more poignantly, older alumni and lifelong valley residents in the crowd who fondly remember riding or watching the historic **Huckleberry Train** (which ran between Christiansburg's Cambria Depot and Blacksburg until 1958) erupt with emotion at the line *\"Six miles of asphalt from the library lawn / Where the old Huckleberry train used to roll on.\"* The band had never planned or rehearsed a crowd singalong break for the song, expecting to simply play it straight through—but going into the second chorus, the multi-generational roar drowning out the stage monitors makes the decision for them. Going right with the flow, Ryan screams, *\"Take it, Forger Nation! It's yours!\"* into his microphone and steps back alongside Cassidy to let 65,000 Forgers take over *\"Huckleberry Trail\"* as their own hometown anthem. Primed two hours earlier before Halftime when all 65,000 fans took over *\"Empty Arenas\"* to promise they had the family's back, Forger Nation wastes zero time claiming their hometown rail-trail anthem forever.",
+          "loreNoteHtml": "<p>Right after <em>&quot;Progress Street: Where the Fire Began&quot;</em>, without a single word of spoken introduction, the band simply starts playing the shimmering 12-string arpeggio of <strong>&quot;Neon on the Huckleberry Trail&quot;</strong> (from 2015&#39;s <em>Reignition</em>, known affectionately to locals and Forgers simply as <strong>&quot;Huckleberry Trail&quot;</strong>)—and it becomes the unexpected standout number of the entire night inside <strong>The Crucible</strong>: <strong>the moment the audience makes the decision for the band and claims the song as their own</strong>. Because concerts do not publish their setlists in advance, nobody expected an unheralded deep cut about a six-mile local rail-trail to be played live. For the first couple of bars, all 65,000 people in the stadium are in stunned disbelief that The Stardust Engine is playing something so hyperlocal (<em>&quot;Wait—no way! Are they seriously playing &#39;Huckleberry Trail&#39; right now?!&quot;</em>) before erupting into a massive wave of hometown cheers. Throughout the <em>Reignition</em> Tour in arenas far from Virginia, 99% of concertgoers gave it a warm, polite response while isolated pockets of CPI alumni and former New River Valley residents in the stands lost their minds. Inside <strong>The Crucible</strong>, however, the reverse happens: the 1% of out-of-town fans who drove into Blacksburg for the show look around in bewildered amazement wondering what is going on, while to the 65,000 <strong>Forgers</strong> and Blacksburg/Christiansburg residents in attendance, <strong>it&#39;s HOME</strong>—celebrating the six-mile paved rail-trail from the <strong>Pendleton Library</strong> lawn to Christiansburg where Cassidy pushes Ryan&#39;s manual chair while Holly, Evan, and Tyler walk alongside them at 5:30 PM as students in CPI hoodies jog past with a neighborly wave. Even more poignantly, older alumni and lifelong valley residents in the crowd who fondly remember riding or watching the historic <strong>Huckleberry Train</strong> (which ran between Christiansburg&#39;s Cambria Depot and Blacksburg until 1958) erupt with emotion at the line <em>&quot;Six miles of asphalt from the library lawn / Where the old Huckleberry train used to roll on.&quot;</em> The band had never planned or rehearsed a crowd singalong break for the song, expecting to simply play it straight through—but going into the second chorus, the multi-generational roar drowning out the stage monitors makes the decision for them. Going right with the flow, Ryan screams, <em>&quot;Take it, Forger Nation! It&#39;s yours!&quot;</em> into his microphone and steps back alongside Cassidy to let 65,000 Forgers take over <em>&quot;Huckleberry Trail&quot;</em> as their own hometown anthem. Primed two hours earlier before Halftime when all 65,000 fans took over <em>&quot;Empty Arenas&quot;</em> to promise they had the family&#39;s back, Forger Nation wastes zero time claiming their hometown rail-trail anthem forever.</p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/neon-on-the-huckleberry-trail"
         },
         {
-          "disc": 3,
-          "track": 9,
+          "disc": 5,
+          "track": 5,
           "slug": "neon-hearts",
           "title": "Neon Hearts",
           "version": "Live at the Crucible",
@@ -9099,8 +9380,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/neon-hearts"
         },
         {
-          "disc": 3,
-          "track": 10,
+          "disc": 5,
+          "track": 6,
           "slug": "my-anchor-holds",
           "title": "My Anchor Holds",
           "version": "Live at the Crucible",
@@ -9111,8 +9392,8 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/my-anchor-holds"
         },
         {
-          "disc": 3,
-          "track": 11,
+          "disc": 5,
+          "track": 7,
           "slug": "reignition-lights-up-on-progress-street",
           "title": "Reignition: Lights Up on Progress Street",
           "version": "Live at the Crucible",
@@ -9123,8 +9404,20 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/reignition-lights-up-on-progress-street"
         },
         {
-          "disc": 3,
-          "track": 12,
+          "disc": 5,
+          "track": 8,
+          "slug": "where-the-stars-still-burn",
+          "title": "Where the Stars Still Burn",
+          "version": "Live at the Crucible",
+          "duration": "6:32",
+          "hasStoryCinema": false,
+          "loreNote": "Completing the live performance of all eleven tracks from 2015's *Reignition* across the night, **\"Where the Stars Still Burn\"** lifts 65,000 voices toward the late-spring constellations over Montgomery County—celebrating that ending world touring isn't a sunset, it's the dawn of their permanent annual Blacksburg Summer Festival home right before *\"Last Bus Home\"* stages the false ending.",
+          "loreNoteHtml": "<p>Completing the live performance of all eleven tracks from 2015&#39;s <em>Reignition</em> across the night, <strong>&quot;Where the Stars Still Burn&quot;</strong> lifts 65,000 voices toward the late-spring constellations over Montgomery County—celebrating that ending world touring isn&#39;t a sunset, it&#39;s the dawn of their permanent annual Blacksburg Summer Festival home right before <em>&quot;Last Bus Home&quot;</em> stages the false ending.</p>",
+          "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/where-the-stars-still-burn"
+        },
+        {
+          "disc": 5,
+          "track": 9,
           "slug": "last-bus-home-lights-out-on-progress-street",
           "title": "Last Bus Home: Lights Out on Progress Street",
           "version": "Live at the Crucible",
@@ -9135,13 +9428,13 @@
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/last-bus-home-lights-out-on-progress-street"
         },
         {
-          "disc": 3,
-          "track": 13,
+          "disc": 5,
+          "track": 10,
           "slug": "electric-color",
           "title": "Electric Color",
           "version": "Live at the Crucible",
           "duration": "5:26",
-          "hasStoryCinema": false,
+          "hasStoryCinema": true,
           "loreNote": "The secret 5-minute-26-second **Actual Ending** of the May 21, 2016 homecoming concert inside **The Crucible**—and the very first time in the band's 30-year history that **\"Electric Color\"** was ever performed as the blistering **1980s Album-Oriented Rock (Stadium Rock)** anthem Ryan, Cassidy, Evan, and Tyler originally heard in their heads before Apex Records forced them to release it as a glossy 1987 Dance Synth-Pop single.\n\nRight after the false ending of **\"Last Bus Home: Lights Out on Progress Street\"** plunged the stadium into darkness, all 300 members of the **CPI Marching Forgers** marched back out onto the stage in the pitch black (just as they had in the opening act of the show) to join the band. Protected prior to concert night by Holly O'Connell's **$300,000 collective student escrow (\"The Forger Pot\")** under Addendum No. 4 to her 1986 Cross-License—and disguised in the Marching Forgers' rehearsal folders as *\"Exercise 87-B: The Anvil Finale\"* with the vocal melody stripped out—for the first **1 minute and 40 seconds** (through Cassidy's spoken greeting over a lone piano chord, the Kevlar snare roll-off, and a massive 77-second AOR stadium guitar and 300-horn brass overture at `0:23–1:40`), not a single fan in the 65,000-seat stadium knew what song the band was playing, until **`1:40`** on the dot when the instruments dropped to a lone heavy kick drum and Cassidy sang the opening words of Verse 1: *\"Woke up this morning, the world was gray...\"*",
           "loreNoteHtml": "<p>The secret 5-minute-26-second <strong>Actual Ending</strong> of the May 21, 2016 homecoming concert inside <strong>The Crucible</strong>—and the very first time in the band&#39;s 30-year history that <strong>&quot;Electric Color&quot;</strong> was ever performed as the blistering <strong>1980s Album-Oriented Rock (Stadium Rock)</strong> anthem Ryan, Cassidy, Evan, and Tyler originally heard in their heads before Apex Records forced them to release it as a glossy 1987 Dance Synth-Pop single.</p>\n<p>Right after the false ending of <strong>&quot;Last Bus Home: Lights Out on Progress Street&quot;</strong> plunged the stadium into darkness, all 300 members of the <strong>CPI Marching Forgers</strong> marched back out onto the stage in the pitch black (just as they had in the opening act of the show) to join the band. Protected prior to concert night by Holly O&#39;Connell&#39;s <strong>$300,000 collective student escrow (&quot;The Forger Pot&quot;)</strong> under Addendum No. 4 to her 1986 Cross-License—and disguised in the Marching Forgers&#39; rehearsal folders as <em>&quot;Exercise 87-B: The Anvil Finale&quot;</em> with the vocal melody stripped out—for the first <strong>1 minute and 40 seconds</strong> (through Cassidy&#39;s spoken greeting over a lone piano chord, the Kevlar snare roll-off, and a massive 77-second AOR stadium guitar and 300-horn brass overture at <code class=\"bs-inline-code\">0:23–1:40</code>), not a single fan in the 65,000-seat stadium knew what song the band was playing, until <strong><code class=\"bs-inline-code\">1:40</code></strong> on the dot when the instruments dropped to a lone heavy kick drum and Cassidy sang the opening words of Verse 1: <em>&quot;Woke up this morning, the world was gray...&quot;</em></p>",
           "listeningRoomUrl": "https://music.raggiesoft.com/the-stardust-engine/2016-live-at-the-crucible/electric-color"
