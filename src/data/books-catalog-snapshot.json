@@ -9745,7 +9745,7 @@
     "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her non-verbal younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston signals a desperate six-tap distress call ahead of a coerced procreation ceremony—sending Rebecca racing into early-season mountain snow to bring him home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, an APS-compliant converted sunroom second bedroom, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname across every card in her wallet, upgrades Preston to a custom scissor-arm manual wheelchair and MagnaBook Pro direct AAC voice, and enrolls right alongside him at Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 29,
+    "totalChapters": 31,
     "chapters": [
       {
         "idx": 1,
@@ -9803,120 +9803,132 @@
       },
       {
         "idx": 10,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-9-winter-vows-and-sparkling-cider",
-        "date": "2023-02-18",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-9-two-sofas-and-adult-supervision",
+        "date": "2022-12-03",
         "label": ""
       },
       {
         "idx": 11,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-10-orange-line-downtown-and-sunset-by-the-lavender",
-        "date": "2023-04-22",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-10-winter-vows-and-sparkling-cider",
+        "date": "2023-02-18",
         "label": ""
       },
       {
         "idx": 12,
-        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-11-caps-on-the-backyard-terrace",
-        "date": "2023-06-10",
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-11-hello-hugs-goodbye-hugs-and-married-boundaries",
+        "date": "2023-03-25",
         "label": ""
       },
       {
         "idx": 13,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-12-orange-line-downtown-and-sunset-by-the-lavender",
+        "date": "2023-04-22",
+        "label": ""
+      },
+      {
+        "idx": 14,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-2-lab-partners-to-graduation/part-13-caps-on-the-backyard-terrace",
+        "date": "2023-06-10",
+        "label": ""
+      },
+      {
+        "idx": 15,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-affordable-apartments/part-1-eighteen-and-moving-out",
         "date": "2023-09-16",
         "label": ""
       },
       {
-        "idx": 14,
+        "idx": 16,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-3-affordable-apartments/part-2-behind-the-brass-key",
         "date": "2023-09-17",
         "label": ""
       },
       {
-        "idx": 15,
+        "idx": 17,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-plastic-daisies-and-brass-keys/part-1-zero-dollars-and-checkerboard-tile",
         "date": "2023-10-30",
         "label": ""
       },
       {
-        "idx": 16,
+        "idx": 18,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-plastic-daisies-and-brass-keys/part-2-plastic-daisies-under-fluorescent-cans",
         "date": "2024-02-18",
         "label": ""
       },
       {
-        "idx": 17,
+        "idx": 19,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-plastic-daisies-and-brass-keys/part-3-the-door-with-the-hazard-stripes",
         "date": "2024-08-24",
         "label": ""
       },
       {
-        "idx": 18,
+        "idx": 20,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-5-star-recall/part-1-the-first-of-the-high-honors",
         "date": "2024-09-28",
         "label": ""
       },
       {
-        "idx": 19,
+        "idx": 21,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-5-star-recall/part-2-star-recall",
         "date": "2024-09-28",
         "label": ""
       },
       {
-        "idx": 20,
+        "idx": 22,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-6-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
         "date": "2024-09-28",
         "label": ""
       },
       {
-        "idx": 21,
+        "idx": 23,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-1-ninety-eight-degrees-and-emergency-letters",
         "date": "2024-09-29",
         "label": ""
       },
       {
-        "idx": 22,
+        "idx": 24,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-2-a-door-and-curtains-on-the-sunroom",
         "date": "2024-10-05",
         "label": ""
       },
       {
-        "idx": 23,
+        "idx": 25,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-3-unfounded-in-the-clouds",
         "date": "2024-10-17",
         "label": ""
       },
       {
-        "idx": 24,
+        "idx": 26,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-1-seven-names-below-level-b2",
         "date": "2024-11-12",
         "label": ""
       },
       {
-        "idx": 25,
+        "idx": 27,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-2-decree-of-dissolution-and-the-iron-door",
         "date": "2024-11-18",
         "label": ""
       },
       {
-        "idx": 26,
+        "idx": 28,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-3-every-card-in-her-wallet",
         "date": "2024-11-20",
         "label": ""
       },
       {
-        "idx": 27,
+        "idx": 29,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-9-bank-a-to-floor-eight/bank-a-to-floor-eight",
         "date": "2025-01-06",
         "label": ""
       },
       {
-        "idx": 28,
+        "idx": 30,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-10-scissor-arm-and-direct-voice/part-1-a-desktop-in-the-clouds-and-two-queen-beds",
         "date": "2025-01-11",
         "label": ""
       },
       {
-        "idx": 29,
+        "idx": 31,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-10-scissor-arm-and-direct-voice/part-2-scissor-arm-and-direct-voice",
         "date": "2025-01-13",
         "label": ""
