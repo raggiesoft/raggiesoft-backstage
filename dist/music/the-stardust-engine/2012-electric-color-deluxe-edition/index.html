@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en-US" data-site-locale="en-us" class="wa-theme-default wa-palette-default" data-fa-kit-code="ec060982d4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme') || 'system';
+        var f = localStorage.getItem('rs_bs_font') || 'georgia';
+        var fpx = Number(localStorage.getItem('rs_bs_font_px') || 17);
+        var t = localStorage.getItem('bs-wa-theme') || 'default';
+        var p = localStorage.getItem('bs-wa-palette') || 'default';
+        var sb = localStorage.getItem('rs_bs_sidebar_collapsed') === '1';
+        var shOff = localStorage.getItem('rs_bs_spoiler_shield') === 'off';
+        var vt = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
+        var vp = ['default', 'elegant', 'natural', 'vogue'];
+        if (vt.indexOf(t) === -1) t = 'default';
+        if (vp.indexOf(p) === -1) p = 'default';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = s === 'dark' || s === 'dark-sepia' || ((s === 'system' || s === 'sepia-system') && sysDark);
+        var rPal = s === 'sepia' ? 'sepia' : (s === 'dark-sepia' ? 'dark-sepia' : (s === 'sepia-system' ? (isDark ? 'dark-sepia' : 'sepia') : 'standard'));
+        document.querySelector('meta[name="color-scheme"]').content = s === 'system' ? 'light dark' : (isDark ? 'dark' : 'light');
+        var isPwa =
+          window.navigator.standalone === true ||
+          (window.matchMedia &&
+            window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)').matches);
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var root = document.documentElement;
+        root.className = 'wa-theme-' + t + ' wa-palette-' + p + (isDark ? ' wa-dark' : '') + (isPwa ? ' is-pwa-standalone' : '');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.setAttribute('data-bs-reading-palette', rPal);
+        root.setAttribute('data-bs-font', f);
+        if (fpx >= 14 && fpx <= 26) root.style.setProperty('--bs-reading-size', (fpx / 16).toFixed(3) + 'rem');
+        if (sb) root.setAttribute('data-bs-sidebar', 'collapsed');
+        if (shOff) root.setAttribute('data-bs-spoiler-shield', 'off');
+        root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
+        if (isIOS) root.setAttribute('data-os', 'ios');
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://assets.raggiesoft.com" crossorigin />
+    <link rel="preconnect" href="https://ka-p.webawesome.com" crossorigin />
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#861f41" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Backstage" />
+    <link rel="icon" href="/favicon.ico?v=20261221c" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20261221c" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261221c" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=20261221c" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261221c" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=20261221c" />
+
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261221c" />
+    <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=20261221c" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261221c" />
+    <script src="/shell/raggiesoft-ui-shell.js?v=20261221c" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261221c" defer></script>
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261221c" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261221c" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2732-2048.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2064-2752.jpg?v=20261221c" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2752-2064.jpg?v=20261221c" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2064-2752.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2752-2064.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2420.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2420-1668.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2420.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2420-1668.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2388.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2388-1668.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2388.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2388-1668.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2224.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2224-1668.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2224.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2224-1668.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1536-2048.jpg?v=20261221c" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-1536.jpg?v=20261221c" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1536-2048.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-1536.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1640-2360.jpg?v=20261221c" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2360-1640.jpg?v=20261221c" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1640-2360.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2360-1640.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1620-2160.jpg?v=20261221c" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2160-1620.jpg?v=20261221c" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1620-2160.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2160-1620.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1488-2266.jpg?v=20261221c" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2266-1488.jpg?v=20261221c" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1488-2266.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2266-1488.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1320-2868.jpg?v=20261221c" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2868-1320.jpg?v=20261221c" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1320-2868.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2868-1320.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1206-2622.jpg?v=20261221c" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2622-1206.jpg?v=20261221c" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1206-2622.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2622-1206.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1260-2736.jpg?v=20261221c" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2736-1260.jpg?v=20261221c" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1260-2736.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2736-1260.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1290-2796.jpg?v=20261221c" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2796-1290.jpg?v=20261221c" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1290-2796.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2796-1290.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1179-2556.jpg?v=20261221c" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2556-1179.jpg?v=20261221c" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1179-2556.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2556-1179.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1170-2532.jpg?v=20261221c" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2532-1170.jpg?v=20261221c" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1170-2532.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2532-1170.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1284-2778.jpg?v=20261221c" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2778-1284.jpg?v=20261221c" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1284-2778.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2778-1284.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1080-2340.jpg?v=20261221c" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2340-1080.jpg?v=20261221c" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1080-2340.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2340-1080.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2688.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2688-1242.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2688.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2688-1242.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1125-2436.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2436-1125.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1125-2436.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2436-1125.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-828-1792.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1792-828.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-828-1792.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1792-828.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2208.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2208-1242.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2208.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2208-1242.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-750-1334.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1334-750.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-750-1334.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1334-750.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-640-1136.jpg?v=20261221c" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1136-640.jpg?v=20261221c" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-640-1136.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1136-640.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+
+    <title>Electric Color (Deluxe Edition) — The Stardust Engine…</title>
+    <meta name="description" content="Released on September 19, 2012 during The Stardust Engine&#39;s Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their masters from Apex…" />
+    <link rel="canonical" href="https://backstage.raggiesoft.com/music/the-stardust-engine/2012-electric-color-deluxe-edition" />
+    <meta property="og:title" content="Electric Color (Deluxe Edition) — The Stardust Engine…" />
+    <meta property="og:description" content="Released on September 19, 2012 during The Stardust Engine&#39;s Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their masters from Apex…" />
+    <meta property="og:url" content="https://backstage.raggiesoft.com/music/the-stardust-engine/2012-electric-color-deluxe-edition" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RaggieSoft Backstage" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/icon-512.png" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/social-preview.jpg?v=10b1d566" />
+    <meta property="og:image:secure_url" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/social-preview.jpg?v=10b1d566" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RaggieSoft Backstage — Bonus Scenes, Album Liner Notes &amp; Story Worlds" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Electric Color (Deluxe Edition) — The Stardust Engine…" />
+    <meta name="twitter:description" content="Released on September 19, 2012 during The Stardust Engine&#39;s Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their masters from Apex…" />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/social-preview.jpg?v=10b1d566" />
+    <meta name="twitter:image:alt" content="RaggieSoft Backstage — Bonus Scenes, Album Liner Notes &amp; Story Worlds" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},{"@type":"WebSite","@id":"https://backstage.raggiesoft.com/#website","url":"https://backstage.raggiesoft.com","name":"RaggieSoft Backstage","publisher":{"@id":"https://raggiesoft.com/#organization"}},{"@type":"WebApplication","@id":"https://backstage.raggiesoft.com/#webapp","name":"RaggieSoft Backstage","url":"https://backstage.raggiesoft.com","applicationCategory":"EntertainmentApplication","operatingSystem":"Web, macOS, Windows, Linux, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebPage","@id":"https://backstage.raggiesoft.com/music/the-stardust-engine/2012-electric-color-deluxe-edition#webpage","url":"https://backstage.raggiesoft.com/music/the-stardust-engine/2012-electric-color-deluxe-edition","name":"Electric Color (Deluxe Edition) — The Stardust Engine…","description":"Released on September 19, 2012 during The Stardust Engine's Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their masters from Apex…","isPartOf":{"@id":"https://backstage.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/social-preview.jpg?v=10b1d566","width":1200,"height":630},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/awesome.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/glossy.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/mellow.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/premium.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/elegant.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/natural.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/vogue.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/utilities.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/native.css" />
+    <script type="module" src="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/webawesome.loader.js"></script>
+    <link rel="stylesheet" href="https://kit.fontawesome.com/ec060982d4.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/assets/backstage.css?v=20261221c" />
+  </head>
+  <body>
+    <a href="#content" class="skip-link">Skip to Backstage main content</a>
+
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem Network"></nav>
+
+    <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
+      <div slot="header" class="bs-header">
+        <div class="bs-ui-shell-host">
+          <rs-ui-shell
+            id="rs-backstage-ui-shell"
+            app-slug="backstage"
+            app-name="RaggieSoft Backstage"
+            family="consumer"
+            brand-href="/"
+            brand-logo="/icons/icon-192.png?v=20261221c"
+            brand-icon="book-open"
+            allow-focus="true"
+          >
+            <script type="application/json" data-rs-shell-config>{"views":[{"id":"view-home","title":"Backstage Home","category":"Explore","href":"/"},{"id":"view-books","title":"Bonus Features by Book","category":"Explore","href":"/books"},{"id":"view-music","title":"Music Liner Notes \u0026 Album Vaults","category":"Explore","href":"/music"},{"id":"view-arcs","title":"Story Arc Reading Playlists","category":"Explore","href":"/arcs"},{"id":"view-worlds","title":"Campuses, Transit \u0026 World Guides","category":"Explore","href":"/worlds"},{"id":"view-favorites","title":"Saved Favorites \u0026 Portable Backup","category":"Personal","href":"/favorites"},{"id":"view-search","title":"Spoiler-Safe Search","category":"Explore","href":"/search"},{"id":"view-stats","title":"Archive by the Numbers \u0026 Full Index","category":"Explore","href":"/stats"},{"id":"view-book-katie","title":"Katie \u0026 Nathaniel (27 Bonus Items)","category":"Novels","href":"/books/katie"},{"id":"view-book-rachel","title":"The Rachel Narrative (13 Bonus Items)","category":"Novels","href":"/books/rachel"},{"id":"view-book-aubrie","title":"The Eleventh Child (12 Bonus Items)","category":"Novels","href":"/books/aubrie"},{"id":"view-book-rebecca","title":"Rebecca to the Rescue (6 Bonus Items)","category":"Novels","href":"/books/rebecca"},{"id":"view-book-quantum-directive-3-casey","title":"The Quantum Directive: The Caretakers (6 Bonus Items)","category":"Novels","href":"/books/quantum-directive-3-casey"},{"id":"view-book-samantha","title":"Samantha (5 Bonus Items)","category":"Novels","href":"/books/samantha"},{"id":"view-book-waystation","title":"The Uncharted Waystation (5 Bonus Items)","category":"Novels","href":"/books/waystation"},{"id":"view-book-alex-chloe","title":"Beyond Words (4 Bonus Items)","category":"Novels","href":"/books/alex-chloe"},{"id":"view-book-pieralta","title":"The Keys to Pieralta (4 Bonus Items)","category":"Novels","href":"/books/pieralta"},{"id":"view-book-nichole","title":"Nichole (2 Bonus Items)","category":"Novels","href":"/books/nichole"},{"id":"view-book-crimson-node","title":"Crimson Node (1 Bonus Items)","category":"Novels","href":"/books/crimson-node"},{"id":"view-book-ashley-tower","title":"Fortress in the Clouds (1 Bonus Items)","category":"Novels","href":"/books/ashley-tower"},{"id":"view-book-luna-leo","title":"Luna \u0026 Leo (1 Bonus Items)","category":"Novels","href":"/books/luna-leo"},{"id":"view-band-the-stardust-engine","title":"The Stardust Engine (26 Albums)","category":"Music Bands","href":"/music/the-stardust-engine"},{"id":"view-band-the-paper-wall","title":"The Paper Wall (5 Albums)","category":"Music Bands","href":"/music/the-paper-wall"},{"id":"view-band-firelight","title":"Firelight (4 Albums)","category":"Music Bands","href":"/music/firelight"},{"id":"view-band-fractured-prisms","title":"Fractured Prisms (3 Albums)","category":"Music Bands","href":"/music/fractured-prisms"},{"id":"view-band-mana-canvas","title":"Mana Canvas (2 Albums)","category":"Music Bands","href":"/music/mana-canvas"},{"id":"view-band-the-arctic-symphony-project","title":"The Arctic Symphony Project (2 Albums)","category":"Music Bands","href":"/music/the-arctic-symphony-project"},{"id":"view-band-crimson-node","title":"Crimson Node (1 Albums)","category":"Music Bands","href":"/music/crimson-node"},{"id":"view-band-the-hoshizora-ensemble","title":"The Hoshizora Ensemble (1 Albums)","category":"Music Bands","href":"/music/the-hoshizora-ensemble"}],"commands":[{"id":"bs-home","label":"Backstage Home","shortLabel":"Home","menu":"Library","ribbonTab":"Explore","icon":"home","href":"/","toolbar":true,"quickStrip":true,"primary":true},{"id":"bs-books","label":"Bonus Features by Book","shortLabel":"By Book","menu":"Library","ribbonTab":"Explore","icon":"book-open","href":"/books","toolbar":true,"quickStrip":true},{"id":"bs-music","label":"Music \u0026 Album Liner Notes","shortLabel":"Music","menu":"Library","ribbonTab":"Explore","icon":"audio-waveform","href":"/music","toolbar":true,"quickStrip":true},{"id":"bs-arcs","label":"Story Arc Playlists","shortLabel":"Story Arcs","menu":"Library","ribbonTab":"Explore","icon":"signpost","href":"/arcs","toolbar":true,"quickStrip":true},{"id":"bs-worlds","label":"Worlds \u0026 Field Guides","shortLabel":"Worlds","menu":"Library","ribbonTab":"Explore","icon":"compass","href":"/worlds","toolbar":true},{"id":"bs-favorites","label":"Saved Favorites \u0026 Backup","shortLabel":"Favorites","menu":"Library","ribbonTab":"Personal","icon":"bookmark","href":"/favorites","toolbar":true,"quickStrip":true,"separatorBefore":true},{"id":"bs-offline","label":"Save Complete Archive Offline","shortLabel":"Save Offline","menu":"Library","ribbonTab":"Personal","icon":"download"},{"id":"bs-appearance","label":"Text Size \u0026 Appearance...","shortLabel":"Appearance","menu":"View","ribbonTab":"Appearance","icon":"moon-theme","toolbar":true,"quickStrip":true},{"id":"bs-toggle-sidebar","label":"Show or Hide Left Sidebar","shortLabel":"Sidebar","menu":"View","ribbonTab":"Appearance","icon":"layout-grid","shortcut":"["},{"id":"bs-stats","label":"Archive by the Numbers","shortLabel":"By the Numbers","menu":"View","ribbonTab":"Explore","icon":"table-grid","href":"/stats","separatorBefore":true},{"id":"comp-books","label":"Open RaggieSoft Book Reader","shortLabel":"Book Reader","menu":"Companion","ribbonTab":"Companion","icon":"book-open","href":"https://books.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-music","label":"Open The Listening Room","shortLabel":"Listening Room","menu":"Companion","ribbonTab":"Companion","icon":"audio-waveform","href":"https://music.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-crossroads","label":"Open Story Crossroads","shortLabel":"Crossroads","menu":"Companion","ribbonTab":"Companion","icon":"signpost","href":"https://crossroads.raggiesoft.com","external":true},{"id":"bs-search-page","label":"Search Bonus Scenes \u0026 Liner Notes","shortLabel":"Search Page","menu":"Help","ribbonTab":"Explore","icon":"search","href":"/search"},{"id":"bs-install","label":"Install App Guide","shortLabel":"Install","menu":"Help","ribbonTab":"Companion","icon":"help"},{"id":"bs-about","label":"About Backstage \u0026 Work of Fiction Notice","shortLabel":"About","menu":"Help","ribbonTab":"Companion","icon":"info","separatorBefore":true}]}</script>
+          </rs-ui-shell>
+        </div>
+
+        <div class="bs-mobile-header">
+          <a href="/" class="bs-brand">
+            <img src="/icons/icon-192.png?v=20261221c" alt="" width="29" height="29" class="bs-brand-icon" />
+            <span>RaggieSoft Backstage</span>
+          </a>
+          <div class="bs-mobile-actions">
+            <wa-button size="small" variant="neutral" appearance="outlined" href="/search" aria-label="Search Backstage">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <wa-button size="small" variant="neutral" appearance="outlined" data-bs-open-appearance="true" aria-label="Appearance and text size">
+              <wa-icon family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <button
+              type="button"
+              class="rs-mobile-header-toggle"
+              data-rs-mobile-toggle
+              data-open-label="Open RaggieSoft menu"
+              data-close-label="Close RaggieSoft menu"
+              aria-expanded="false"
+              aria-controls="header-navigation-panel"
+              aria-label="Open RaggieSoft menu"
+            >
+              <svg class="rs-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <svg class="rs-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="header-navigation-panel" data-rs-collapsible="true">
+    <div style="padding:0.75rem 1rem;border-block-end:1px solid rgba(148,163,184,0.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;">
+      <a href="/" class="bs-rail-link">Home</a>
+      <a href="/books" class="bs-rail-link">By Book (13)</a>
+      <a href="/music" class="bs-rail-link">Music (44)</a>
+      <a href="/arcs" class="bs-rail-link">Story Arcs (19)</a>
+      <a href="/worlds" class="bs-rail-link">Worlds &amp; Places</a>
+      <a href="/favorites" class="bs-rail-link">Favorites</a>
+      <a href="/search" class="bs-rail-link">Search</a>
+      <a href="/stats" class="bs-rail-link">By the Numbers</a>
+    </div></div>
+      </div>
+
+      <div class="bs-workspace">
+        
+    <aside class="bs-left-rail" aria-label="Backstage Library Navigation">
+      <div class="bs-left-rail-sticky">
+        <div>
+          <div class="bs-rail-head">
+            <span class="bs-rail-group-label" style="margin:0;padding:0;">Explore Backstage</span>
+            <button type="button" class="bs-rail-collapse-btn" data-bs-toggle-sidebar="true" title="Hide sidebar (Shortcut: [)" aria-label="Hide left sidebar">
+              [ Hide
+            </button>
+          </div>
+          <ul class="bs-rail-list" style="margin-block-start:0.35rem;">
+            
+        <li>
+          <a href="/" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="house" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Home</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/books" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="books" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By Book</span>
+            </span>
+            <span class="bs-rail-count">13</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music" class="bs-rail-link" aria-current="page">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Music &amp; Albums</span>
+            </span>
+            <span class="bs-rail-count">44</span>
+          </a>
+        </li>
+        <li>
+          <a href="/arcs" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Story Arcs</span>
+            </span>
+            <span class="bs-rail-count">19</span>
+          </a>
+        </li>
+        <li>
+          <a href="/worlds" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Worlds &amp; Places</span>
+            </span>
+            <span class="bs-rail-count">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="/favorites" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="bookmark" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Saved Favorites</span>
+            </span>
+            <span class="bs-rail-count" data-bs-fav-count="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/search" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Search Archive</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/stats" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By the Numbers</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Novels</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/books/katie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/katie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Katie &amp; Nathaniel</span>
+            </span>
+            <span class="bs-rail-count">27</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/rachel" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rachel.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Rachel Narrative</span>
+            </span>
+            <span class="bs-rail-count">13</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/aubrie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/aubrie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Eleventh Child</span>
+            </span>
+            <span class="bs-rail-count">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/rebecca" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Rebecca to the Rescue</span>
+            </span>
+            <span class="bs-rail-count">6</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/quantum-directive-3-casey" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/quantum-directive-3-casey.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Quantum Directive: The Caretakers</span>
+            </span>
+            <span class="bs-rail-count">6</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/samantha" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/samantha.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Samantha</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/waystation" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/waystation.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Uncharted Waystation</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/alex-chloe" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/alex-chloe.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Beyond Words</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/pieralta" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/pieralta.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Keys to Pieralta</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/nichole" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/nichole.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Nichole</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/crimson-node.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/ashley-tower" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/ashley-tower.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Fortress in the Clouds</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/luna-leo" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/luna-leo.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Luna &amp; Leo</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Music &amp; Bands</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/music/the-stardust-engine" class="bs-rail-link" aria-current="page">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1987-electric-color/album-art.jpg?v=afa27879" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Stardust Engine</span>
+            </span>
+            <span class="bs-rail-count">26</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-paper-wall" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-paper-wall/2000-guiding-stars/album-art.jpg?v=821e2183" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Paper Wall</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/firelight" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/firelight/1987-silver-gauntlet-of-aethel/album-art.jpg?v=d5791b78" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Firelight</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/fractured-prisms" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/fractured-prisms/1983-carnaby-street/album-art.jpg?v=270333af" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Fractured Prisms</span>
+            </span>
+            <span class="bs-rail-count">3</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/mana-canvas" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/mana-canvas/1992-runebreaker-ost/album-art.jpg?v=326f4067" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Mana Canvas</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-arctic-symphony-project" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-arctic-symphony-project/2007-tales-from-the-solstice/album-art.jpg?v=d3e85c0a" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Arctic Symphony Project</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/2002-crimson-node/album-art.jpg?v=fd021cee" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-hoshizora-ensemble" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-hoshizora-ensemble/1978-voyages-on-the-seto-inland-sea/album-art.jpg?v=9be00293" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Hoshizora Ensemble</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+        <div class="bs-stage-column">
+          
+    <div class="bs-subheader">
+      <div class="bs-container bs-subheader-inner">
+        <wa-breadcrumb label="Backstage Path">
+          <wa-breadcrumb-item href="/">Backstage Home</wa-breadcrumb-item>
+          <wa-breadcrumb-item href="/music">Music &amp; Albums</wa-breadcrumb-item>
+          <wa-breadcrumb-item href="/music/the-stardust-engine">The Stardust Engine</wa-breadcrumb-item>
+          <wa-breadcrumb-item>Electric Color (Deluxe Edition)</wa-breadcrumb-item>
+        </wa-breadcrumb>
+      </div>
+    </div>
+          <main id="content" tabindex="-1">
+            
+    <div class="bs-container bs-stage-body">
+      <div class="bs-album-header-card">
+        <div
+          class="bs-lightbox-trigger"
+          role="button"
+          tabindex="0"
+          style="background:transparent;inline-size:176px;"
+          data-bs-lightbox-src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/album-art.jpg?v=4aa36306"
+          data-bs-lightbox-alt="Electric Color (Deluxe Edition) by The Stardust Engine — Album Cover"
+          aria-label="Enlarge album cover for Electric Color (Deluxe Edition)"
+        >
+          <img
+            src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-electric-color-deluxe-edition/album-art.jpg?v=4aa36306"
+            alt="Electric Color (Deluxe Edition) album cover"
+            width="352"
+            height="352"
+            fetchpriority="high"
+            class="bs-album-header-cover"
+          />
+        </div>
+
+        <div>
+          <div class="bs-badge-strip">
+            <wa-badge variant="warning" appearance="filled" pill>
+              <wa-icon family="duotone" name="record-vinyl" aria-hidden="true"></wa-icon>&nbsp;Studio Album
+            </wa-badge>
+            <wa-tag size="small" pill>2012</wa-tag>
+            <wa-tag size="small" pill>80s Synth-Rock</wa-tag>
+            <wa-tag size="small" pill>36 Tracks</wa-tag>
+          </div>
+          <h1 class="bs-title">Electric Color (Deluxe Edition)</h1>
+          <p class="bs-subtitle" style="font-weight:700;color:var(--bs-primary);margin-bottom:0.4rem;">
+            The Stardust Engine — 20th-Anniversary Emancipation 2-Disc Deluxe Edition
+          </p>
+          <p class="bs-subtitle">Released on September 19, 2012 during The Stardust Engine&#39;s Burnout Hiatus to mark the 20th Anniversary of reclaiming 100% of their masters from Apex Records, this 2-disc, 36-track Deluxe Edition pairs the original 1987 debut album with twenty-three uncensored studio restorations, twelve-inch club mixes, promo radio edits, Draper Road upright-piano blueprints, Progress Street cousin transition takes, and rejected basement outtakes.</p>
+
+          <div class="bs-action-row">
+            <wa-button variant="brand" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition">
+              <wa-icon slot="start" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
+              Play Album in The Listening Room ↗
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" href="/music/the-stardust-engine">
+              More by The Stardust Engine (26)
+            </wa-button>
+          </div>
+        </div>
+      </div>
+
+      
+      <section class="bs-shelf-section" aria-labelledby="album-liner-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-liner-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="book-open" aria-hidden="true"></wa-icon>
+              Album Liner Notes
+            </h2>
+          </div>
+        </div>
+        <wa-card class="bs-article-card">
+          <article class="bs-article-prose">
+            <p>When Electric Color first arrived in August 1987, the world heard a bright, infectious synth-pop debut propelled by its #2 title single. Inside Sunset Boulevard&#39;s Studio A, however, the sessions had been a quiet tug-of-war: producer Vance Sterling and A&amp;R executive Arthur Pembrook barred Ryan O&#39;Connell&#39;s guitar from &#39;Another Night&#39;, replaced Cassidy O&#39;Connell&#39;s ferocious punk-rock lead vocal on &#39;Out of Time&#39; with a varisped 95-second surfer-band novelty cut dropped from the vinyl LP, and buried Cassidy&#39;s gleaming chime-bell synthesizer response underneath the chorus mix of &#39;The Stardust Engine&#39;.</p>
+<p>Released on September 19, 2012—twenty years to the day after Band Manager and General Counsel Holly O&#39;Connell walked out of Apex Records with signed transfer deeds handing 100% of the band&#39;s master tapes over to Engine Room Records—this two-disc Deluxe Edition pairs the untouched thirteen-track 1987 album on Disc 1 with twenty-three archival recordings on Disc 2.</p>
+<p>Disc 2 opens by restoring the family&#39;s original full-band master of &#39;Another Night&#39; and Cassidy&#39;s uncut 2:56 garage-rock blitz on &#39;Out of Time&#39;, gathers Sunset Boulevard&#39;s extended twelve-inch dance mixes and promotional radio singles, and traces the band&#39;s private two-stage songwriting architecture—beginning with four pre-synth upright-piano and acoustic-guitar takes of &#39;The Stardust Engine&#39; on Draper Road (culminating in Take 9 for parents Daniel and Sarah O&#39;Connell and Take 10 for all four parents together, prompting Aunt Martha and Uncle Jack to insist Evan and Tyler come listen), continuing through Ryan and Cassidy&#39;s August 1985 sibling showcase for the twins, the cousins&#39; first Progress Street rehearsals, and the 1986 rejected demos, before closing on two intimate brother-and-sister upright-piano blueprint takes of &#39;Electric Color&#39;.</p>
+          </article>
+        </wa-card>
+      </section>
+      
+      <section class="bs-shelf-section" aria-labelledby="album-studio-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-studio-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+              Behind the Console — Studio Production Archives (2)
+            </h2>
+          </div>
+        </div>
+        <div class="bs-grid">
+          
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="guitar" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">Restoring &#39;Another Night&#39; &amp; Cassidy&#39;s Uncut &#39;Out of Time&#39;</h3>
+                <div class="bs-card-summary"><p>Disc 2 leads off with the two 1987 performances Sunset Boulevard suppressed hardest: the family&#39;s original 3:17 full-band AOR master of &#39;Another Night&#39; (recorded before Apex wrote &#39;No guitar allowed&#39; across the Track 10 call sheet) and Cassidy&#39;s fiery 2:56 uncut garage-rock lead vocal on &#39;Out of Time&#39; (which rattled executives so badly they barred her from the mic and varisped a rushed male pass into a 1:35 beach-band throwaway).</p></div>
+              </div>
+            </wa-card>
+
+            <wa-card class="bs-card">
+              <div>
+                <div class="bs-card-meta">
+                  <wa-badge variant="warning" appearance="filled-outlined" pill>
+                    <wa-icon family="duotone" name="music" aria-hidden="true"></wa-icon>&nbsp;Studio Note
+                  </wa-badge>
+                </div>
+                <h3 class="bs-card-title">Upright Piano &amp; Acoustic Guitar First: The Evolution of &#39;The Stardust Engine&#39;</h3>
+                <div class="bs-card-summary"><p>Every Stardust Engine song begins privately with Cassidy at the upright piano and Ryan on acoustic guitar before cousins Evan and Tyler Wright step in on bass and drums. Tracks 9 through 16 of Disc 2 follow the band&#39;s namesake anthem across seven years—from its quiet 78 BPM first draft after visiting Holloway&#39;s Music &amp; Pawn, through mid-tempo Take 4, Take 9 when Mom and Dad first heard them, and Take 10 played for Aunt Martha and Uncle Jack (who promptly sent Evan and Tyler over to listen), into one last August 1985 sibling showcase for the twins and the cousins&#39; first acoustic and electric basement takes, straight into the 1986 &#39;Rejected Mix&#39;.</p></div>
+              </div>
+            </wa-card>
+        </div>
+      </section>
+      
+      
+      
+      <section class="bs-shelf-section" aria-labelledby="album-tracks-heading">
+        <div class="bs-shelf-header">
+          <div>
+            <h2 id="album-tracks-heading" class="bs-shelf-title">
+              <wa-icon family="duotone" name="list-music" aria-hidden="true"></wa-icon>
+              Track-by-Track Song Stories &amp; Credits (36 Tracks)
+            </h2>
+            <p class="bs-shelf-lead">Read the story behind each track or jump straight to that song with sing-along lyrics in The Listening Room.</p>
+          </div>
+        </div>
+        <div class="bs-track-story-list">
+          
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 1 • 3:09
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Electric Color
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/electric-color" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/electric-color">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The band&#39;s solid <strong>#2 hit</strong> from the summer of 1987. Pushed by Apex Records as the debut lead single in a bouncy 1980s dance synth-pop arrangement, <em>&quot;Electric Color&quot;</em> climbed all the way to <strong>#2 on the national charts</strong> and sat in the runner-up spot for six straight weeks—famously blocked from #1 by <em>&quot;La Rumba Loca&quot;</em>, a three-chord summer novelty craze that swept top-40 radio. Being held at #2 by a novelty song genuinely stung the band—especially knowing that if Apex had released Track 13 (<em>&quot;The Stardust Engine&quot;</em>) as the lead single instead, it would have blown past the novelty craze and spent <strong>11 straight weeks at #1</strong>.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 2 • 3:04
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Plastic Sky
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/plastic-sky" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/plastic-sky">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Ryan&#39;s first act of &quot;malicious compliance.&quot; He hid angsty, anti-corporate lyrics about &quot;living under a plastic sky&quot; inside a polished, studio-approved pop-rock wrapper. It is a direct protest against the &quot;thin&quot; sound the studio demanded—Ryan sings explicitly about his guitar being &quot;clean&quot; and the drums being &quot;thin&quot; while the executives nodded along, missing the insult completely.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 3 • 4:24
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    My Anchor Holds
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/my-anchor-holds" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/my-anchor-holds">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>A power ballad the studio marketed as a romance, but which the band wrote about their family bond. This &quot;sibling-love-disguised-as-romance&quot; became a staple of their early sound.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 4 • 2:24
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Dancing in the Neon
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/dancing-in-the-neon" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/dancing-in-the-neon">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>&quot;I wanna see you dancing to this one, Chicago!&quot; A crowd-pleaser that fit the label&#39;s &quot;pop&quot; image perfectly. This was one of the &quot;safe&quot; synth-pop singles Apex Records pushed for, prioritizing high energy and polished production over the band&#39;s rock roots.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 5 • 4:00
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Running on the Edge
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/running-on-the-edge" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/running-on-the-edge">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>A protest song featuring angsty, anti-corporate lyrics hidden inside a &#39;safe&#39; pop-rock wrapper.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 6 • 3:01
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Just a Girl
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/just-a-girl" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/just-a-girl">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Cassidy&#39;s quiet rebellion. Apex executives dismissed this moody, introspective track as &quot;filler,&quot; but it became a grassroots anthem for female fans. The honest lyrics about her treatment in the industry (&quot;They tell me &#39;sing the high note&#39; / They tell me &#39;wear the red dress&#39;&quot;) resonated deeply with young women who felt similarly boxed in by expectations.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 7 • 3:29
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Light Up the Night
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/light-up-the-night" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/light-up-the-night">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The song Apex Records poured <em>all</em> of their money into. They were convinced this polished synth-pop track would be &quot;The Big One.&quot; It wasn&#39;t. Despite the massive marketing campaign, the &quot;safe&quot; sound failed to connect with audiences in the way the band&#39;s authentic rock tracks did.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 8 • 4:08
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Break the Walls
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/break-the-walls" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/break-the-walls">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The one &quot;pure rock&quot; anthem Apex allowed on the album. It opened Side B and became an immediate fan-favorite for its raw energy. While the studio pushed &quot;Light Up the Night,&quot; the fans embraced this track as the true spirit of the band.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 9 • 4:12
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Worlds Apart
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/worlds-apart" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/worlds-apart">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>An epic mid-tempo rock ballad that defied the studio&#39;s attempt to separate the band&#39;s &quot;Stardust&quot; and &quot;Engine&quot; personas. It features a massive, soaring duet between Ryan and Cassidy, proving their voices worked best when fighting together rather than apart. The lyrics in the third verse (&quot;They want the &#39;Stardust,&#39; they want the &#39;Engine&#39;&quot;) are a direct meta-commentary on their struggle with Apex Records.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 10 • 2:42
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Another Night
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/another-night" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/another-night">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The breakup ballad from Electric Color. The family originally presented Apex Records with a soaring 3:17 full-band AOR rock arrangement featuring Ryan&#39;s chorus-drenched electric guitar, male harmonies, and a 22-second bridge guitar solo—a song the band genuinely loved, since singing an 1980s heartbreak ballad was simply standard eighties album grammar to Cassidy and never bothered her in the slightest. Instead, Apex ordered the family to get rid of the guitar, writing &#39;No guitar allowed&#39; across the session sheet and isolating Cassidy alone over this truncated 2:42 keyboard track (their original full-band master finally surfaced on Disc 6 of From Plastic Sky to Emancipation and serves as the arrangement for all future live performances).</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 11 • 1:35
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Out of Time
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/out-of-time" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/out-of-time">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Originally cut in Blacksburg as a ferocious 2:56 garage-rock blitz fronted by Cassidy at full punk-rock intensity (&#39;Out of Time [Uncut Garage Take]&#39; on Disc 6 of From Plastic Sky to Emancipation), the band&#39;s anti-corporate protest terrified Apex executives marketing Cassidy as a polite pop princess. To neutralize the threat, producer Vance Sterling barred Cassidy from the mic, forced a rushed male pass from Ryan, cranked up the tape varispeed and spring-reverb slapback until Ryan sounded like a novelty California surfer beach band, buried Verse 2&#39;s anti-ballad lyrics under surf-wash, chopped the track in half to 1:35, and left it off the 12-track vinyl LP completely.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 12 • 4:04
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Rearview Mirror
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/rearview-mirror" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/rearview-mirror">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>A moody, atmospheric &quot;driving song&quot; that sets the stage for the album&#39;s finale. While Apex approved it for its polished synth-pop sound, Cassidy used the lyrics to express her feeling of being a &quot;passenger&quot; in her own career. The poignant line &quot;With all this &#39;Stardust&#39; left inside&quot; serves as a double entendre for her suppressed creative potential vs. the manufactured image she was forced to project.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 1 • Track 13 • 4:16
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Released in 1987 as the closing track of <em>Electric Color</em> and buried by Apex Records at the very end of the album, this is the band&#39;s true origin anthem—and their favorite song on the record because it is the <strong>only</strong> track on the 1987 debut that perfectly blends Cassidy&#39;s shimmering synth pads and bright, chime-like electric-piano synthesizer leitmotif (&quot;Stardust&quot;) with Ryan&#39;s distorted electric guitars and Tyler&#39;s gated-reverb drums (&quot;Engine&quot;). During the chorus (<code class="bs-inline-code">01:18–01:22</code>, <code class="bs-inline-code">01:33–01:37</code>, <code class="bs-inline-code">02:13–02:16</code>, <code class="bs-inline-code">03:32–03:35</code>), Cassidy&#39;s soaring vocal call is answered immediately by her chime-like synthesizer leitmotif response—her deepest musical pride and joy. Critics and chart historians agree: while Apex&#39;s chosen lead single (<em>&quot;Electric Color&quot;</em>) got stuck at #2 behind the summer novelty craze <em>&quot;La Rumba Loca&quot;</em>, had Apex pushed <em>&quot;The Stardust Engine&quot;</em> as the lead single in 1987, it would have blown past the novelty song and shattered the all-time 1980s chart record (10 weeks) by staying at <strong>#1 for 11 solid weeks</strong>.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 1 • 3:17
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Another Night <span style="font-weight:600;color:var(--bs-muted);">(Restored Guitar Mix)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/another-night-restored-guitar-mix" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/another-night-restored-guitar-mix">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>This is the original full-band version of &#39;Another Night&#39; that the family presented to Apex Records during the 1987 Electric Color sessions—before Sunset Boulevard ordered them to get rid of the guitar and wrote &#39;No guitar allowed&#39; across the Track 10 call sheet, forcing Cassidy to re-cut the vocal alone over a bare 2:42 keyboard track. Unlike 1989&#39;s &#39;If You Walked Away&#39; (which Apex later poisoned with fake tabloid breakup rumors), the 1980s heartbreak lyrics of &#39;Another Night&#39; never bothered Cassidy in the slightest; with Ryan&#39;s soaring chorus-drenched guitar, harmony vocals, and 22-second bridge solo right beside her—and Cassidy belting &#39;For goodness sake!&#39; at full rock power—this original band master is the version the family genuinely loved, what should have been on Electric Color all along, and the arrangement used for every future live performance.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 2 • 2:56
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Out of Time <span style="font-weight:600;color:var(--bs-muted);">(Uncut Garage Take)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/out-of-time-uncut-garage-take" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/out-of-time-uncut-garage-take">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Originally fronted by twenty-year-old Cassidy with full punk-rock ferocity (&#39;This ain&#39;t your product, this life is mine!&#39;), this 2:56 uncut Progress Street garage take terrified Sunset Boulevard—who feared hearing their pastel-marketed pop sweetheart snarl like a rock insurgent on Album One. Apex banned Cassidy from the Track 11 mic, forced a rushed male vocal pass from Ryan, cranked the tape varispeed up with Venice Beach spring-reverb slapback so he didn&#39;t even sound like himself, buried Verse 2 (&#39;You want another ballad, soft and slow&#39;) under surf-guitar wash, chopped out the entire bridge and jam down to a 1:35 surfer-band novelty throwaway, and dropped it off the 12-track vinyl LP altogether.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 3 • 4:20
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Electric Color <span style="font-weight:600;color:var(--bs-muted);">(Extended Club Mix)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-extended-club-mix" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-extended-club-mix">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>After shelving Cassidy and Ryan&#39;s self-produced 4:24 club mix because Ryan sang on Verse 2, Apex Records&#39; Dance Promotion desk hired an outside Los Angeles remix engineer to build and ship this 4:20 twelve-inch promo single to nightclubs—keeping only Cassidy&#39;s lead vocals over thirty-two bars of four-on-the-floor electronic kick, pulsing octave synth bass, and a sixteen-bar DJ beat-match outro.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 4 • 4:23
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Electric Color <span style="font-weight:600;color:var(--bs-muted);">(Original Band Club Mix)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-original-band-club-mix" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-original-band-club-mix">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>When Apex Records ordered a twelve-inch 45 RPM dance remix of &#39;Electric Color&#39; in the summer of 1987, Cassidy and Ryan O&#39;Connell excitedly stayed late to program and cut this 4:24 Original Band Club Mix themselves—locking the 122 BPM turntable grid to Cassidy&#39;s cascading bell arpeggios and letting Ryan&#39;s high tenor step into Verse 2 and the second chorus (1:53–2:15). Because Sunset Boulevard wanted ONLY Cassidy&#39;s voice marketed to nightclubs, Apex Dance Promotion shelved the family&#39;s 4:24 master and hired an outside Los Angeles remix engineer to press the Cassidy-only 4:20 Extended Club Mix instead.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 5 • 4:23
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Dancing in the Neon <span style="font-weight:600;color:var(--bs-muted);">(Extended Dance Mix)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/dancing-in-the-neon-extended-dance-mix" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/dancing-in-the-neon-extended-dance-mix">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Expanded from its brisk 2:24 album sprint into a full-length 1987 coastal nightclub showcase, highlighting Cassidy&#39;s polyphonic synthesizer solos over an extended drum-machine and synth-bass dub break.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 6 • 3:02
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Light Up the Night <span style="font-weight:600;color:var(--bs-muted);">(Promo Radio Edit)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/light-up-the-night-promo-radio-edit" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/light-up-the-night-promo-radio-edit">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Convinced &#39;Light Up the Night&#39; was going to be their #1 &#39;Big Money Maker&#39; crowning Cassidy solo as a Top-40 pop superstar, Apex National Promotion poured six figures into this high-gloss FM broadcast single mix—engineering a beat-one cold-open chorus hook tease so car-radio commuters couldn&#39;t touch the tuning dial, cutting the album&#39;s 20-second trailing fade-out for a crisp cold DJ ending, and keeping 100% solo Cassidy vocals up front.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 7 • 3:29
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Light Up the Night <span style="font-weight:600;color:var(--bs-muted);">(Neon Dub Mix)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/light-up-the-night-neon-dub-mix" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/light-up-the-night-neon-dub-mix">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Pressed onto the B-side of Apex&#39;s costly 1987 twelve-inch promotional vinyl mailer, stripping away the verses in favor of spacious stereo tape-delay percussion, hypnotic analog arpeggiators, and echoing chorus vocal hooks.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 8 • 3:26
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    My Anchor Holds <span style="font-weight:600;color:var(--bs-muted);">(Radio Edit)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/my-anchor-holds-radio-edit" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/my-anchor-holds-radio-edit">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Prepared for Adult Contemporary radio rotation in late 1987, trimming Ryan&#39;s electric guitar solo down to a brief four-bar swell and pushing warm digital electric piano up front to market the sibling anthem as a soft-focus love song.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 9 • 3:25
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(First Draft Take 1)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-first-draft-take-1" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-first-draft-take-1">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>&#39;The Stardust Engine&#39; was the very first song Ryan and Cassidy O&#39;Connell ever created together—and like every early Draper Road and Progress Street worktape, it survived solely because youngest sister Holly O&#39;Connell was the one pressing Record and Stop on the family&#39;s shoebox cassette player and logging every take by hand from age ten onward. Recorded on Draper Road in February 1979 right after twelve-year-old Cassidy touched the $150 Vektron Z-1 in Holloway&#39;s pawn shop window (months before saving enough bottle-deposit nickels and odd-job cash to buy her first synth, and six years before Evan and Tyler joined the band), Take 1 captures an unfinished, slow-tempo draft on bare upright piano and fingerpicked acoustic guitar—before Verse 3 or the bridge even existed.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 10 • 4:23
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(Upright Piano Take 4)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-upright-piano-take-4" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-upright-piano-take-4">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Cut onto cassette on Draper Road in May 1979 halfway through their six-month savings push toward Cassidy&#39;s pawn-shop synthesizer—still strictly brother and sister on upright piano and strummed acoustic guitar with zero bass or drums. By Take 4, fifteen-year-old Ryan and twelve-year-old Cassidy had written Verse 3 (&#39;They tried to ground us, keep us small&#39;) and the &#39;We are the cosmos, we are the fire&#39; bridge—and right in the pauses after &#39;brand new light&#39; and &#39;shining so bright&#39;, Ryan&#39;s flatpicked steel-string acoustic guitar and Cassidy&#39;s upright piano can already be heard sketching an embryonic early build of the melodic turnaround that would eventually blossom into Cassidy&#39;s Pride and Joy synthesizer leitmotif.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 11 • 3:31
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(Acoustic Duo Take 9)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-acoustic-duo-take-9" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-acoustic-duo-take-9">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Recorded in July 1979 right before the family brought Cassidy&#39;s $150.00 Vektron Z-1 synthesizer home from Holloway&#39;s Music &amp; Pawn—and famous inside the family as the very first time Ryan and Cassidy&#39;s parents, Daniel and Sarah O&#39;Connell, ever heard their kids&#39; original music. Unaware that Mom and Dad had arrived home early from Saturday errands, caught the screen door spring so it wouldn&#39;t slam, and stood silently in the Draper Road foyer holding their grocery sacks in awe, Ryan drove full-speed percussive steel-string strumming and wooden body-taps while Cassidy hammered bright upper-register upright piano octaves—moving Daniel to lay a ten-dollar overtime bill beside Holly&#39;s $141.85 savings pouch the moment Ryan clicked stop.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 12 • 3:29
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(Acoustic Duo Take 10)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-acoustic-duo-take-10" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-acoustic-duo-take-10">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Cut later that same July 1979 afternoon on Draper Road right after Daniel and Sarah O&#39;Connell heard Take 9 and invited Sarah&#39;s sister Aunt Martha and Uncle Jack Wright into the front parlor to listen alongside them—putting all four parents together in the room with twin cousins Evan and Tyler still out across town and completely unaware of the song. Playing from the top with bright Blue Ridge flatpicked steel-string bounce and rolling upright piano chords for all four parents, Ryan and Cassidy stunned Martha and Jack so thoroughly that their aunt and uncle wanted Evan and Tyler to hear it next—lighting the fuse that eventually brought all four cousins together into one band.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 13 • 3:52
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(Sibling Showcase Take 12)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-sibling-showcase-take-12" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-sibling-showcase-take-12">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Recorded onto cassette in Aunt Martha&#39;s Progress Street NE basement during August 1985 move-in weekend—after Aunt Martha and Uncle Jack Wright insisted their twin sons Evan and Tyler hear what Cassidy and Ryan had built. Before the twins picked up their bass or drumsticks, twenty-one-year-old Ryan and eighteen-year-old Cassidy played one final pure brother-and-sister duo run-through pairing Cassidy&#39;s warm pawn-shop Vektron Z-1 sawtooth pads with Ryan&#39;s steel-string acoustic guitar—where Ryan&#39;s flatpicking locks in a distinct rough-draft version of the chorus turnaround melody he would soon hand over to Cassidy&#39;s right hand on Chime_EP_Lead_04 as her Pride and Joy synthesizer response.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 14 • 3:53
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(First Cousins Jam Take 13)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-first-cousins-jam-take-13" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-first-cousins-jam-take-13">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Tracked twenty minutes after Take 12 in August 1985, capturing the very first moment Evan and Tyler Wright ever stepped inside Ryan and Cassidy&#39;s six-year-old anthem. Ryan remains on strummed steel-string acoustic guitar and Cassidy layers warm upright piano with soft Vektron Z-1 sawtooth chords while Tyler keeps light hi-hat and rim-click time across Verse 1, Evan slides in on warm fingerstyle electric bass on Verse 2, and the raw basement drum kit lifts off at the first chorus—preserving the exact instant a sibling duo became a four-cousin band.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 15 • 4:37
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(Progress Street Basement Take 16)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-progress-street-basement-take-16" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-progress-street-basement-take-16">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Captured on four-track cassette at 1:15 AM during CPI finals week in December 1985 under the bare lightbulb of Aunt Martha&#39;s concrete basement on Progress Street NE. Trading acoustic guitar for a cranked tube-amp electric rig over Evan&#39;s eighth-note root bass and Tyler&#39;s pounding four-on-the-floor kick drum, Ryan opens a four-second pocket in the chorus as Cassidy flips her pawn-shop Vektron Z-1 to Chime_EP_Lead_04—firing the gleaming chime-bell synthesizer call-and-response that gave The Stardust Engine its permanent sonic signature and band name.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 16 • 4:14
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    The Stardust Engine <span style="font-weight:600;color:var(--bs-muted);">(The Rejected Mix)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  <wa-badge variant="brand" appearance="filled-outlined" pill>Story Cinema</wa-badge>
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-alternate" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/the-stardust-engine-alternate">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>When Apex Records signed four college kids out of Blacksburg in late 1986 off their Progress Street basement tape, Sunset Boulevard executives had no idea what box to put a cosmic-synth-and-rock-guitar family band into—because 1986 corporate LA only knew two extreme templates: Sunset Strip glam rock or mall synth-pop. Before Vance Sterling&#39;s pop desk took over, Apex&#39;s rock division threw the band into a West Hollywood test session with a Sunset Strip glam-rock engineer who spliced out Cassidy&#39;s four-second Pride and Joy chorus pocket as &#39;dead air,&#39; muted Ryan&#39;s duet trade-offs, and piled on pinch-harmonic chugs, double-kick drums, and a 35-second shred marathon. Apex&#39;s executive board rejected their own rock desk&#39;s playback and swung 180 degrees to &#39;No guitar allowed&#39; plastic synth-pop—while the band hated the glam-rock test reel even more for erasing Cassidy&#39;s chorus response, fighting to restore their true Blacksburg call-and-response arrangement at Track 13 of Electric Color and later releasing this LA misfire on Lost Sounds under the dry subtitle &#39;(The Rejected Mix)&#39;.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 17 • 4:31
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Ignition: The Forger&#39;s Call <span style="font-weight:600;color:var(--bs-muted);">(Demo Take 3)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/ignition-the-forgers-call-demo-take-3" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/ignition-the-forgers-call-demo-take-3">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Recorded onto four-track cassette in October 1986 in Blacksburg—complete with vocalized anvil strikes—and deliberately kept out of the demo package sent to Sunset Boulevard so Apex Records could never touch a note of their Commonwealth Polytechnic stadium anthem.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 18 • 4:29
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Radio Silence
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/radio-silence" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/radio-silence">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>A 1986 deep cut demo that Apex Records threw out during the <em>Electric Color</em> selection process because it was deemed &quot;too heavy on the synths and too light on the pop&quot;. It remained a fan-favorite myth among diehards who traded bootleg cassette tapes, finally getting an official release on this vault compilation.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 19 • 5:19
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Sanctuary in the Storm
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/sanctuary-in-the-storm" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/sanctuary-in-the-storm">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Written in 1986 as Part IV of the band&#39;s fraternal-twins narrative arc of John and Erin along Commonwealth Mall and Progress Street NE, this sweeping sibling power ballad was rejected by Apex A&amp;R during pre-production for Electric Color because it refused to masquerade as a romantic breakup song.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 20 • 4:24
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Not Her
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/not-her" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/not-her">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>The fierce fifth and concluding chapter of the 1986 John and Erin narrative suite—shelved alongside &#39;Sanctuary in the Storm&#39; when Apex ordered lighter pop material for the debut LP.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 21 • 3:10
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Midnight Drivers <span style="font-weight:600;color:var(--bs-muted);">(Basement Demo)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/midnight-drivers-demo" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/midnight-drivers-demo">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Every Stardust Engine song begins with Cassidy on Aunt Martha&#39;s walnut upright piano and Ryan on acoustic guitar before cousins Evan and Tyler Wright join in on later takes once the siblings like what they are producing. Captured in 1987 with zero bass or drum kit—only upright piano, fingerpicked acoustic guitar, and gentle wooden guitar-body taps—this Stage-1 sibling worktape became the blueprint for their 2001 title track.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 22 • 2:56
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Electric Color <span style="font-weight:600;color:var(--bs-muted);">(Upright Piano Blueprint Take 1)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-upright-piano-blueprint-take-1" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-upright-piano-blueprint-take-1">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Because every Stardust Engine song starts privately with Cassidy on Aunt Martha&#39;s walnut upright piano and Ryan on acoustic guitar—with youngest sister Holly O&#39;Connell pressing Record on the cassette deck before Evan and Tyler are waved in for full-band takes—even their 1987 #2 synth-pop breakthrough began right here as a true brother-and-sister vocal duet. Stripped of drum machines and brass sequencers down to luminous upright piano arpeggios and steel-string acoustic guitar, Take 1 captures Cassidy and Ryan trading lead and harmony vocals throughout—an arrangement Sunset Boulevard promptly vetoed in Studio A (&#39;No—Cassidy only!&#39;), cutting Ryan&#39;s voice out of both the 1987 album single and the commercial club mix.</p></div>
+            </article>
+
+            <article class="bs-track-story-card">
+              <div class="bs-track-story-head">
+                <div>
+                  <span style="font-size:0.76rem;font-weight:800;color:var(--bs-muted);font-variant-numeric:tabular-nums;">
+                    Disc 2 • Track 23 • 3:07
+                  </span>
+                  <h3 style="margin:0.15rem 0 0;font-size:1.06rem;font-weight:800;">
+                    Electric Color <span style="font-weight:600;color:var(--bs-muted);">(Upright Piano Blueprint Take 2)</span>
+                  </h3>
+                </div>
+                <div class="bs-card-actions" style="margin:0;">
+                  
+                  <wa-button size="small" variant="brand" appearance="filled-outlined" href="https://music.raggiesoft.com/the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-upright-piano-blueprint-take-2" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="the-stardust-engine/2012-electric-color-deluxe-edition/electric-color-upright-piano-blueprint-take-2">
+                    <wa-icon slot="start" family="duotone" name="play" aria-hidden="true"></wa-icon>
+                    Play Song ↗
+                  </wa-button>
+                </div>
+              </div>
+              <div class="bs-track-story-body"><p>Tracked onto cassette by Holly right after Take 1 in Aunt Martha&#39;s Progress Street NE basement, this companion upright-piano and steel-string acoustic guitar run-through preserves a second joyful brother-and-sister duet pass of &#39;Electric Color&#39; before Evan and Tyler joined in or Sunset Boulevard stripped Ryan&#39;s vocals off the 1987 lead single.</p></div>
+            </article>
+        </div>
+      </section>
+      
+      <section class="bs-shelf-section" aria-labelledby="album-companions-heading">
+        <div class="bs-shelf-header">
+          <h2 id="album-companions-heading" class="bs-shelf-title">Connected Novels &amp; Story Links</h2>
+        </div>
+        <div class="bs-grid">
+          
+            <wa-card class="bs-card">
+              <div>
+                <h3 class="bs-card-title"><a href="https://books.raggiesoft.com/stardust-engine/book-1-analog-heart-teenager-in-the-valley-1978-1989/chapter-2-the-analog-years-the-sonic-signature-1979-1985/the-analog-years-the-sonic-signature-1979-1985" target="_blank" rel="noopener">Read Book 1: Holloway&#39;s Music &amp; Pawn, Progress Street &amp; The $1.00 Cross-License ↗</a></h3>
+                <p class="bs-card-summary">Follow Ryan, Cassidy, Holly, Evan, and Tyler from Draper Road and Holloway&#39;s pawn shop window to Aunt Martha&#39;s Progress Street NE basement.</p>
+              </div>
+            </wa-card>
+        </div>
+      </section>
+    </div>
+          </main>
+        </div>
+      </div>
+
+      <div slot="footer" class="bs-footer">
+        <div class="bs-container">
+          <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
+            <strong>Work of Fiction Notice:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Firelight, Mana Canvas, The Arctic Symphony Project, and The Hoshizora Ensemble), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, and Morrison Middle School), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (TAPS, CVTA, ShoreLine Transit, Blue Ridge Transit, and Radford Transit), in-universe correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons, living or dead, or actual institutions is purely coincidental. In real life, <strong>RaggieSoft</strong>, <strong>Ocean View Archives</strong>, <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), and <strong>RaggieSoft Story Crossroads</strong> are unincorporated personal creative brand names of <strong>Michael P. Ragsdale</strong>.
+          </div>
+          <div class="bs-footer-bar">
+            <p style="margin:0;">
+              &copy; 2026 Michael P. Ragsdale / RaggieSoft. Code licensed under the
+              <a href="https://opensource.org/licenses/MIT" class="bs-link" target="_blank" rel="noopener noreferrer">MIT License</a>.
+              Creative content licensed under
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="bs-link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            </p>
+            <div class="bs-footer-links">
+              <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> Book Reader</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
+              <a href="/stats" class="bs-link"><wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon> By the Numbers</a>
+              <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
+              <a href="https://raggiesoft.com/about/privacy" class="bs-link">Privacy</a>
+              <a href="https://raggiesoft.com/about/terms" class="bs-link">Terms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </wa-page>
+
+    <div class="bs-sidebar-restore-pill">
+      <wa-button size="small" variant="neutral" appearance="filled-outlined" data-bs-toggle-sidebar="true">
+        <wa-icon slot="start" family="duotone" name="sidebar" aria-hidden="true"></wa-icon>
+        Show Sidebar [
+      </wa-button>
+    </div>
+
+    <!-- Reading Typography, 6 Palettes & Appearance Studio (<wa-drawer>) -->
+    <wa-drawer id="bs-appearance-drawer" label="Text Size &amp; Reading Appearance" placement="end" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Customize lighting, reading palette, typeface, and text size to match RaggieSoft Book Reader.
+        </p>
+
+        <wa-radio-group id="bs-scheme-radios" label="Reading Palette &amp; Lighting" value="system">
+          <wa-radio value="system">Match Device (Auto Daylight / Night)</wa-radio>
+          <wa-radio value="light">Daylight</wa-radio>
+          <wa-radio value="sepia">Sepia Parchment</wa-radio>
+          <wa-radio value="sepia-system">Sepia Auto (Parchment Day / Warm Night)</wa-radio>
+          <wa-radio value="dark">Night</wa-radio>
+          <wa-radio value="dark-sepia">Warm Night</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <label for="bs-font-select" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:0.35rem;">Reading Typeface</label>
+          <select id="bs-font-select" style="width:100%;padding:0.5rem 0.65rem;border-radius:0.5rem;border:1px solid var(--bs-border);background:var(--bs-surface);color:var(--bs-text);font-size:0.9rem;">
+            <option value="georgia">Classic Serif (Georgia)</option>
+            <option value="lora">Book Serif (Lora)</option>
+            <option value="system">System Sans</option>
+            <option value="inter">Modern Sans (Inter)</option>
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="opendyslexic">OpenDyslexic</option>
+          </select>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">
+            <label for="bs-size-range">Reading Text Size</label>
+            <span id="bs-size-value">17 px</span>
+          </div>
+          <input id="bs-size-range" type="range" min="14" max="26" step="1" value="17" style="width:100%;" />
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <wa-switch data-bs-global-spoiler-switch="true" checked>Spoiler Shield (Veil Mid &amp; Late-Book Summaries)</wa-switch>
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-theme-radios" label="Card &amp; Interface Style" value="default">
+          <wa-radio value="default">Default — Crisp Archival</wa-radio>
+          <wa-radio value="awesome">Awesome — Playbill</wa-radio>
+          <wa-radio value="glossy">Glossy — Screening Room</wa-radio>
+          <wa-radio value="mellow">Mellow — Reading Lamp</wa-radio>
+          <wa-radio value="premium">Premium — Editorial Press</wa-radio>
+        </wa-radio-group>
+
+        <wa-radio-group id="bs-palette-radios" label="Accent Tone" value="default">
+          <wa-radio value="default">Default — Slate &amp; Crimson</wa-radio>
+          <wa-radio value="elegant">Elegant — Ivory &amp; Charcoal</wa-radio>
+          <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
+          <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
+        </wa-radio-group>
+      </div>
+
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-open-all-settings" variant="neutral" appearance="outlined" size="small">All RaggieSoft Settings…</wa-button>
+        <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">Reset</wa-button>
+        <wa-button id="bs-close-appearance" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- Full-Screen Illustration Lightbox (<wa-dialog>) -->
+    <wa-dialog id="bs-lightbox-dialog" class="bs-lightbox-dialog" label="Illustration Inspection" light-dismiss>
+      <img id="bs-lightbox-img" src="" alt="" class="bs-lightbox-img" />
+      <p id="bs-lightbox-caption" class="bs-studio-note" style="margin:0.75rem 0 0;"></p>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-lightbox-close" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Quick View Dossier Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-preview-dialog" class="bs-dialog-width" label="Quick View" light-dismiss>
+      <div id="bs-preview-meta"></div>
+      <div id="bs-preview-body"></div>
+      <div slot="footer" class="bs-footer-bar">
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button id="bs-preview-copy" value="https://backstage.raggiesoft.com/"></wa-copy-button>
+        </span>
+        <div class="bs-card-actions">
+          <wa-button id="bs-preview-close" variant="neutral" appearance="outlined" size="small">Close</wa-button>
+          <wa-button id="bs-preview-full-link" variant="brand" size="small" href="/">Open Full Page</wa-button>
+        </div>
+      </div>
+    </wa-dialog>
+
+    <!-- Saved Favorites & Offline Backup Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-vault-dialog" class="bs-dialog-width" label="Saved Favorites &amp; Offline Backup" light-dismiss>
+      <div class="bs-studio-stack">
+        <div data-bs-favorites-list="true"></div>
+        <wa-divider></wa-divider>
+        <div class="bs-card-actions">
+          <wa-button id="bs-vault-save-offline" variant="brand" size="small">Save Archive Offline</wa-button>
+          <wa-button id="bs-vault-export" variant="neutral" appearance="outlined" size="small">Export Backup</wa-button>
+          <wa-button id="bs-vault-import-btn" variant="neutral" appearance="outlined" size="small">Restore Backup…</wa-button>
+        </div>
+        <p id="bs-vault-status" class="bs-studio-note" aria-live="polite"></p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button variant="neutral" appearance="outlined" size="small" href="/favorites">Open Full Favorites Page</wa-button>
+        <wa-button id="bs-vault-close" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Install App Guide (<wa-dialog>) -->
+    <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Install <strong>RaggieSoft Backstage</strong> alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong> for instant offline reading:
+        </p>
+        <wa-callout variant="brand">
+          <strong>On iPhone or iPad:</strong> Tap <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong>.
+        </wa-callout>
+        <wa-callout variant="neutral">
+          <strong>On Mac or Windows:</strong> Use your browser&rsquo;s <strong>Add to Dock / Install App</strong> option or install via <strong>RaggieSoft Launcher</strong>.
+        </wa-callout>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-ios-install" variant="brand" size="small">Got It</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- About Backstage & Fiction Notice (<wa-dialog>) -->
+    <wa-dialog id="bs-about-dialog" class="bs-dialog-width" label="About RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          <strong>RaggieSoft Backstage</strong> is the official behind-the-scenes companion to <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>—gathering off-camera bonus scenes, in-universe letters, album liner notes, studio console archives, track stories, and campus field guides in one spoiler-shielded home.
+        </p>
+        <p class="bs-studio-note">
+          All characters, bands, schools, corporations, transit agencies, filings, and events are <strong>100% works of fiction</strong> by Michael P. Ragsdale.
+        </p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-about" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <input id="bs-vault-import-file" type="file" accept="application/json,.json" hidden />
+    
+    <script src="/assets/backstage-client.js?v=20261221c" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261221c" defer></script>
+  </body>
+</html>

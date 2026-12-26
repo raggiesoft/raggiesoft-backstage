@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en-US" data-site-locale="en-us" class="wa-theme-default wa-palette-default" data-fa-kit-code="ec060982d4">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var s = localStorage.getItem('color-scheme') || 'system';
+        var f = localStorage.getItem('rs_bs_font') || 'georgia';
+        var fpx = Number(localStorage.getItem('rs_bs_font_px') || 17);
+        var t = localStorage.getItem('bs-wa-theme') || 'default';
+        var p = localStorage.getItem('bs-wa-palette') || 'default';
+        var sb = localStorage.getItem('rs_bs_sidebar_collapsed') === '1';
+        var shOff = localStorage.getItem('rs_bs_spoiler_shield') === 'off';
+        var vt = ['default', 'awesome', 'glossy', 'mellow', 'premium'];
+        var vp = ['default', 'elegant', 'natural', 'vogue'];
+        if (vt.indexOf(t) === -1) t = 'default';
+        if (vp.indexOf(p) === -1) p = 'default';
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = s === 'dark' || s === 'dark-sepia' || ((s === 'system' || s === 'sepia-system') && sysDark);
+        var rPal = s === 'sepia' ? 'sepia' : (s === 'dark-sepia' ? 'dark-sepia' : (s === 'sepia-system' ? (isDark ? 'dark-sepia' : 'sepia') : 'standard'));
+        document.querySelector('meta[name="color-scheme"]').content = s === 'system' ? 'light dark' : (isDark ? 'dark' : 'light');
+        var isPwa =
+          window.navigator.standalone === true ||
+          (window.matchMedia &&
+            window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui), (display-mode: fullscreen)').matches);
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var root = document.documentElement;
+        root.className = 'wa-theme-' + t + ' wa-palette-' + p + (isDark ? ' wa-dark' : '') + (isPwa ? ' is-pwa-standalone' : '');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        root.setAttribute('data-bs-reading-palette', rPal);
+        root.setAttribute('data-bs-font', f);
+        if (fpx >= 14 && fpx <= 26) root.style.setProperty('--bs-reading-size', (fpx / 16).toFixed(3) + 'rem');
+        if (sb) root.setAttribute('data-bs-sidebar', 'collapsed');
+        if (shOff) root.setAttribute('data-bs-spoiler-shield', 'off');
+        root.setAttribute('data-pwa', isPwa ? 'standalone' : 'browser');
+        if (isIOS) root.setAttribute('data-os', 'ios');
+      } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://assets.raggiesoft.com" crossorigin />
+    <link rel="preconnect" href="https://ka-p.webawesome.com" crossorigin />
+    <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#861f41" media="(prefers-color-scheme: light)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Backstage" />
+    <link rel="icon" href="/favicon.ico?v=20261221c" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=20261221c" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261221c" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=20261221c" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180.png?v=20261221c" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icons/apple-icon-512.png?v=20261221c" />
+
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261221c" />
+    <link rel="stylesheet" href="/shell/raggiesoft-ui-shell.css?v=20261221c" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261221c" />
+    <script src="/shell/raggiesoft-ui-shell.js?v=20261221c" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261221c" defer></script>
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-2732.jpg?v=20261221c" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2732-2048.jpg?v=20261221c" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-2732.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2732-2048.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2064-2752.jpg?v=20261221c" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2752-2064.jpg?v=20261221c" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2064-2752.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2752-2064.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2420.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2420-1668.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2420.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2420-1668.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2388.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2388-1668.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2388.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2388-1668.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1668-2224.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2224-1668.jpg?v=20261221c" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1668-2224.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2224-1668.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1536-2048.jpg?v=20261221c" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2048-1536.jpg?v=20261221c" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1536-2048.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2048-1536.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1640-2360.jpg?v=20261221c" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2360-1640.jpg?v=20261221c" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1640-2360.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2360-1640.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1620-2160.jpg?v=20261221c" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2160-1620.jpg?v=20261221c" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1620-2160.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2160-1620.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1488-2266.jpg?v=20261221c" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2266-1488.jpg?v=20261221c" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1488-2266.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2266-1488.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1320-2868.jpg?v=20261221c" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2868-1320.jpg?v=20261221c" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1320-2868.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2868-1320.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1206-2622.jpg?v=20261221c" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2622-1206.jpg?v=20261221c" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1206-2622.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2622-1206.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1260-2736.jpg?v=20261221c" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2736-1260.jpg?v=20261221c" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1260-2736.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2736-1260.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1290-2796.jpg?v=20261221c" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2796-1290.jpg?v=20261221c" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1290-2796.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2796-1290.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1179-2556.jpg?v=20261221c" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2556-1179.jpg?v=20261221c" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1179-2556.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2556-1179.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1170-2532.jpg?v=20261221c" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2532-1170.jpg?v=20261221c" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1170-2532.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2532-1170.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1284-2778.jpg?v=20261221c" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2778-1284.jpg?v=20261221c" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1284-2778.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2778-1284.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1080-2340.jpg?v=20261221c" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2340-1080.jpg?v=20261221c" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1080-2340.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2340-1080.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2688.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2688-1242.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2688.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2688-1242.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1125-2436.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2436-1125.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1125-2436.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2436-1125.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-828-1792.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1792-828.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-828-1792.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1792-828.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1242-2208.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-2208-1242.jpg?v=20261221c" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1242-2208.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-2208-1242.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-750-1334.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1334-750.jpg?v=20261221c" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-750-1334.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1334-750.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-640-1136.jpg?v=20261221c" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-1136-640.jpg?v=20261221c" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-640-1136.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/apple-splash-dark-1136-640.jpg?v=20261221c" media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+
+    <title>Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept…</title>
+    <meta name="description" content="Behind-the-scenes Story Cinema™ production blueprint and historical lore for The Stardust Engine&#39;s October 17, 1989 Minneapolis concert—detailing how Ray…" />
+    <link rel="canonical" href="https://backstage.raggiesoft.com/music/live-in-minneapolis-early-bowl-fill-and-compliance-reel" />
+    <meta property="og:title" content="Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept…" />
+    <meta property="og:description" content="Behind-the-scenes Story Cinema™ production blueprint and historical lore for The Stardust Engine&#39;s October 17, 1989 Minneapolis concert—detailing how Ray…" />
+    <meta property="og:url" content="https://backstage.raggiesoft.com/music/live-in-minneapolis-early-bowl-fill-and-compliance-reel" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RaggieSoft Backstage" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:logo" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/pwa-icons/icon-512.png" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/stardust-origins-og.jpg" />
+    <meta property="og:image:secure_url" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/stardust-origins-og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Archival October 17, 1989 concert cover photograph for Live in Minneapolis showing standing twenty-five-year-old Ryan O&#39;Connell on electric guitar, twenty-two-year-old Cassidy…" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept…" />
+    <meta name="twitter:description" content="Behind-the-scenes Story Cinema™ production blueprint and historical lore for The Stardust Engine&#39;s October 17, 1989 Minneapolis concert—detailing how Ray…" />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-backstage/images/og/stardust-origins-og.jpg" />
+    <meta name="twitter:image:alt" content="Archival October 17, 1989 concert cover photograph for Live in Minneapolis showing standing twenty-five-year-old Ryan O&#39;Connell on electric guitar, twenty-two-year-old Cassidy…" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://raggiesoft.com/#organization","name":"RaggieSoft","url":"https://raggiesoft.com"},{"@type":"WebSite","@id":"https://backstage.raggiesoft.com/#website","url":"https://backstage.raggiesoft.com","name":"RaggieSoft Backstage","publisher":{"@id":"https://raggiesoft.com/#organization"}},{"@type":"WebApplication","@id":"https://backstage.raggiesoft.com/#webapp","name":"RaggieSoft Backstage","url":"https://backstage.raggiesoft.com","applicationCategory":"EntertainmentApplication","operatingSystem":"Web, macOS, Windows, Linux, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebPage","@id":"https://backstage.raggiesoft.com/music/live-in-minneapolis-early-bowl-fill-and-compliance-reel#webpage","url":"https://backstage.raggiesoft.com/music/live-in-minneapolis-early-bowl-fill-and-compliance-reel","name":"Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept…","description":"Behind-the-scenes Story Cinema™ production blueprint and historical lore for The Stardust Engine's October 17, 1989 Minneapolis concert—detailing how Ray…","isPartOf":{"@id":"https://backstage.raggiesoft.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://assets.raggiesoft.com/raggiesoft-backstage/images/og/stardust-origins-og.jpg","width":1200,"height":630},"license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/awesome.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/glossy.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/mellow.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/themes/premium.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/default.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/elegant.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/natural.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/color/palettes/vogue.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/utilities.css" />
+    <link rel="stylesheet" href="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/styles/native.css" />
+    <script type="module" src="https://ka-p.webawesome.com/kit/bb765cf132c5414e/webawesome@3.16.0/webawesome.loader.js"></script>
+    <link rel="stylesheet" href="https://kit.fontawesome.com/ec060982d4.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/assets/backstage.css?v=20261221c" />
+  </head>
+  <body>
+    <a href="#content" class="skip-link">Skip to Backstage main content</a>
+
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem Network"></nav>
+
+    <wa-page disable-navigation-toggle mobile-breakpoint="920" class="bs-page">
+      <div slot="header" class="bs-header">
+        <div class="bs-ui-shell-host">
+          <rs-ui-shell
+            id="rs-backstage-ui-shell"
+            app-slug="backstage"
+            app-name="RaggieSoft Backstage"
+            family="consumer"
+            brand-href="/"
+            brand-logo="/icons/icon-192.png?v=20261221c"
+            brand-icon="book-open"
+            allow-focus="true"
+          >
+            <script type="application/json" data-rs-shell-config>{"views":[{"id":"view-home","title":"Backstage Home","category":"Explore","href":"/"},{"id":"view-books","title":"Bonus Features by Book","category":"Explore","href":"/books"},{"id":"view-music","title":"Music Liner Notes \u0026 Album Vaults","category":"Explore","href":"/music"},{"id":"view-arcs","title":"Story Arc Reading Playlists","category":"Explore","href":"/arcs"},{"id":"view-worlds","title":"Campuses, Transit \u0026 World Guides","category":"Explore","href":"/worlds"},{"id":"view-favorites","title":"Saved Favorites \u0026 Portable Backup","category":"Personal","href":"/favorites"},{"id":"view-search","title":"Spoiler-Safe Search","category":"Explore","href":"/search"},{"id":"view-stats","title":"Archive by the Numbers \u0026 Full Index","category":"Explore","href":"/stats"},{"id":"view-book-katie","title":"Katie \u0026 Nathaniel (27 Bonus Items)","category":"Novels","href":"/books/katie"},{"id":"view-book-rachel","title":"The Rachel Narrative (13 Bonus Items)","category":"Novels","href":"/books/rachel"},{"id":"view-book-aubrie","title":"The Eleventh Child (12 Bonus Items)","category":"Novels","href":"/books/aubrie"},{"id":"view-book-rebecca","title":"Rebecca to the Rescue (6 Bonus Items)","category":"Novels","href":"/books/rebecca"},{"id":"view-book-quantum-directive-3-casey","title":"The Quantum Directive: The Caretakers (6 Bonus Items)","category":"Novels","href":"/books/quantum-directive-3-casey"},{"id":"view-book-samantha","title":"Samantha (5 Bonus Items)","category":"Novels","href":"/books/samantha"},{"id":"view-book-waystation","title":"The Uncharted Waystation (5 Bonus Items)","category":"Novels","href":"/books/waystation"},{"id":"view-book-alex-chloe","title":"Beyond Words (4 Bonus Items)","category":"Novels","href":"/books/alex-chloe"},{"id":"view-book-pieralta","title":"The Keys to Pieralta (4 Bonus Items)","category":"Novels","href":"/books/pieralta"},{"id":"view-book-nichole","title":"Nichole (2 Bonus Items)","category":"Novels","href":"/books/nichole"},{"id":"view-book-crimson-node","title":"Crimson Node (1 Bonus Items)","category":"Novels","href":"/books/crimson-node"},{"id":"view-book-ashley-tower","title":"Fortress in the Clouds (1 Bonus Items)","category":"Novels","href":"/books/ashley-tower"},{"id":"view-book-luna-leo","title":"Luna \u0026 Leo (1 Bonus Items)","category":"Novels","href":"/books/luna-leo"},{"id":"view-band-the-stardust-engine","title":"The Stardust Engine (26 Albums)","category":"Music Bands","href":"/music/the-stardust-engine"},{"id":"view-band-the-paper-wall","title":"The Paper Wall (5 Albums)","category":"Music Bands","href":"/music/the-paper-wall"},{"id":"view-band-firelight","title":"Firelight (4 Albums)","category":"Music Bands","href":"/music/firelight"},{"id":"view-band-fractured-prisms","title":"Fractured Prisms (3 Albums)","category":"Music Bands","href":"/music/fractured-prisms"},{"id":"view-band-mana-canvas","title":"Mana Canvas (2 Albums)","category":"Music Bands","href":"/music/mana-canvas"},{"id":"view-band-the-arctic-symphony-project","title":"The Arctic Symphony Project (2 Albums)","category":"Music Bands","href":"/music/the-arctic-symphony-project"},{"id":"view-band-crimson-node","title":"Crimson Node (1 Albums)","category":"Music Bands","href":"/music/crimson-node"},{"id":"view-band-the-hoshizora-ensemble","title":"The Hoshizora Ensemble (1 Albums)","category":"Music Bands","href":"/music/the-hoshizora-ensemble"}],"commands":[{"id":"bs-home","label":"Backstage Home","shortLabel":"Home","menu":"Library","ribbonTab":"Explore","icon":"home","href":"/","toolbar":true,"quickStrip":true,"primary":true},{"id":"bs-books","label":"Bonus Features by Book","shortLabel":"By Book","menu":"Library","ribbonTab":"Explore","icon":"book-open","href":"/books","toolbar":true,"quickStrip":true},{"id":"bs-music","label":"Music \u0026 Album Liner Notes","shortLabel":"Music","menu":"Library","ribbonTab":"Explore","icon":"audio-waveform","href":"/music","toolbar":true,"quickStrip":true},{"id":"bs-arcs","label":"Story Arc Playlists","shortLabel":"Story Arcs","menu":"Library","ribbonTab":"Explore","icon":"signpost","href":"/arcs","toolbar":true,"quickStrip":true},{"id":"bs-worlds","label":"Worlds \u0026 Field Guides","shortLabel":"Worlds","menu":"Library","ribbonTab":"Explore","icon":"compass","href":"/worlds","toolbar":true},{"id":"bs-favorites","label":"Saved Favorites \u0026 Backup","shortLabel":"Favorites","menu":"Library","ribbonTab":"Personal","icon":"bookmark","href":"/favorites","toolbar":true,"quickStrip":true,"separatorBefore":true},{"id":"bs-offline","label":"Save Complete Archive Offline","shortLabel":"Save Offline","menu":"Library","ribbonTab":"Personal","icon":"download"},{"id":"bs-appearance","label":"Text Size \u0026 Appearance...","shortLabel":"Appearance","menu":"View","ribbonTab":"Appearance","icon":"moon-theme","toolbar":true,"quickStrip":true},{"id":"bs-toggle-sidebar","label":"Show or Hide Left Sidebar","shortLabel":"Sidebar","menu":"View","ribbonTab":"Appearance","icon":"layout-grid","shortcut":"["},{"id":"bs-stats","label":"Archive by the Numbers","shortLabel":"By the Numbers","menu":"View","ribbonTab":"Explore","icon":"table-grid","href":"/stats","separatorBefore":true},{"id":"comp-books","label":"Open RaggieSoft Book Reader","shortLabel":"Book Reader","menu":"Companion","ribbonTab":"Companion","icon":"book-open","href":"https://books.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-music","label":"Open The Listening Room","shortLabel":"Listening Room","menu":"Companion","ribbonTab":"Companion","icon":"audio-waveform","href":"https://music.raggiesoft.com","external":true,"toolbar":true,"quickStrip":true},{"id":"comp-crossroads","label":"Open Story Crossroads","shortLabel":"Crossroads","menu":"Companion","ribbonTab":"Companion","icon":"signpost","href":"https://crossroads.raggiesoft.com","external":true},{"id":"bs-search-page","label":"Search Bonus Scenes \u0026 Liner Notes","shortLabel":"Search Page","menu":"Help","ribbonTab":"Explore","icon":"search","href":"/search"},{"id":"bs-install","label":"Install App Guide","shortLabel":"Install","menu":"Help","ribbonTab":"Companion","icon":"help"},{"id":"bs-about","label":"About Backstage \u0026 Work of Fiction Notice","shortLabel":"About","menu":"Help","ribbonTab":"Companion","icon":"info","separatorBefore":true}]}</script>
+          </rs-ui-shell>
+        </div>
+
+        <div class="bs-mobile-header">
+          <a href="/" class="bs-brand">
+            <img src="/icons/icon-192.png?v=20261221c" alt="" width="29" height="29" class="bs-brand-icon" />
+            <span>RaggieSoft Backstage</span>
+          </a>
+          <div class="bs-mobile-actions">
+            <wa-button size="small" variant="neutral" appearance="outlined" href="/search" aria-label="Search Backstage">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <wa-button size="small" variant="neutral" appearance="outlined" data-bs-open-appearance="true" aria-label="Appearance and text size">
+              <wa-icon family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+            </wa-button>
+            <button
+              type="button"
+              class="rs-mobile-header-toggle"
+              data-rs-mobile-toggle
+              data-open-label="Open RaggieSoft menu"
+              data-close-label="Close RaggieSoft menu"
+              aria-expanded="false"
+              aria-controls="header-navigation-panel"
+              aria-label="Open RaggieSoft menu"
+            >
+              <svg class="rs-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              <svg class="rs-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="header-navigation-panel" data-rs-collapsible="true">
+    <div style="padding:0.75rem 1rem;border-block-end:1px solid rgba(148,163,184,0.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.45rem;">
+      <a href="/" class="bs-rail-link">Home</a>
+      <a href="/books" class="bs-rail-link">By Book (13)</a>
+      <a href="/music" class="bs-rail-link">Music (44)</a>
+      <a href="/arcs" class="bs-rail-link">Story Arcs (19)</a>
+      <a href="/worlds" class="bs-rail-link">Worlds &amp; Places</a>
+      <a href="/favorites" class="bs-rail-link">Favorites</a>
+      <a href="/search" class="bs-rail-link">Search</a>
+      <a href="/stats" class="bs-rail-link">By the Numbers</a>
+    </div></div>
+      </div>
+
+      <div class="bs-workspace">
+        
+    <aside class="bs-left-rail" aria-label="Backstage Library Navigation">
+      <div class="bs-left-rail-sticky">
+        <div>
+          <div class="bs-rail-head">
+            <span class="bs-rail-group-label" style="margin:0;padding:0;">Explore Backstage</span>
+            <button type="button" class="bs-rail-collapse-btn" data-bs-toggle-sidebar="true" title="Hide sidebar (Shortcut: [)" aria-label="Hide left sidebar">
+              [ Hide
+            </button>
+          </div>
+          <ul class="bs-rail-list" style="margin-block-start:0.35rem;">
+            
+        <li>
+          <a href="/" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="house" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Home</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/books" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="books" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By Book</span>
+            </span>
+            <span class="bs-rail-count">13</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music" class="bs-rail-link" aria-current="page">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Music &amp; Albums</span>
+            </span>
+            <span class="bs-rail-count">44</span>
+          </a>
+        </li>
+        <li>
+          <a href="/arcs" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="timeline" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Story Arcs</span>
+            </span>
+            <span class="bs-rail-count">19</span>
+          </a>
+        </li>
+        <li>
+          <a href="/worlds" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Worlds &amp; Places</span>
+            </span>
+            <span class="bs-rail-count">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="/favorites" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="bookmark" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Saved Favorites</span>
+            </span>
+            <span class="bs-rail-count" data-bs-fav-count="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/search" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="magnifying-glass" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">Search Archive</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/stats" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon>
+              <span class="bs-rail-link-text">By the Numbers</span>
+            </span>
+            <span class="bs-rail-count"></span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Novels</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/books/katie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/katie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Katie &amp; Nathaniel</span>
+            </span>
+            <span class="bs-rail-count">27</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/rachel" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rachel.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Rachel Narrative</span>
+            </span>
+            <span class="bs-rail-count">13</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/aubrie" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/aubrie.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Eleventh Child</span>
+            </span>
+            <span class="bs-rail-count">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/rebecca" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Rebecca to the Rescue</span>
+            </span>
+            <span class="bs-rail-count">6</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/quantum-directive-3-casey" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/quantum-directive-3-casey.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Quantum Directive: The Caretakers</span>
+            </span>
+            <span class="bs-rail-count">6</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/samantha" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/samantha.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Samantha</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/waystation" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/waystation.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Uncharted Waystation</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/alex-chloe" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/alex-chloe.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Beyond Words</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/pieralta" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/pieralta.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">The Keys to Pieralta</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/nichole" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/nichole.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Nichole</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/crimson-node.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/ashley-tower" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/ashley-tower.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Fortress in the Clouds</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/books/luna-leo" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/luna-leo.jpg" alt="" width="20" height="30" loading="lazy" class="bs-rail-thumb" />
+              <span class="bs-rail-link-text">Luna &amp; Leo</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="bs-rail-group-label">Music &amp; Bands</span>
+          <ul class="bs-rail-list">
+            
+        <li>
+          <a href="/music/the-stardust-engine" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/1987-electric-color/album-art.jpg?v=afa27879" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Stardust Engine</span>
+            </span>
+            <span class="bs-rail-count">26</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-paper-wall" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-paper-wall/2000-guiding-stars/album-art.jpg?v=821e2183" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Paper Wall</span>
+            </span>
+            <span class="bs-rail-count">5</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/firelight" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/firelight/1987-silver-gauntlet-of-aethel/album-art.jpg?v=d5791b78" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Firelight</span>
+            </span>
+            <span class="bs-rail-count">4</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/fractured-prisms" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/fractured-prisms/1983-carnaby-street/album-art.jpg?v=270333af" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Fractured Prisms</span>
+            </span>
+            <span class="bs-rail-count">3</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/mana-canvas" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/mana-canvas/1992-runebreaker-ost/album-art.jpg?v=326f4067" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Mana Canvas</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-arctic-symphony-project" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-arctic-symphony-project/2007-tales-from-the-solstice/album-art.jpg?v=d3e85c0a" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Arctic Symphony Project</span>
+            </span>
+            <span class="bs-rail-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/crimson-node" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/crimson-node/2002-crimson-node/album-art.jpg?v=fd021cee" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">Crimson Node</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+        <li>
+          <a href="/music/the-hoshizora-ensemble" class="bs-rail-link">
+            <span class="bs-rail-link-main">
+              <img src="https://assets.raggiesoft.com/engine-room-records/artists/the-hoshizora-ensemble/1978-voyages-on-the-seto-inland-sea/album-art.jpg?v=9be00293" alt="" width="24" height="24" loading="lazy" class="bs-rail-thumb-square" />
+              <span class="bs-rail-link-text">The Hoshizora Ensemble</span>
+            </span>
+            <span class="bs-rail-count">1</span>
+          </a>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+        <div class="bs-stage-column">
+          
+    <div class="bs-subheader">
+      <div class="bs-container bs-subheader-inner">
+        <wa-breadcrumb label="Backstage Path">
+          <wa-breadcrumb-item href="/">Backstage Home</wa-breadcrumb-item>
+          <wa-breadcrumb-item href="/music">Engine Room Records</wa-breadcrumb-item>
+          <wa-breadcrumb-item>Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept 19, 2012): Uncle Ray&#39;s Early Bowl-Fill Blitz &amp; The Gideon Compliance Reel</wa-breadcrumb-item>
+        </wa-breadcrumb>
+      </div>
+    </div>
+          <main id="content" tabindex="-1">
+            
+    <div class="bs-container bs-stage-body">
+      <div id="bs-return-chapter-bar" class="bs-continue-strip" hidden>
+        <span><strong>Reading Companion:</strong> Finished this behind-the-scenes feature?</span>
+        <wa-button id="bs-return-chapter-btn" variant="brand" size="small" href="https://books.raggiesoft.com">
+          ← Return to Your Chapter
+        </wa-button>
+      </div>
+
+      <div class="bs-reading-layout has-aside">
+        <div style="min-inline-size:0;">
+          <div class="bs-hero">
+            <div class="bs-badge-strip">
+              <wa-badge variant="warning" appearance="filled" pill>
+                <wa-icon family="duotone" name="compact-disc" aria-hidden="true"></wa-icon>&nbsp;Music Vault
+              </wa-badge>
+              <wa-tag size="small" pill>Engine Room Records</wa-tag>
+              <wa-tag size="small" pill>Spoiler-Free Guide</wa-tag>
+            </div>
+
+            <h1 class="bs-title">Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept 19, 2012): Uncle Ray&#39;s Early Bowl-Fill Blitz &amp; The Gideon Compliance Reel</h1>
+            <p class="bs-subtitle">Why Northern Lakes Arena Packed In Four Songs Earlier Than Chicago—and Why the Tape Stayed Sealed for 23 Years</p>
+
+            <div class="bs-action-row">
+              <wa-button variant="brand" size="small" href="https://books.raggiesoft.com/stardust-engine/book-2-live-in-chicago-mile-marker-98-1989-1990/chapter-1-live-in-chicago-the-thirty-minute-box-the-backstage-vow-october-14-1989/part-6-live-in-minneapolis-fifteen-thousand-voices-waiting-breaking-the-thirty-minute-cage" target="_blank" rel="noopener">
+                      <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                      Book 2, Chapter 1, Part 6: Live in Minneapolis — Fifteen Thousand Voices Waiting &amp; Breaking the Thirty-Minute Cage ↗
+                    </wa-button>
+              <wa-button variant="neutral" appearance="outlined" size="small" href="/music">
+                More in Engine Room Records
+              </wa-button>
+              <span class="bs-copy-pill">
+                <span>Copy Link:</span>
+                <wa-copy-button value="https://backstage.raggiesoft.com/music/live-in-minneapolis-early-bowl-fill-and-compliance-reel"></wa-copy-button>
+              </span>
+            </div>
+
+            <div class="bs-meta-grid">
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="calendar-day" aria-hidden="true"></wa-icon> Story Date &amp; Time</span>
+        <strong>1989-10-17</strong>
+      </div>
+      <div class="bs-meta-item">
+        <span class="bs-meta-label"><wa-icon family="duotone" name="location-dot" aria-hidden="true"></wa-icon> Setting</span>
+        <strong>Northern Lakes Arena, Minneapolis, Minnesota</strong>
+      </div></div>
+          </div>
+
+          
+      <figure class="bs-dossier-hero">
+        <div
+          class="bs-lightbox-trigger"
+          role="button"
+          tabindex="0"
+          data-bs-lightbox-src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-live-in-minneapolis/album-art.jpg"
+          data-bs-lightbox-alt="Archival October 17, 1989 concert cover photograph for Live in Minneapolis showing standing twenty-five-year-old Ryan O&#39;Connell on electric guitar, twenty-two-year-old Cassidy O&#39;Connell beaming behind her two-tier synthesizer, and twin cousins Evan and Tyler Wright on bass and drums under warm golden-amber and electric-blue arena lights before a packed Northern Lakes Arena crowd."
+          aria-label="Enlarge illustration for Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept 19, 2012): Uncle Ray&#39;s Early Bowl-Fill Blitz &amp; The Gideon Compliance Reel"
+        >
+          <img
+            src="https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/2012-live-in-minneapolis/album-art.jpg"
+            alt="Archival October 17, 1989 concert cover photograph for Live in Minneapolis showing standing twenty-five-year-old Ryan O&#39;Connell on electric guitar, twenty-two-year-old Cassidy O&#39;Connell beaming behind her two-tier synthesizer, and twin cousins Evan and Tyler Wright on bass and drums under warm golden-amber and electric-blue arena lights before a packed Northern Lakes Arena crowd."
+            fetchpriority="high"
+            decoding="async"
+            class="bs-dossier-hero-img"
+          />
+          <span class="bs-zoom-pill" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> Inspect</span>
+        </div>
+        <figcaption class="bs-dossier-hero-caption">Archival October 17, 1989 concert cover photograph for Live in Minneapolis showing standing twenty-five-year-old Ryan O&#39;Connell on electric guitar, twenty-two-year-old Cassidy O&#39;Connell beaming behind her two-tier synthesizer, and twin cousins Evan and Tyler Wright on bass and drums under warm golden-amber and electric-blue arena lights before a packed Northern Lakes Arena crowd.</figcaption>
+      </figure>
+          
+      <section class="bs-music-companion-box" aria-label="Referenced Songs in The Listening Room">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+          <strong style="font-size:0.9rem;">
+            <wa-icon family="duotone" name="headphones" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon>
+            Music Referenced in This Feature (7)
+          </strong>
+          <a href="/music" class="bs-link" style="font-size:0.82rem;font-weight:700;">Explore Album Liner Notes →</a>
+        </div>
+        <div class="bs-music-song-grid">
+          
+            <a
+              href="https://music.raggiesoft.com/the-stardust-engine/1990-live-in-chicago"
+              target="_blank"
+              rel="noopener"
+              class="bs-music-song-pill"
+              data-bs-companion="music"
+              data-bs-companion-slug="the-stardust-engine/1990-live-in-chicago"
+            >
+              <span><wa-icon family="duotone" name="music" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon> Live in Chicago</span>
+              <span style="font-size:0.78rem;color:var(--bs-primary);">Listen ↗</span>
+            </a>
+
+            <a
+              href="https://music.raggiesoft.com/the-stardust-engine/2012-from-plastic-sky-to-emancipation"
+              target="_blank"
+              rel="noopener"
+              class="bs-music-song-pill"
+              data-bs-companion="music"
+              data-bs-companion-slug="the-stardust-engine/2012-from-plastic-sky-to-emancipation"
+            >
+              <span><wa-icon family="duotone" name="music" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon> From Plastic Sky to Emancipation</span>
+              <span style="font-size:0.78rem;color:var(--bs-primary);">Listen ↗</span>
+            </a>
+
+            <a
+              href="https://music.raggiesoft.com/the-stardust-engine/2012-live-in-minneapolis"
+              target="_blank"
+              rel="noopener"
+              class="bs-music-song-pill"
+              data-bs-companion="music"
+              data-bs-companion-slug="the-stardust-engine/2012-live-in-minneapolis"
+            >
+              <span><wa-icon family="duotone" name="music" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon> Live in Minneapolis</span>
+              <span style="font-size:0.78rem;color:var(--bs-primary);">Listen ↗</span>
+            </a>
+
+            <a
+              href="https://music.raggiesoft.com/the-stardust-engine/1987-electric-color/the-stardust-engine"
+              target="_blank"
+              rel="noopener"
+              class="bs-music-song-pill"
+              data-bs-companion="music"
+              data-bs-companion-slug="the-stardust-engine/1987-electric-color/the-stardust-engine"
+            >
+              <span><wa-icon family="duotone" name="music" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon> The Stardust Engine</span>
+              <span style="font-size:0.78rem;color:var(--bs-primary);">Listen ↗</span>
+            </a>
+
+            <a
+              href="https://music.raggiesoft.com/the-stardust-engine/1989-neon-hearts/not-your-doll"
+              target="_blank"
+              rel="noopener"
+              class="bs-music-song-pill"
+              data-bs-companion="music"
+              data-bs-companion-slug="the-stardust-engine/1989-neon-hearts/not-your-doll"
+            >
+              <span><wa-icon family="duotone" name="music" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon> Not Your Doll</span>
+              <span style="font-size:0.78rem;color:var(--bs-primary);">Listen ↗</span>
+            </a>
+
+            <a
+              href="https://music.raggiesoft.com/the-stardust-engine/1989-neon-hearts/chain-reaction"
+              target="_blank"
+              rel="noopener"
+              class="bs-music-song-pill"
+              data-bs-companion="music"
+              data-bs-companion-slug="the-stardust-engine/1989-neon-hearts/chain-reaction"
+            >
+              <span><wa-icon family="duotone" name="music" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon> Chain Reaction</span>
+              <span style="font-size:0.78rem;color:var(--bs-primary);">Listen ↗</span>
+            </a>
+
+            <a
+              href="https://music.raggiesoft.com/the-stardust-engine/1989-neon-hearts/if-you-walked-away"
+              target="_blank"
+              rel="noopener"
+              class="bs-music-song-pill"
+              data-bs-companion="music"
+              data-bs-companion-slug="the-stardust-engine/1989-neon-hearts/if-you-walked-away"
+            >
+              <span><wa-icon family="duotone" name="music" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon> If You Walked Away</span>
+              <span style="font-size:0.78rem;color:var(--bs-primary);">Listen ↗</span>
+            </a>
+        </div>
+      </section>
+
+          <wa-card class="bs-article-card" data-bs-format="music">
+            <article class="bs-article-prose" aria-label="Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept 19, 2012): Uncle Ray&#39;s Early Bowl-Fill Blitz &amp; The Gideon Compliance Reel">
+              <p>Recorded live at <strong>Northern Lakes Arena</strong> in Minneapolis on <strong>Tuesday, October 17, 1989</strong>—seventy-two hours after <a href="https://music.raggiesoft.com/the-stardust-engine/1990-live-in-chicago" class="bs-link" target="_blank" rel="noopener noreferrer"><strong><em>Live in Chicago</em></strong></a>—and kept sealed inside Century City entertainment attorney <strong>David Gideon&#39;s</strong> legal compliance vault until <strong>September 19, 2012</strong> (when <a href="https://engineroom.raggiesoft.com" class="bs-link" target="_blank" rel="noopener noreferrer"><strong>Engine Room Records</strong></a> released it both on its own and as Disc 7 of <a href="https://music.raggiesoft.com/the-stardust-engine/2012-from-plastic-sky-to-emancipation" class="bs-link" target="_blank" rel="noopener noreferrer"><strong><em>From Plastic Sky to Emancipation</em></strong></a> during the band&#39;s 2004–2014 Burnout Hiatus), <a href="https://music.raggiesoft.com/the-stardust-engine/2012-live-in-minneapolis" class="bs-link" target="_blank" rel="noopener noreferrer"><strong><em>Live in Minneapolis</em></strong></a> is the joyous mirror image of Saturday night in Illinois.</p>
+<hr class="bs-divider" />
+<h2 id="sec-1-the-dual-catalyst-why-northern-lakes-arena-filled-up-four-songs-sooner-than-chicago-raggiesoft-backstage-production-metrics-only" class="bs-heading bs-h2">1. The Dual Catalyst: Why Northern Lakes Arena Filled Up Four Songs Sooner Than Chicago (<code class="bs-inline-code">RaggieSoft Backstage</code> Production Metrics Only)</h2>
+<p>On Saturday night in Chicago (<strong>Show #9 of 40</strong> on <strong>Ray Dalton and Iron Ridge&#39;s</strong> autumn arena tour), <a href="https://stardust.raggiesoft.com" class="bs-link" target="_blank" rel="noopener noreferrer"><strong>The Stardust Engine</strong></a> walked onto the twelve-foot opening-act plywood apron at <code class="bs-inline-code">7:30 PM</code> before a cavernous, mostly empty <code class="bs-inline-code">~25%–30%</code> bowl that only gradually filled to capacity right before the <code class="bs-inline-code">8:00 PM</code> intermission <em>(see <a href="/music/live-in-chicago-opening-act-crowd-and-dual-editions" class="bs-link"><strong>Live in Chicago: Opening-Act Crowd Trajectory &amp; Dual Story Cinema™ Editions</strong></a>)</em>.</p>
+<p>By <code class="bs-inline-code">7:30 PM</code> on Tuesday night in Minneapolis (<strong>Show #10 of 40</strong>), two extraordinary weekend interventions completely inverted that opening-act crowd curve:</p>
+<ol class="bs-list"><li><strong>Uncle Ray Dalton&#39;s Out-of-Pocket Twin Cities Advertising Blitz — Kept Secret From the Band Until <code class="bs-inline-code">8:10 PM</code> (<code class="bs-inline-code">Oct 15–17, 1989</code>):</strong> Immediately after Sunday morning&#39;s Rosemont hotel breakfast pact, forty-six-year-old headliner <strong>Ray Dalton</strong> bypassed <strong>Apex Records&#39;</strong> promotion department altogether and paid out of his own pocket for heavy Monday and Tuesday Twin Cities FM radio spots and Minneapolis–Saint Paul newspaper banners urging every Iron Ridge ticket-holder to be in their seats <em>before</em> <code class="bs-inline-code">7:30 PM</code> sharp to catch <em>&quot;Virginia&#39;s real-deal family rock band, The Stardust Engine.&quot;</em> Crucially, <strong>Ray, Gordy, and David Gideon deliberately kept that ad buy and the rapidly filling bowl a complete secret from Ryan, Cassidy, Evan, and Tyler</strong>—tucking the four performers down in Northern Lakes Arena&#39;s soundproof service-tunnel Dressing Room 2 (where two years of Sunset Boulevard gaslighting still had the cousins telling each other to play proudly even if only twelve hundred early arrivals were scattered across empty plastic seats) so that when Mac Kowalski pulled open the heavy black velour wing curtain at <code class="bs-inline-code">7:29 PM</code>, walking cold into fifteen thousand roaring Twin Cities fans and a hand-painted <em>PLAY SIDE B!</em> mezzanine banner cured two and a half years of self-doubt in three seconds flat.</li>
+<li><strong>Forty-Eight Hours of &quot;Midwest Fifteen&quot; Twin Cities FM Airplay (<code class="bs-inline-code">Mon–Tue, Oct 16–17, 1989</code>):</strong> Across Monday and Tuesday, the Twin Cities rock and Top-40 stations participating in <strong>Lou Kowalczyk&#39;s</strong> fifteen-station Midwestern radio revolt spun Track 13 (<a href="https://music.raggiesoft.com/the-stardust-engine/1987-electric-color/the-stardust-engine" class="bs-link" target="_blank" rel="noopener noreferrer"><em>&quot;The Stardust Engine&quot;</em></a> with Cassidy&#39;s full-volume chime-synthesizer chorus answer), <a href="https://music.raggiesoft.com/the-stardust-engine/1989-neon-hearts/not-your-doll" class="bs-link" target="_blank" rel="noopener noreferrer"><em>&quot;Not Your Doll&quot;</em></a>, <a href="https://music.raggiesoft.com/the-stardust-engine/1989-neon-hearts/chain-reaction" class="bs-link" target="_blank" rel="noopener noreferrer"><em>&quot;Chain Reaction&quot;</em></a>, and—by Cassidy&#39;s sole Sunday-morning vote—the April studio master of <a href="https://music.raggiesoft.com/the-stardust-engine/1989-neon-hearts/if-you-walked-away" class="bs-link" target="_blank" rel="noopener noreferrer"><em>&quot;If You Walked Away&quot;</em></a> accompanied on every shift by honest blood-family DJ introductions.</li></ol>
+<p>As across all Engine Room Records works, <strong>no crowd percentages ever appear in novel prose, album liner notes, or Story Cinema™ captions</strong>. For our visual continuity sheets and future 7-chapter <strong>Story Cinema™ Feature</strong> on <em>Live in Minneapolis</em>, the Northern Lakes Arena bowl follows this accelerated crowd-fill trajectory:</p>
+<ul class="bs-list"><li><strong><code class="bs-inline-code">7:30 PM</code> — Track 1 (<em>&quot;The Stardust Engine&quot;</em>): <code class="bs-inline-code">~70%–75%</code> Already Seated at Downbeat</strong> — Nearly triple Chicago&#39;s opening crowd! House floor folding chairs and the entire lower bowl are already densely packed before the house lights even drop, with eager streams of Twin Cities fans hurrying down the upper-tier concourse vomitories so they don&#39;t miss the opening chime-synthesizer riff they&#39;ve been hearing on FM radio for forty-eight hours. When standing twenty-five-year-old <strong>Ryan O&#39;Connell</strong> introduces twin cousins <strong>Evan and Tyler Wright</strong>, little sister <strong>Holly</strong> at the soundboard, and his sister <strong>Cassidy O&#39;Connell</strong> on keyboards, the arena erupts like a headlining show.</li>
+<li><strong><code class="bs-inline-code">7:35 PM</code> — Track 2 (<em>&quot;Neon Hearts&quot;</em>): <code class="bs-inline-code">~85%–90%</code> Seated</strong> — Concourse aisles rapidly clear into the upper rows as late-arriving commuters hurry to their seats by the first chorus; floor and lower/middle bowls are already standing, clapping, and singing along.</li>
+<li><strong><code class="bs-inline-code">7:39 PM – 7:49 PM</code> — Tracks 3 &amp; 4 (<em>&quot;Chain Reaction&quot;</em> &amp; <em>&quot;Not Your Doll&quot;</em>): <code class="bs-inline-code">~95%–100%</code> Capacity Packed Arena Bowl &amp; The Slot-4 Family Pact</strong> — Four full songs earlier than Chicago, Northern Lakes Arena reaches full headliner-level crowd density. Every member of the band knows what this fourth slot in the setlist represents: seventy-two hours earlier in Chicago, Slot 4 had isolated Cassidy alone under cold steel-blue spotlights on the permanently retired <em>&quot;If You Walked Away&quot;</em>. In Minneapolis, Slot 4 bathes a roaring capacity Twin Cities house in warm amber and magenta rock beams as Cassidy commands <em>&quot;Not Your Doll&quot;</em>—and at <code class="bs-inline-code">2:21–3:08</code>, <strong>Ryan, Cassidy, Evan, and Tyler turn the extended instrumental break into an unspoken blood-family promise to always have each other&#39;s back</strong>, passing the spotlight from Ryan&#39;s soaring arena guitar (<code class="bs-inline-code">2:21–2:37</code>) into an ascending guitar-and-synthesizer climb (<code class="bs-inline-code">2:38–2:53</code>) and straight across the stage to Cassidy&#39;s blazing analog synthesizer lead (<code class="bs-inline-code">2:54–3:08</code>) while Evan and Tyler lock down the pocket behind them and Holly watches from Front-of-House beside David Gideon.</li>
+<li><strong><code class="bs-inline-code">7:50 PM – 8:05+ PM</code> — Tracks 5, 6, &amp; 7 (<em>&quot;My Anchor Holds&quot;</em>, <em>&quot;Break the Walls&quot;</em>, &amp; <em>&quot;Electric Color&quot;</em>): <code class="bs-inline-code">100%</code> Full-Bowl Standing Ovation &amp; Breaking the Thirty-Minute Cage</strong> — Sustained capacity energy straight through Ryan&#39;s grateful golden-amber dedication on <em>&quot;My Anchor Holds&quot;</em> (saluting Cassidy beside him, Holly and Mr. David Gideon standing together at Front-of-House, and Uncle Ray Dalton smiling from the Audience-Left wing curtain), <em>&quot;Break the Walls&quot;</em>, and an unhurried, full-arena 1980s dance-pop celebration on <em>&quot;Electric Color&quot;</em> running right past <code class="bs-inline-code">8:00 PM</code> with Uncle Ray&#39;s changeover blessing and Gideon standing guard at the console.</li></ul>
+<hr class="bs-divider" />
+<h2 id="sec-2-bruised-sunset-boulevard-egos-david-gideon-s-1989-fm-broadcast-clearance-why-live-in-minneapolis-became-the-most-bootlegged-tape-in-band-history" class="bs-heading bs-h2">2. Bruised Sunset Boulevard Egos, David Gideon&#39;s 1989 FM Broadcast Clearance &amp; Why <em>Live in Minneapolis</em> Became the Most Bootlegged Tape in Band History</h2>
+<p>Four interlocking realities explain why <strong>Apex Records</strong> released the compromised <strong><em>Live in Chicago</em></strong> in May 1990 while <strong><em>Live in Minneapolis</em></strong> waited twenty-three years for an official album sleeve:</p>
+<ol class="bs-list"><li><strong>Bruised Executive Egos &amp; The <code class="bs-inline-code">$45,000</code> Chicago Remote Truck:</strong> Apex A&amp;R and road representative <strong>Arthur Pembrook</strong> had signed a <code class="bs-inline-code">$45,000</code> purchase order for a 24-track mobile recording truck in Chicago&#39;s loading dock specifically to capture <em>their</em> engineered setlist—including <em>&quot;If You Walked Away&quot;</em>, which climbed to <code class="bs-inline-code">#1</code> over the winter of 1989–1990. Releasing Minneapolis would have forced Pembrook to walk into Sunset Boulevard&#39;s boardroom and confess that <strong>Iron Ridge</strong> engineer <strong>Gordy</strong> mixed a vastly superior <code class="bs-inline-code">36:22</code> concert straight off the Northern Lakes Arena Front-of-House board at zero label cost, that Apex&#39;s prized <code class="bs-inline-code">#1</code> ballad wasn&#39;t even on the setlist, and that 15,000 Twin Cities fans cheered lyrics openly roasting the suits (<em>&quot;Chain Reaction&quot;</em>, <em>&quot;Not Your Doll&quot;</em>, <em>&quot;Break the Walls&quot;</em>).</li>
+<li><strong>Physical Custody &amp; Petty May 1990 Retaliation:</strong> Because Gordy rolled Minneapolis on Iron Ridge&#39;s own Front-of-House deck and handed the master reels straight into Century City attorney <strong>David Gideon&#39;s</strong> briefcase, Apex didn&#39;t physically possess the Minneapolis tape—while Apex&#39;s recording exclusivity barred the band from pressing a commercial album on their own. Stung by their humiliation in front of <strong>Ray Dalton</strong>, Gideon, and the &quot;Midwest Fifteen&quot; program directors, Apex&#39;s L.A. marketing team retaliated in May 1990 by releasing <em>Live in Chicago</em> wrapped in its despised pastel husband-and-wife cartoon cover to pitch an aborted Spring 1991 Shopping Mall Atrium Tour.</li>
+<li><strong>David Gideon&#39;s Paragraph 19(c) FM Radio Loophole (<code class="bs-inline-code">Late October 1989</code>):</strong> While Apex could block a commercial retail vinyl/CD pressing, <strong>David Gideon worked pure Century City legal magic in the fine print of Paragraph 19(c) and Iron Ridge&#39;s promotional tour-syndication rider</strong>—clearing non-commercial promotional FM radio airplay of Gordy&#39;s Minneapolis concert mix! Within days of October 17, 1989, legally cleared broadcast reels of <em>Live in Minneapolis</em> arrived at the <strong>&quot;Midwest Fifteen&quot;</strong> FM rock and Top-40 stations and aired heavily across seven states. Thousands of listeners hit <code class="bs-inline-code">RECORD</code> on chrome C-90 cassettes and traded dubs through college dorms nationwide, making Northern Lakes Arena <strong>the single most bootlegged concert in The Stardust Engine&#39;s history</strong>.</li>
+<li><strong>Breaking the Thirty-Minute Cage (<code class="bs-inline-code">36:22</code>), Cassidy&#39;s Intro Synth Flourishes &amp; The September 19, 2012 Hiatus Release:</strong> While Gideon still advised declining a joint Iron Ridge encore jam so Apex couldn&#39;t allege a cross-artist recording breach, Uncle Ray cheerfully absorbed the arena stagehand overtime and changeover cushion so the five cousins could stretch their seven songs to <code class="bs-inline-code">36:22</code>—ending with a relaxed, grinning Cassidy improvising playful synthesizer pitch-sweep flourishes (<code class="bs-inline-code">0:45–0:51</code>) on <em>&quot;Electric Color&quot;</em> and a massive <code class="bs-inline-code">35-second</code> (<code class="bs-inline-code">5:15–5:50</code>) instrumental curtain-call victory lap. After Holly reclaimed 100% of the catalog on September 19, 1992, the family kept Gideon&#39;s first-generation canisters sealed throughout their forward-looking 1995–2004 studio run before finally unlocking them on <strong>September 19, 2012</strong>—right in the quiet middle of their 2004–2014 Burnout Hiatus, with zero new studio material being recorded—to celebrate the 20th Anniversary of Emancipation Day.</li></ol>
+<hr class="bs-divider" />
+<h2 id="sec-3-off-pov-jurisdictional-chess-apex-s-4-40-pm-hennepin-county-tro-ambush-pembrook-s-7-22-pm-soundboard-bluff" class="bs-heading bs-h2">3. Off-POV Jurisdictional Chess: Apex&#39;s <code class="bs-inline-code">4:40 PM</code> Hennepin County TRO Ambush &amp; Pembrook&#39;s <code class="bs-inline-code">7:22 PM</code> Soundboard Bluff</h2>
+<p>Because <code class="bs-inline-code">/books/stardust-engine</code> stays anchored in <strong>Ryan O&#39;Connell&#39;s</strong> third-person-limited perspective—and because <strong>David Gideon</strong>, <strong>Holly</strong>, <strong>Uncle Ray</strong>, and <strong>Gordy</strong> deliberately shielded Cassidy and Ryan from every ounce of pre-show legal stress while keeping them down in the soundproof tunnel—two high-stakes legal skirmishes unfolded out of Ryan&#39;s sight before the <code class="bs-inline-code">7:30 PM</code> downbeat:</p>
+<ol class="bs-list"><li><strong><code class="bs-inline-code">4:40 PM CDT</code> — Preempting Apex&#39;s Ex Parte TRO at the Hennepin County Government Center:</strong> Licensed before the State Bar of California rather than Minnesota, <strong>David Gideon</strong> never set foot in an out-of-state jurisdiction without elite local trial counsel already on speed dial. Before boarding his morning flight out of LAX, Gideon retained veteran Minneapolis commercial and entertainment litigator <strong>Walter Lindqvist</strong> (<em>Lindqvist, Halvorsen &amp; Cho</em> on Marquette Avenue, two blocks from the Hennepin County Courthouse) and had twenty-year-old <strong>Holly O&#39;Connell</strong> meet them downtown at <code class="bs-inline-code">4:10 PM</code> with certified copies of her <strong>November 1986 <code class="bs-inline-code">$1.00</code> Virginia Family Partnership Cross-License</strong> and <strong>Paragraph 19(c)</strong> of Iron Ridge&#39;s master arena agreement. Sure enough, at <code class="bs-inline-code">4:40 PM</code>—twenty minutes before courthouse close, and hours after the &quot;Midwest Fifteen&quot; radio stations refused Sunset Boulevard&#39;s noon demand to pull Side B—an associate hired by Apex Business Affairs walked into the emergency duty judge&#39;s chambers seeking an <em>ex parte</em> Temporary Restraining Order and collateral hold on the band&#39;s touring keyboards and amplifiers (claiming they were label-financed recoupable assets at risk of brand disparagement unless the approved setlist was played, and barring any unauthorized two-track board recording). Finding Lindqvist, Gideon, and Holly already seated in chambers under a preemptive Rule 65 caveat proving the Blacksburg family partnership owned 100% of its instruments free and clear, <strong>Judge Lindholm</strong> denied Apex&#39;s petition on the spot at <code class="bs-inline-code">4:48 PM</code> with a dry warning about Rule 11 sanctions.</li>
+<li><strong><code class="bs-inline-code">7:22 PM CDT</code> — Ninety Seconds at the Front-of-House Brass Barricade:</strong> Eight minutes before downbeat—while Ryan, Cassidy, Evan, and Tyler were safely isolated downstairs bracing themselves for what they still assumed was an empty arena—a desperate <strong>Arthur Pembrook</strong> marched down the packed South floor aisle flanking Northern Lakes Arena&#39;s house operations manager. Waving a Western Union cease-and-desist wire from Sunset Boulevard, Pembrook demanded that <strong>Gordy</strong> unthread the 10.5-inch master reels from the Front-of-House console and surrender Channels 9–14 to Apex&#39;s road mixer, threatening to revoke The Stardust Engine&#39;s liability insurance certificate from the building rider on the spot. Without raising his voice or unbuttoning his charcoal suit coat, Gideon handed the arena manager Judge Lindholm&#39;s wet-ink <code class="bs-inline-code">4:48 PM</code> Hennepin County minute order (with Walter Lindqvist&#39;s evening phone number penciled across the top), <strong>Holly</strong> calmly flipped open her binder to prove Uncle Ray had placed all five cousins directly onto <strong>Iron Ridge Touring Enterprises&#39; <code class="bs-inline-code">$5,000,000</code> master arena liability policy</strong> back in September rather than Apex&#39;s rider, and Gideon invited Pembrook to test a <code class="bs-inline-code">$2.4 million</code> tortious-interference counterclaim if he delayed Iron Ridge&#39;s show by ten seconds. Security chief <strong>Mac Kowalski</strong> escorted a pale Pembrook back up the concrete aisle stairs with six minutes to spare—leaving Cassidy and Ryan completely untouched to walk past the black velour wing curtain at <code class="bs-inline-code">7:29 PM</code> into fifteen thousand roaring Twin Cities voices.</li></ol>
+<hr class="bs-divider" />
+<h2 id="sec-4-architectural-wardrobe-continuity-locks-for-the-future-live-in-minneapolis-story-cinema-feature" class="bs-heading bs-h2">4. Architectural &amp; Wardrobe Continuity Locks for the Future <em>Live in Minneapolis</em> <code class="bs-inline-code">Story Cinema™</code> Feature</h2>
+<p>When <code class="bs-inline-code">2012-live-in-minneapolis</code> enters active <code class="bs-inline-code">Story Cinema™</code> production, follow our mandatory <strong>Set Pieces First</strong> protocol:</p>
+<ol class="bs-list"><li><strong>Build &amp; Lock Unoccupied <code class="bs-inline-code">16:9</code> Northern Lakes Arena Baselines First (<code class="bs-inline-code">ai-staging/raw-images/story-cinema-baselines/sets/set-minneapolis89-01..04</code>):</strong> Establish distinct late-1980s Upper-Midwest indoor arena architecture (contrasting clean concrete/navy-and-gold seating tiers and arched northern roof trusses against Chicago&#39;s maroon Midwest Horizon bowl) across four locked angles before generating any populated plates: (<code class="bs-inline-code">01</code>) South mezzanine wide view of the North End-Stage apron, (<code class="bs-inline-code">02</code>) <code class="bs-inline-code">180°</code> stage-apron view looking out over the floor chairs and Front-of-House console island, (<code class="bs-inline-code">03</code>) Audience-Left Monitor World &amp; wing curtain (Uncle Ray Dalton&#39;s vantage point, with Monitor World faders facing the operator/stage), and (<code class="bs-inline-code">04</code>) Front-of-House mixing barricade (Gordy at the console faders with Holly O&#39;Connell&#39;s chrome stopwatch/legal pad and suited attorney David Gideon standing right beside her).</li>
+<li><strong>Single-Night October 17, 1989 Wardrobe &amp; Instrument Ergonomics Lock:</strong><div class="bs-list-subline">• <strong>Pre-1990 Standing Posture (<code class="bs-inline-code">Zero Foreshadowing</code>):</strong> Twenty-five-year-old <strong>Ryan O&#39;Connell</strong> stands upright on his feet playing his cherry-sunburst electric guitar fourteen months before the December 10, 1990 Interstate 81 crash (<code class="bs-inline-code">ref-02-young-adults-1987-standing-pre1990.jpg</code>).</div><div class="bs-list-subline">• <strong>Eyeglasses ON &amp; Dual Vocal Microphones:</strong> Both <strong>Ryan</strong> and <strong>Cassidy (22)</strong> wear their prescription wire-frame eyeglasses onstage, and <strong>both stations carry active vocal boom microphones</strong> across 100% of plates.</div><div class="bs-list-subline">• <strong>Synthesizer Shell Orientation:</strong> Cassidy&#39;s two-tier late-1980s synthesizer stack sits with its <strong>solid rear metal panels facing the audience</strong> (keys facing Cassidy, zero backwards audience-facing keys and zero real-world manufacturer stencils).</div><div class="bs-list-subline">• <strong>Unbranded Maroon Blacksburg Layers:</strong> Because the band remained under Apex&#39;s recording contract in October 1989 (with no CPI trademark clearance), depict their maroon Blacksburg sweatshirts as <strong>clean, unbranded maroon fleece crewnecks</strong> with zero printed college lettering on visual plates, paired with fully lit stage washes honoring identical twins <strong>Evan Wright (21, bass)</strong> and <strong>Tyler Wright (21, drums)</strong> right behind them.</div></li></ol>
+            </article>
+          </wa-card>
+
+          
+          
+      <nav class="bs-stepper-grid" aria-label="Collection pagination">
+        <a href="/music/live-in-chicago-vip-skybox-press-kit-and-radio-directors" class="bs-stepper-card">
+                <span class="bs-stepper-kicker">← Previous in Engine Room Records</span>
+                <strong>VIP Skybox Suite B (Oct 14, 1989): Apex Records&#39; &#39;Married Couple&#39; Press Kit &amp; How the 15 Midwest Radio Directors Reacted</strong>
+              </a>
+        <a href="/music/crash-of-1990-david-gideon-virginia-counsel-and-policy-limits" class="bs-stepper-card" style="text-align:end;">
+                <span class="bs-stepper-kicker">Next in Engine Room Records →</span>
+                <strong>The Crash of &#39;90 Legal Firewall: David Gideon, Uncle Ray&#39;s $1M Virginia Van Policy, Roanoke Trial Counsel &amp; Section 2503(e)</strong>
+              </a>
+      </nav>
+        </div>
+
+        
+      <aside class="bs-aside-rail" aria-label="Reading Companion Tools">
+        <wa-card>
+                <h2 class="bs-aside-heading">
+                  <wa-icon family="duotone" name="list-tree" aria-hidden="true"></wa-icon>
+                  On This Page
+                </h2>
+                <ul class="bs-toc-list">
+                  <li><a href="#sec-1-the-dual-catalyst-why-northern-lakes-arena-filled-up-four-songs-sooner-than-chicago-raggiesoft-backstage-production-metrics-only" class="bs-toc-link">1. The Dual Catalyst: Why Northern Lakes Arena Filled Up Four Songs Sooner Than Chicago (RaggieSoft Backstage Production Metrics Only)</a></li>
+<li><a href="#sec-2-bruised-sunset-boulevard-egos-david-gideon-s-1989-fm-broadcast-clearance-why-live-in-minneapolis-became-the-most-bootlegged-tape-in-band-history" class="bs-toc-link">2. Bruised Sunset Boulevard Egos, David Gideon&#39;s 1989 FM Broadcast Clearance &amp; Why Live in Minneapolis Became the Most Bootlegged Tape in Band History</a></li>
+<li><a href="#sec-3-off-pov-jurisdictional-chess-apex-s-4-40-pm-hennepin-county-tro-ambush-pembrook-s-7-22-pm-soundboard-bluff" class="bs-toc-link">3. Off-POV Jurisdictional Chess: Apex&#39;s 4:40 PM Hennepin County TRO Ambush &amp; Pembrook&#39;s 7:22 PM Soundboard Bluff</a></li>
+<li><a href="#sec-4-architectural-wardrobe-continuity-locks-for-the-future-live-in-minneapolis-story-cinema-feature" class="bs-toc-link">4. Architectural &amp; Wardrobe Continuity Locks for the Future Live in Minneapolis Story Cinema™ Feature</a></li>
+                </ul>
+              </wa-card>
+        <wa-card>
+          <h2 class="bs-aside-heading">
+            <wa-icon family="duotone" name="compass" aria-hidden="true"></wa-icon>
+            Story Companion
+          </h2>
+          <div class="bs-studio-stack" style="gap:0.55rem;">
+            
+            <wa-button variant="neutral" appearance="outlined" size="small" data-bs-fav-slug="music/live-in-minneapolis-early-bowl-fill-and-compliance-reel" aria-pressed="false">
+              <wa-icon slot="start" family="duotone" name="bookmark" aria-hidden="true"></wa-icon>
+              <span class="bs-fav-btn-label">Save to Favorites</span>
+            </wa-button>
+            <wa-button variant="neutral" appearance="outlined" size="small" data-bs-open-appearance="true">
+              <wa-icon slot="start" family="duotone" name="sliders" aria-hidden="true"></wa-icon>
+              Font &amp; Reading Palette
+            </wa-button>
+            <wa-button variant="brand" size="small" href="https://books.raggiesoft.com/stardust-engine/book-2-live-in-chicago-mile-marker-98-1989-1990/chapter-1-live-in-chicago-the-thirty-minute-box-the-backstage-vow-october-14-1989/part-6-live-in-minneapolis-fifteen-thousand-voices-waiting-breaking-the-thirty-minute-cage" target="_blank" rel="noopener">
+                    <wa-icon slot="start" family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon>
+                    Book 2, Chapter 1, Part 6: Live in Minneapolis — Fifteen Thousand Voices Waiting &amp; Breaking the Thirty-Minute Cage ↗
+                  </wa-button>
+            
+              <wa-divider></wa-divider>
+              <div style="font-size:0.76rem;font-weight:800;color:var(--bs-primary);">Story Arc • Stop 10 of 23</div>
+              <div style="font-size:0.86rem;font-weight:750;">Breaking the Cage: Mile Marker 98, The Apex Trial &amp; Engine Room Independence</div>
+              <wa-button variant="neutral" appearance="outlined" size="small" href="/arcs/stardust-engine-apex-records-to-engine-room-independence">Full Story Arc</wa-button>
+              <wa-button variant="brand" appearance="filled-outlined" size="small" href="https://books.raggiesoft.com/stardust-engine/book-2-live-in-chicago-mile-marker-98-1989-1990/chapter-1-live-in-chicago-the-thirty-minute-box-the-backstage-vow-october-14-1989/part-7-route-4-from-the-law-school-the-first-century-city-w-2-envelope?arc=apex-records-to-engine-room-independence" target="_blank" rel="noopener">Next Chapter in Arc ↗</wa-button>
+            <div class="bs-qr-panel" style="padding-top:0.35rem;">
+              <wa-qr-code value="https://backstage.raggiesoft.com/music/live-in-minneapolis-early-bowl-fill-and-compliance-reel" label="QR code to continue reading on mobile" size="116"></wa-qr-code>
+              <p class="bs-qr-caption">Scan to read on phone or tablet.</p>
+            </div>
+          </div>
+        </wa-card>
+      </aside>
+      </div>
+    </div>
+          </main>
+        </div>
+      </div>
+
+      <div slot="footer" class="bs-footer">
+        <div class="bs-container">
+          <div class="bs-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
+            <strong>Work of Fiction Notice:</strong> All narrative characters, bands (including The Stardust Engine, Fractured Prisms, Crimson Node, The Paper Wall, Firelight, Mana Canvas, The Arctic Symphony Project, and The Hoshizora Ensemble), biographies, universities and schools (including <strong>Commonwealth Polytechnic Institute / CPI</strong>, Virginia Dominion University / VDU, The Forgers, The Crucible, and Morrison Middle School), corporations (including OmniCorp, Vectron Energy Corp., Quantum Corporation, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (TAPS, CVTA, ShoreLine Transit, Blue Ridge Transit, and Radford Transit), in-universe correspondence, legal filings, and any entity with <strong>&ldquo;LLC&rdquo;</strong>, <strong>&ldquo;Trust&rdquo;</strong>, or <strong>&ldquo;Holdings&rdquo;</strong> in its name are <strong>100% works of fiction</strong> inside the RaggieSoft universe. Any resemblance to actual persons, living or dead, or actual institutions is purely coincidental. In real life, <strong>RaggieSoft</strong>, <strong>Ocean View Archives</strong>, <strong>Engine Room Records</strong> (no &ldquo;LLC&rdquo;), and <strong>RaggieSoft Story Crossroads</strong> are unincorporated personal creative brand names of <strong>Michael P. Ragsdale</strong>.
+          </div>
+          <div class="bs-footer-bar">
+            <p style="margin:0;">
+              &copy; 2026 Michael P. Ragsdale / RaggieSoft. Code licensed under the
+              <a href="https://opensource.org/licenses/MIT" class="bs-link" target="_blank" rel="noopener noreferrer">MIT License</a>.
+              Creative content licensed under
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="bs-link" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+            </p>
+            <div class="bs-footer-links">
+              <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> Book Reader</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
+              <a href="/stats" class="bs-link"><wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon> By the Numbers</a>
+              <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
+              <a href="https://raggiesoft.com/about/privacy" class="bs-link">Privacy</a>
+              <a href="https://raggiesoft.com/about/terms" class="bs-link">Terms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </wa-page>
+
+    <div class="bs-sidebar-restore-pill">
+      <wa-button size="small" variant="neutral" appearance="filled-outlined" data-bs-toggle-sidebar="true">
+        <wa-icon slot="start" family="duotone" name="sidebar" aria-hidden="true"></wa-icon>
+        Show Sidebar [
+      </wa-button>
+    </div>
+
+    <!-- Reading Typography, 6 Palettes & Appearance Studio (<wa-drawer>) -->
+    <wa-drawer id="bs-appearance-drawer" label="Text Size &amp; Reading Appearance" placement="end" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Customize lighting, reading palette, typeface, and text size to match RaggieSoft Book Reader.
+        </p>
+
+        <wa-radio-group id="bs-scheme-radios" label="Reading Palette &amp; Lighting" value="system">
+          <wa-radio value="system">Match Device (Auto Daylight / Night)</wa-radio>
+          <wa-radio value="light">Daylight</wa-radio>
+          <wa-radio value="sepia">Sepia Parchment</wa-radio>
+          <wa-radio value="sepia-system">Sepia Auto (Parchment Day / Warm Night)</wa-radio>
+          <wa-radio value="dark">Night</wa-radio>
+          <wa-radio value="dark-sepia">Warm Night</wa-radio>
+        </wa-radio-group>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <label for="bs-font-select" style="display:block;font-weight:700;font-size:0.88rem;margin-bottom:0.35rem;">Reading Typeface</label>
+          <select id="bs-font-select" style="width:100%;padding:0.5rem 0.65rem;border-radius:0.5rem;border:1px solid var(--bs-border);background:var(--bs-surface);color:var(--bs-text);font-size:0.9rem;">
+            <option value="georgia">Classic Serif (Georgia)</option>
+            <option value="lora">Book Serif (Lora)</option>
+            <option value="system">System Sans</option>
+            <option value="inter">Modern Sans (Inter)</option>
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="opendyslexic">OpenDyslexic</option>
+          </select>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.88rem;margin-bottom:0.3rem;">
+            <label for="bs-size-range">Reading Text Size</label>
+            <span id="bs-size-value">17 px</span>
+          </div>
+          <input id="bs-size-range" type="range" min="14" max="26" step="1" value="17" style="width:100%;" />
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <div>
+          <wa-switch data-bs-global-spoiler-switch="true" checked>Spoiler Shield (Veil Mid &amp; Late-Book Summaries)</wa-switch>
+        </div>
+
+        <wa-divider></wa-divider>
+
+        <wa-radio-group id="bs-theme-radios" label="Card &amp; Interface Style" value="default">
+          <wa-radio value="default">Default — Crisp Archival</wa-radio>
+          <wa-radio value="awesome">Awesome — Playbill</wa-radio>
+          <wa-radio value="glossy">Glossy — Screening Room</wa-radio>
+          <wa-radio value="mellow">Mellow — Reading Lamp</wa-radio>
+          <wa-radio value="premium">Premium — Editorial Press</wa-radio>
+        </wa-radio-group>
+
+        <wa-radio-group id="bs-palette-radios" label="Accent Tone" value="default">
+          <wa-radio value="default">Default — Slate &amp; Crimson</wa-radio>
+          <wa-radio value="elegant">Elegant — Ivory &amp; Charcoal</wa-radio>
+          <wa-radio value="natural">Natural — Botanical Stone</wa-radio>
+          <wa-radio value="vogue">Vogue — Theatrical Noir</wa-radio>
+        </wa-radio-group>
+      </div>
+
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-open-all-settings" variant="neutral" appearance="outlined" size="small">All RaggieSoft Settings…</wa-button>
+        <wa-button id="bs-reset-appearance" variant="neutral" appearance="outlined" size="small">Reset</wa-button>
+        <wa-button id="bs-close-appearance" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- Full-Screen Illustration Lightbox (<wa-dialog>) -->
+    <wa-dialog id="bs-lightbox-dialog" class="bs-lightbox-dialog" label="Illustration Inspection" light-dismiss>
+      <img id="bs-lightbox-img" src="" alt="" class="bs-lightbox-img" />
+      <p id="bs-lightbox-caption" class="bs-studio-note" style="margin:0.75rem 0 0;"></p>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-lightbox-close" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Quick View Dossier Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-preview-dialog" class="bs-dialog-width" label="Quick View" light-dismiss>
+      <div id="bs-preview-meta"></div>
+      <div id="bs-preview-body"></div>
+      <div slot="footer" class="bs-footer-bar">
+        <span class="bs-copy-pill">
+          <span>Copy Link:</span>
+          <wa-copy-button id="bs-preview-copy" value="https://backstage.raggiesoft.com/"></wa-copy-button>
+        </span>
+        <div class="bs-card-actions">
+          <wa-button id="bs-preview-close" variant="neutral" appearance="outlined" size="small">Close</wa-button>
+          <wa-button id="bs-preview-full-link" variant="brand" size="small" href="/">Open Full Page</wa-button>
+        </div>
+      </div>
+    </wa-dialog>
+
+    <!-- Saved Favorites & Offline Backup Modal (<wa-dialog>) -->
+    <wa-dialog id="bs-vault-dialog" class="bs-dialog-width" label="Saved Favorites &amp; Offline Backup" light-dismiss>
+      <div class="bs-studio-stack">
+        <div data-bs-favorites-list="true"></div>
+        <wa-divider></wa-divider>
+        <div class="bs-card-actions">
+          <wa-button id="bs-vault-save-offline" variant="brand" size="small">Save Archive Offline</wa-button>
+          <wa-button id="bs-vault-export" variant="neutral" appearance="outlined" size="small">Export Backup</wa-button>
+          <wa-button id="bs-vault-import-btn" variant="neutral" appearance="outlined" size="small">Restore Backup…</wa-button>
+        </div>
+        <p id="bs-vault-status" class="bs-studio-note" aria-live="polite"></p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button variant="neutral" appearance="outlined" size="small" href="/favorites">Open Full Favorites Page</wa-button>
+        <wa-button id="bs-vault-close" variant="brand" size="small">Done</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- Install App Guide (<wa-dialog>) -->
+    <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          Install <strong>RaggieSoft Backstage</strong> alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong> for instant offline reading:
+        </p>
+        <wa-callout variant="brand">
+          <strong>On iPhone or iPad:</strong> Tap <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong>.
+        </wa-callout>
+        <wa-callout variant="neutral">
+          <strong>On Mac or Windows:</strong> Use your browser&rsquo;s <strong>Add to Dock / Install App</strong> option or install via <strong>RaggieSoft Launcher</strong>.
+        </wa-callout>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-ios-install" variant="brand" size="small">Got It</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- About Backstage & Fiction Notice (<wa-dialog>) -->
+    <wa-dialog id="bs-about-dialog" class="bs-dialog-width" label="About RaggieSoft Backstage" light-dismiss>
+      <div class="bs-studio-stack">
+        <p class="bs-studio-note">
+          <strong>RaggieSoft Backstage</strong> is the official behind-the-scenes companion to <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>—gathering off-camera bonus scenes, in-universe letters, album liner notes, studio console archives, track stories, and campus field guides in one spoiler-shielded home.
+        </p>
+        <p class="bs-studio-note">
+          All characters, bands, schools, corporations, transit agencies, filings, and events are <strong>100% works of fiction</strong> by Michael P. Ragsdale.
+        </p>
+      </div>
+      <div slot="footer" class="bs-card-actions">
+        <wa-button id="bs-close-about" variant="brand" size="small">Close</wa-button>
+      </div>
+    </wa-dialog>
+
+    <input id="bs-vault-import-file" type="file" accept="application/json,.json" hidden />
+    <script id="bs-current-dossier-meta" type="application/json">{"slug":"music/live-in-minneapolis-early-bowl-fill-and-compliance-reel","routePath":"/music/live-in-minneapolis-early-bowl-fill-and-compliance-reel","title":"Live in Minneapolis (Recorded Oct 17, 1989 / Released Sept 19, 2012): Uncle Ray's Early Bowl-Fill Blitz \u0026 The Gideon Compliance Reel","collection":"Engine Room Records","isCollectionHub":false}</script>
+    <script src="/assets/backstage-client.js?v=20261221c" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261221c" defer></script>
+  </body>
+</html>
