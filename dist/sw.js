@@ -142,6 +142,7 @@ const PRECACHE_URLS = [
   "/music/submerging-the-iceberg-hollys-1992-to-2018-corporate-fortress",
   "/books/rebecca/august-2024-leaving-meridian-and-the-pobox-firewall",
   "/books/rebecca/august-24-2024-the-other-side-of-the-wire-grate",
+  "/books/rebecca/august-2024-the-seven-week-step-back-and-too-late",
   "/books/rebecca/beanstalk-traction-hoistway-and-smart-light-architecture",
   "/books/alex-chloe/the-evolution-of-alex-millers-voice-and-echo-bridge-axon",
   "/books/alex-chloe/thanksgiving-in-lynnwood-and-operation-duplicate-schedule",
