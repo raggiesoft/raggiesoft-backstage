@@ -9757,7 +9757,7 @@
     "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her non-verbal younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston signals a desperate diagonal distress call ahead of a coerced procreation ceremony—and helps eighteen-year-old orphaned dorm mate Hannah Peterson, who leans on his wheelchair handles like a rolling walker, escape right alongside him as Rebecca races into early-season mountain snow to bring both teenagers home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, an APS-compliant converted sunroom second bedroom, Eldridge Valley Legal Aid restoring Hannah's hijacked disability benefits and fitted wheelchair, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname across every card in her wallet, upgrades Preston to a custom scissor-arm manual wheelchair and MagnaBook Pro direct AAC voice, and advances alongside him from Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza to Salish Sea University horticulture inside the reclaimed granite hall itself.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 34,
+    "totalChapters": 35,
     "chapters": [
       {
         "idx": 1,
@@ -9875,90 +9875,96 @@
       },
       {
         "idx": 20,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-4-plastic-daisies-and-brass-keys/part-4-simply-keep-each-other-warm",
+        "date": "2024-08-31",
+        "label": ""
+      },
+      {
+        "idx": 21,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-5-star-recall/part-1-the-first-of-the-high-honors",
         "date": "2024-09-28",
         "label": ""
       },
       {
-        "idx": 21,
+        "idx": 22,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-5-star-recall/part-2-two-fingers-on-door-close",
         "date": "2024-09-28",
         "label": ""
       },
       {
-        "idx": 22,
+        "idx": 23,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-5-star-recall/part-3-twelve-minutes-from-marblemount",
         "date": "2024-09-28",
         "label": ""
       },
       {
-        "idx": 23,
+        "idx": 24,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-6-two-thousand-eight-hundred-fifty-feet/rebecca-to-the-rescue",
         "date": "2024-09-28",
         "label": ""
       },
       {
-        "idx": 24,
+        "idx": 25,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-1-ninety-eight-degrees-and-emergency-letters",
         "date": "2024-09-29",
         "label": ""
       },
       {
-        "idx": 25,
+        "idx": 26,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-2-a-door-and-curtains-on-the-sunroom",
         "date": "2024-10-05",
         "label": ""
       },
       {
-        "idx": 26,
+        "idx": 27,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-7-warm-springs-and-joint-authority/part-3-unfounded-in-the-clouds",
         "date": "2024-10-17",
         "label": ""
       },
       {
-        "idx": 27,
+        "idx": 28,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-1-seven-names-below-level-b2",
         "date": "2024-11-12",
         "label": ""
       },
       {
-        "idx": 28,
+        "idx": 29,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-2-decree-of-dissolution-and-the-iron-door",
         "date": "2024-11-18",
         "label": ""
       },
       {
-        "idx": 29,
+        "idx": 30,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-8-the-subpoenaed-ledger-and-the-maiden-name/part-3-every-card-in-her-wallet",
         "date": "2024-11-20",
         "label": ""
       },
       {
-        "idx": 30,
+        "idx": 31,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-9-bank-a-to-floor-eight/bank-a-to-floor-eight",
         "date": "2025-01-06",
         "label": ""
       },
       {
-        "idx": 31,
+        "idx": 32,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-10-scissor-arm-and-direct-voice/part-1-a-desktop-in-the-clouds-and-two-queen-beds",
         "date": "2025-01-11",
         "label": ""
       },
       {
-        "idx": 32,
+        "idx": 33,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-10-scissor-arm-and-direct-voice/part-2-scissor-arm-and-direct-voice",
         "date": "2025-01-13",
         "label": ""
       },
       {
-        "idx": 33,
+        "idx": 34,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-11-cleft-rock-hall/part-1-what-the-table-was-for",
         "date": "2025-03-29",
         "label": ""
       },
       {
-        "idx": 34,
+        "idx": 35,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-11-cleft-rock-hall/part-2-salish-sea-soil-in-cleft-rock-hall",
         "date": "2025-10-14",
         "label": ""
