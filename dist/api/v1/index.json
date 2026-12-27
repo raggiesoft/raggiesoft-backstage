@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-26T21:21:59.483Z",
+  "generatedAt": "2026-12-27T01:07:57.082Z",
   "siteName": "RaggieSoft Backstage",
   "baseUrl": "https://backstage.raggiesoft.com",
   "totalItems": 119,
@@ -464,7 +464,7 @@
       "spoilerTier": "none",
       "readAfterLabel": "Collection Overview",
       "chapterIndex": 0,
-      "totalChapters": 32,
+      "totalChapters": 34,
       "chapterProgressPct": 0,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca.json"
@@ -3024,8 +3024,8 @@
       "spoilerTier": "mid",
       "readAfterLabel": "Best after Book 1, Chapter 6",
       "chapterIndex": 18,
-      "totalChapters": 32,
-      "chapterProgressPct": 56,
+      "totalChapters": 34,
+      "chapterProgressPct": 53,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/august-2024-leaving-meridian-and-the-pobox-firewall",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/august-2024-leaving-meridian-and-the-pobox-firewall.json"
     },
@@ -3056,8 +3056,8 @@
       "spoilerTier": "mid",
       "readAfterLabel": "Best after Book 1, Chapter 4, Part 3",
       "chapterIndex": 19,
-      "totalChapters": 32,
-      "chapterProgressPct": 59,
+      "totalChapters": 34,
+      "chapterProgressPct": 56,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/august-24-2024-the-other-side-of-the-wire-grate",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/august-24-2024-the-other-side-of-the-wire-grate.json"
     },
@@ -3088,8 +3088,8 @@
       "spoilerTier": "mid",
       "readAfterLabel": "Best after Book 1, Chapter 6",
       "chapterIndex": 23,
-      "totalChapters": 32,
-      "chapterProgressPct": 72,
+      "totalChapters": 34,
+      "chapterProgressPct": 68,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/beanstalk-traction-hoistway-and-smart-light-architecture",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/beanstalk-traction-hoistway-and-smart-light-architecture.json"
     },
@@ -3568,8 +3568,8 @@
       "spoilerTier": "late",
       "readAfterLabel": "Best after Book 1, Chapter 8",
       "chapterIndex": 27,
-      "totalChapters": 32,
-      "chapterProgressPct": 84,
+      "totalChapters": 34,
+      "chapterProgressPct": 79,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/ssa-oig-zero-dollar-fraud-and-rcw-11-130-filings",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/ssa-oig-zero-dollar-fraud-and-rcw-11-130-filings.json"
     },
@@ -3600,8 +3600,8 @@
       "spoilerTier": "late",
       "readAfterLabel": "Best after Book 1, Chapter 8, Part 3",
       "chapterIndex": 29,
-      "totalChapters": 32,
-      "chapterProgressPct": 91,
+      "totalChapters": 34,
+      "chapterProgressPct": 85,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/maiden-name-restoration-and-aps-sunroom-fortress",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/maiden-name-restoration-and-aps-sunroom-fortress.json"
     },
@@ -3632,8 +3632,8 @@
       "spoilerTier": "late",
       "readAfterLabel": "Best after Book 1, Chapter 8",
       "chapterIndex": 29,
-      "totalChapters": 32,
-      "chapterProgressPct": 91,
+      "totalChapters": 34,
+      "chapterProgressPct": 85,
       "canonicalUrl": "https://backstage.raggiesoft.com/books/rebecca/dougan-llc-lease-termination-and-dshs-paternity-cascade",
       "apiUrl": "https://backstage.raggiesoft.com/api/v1/books/rebecca/dougan-llc-lease-termination-and-dshs-paternity-cascade.json"
     },

@@ -3183,45 +3183,57 @@
     "slug": "bare-rock",
     "title": "Bare Rock",
     "shortDescription": "Locked barefoot below their family's cult, four siblings inherit the granite bunker and rebuild it.",
-    "description": "Four stories beneath the snow-swept North Cascades granite of State Route 20 at Milepost 124, sisters Taylor, Cindy, and Cassie Dougan and their non-verbal, autistic wheelchair-using brother Andy have spent eighteen months locked barefoot behind a hazard-striped steel detention door—surviving on stale banquet junk-food scraps and canned starch for refusing their parents' and seventy-six-year-old grandparents' underground procreation church. When an overnight black-ice crash sixteen miles down the highway claims both older generations, the founders' greed backfires: because they held the five-level mid-century building inside a private family property company rather than the church charity, all four grandchildren wake up owning one hundred percent of the concrete above their heads. Evicting the elders, stripping the brass keylocks off the gold elevator so Andy can roll freely across every floor, handing certified paternity ledgers to departing single mothers, glazing the open-air 1960s concrete breeze blocks, shutting down four power-hungry 1964 escalators, and rebuilding Level B3 around a wheelchair-accessible family home gym and a shared nine-by-nine-foot Alaskan King bed, the four siblings reclaim their health and turn Mount Horeb Tabernacle into Milepost 124 Outpost.",
+    "description": "Behind the Sunday morning Welcome Table, state-licensed K–8 classrooms, pipe organ, and grand piano that make Mount Horeb Tabernacle look like a wholesome North Cascades family church to unsuspecting valley worshippers, sisters Taylor, Cindy, and Cassie Dougan and their non-verbal, autistic wheelchair-using brother Andy are locked barefoot behind a hazard-striped Level B4 steel detention door—surviving eighteen months on stale banquet junk-food scraps and canned starch for refusing their parents' and seventy-six-year-old grandparents' underground procreation mandate and objecting to the theft of disabled recruits' benefits. When an overnight black-ice crash sixteen miles down State Route 20 claims both older generations, the founders' greed backfires: because they held the five-level granite building inside a private family property company rather than the church charity, all four grandchildren wake up owning one hundred percent of the concrete above their heads. Evicting the elders, stripping the brass keylocks off the gold elevator for Andy, handing certified paternity ledgers to departing single mothers, glazing the open-air 1960s concrete breeze blocks, shutting down four power-hungry 1964 escalators, rebuilding Level B3 around a wheelchair-accessible home gym and shared nine-by-nine-foot Alaskan King bed, and stripping the sanctuary pews for parts to lease Cleft Rock Hall and real-soil Underground Greens to Meridian Community College and Salish Sea University, the four siblings turn a bunker into Milepost 124 Outpost.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/bare-rock.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/bare-rock.jpg",
-    "totalChapters": 6,
+    "totalChapters": 8,
     "chapters": [
       {
         "idx": 1,
-        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-1-milepost-one-hundred-eight/milepost-one-hundred-eight",
-        "date": "2024-12-06",
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-1-the-welcome-table-and-the-wire-grate/the-welcome-table-and-the-wire-grate",
+        "date": "2023-06-04",
         "label": ""
       },
       {
         "idx": 2,
-        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-2-notice-to-quit/notice-to-quit",
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-2-milepost-one-hundred-eight/milepost-one-hundred-eight",
         "date": "2024-12-06",
         "label": ""
       },
       {
         "idx": 3,
-        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-3-certified-copies-and-child-support/certified-copies-and-child-support",
-        "date": "2024-12-10",
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-3-notice-to-quit/notice-to-quit",
+        "date": "2024-12-06",
         "label": ""
       },
       {
         "idx": 4,
-        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-4-tiger-fur-in-the-freight-shaft/tiger-fur-in-the-freight-shaft",
-        "date": "2024-12-14",
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-4-certified-copies-and-child-support/certified-copies-and-child-support",
+        "date": "2024-12-10",
         "label": ""
       },
       {
         "idx": 5,
-        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-5-glazed-concrete-and-nine-feet-by-nine/glazed-concrete-and-nine-feet-by-nine",
-        "date": "2025-01-18",
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-5-tiger-fur-in-the-freight-shaft/tiger-fur-in-the-freight-shaft",
+        "date": "2024-12-14",
         "label": ""
       },
       {
         "idx": 6,
-        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-6-real-strawberries-under-level-b2/real-strawberries-under-level-b2",
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-6-glazed-concrete-and-nine-feet-by-nine/glazed-concrete-and-nine-feet-by-nine",
+        "date": "2025-01-18",
+        "label": ""
+      },
+      {
+        "idx": 7,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-7-real-strawberries-under-level-b2/real-strawberries-under-level-b2",
         "date": "2025-03-29",
+        "label": ""
+      },
+      {
+        "idx": 8,
+        "urlPath": "/bare-rock/book-1-down-to-bare-rock/chapter-8-organs-grand-pianos-and-salish-sea-soil/organs-grand-pianos-and-salish-sea-soil",
+        "date": "2025-10-14",
         "label": ""
       }
     ]
@@ -9742,10 +9754,10 @@
     "slug": "rebecca",
     "title": "Rebecca to the Rescue",
     "shortDescription": "Rescued from a mountain cult, Preston heals with his sister Rebecca in a sky-cottage 2,850 feet up.",
-    "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her non-verbal younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston signals a desperate six-tap distress call ahead of a coerced procreation ceremony—sending Rebecca racing into early-season mountain snow to bring him home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, an APS-compliant converted sunroom second bedroom, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname across every card in her wallet, upgrades Preston to a custom scissor-arm manual wheelchair and MagnaBook Pro direct AAC voice, and enrolls right alongside him at Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza.",
+    "description": "From the wheelchair-accessible gardens and converted childhood playroom of their family ranch home in Eldridge County, Washington, twenty-three-year-old Rebecca Fletcher and her non-verbal younger brother Preston share an unbreakable sibling bond. Lured forty miles up State Route 20 at eighteen into the underground concrete dormitories of Mount Horeb Tabernacle before his family's adult guardianship and conservatorship were finalized, nineteen-year-old Preston signals a desperate diagonal distress call ahead of a coerced procreation ceremony—and helps eighteen-year-old orphaned dorm mate Hannah Peterson, who leans on his wheelchair handles like a rolling walker, escape right alongside him as Rebecca races into early-season mountain snow to bring both teenagers home to her off-grid cottage perched two thousand eight hundred fifty feet in the clouds atop a colossal beanstalk-tree. Armed with joint-and-several family guardianship, an APS-compliant converted sunroom second bedroom, Eldridge Valley Legal Aid restoring Hannah's hijacked disability benefits and fitted wheelchair, federal fraud referrals, and court-compelled divorce discovery that exposes her steroid-abusing estranged husband Matt Caldwell's secret double life inside the cult, Rebecca reclaims her maiden surname across every card in her wallet, upgrades Preston to a custom scissor-arm manual wheelchair and MagnaBook Pro direct AAC voice, and advances alongside him from Meridian Community College inside downtown Meridian City's 135-story Sterling Plaza to Salish Sea University horticulture inside the reclaimed granite hall itself.",
     "cover2x3": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/2x3/rebecca.jpg",
     "coverOg": "https://assets.raggiesoft.com/raggiesoft-books/images/covers/og/rebecca.jpg",
-    "totalChapters": 32,
+    "totalChapters": 34,
     "chapters": [
       {
         "idx": 1,
@@ -9937,6 +9949,18 @@
         "idx": 32,
         "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-10-scissor-arm-and-direct-voice/part-2-scissor-arm-and-direct-voice",
         "date": "2025-01-13",
+        "label": ""
+      },
+      {
+        "idx": 33,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-11-cleft-rock-hall/part-1-what-the-table-was-for",
+        "date": "2025-03-29",
+        "label": ""
+      },
+      {
+        "idx": 34,
+        "urlPath": "/rebecca/book-1-sanctuary-in-the-clouds/chapter-11-cleft-rock-hall/part-2-salish-sea-soil-in-cleft-rock-hall",
+        "date": "2025-10-14",
         "label": ""
       }
     ]
