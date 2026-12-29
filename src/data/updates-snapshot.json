@@ -1,5 +1,12 @@
 [
   {
+    "title": "Update #237: Rescue Night Ascent and Fire-Service Elevator Details in Rebecca to the Rescue",
+    "summary": "Added a new Rescue Night first-ascent scene plate in Chapter 6 of Rebecca to the Rescue showing the rear-wall storm touchscreen as Rebecca comforts Preston and reassures frightened Hannah, alongside full SKY, Star-G, and B emergency fire-service hardware across every Beanstalk elevator plate.",
+    "url": "https://updates.raggiesoft.com/entry/rescue-night-ascent-and-fire-service-elevator-details-in",
+    "date": "Dec 29, 2026",
+    "image": "https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rebecca/e001-c006-p001-elevator-ascent-rear-wall-storm-screen.jpg"
+  },
+  {
     "title": "Update #236: Smart Tree-Elevator Touchscreen and Wheelchair Toggle Pads in Rebecca to the Rescue",
     "summary": "Added the 180-degree solid-walnut rear wall of Rebecca's Beanstalk Tree Elevator—complete with its flush 55-inch touchscreen, dual-elevation weather, live Route 348 transit tracker, Metro elevator and trackwork alerts, and backlit wheelchair-level toggle pads—to Rebecca to the Rescue and RaggieSoft Backstage.",
     "url": "https://updates.raggiesoft.com/entry/smart-tree-elevator-touchscreen-and-wheelchair-toggle-pa",
@@ -12,12 +19,5 @@
     "url": "https://updates.raggiesoft.com/entry/the-listening-room-complete-beginning-to-end-studio-albu",
     "date": "Dec 29, 2026",
     "image": "https://assets.raggiesoft.com/engine-room-records/artists/the-stardust-engine/social-preview.jpg"
-  },
-  {
-    "title": "Update #234: Smoother Lock-Screen Listening, Centered Sing-Along Lyrics & Mobile Repeat Controls in The Listening Room",
-    "summary": "Fixed lock-screen playback interruptions on iPhone and iPad, centered highlighted sing-along lyrics cleanly in Stage View across Light and Dark Modes, and added one-tap Repeat and Shuffle controls to the mobile bottom player bar.",
-    "url": "https://updates.raggiesoft.com/entry/smoother-lock-screen-listening-centered-sing-along-lyric",
-    "date": "Dec 29, 2026",
-    "image": ""
   }
 ]
