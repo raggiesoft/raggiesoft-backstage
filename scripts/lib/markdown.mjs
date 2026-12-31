@@ -17,7 +17,7 @@
  *        (`canonicalizeRaggieSoftUrlsInText`).
  *     3. Scans Markdown links to automatically discover any Engine Room Records
  *        songs or albums referenced in the text (`extractCompanionSongsFromMarkdown`)
- *        so we can render one-click "Listen in The Listening Room" cards!
+ *        so we can render one-click "Listen in RaggieSoft Engine Room" cards!
  *     4. Converts Markdown prose, tables, email blockquotes, and custom
  *        RaggieSoft tags (`<aac>`, `<pa>`, `<led>`, `<shout>`, `<caps>`, `<say>`)
  *        into accessible HTML5 (`renderMarkdownToHtml`)—while automatically
@@ -258,7 +258,7 @@ export function stripMarkdownPlain(raw) {
  *   Previously, only macOS `BackstageContentView.swift` extracted companion music
  *   links. Extracting them at build time puts `companionSongs` into every dossier
  *   page AND `/api/v1/<slug>.json` so Web, Windows `Backstage.exe`, and Apple
- *   `Backstage.app` all render rich "Listen in The Listening Room" cards!
+ *   `Backstage.app` all render rich "Listen in RaggieSoft Engine Room" cards!
  *
  * @param {string} mdBody
  * @returns {Array<{ label: string, artistSlug: string, albumSlug: string, trackSlug: string, url: string }>}

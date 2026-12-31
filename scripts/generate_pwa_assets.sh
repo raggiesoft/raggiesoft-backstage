@@ -7,7 +7,7 @@
 #   as a website, but also as an installable **Progressive Web App (PWA)**—meaning
 #   readers can install it onto an iPhone, iPad, Android phone, Mac, Windows PC,
 #   or Linux desktop alongside **RaggieSoft Book Reader** (`books.raggiesoft.com`)
-#   and **The Listening Room** (`music.raggiesoft.com`).
+#   and **RaggieSoft Engine Room** (`music.raggiesoft.com`).
 #
 #   Different operating systems require very different icon shapes and startup
 #   images so an installed web app looks indistinguishable from a native app:

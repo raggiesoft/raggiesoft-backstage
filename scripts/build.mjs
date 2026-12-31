@@ -117,7 +117,7 @@ function buildPwaAssets({ items, storyArcs, groups, musicCatalog }) {
     name: 'RaggieSoft Backstage — Bonus Scenes, Liner Notes & Story Worlds',
     short_name: 'Backstage',
     description:
-      'Spoiler-shielded behind-the-scenes bonus scenes, album liner booklets, track stories, and campus field guides for RaggieSoft Book Reader and The Listening Room.',
+      'Spoiler-shielded behind-the-scenes bonus scenes, album liner booklets, track stories, and campus field guides for RaggieSoft Book Reader and RaggieSoft Engine Room.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

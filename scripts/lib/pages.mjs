@@ -486,7 +486,7 @@ export function renderBackstageShell({
     { id: 'bs-toggle-sidebar', label: 'Show or Hide Left Sidebar', shortLabel: 'Sidebar', menu: 'View', ribbonTab: 'Appearance', icon: 'layout-grid', shortcut: '[' },
     { id: 'bs-stats', label: 'Archive by the Numbers', shortLabel: 'By the Numbers', menu: 'View', ribbonTab: 'Explore', icon: 'table-grid', href: '/stats', separatorBefore: true },
     { id: 'comp-books', label: 'Open RaggieSoft Book Reader', shortLabel: 'Book Reader', menu: 'Companion', ribbonTab: 'Companion', icon: 'book-open', href: 'https://books.raggiesoft.com', external: true, toolbar: true, quickStrip: true },
-    { id: 'comp-music', label: 'Open The Listening Room', shortLabel: 'Listening Room', menu: 'Companion', ribbonTab: 'Companion', icon: 'audio-waveform', href: 'https://music.raggiesoft.com', external: true, toolbar: true, quickStrip: true },
+    { id: 'comp-music', label: 'Open RaggieSoft Engine Room', shortLabel: 'Engine Room', menu: 'Companion', ribbonTab: 'Companion', icon: 'audio-waveform', href: 'https://music.raggiesoft.com', external: true, toolbar: true, quickStrip: true },
     { id: 'comp-crossroads', label: 'Open Story Crossroads', shortLabel: 'Crossroads', menu: 'Companion', ribbonTab: 'Companion', icon: 'signpost', href: 'https://crossroads.raggiesoft.com', external: true },
     { id: 'bs-search-page', label: 'Search Bonus Scenes & Liner Notes', shortLabel: 'Search Page', menu: 'Help', ribbonTab: 'Explore', icon: 'search', href: '/search' },
     { id: 'bs-install', label: 'Install App Guide', shortLabel: 'Install', menu: 'Help', ribbonTab: 'Companion', icon: 'help' },
@@ -741,7 +741,7 @@ ${splashLinksHtml}
             </p>
             <div class="bs-footer-links">
               <a href="https://books.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="book-open-cover" aria-hidden="true"></wa-icon> Book Reader</a>
-              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> The Listening Room</a>
+              <a href="https://music.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="headphones" aria-hidden="true"></wa-icon> RaggieSoft Engine Room</a>
               <a href="https://crossroads.raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="signs-post" aria-hidden="true"></wa-icon> Story Crossroads</a>
               <a href="/stats" class="bs-link"><wa-icon family="duotone" name="chart-column" aria-hidden="true"></wa-icon> By the Numbers</a>
               <a href="https://raggiesoft.com" class="bs-link"><wa-icon family="duotone" name="globe" aria-hidden="true"></wa-icon> RaggieSoft Hub</a>
@@ -876,7 +876,7 @@ ${splashLinksHtml}
     <wa-dialog id="bs-ios-install-dialog" label="Install RaggieSoft Backstage" light-dismiss>
       <div class="bs-studio-stack">
         <p class="bs-studio-note">
-          Install <strong>RaggieSoft Backstage</strong> alongside <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong> for instant offline reading:
+          Install <strong>RaggieSoft Backstage</strong> alongside <strong>RaggieSoft Book Reader</strong> and <strong>RaggieSoft Engine Room</strong> for instant offline reading:
         </p>
         <wa-callout variant="brand">
           <strong>On iPhone or iPad:</strong> Tap <strong>Share</strong> in Safari, then choose <strong>Add to Home Screen</strong>.
@@ -894,7 +894,7 @@ ${splashLinksHtml}
     <wa-dialog id="bs-about-dialog" class="bs-dialog-width" label="About RaggieSoft Backstage" light-dismiss>
       <div class="bs-studio-stack">
         <p class="bs-studio-note">
-          <strong>RaggieSoft Backstage</strong> is the official behind-the-scenes companion to <strong>RaggieSoft Book Reader</strong> and <strong>The Listening Room</strong>—gathering off-camera bonus scenes, in-universe letters, album liner notes, studio console archives, track stories, and campus field guides in one spoiler-shielded home.
+          <strong>RaggieSoft Backstage</strong> is the official behind-the-scenes companion to <strong>RaggieSoft Book Reader</strong> and <strong>RaggieSoft Engine Room</strong>—gathering off-camera bonus scenes, in-universe letters, album liner notes, studio console archives, track stories, and campus field guides in one spoiler-shielded home.
         </p>
         <p class="bs-studio-note">
           All characters, bands, schools, corporations, transit agencies, filings, and events are <strong>100% works of fiction</strong> by Michael P. Ragsdale.
@@ -1501,7 +1501,7 @@ export function renderMusicVaultHubPage({ groups, musicCatalog, booksMap }) {
         <div class="bs-action-row">
           <wa-button variant="brand" href="https://music.raggiesoft.com" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="">
             <wa-icon slot="start" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
-            Open The Listening Room ↗
+            Open RaggieSoft Engine Room ↗
           </wa-button>
           <wa-button variant="neutral" appearance="outlined" href="https://music.raggiesoft.com/story-cinema" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="story-cinema">
             <wa-icon slot="start" family="duotone" name="film" aria-hidden="true"></wa-icon>
@@ -1634,12 +1634,12 @@ export function renderBandBackstagePage({ artist, items, groups, musicCatalog, b
           </div>
           <h1 class="bs-title">${escapeHtml(artist.name)}</h1>
           <p class="bs-subtitle">
-            Explore every album cover, liner-notes booklet, studio console archive, and track-by-track song story in ${escapeHtml(artist.name)}&rsquo;s catalog—or stream the music directly in <strong>The Listening Room</strong>.
+            Explore every album cover, liner-notes booklet, studio console archive, and track-by-track song story in ${escapeHtml(artist.name)}&rsquo;s catalog—or stream the music directly in <strong>RaggieSoft Engine Room</strong>.
           </p>
           <div class="bs-action-row">
             <wa-button variant="brand" href="${escapeHtml(artist.listeningRoomUrl)}" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="${escapeHtml(artist.artistSlug)}">
               <wa-icon slot="start" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
-              Stream ${escapeHtml(artist.name)} in The Listening Room ↗
+              Stream ${escapeHtml(artist.name)} in RaggieSoft Engine Room ↗
             </wa-button>
             <wa-button variant="neutral" appearance="outlined" href="/music">
               All ${musicCatalog.artists.length} Bands
@@ -1778,7 +1778,7 @@ export function renderAlbumBackstagePage({ album, artist, items = [], groups, mu
               <wa-icon family="duotone" name="list-music" aria-hidden="true"></wa-icon>
               Track-by-Track Song Stories &amp; Credits (${album.tracks.length} Tracks)
             </h2>
-            <p class="bs-shelf-lead">Read the story behind each track or jump straight to that song with sing-along lyrics in The Listening Room.</p>
+            <p class="bs-shelf-lead">Read the story behind each track or jump straight to that song with sing-along lyrics in RaggieSoft Engine Room.</p>
           </div>
         </div>
         <div class="bs-track-story-list">
@@ -1910,7 +1910,7 @@ export function renderAlbumBackstagePage({ album, artist, items = [], groups, mu
           <div class="bs-action-row">
             <wa-button variant="brand" href="${escapeHtml(album.listeningRoomUrl)}" target="_blank" rel="noopener" data-bs-companion="music" data-bs-companion-slug="${escapeHtml(`${album.artistSlug}/${album.albumSlug}`)}">
               <wa-icon slot="start" family="duotone" name="headphones" aria-hidden="true"></wa-icon>
-              Play Album in The Listening Room ↗
+              Play Album in RaggieSoft Engine Room ↗
             </wa-button>
             <wa-button variant="neutral" appearance="outlined" href="${escapeHtml(artist.routePath)}">
               More by ${escapeHtml(album.artistName)} (${artist.albumCount})
@@ -2592,7 +2592,7 @@ export function renderStatsPage({ items, ledgerRows, groups, musicCatalog, books
  * Renders an individual Backstage bonus scene, letter/filing, music dossier, or world guide (`/<slug>/index.html`):
  *   - Format badge + Chapter Reading-Spot badge + Return-to-Chapter bar
  *   - Clickable 16:9 Hero Illustration with full-screen Lightbox Zoom
- *   - Inline "Listen in The Listening Room" Companion Songs box (whenever songs are referenced!)
+ *   - Inline "Listen in RaggieSoft Engine Room" Companion Songs box (whenever songs are referenced!)
  *   - Literary reading typography honoring all 6 fonts & 6 reading palettes
  *   - Previous / Next Bonus Feature stepper cards within the same book/collection!
  */
@@ -2696,11 +2696,11 @@ export function renderItemPage({ item, allItems, groups, musicCatalog, booksMap 
     })
     .filter(Boolean);
 
-  // Inline Companion Songs Card ("Listen in The Listening Room")
+  // Inline Companion Songs Card ("Listen in RaggieSoft Engine Room")
   const companionSongsHtml =
     Array.isArray(item.companionSongs) && item.companionSongs.length > 0
       ? `
-      <section class="bs-music-companion-box" aria-label="Referenced Songs in The Listening Room">
+      <section class="bs-music-companion-box" aria-label="Referenced Songs in RaggieSoft Engine Room">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
           <strong style="font-size:0.9rem;">
             <wa-icon family="duotone" name="headphones" aria-hidden="true" style="color:var(--bs-primary);"></wa-icon>
