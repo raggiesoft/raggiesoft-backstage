@@ -160,6 +160,7 @@ const PRECACHE_URLS = [
   "/books/ashley-tower/sterling-plaza-135-story-bundled-tube-and-day-one-elevators",
   "/books/rebecca/ssa-oig-zero-dollar-fraud-and-rcw-11-130-filings",
   "/books/rebecca/maiden-name-restoration-and-aps-sunroom-fortress",
+  "/books/rebecca/sister-brenda-vane-unloved-childhood-and-nursery-crowns",
   "/books/rebecca/dougan-llc-lease-termination-and-dshs-paternity-cascade",
   "/locations/eldridge-county-emta-and-sterling-plaza",
   "/locations/eldridge-county-highways-ghost-ramps-and-omnimaps",
