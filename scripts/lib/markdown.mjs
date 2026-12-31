@@ -32,6 +32,49 @@
  * ============================================================================
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Locate `raggiesoft-servers/raggiesoft-assets/` on disk at build time so `resolveCdnUrl()`
+// can stamp a deterministic base-36 `filemtime` (`?v=<mtime36>`) onto every local CDN image!
+// Why base-36 `mtime`? Unchanged images keep their exact same `?v=` string for 100% instant
+// browser/PWA cache hits, while any image regenerated in place automatically gets a fresh
+// `?v=` value that busts Safari PWA Service Worker (`IMAGE_CACHE`), HTTP disk cache, and CDN edge cache!
+const __mdFilename = fileURLToPath(import.meta.url);
+const __mdDirname = path.dirname(__mdFilename);
+const LOCAL_ASSETS_ROOT = path.resolve(__mdDirname, '../../../../../raggiesoft-assets');
+const assetMtimeCache = new Map();
+
+/**
+ * Looks up a deterministic base-36 modification timestamp (`?v=...`) for a relative path
+ * inside `raggiesoft-assets/` (caching `fs.statSync` lookups in `assetMtimeCache`).
+ *
+ * @param {string} relAssetPath
+ * @returns {string}
+ */
+function lookupLocalAssetVersion(relAssetPath) {
+  const cleanRel = String(relAssetPath ?? '').replace(/^\/+/, '').replace(/[?#].*$/, '');
+  if (!cleanRel) return '';
+  if (assetMtimeCache.has(cleanRel)) {
+    return assetMtimeCache.get(cleanRel);
+  }
+  let ver = '';
+  try {
+    const fullDiskPath = path.join(LOCAL_ASSETS_ROOT, cleanRel);
+    if (fs.existsSync(fullDiskPath)) {
+      const st = fs.statSync(fullDiskPath);
+      if (st.isFile() && st.mtimeMs > 0) {
+        ver = Math.floor(st.mtimeMs / 1000).toString(36);
+      }
+    }
+  } catch {
+    ver = '';
+  }
+  assetMtimeCache.set(cleanRel, ver);
+  return ver;
+}
+
 /**
  * Escapes the 5 HTML special characters (`&`, `<`, `>`, `"`, `'`) into safe
  * HTML character entities so punctuation-heavy titles, quotes inside `alt="..."`,
@@ -119,7 +162,7 @@ export function slugifyHeading(raw) {
 export function normalizeImageComparableKey(rawUrl) {
   return String(rawUrl ?? '')
     .trim()
-    .replace(/\?.*$/, '')
+    .replace(/[?#].*$/, '')
     .replace(/^https?:\/\/[^/]+/i, '')
     .replace(/^\{\{(?:CDN|cms)\}\}/i, '')
     .replace(/^\/+/, '')
@@ -128,7 +171,9 @@ export function normalizeImageComparableKey(rawUrl) {
 
 /**
  * Expands `{{CDN}}` or root-relative `/raggiesoft-...` asset paths into full
- * `https://assets.raggiesoft.com/...` URLs.
+ * `https://assets.raggiesoft.com/...` URLs, automatically stamping a deterministic
+ * `?v=<mtime36>` cache-buster whenever the asset exists in local `raggiesoft-assets/`
+ * so regenerated illustrations immediately bust Safari PWA and CDN caches.
  *
  * @param {unknown} rawUrl
  * @returns {string}
@@ -136,13 +181,36 @@ export function normalizeImageComparableKey(rawUrl) {
 export function resolveCdnUrl(rawUrl) {
   const trimmed = String(rawUrl ?? '').trim();
   if (!trimmed) return '';
-  const expanded = trimmed
+  if (trimmed.startsWith('data:')) return trimmed;
+
+  const hashIdx = trimmed.indexOf('#');
+  const withoutHash = hashIdx === -1 ? trimmed : trimmed.slice(0, hashIdx);
+  const hashSuffix = hashIdx === -1 ? '' : trimmed.slice(hashIdx);
+
+  let expanded = withoutHash
     .replace(/\{\{CDN\}\}/g, 'https://assets.raggiesoft.com')
     .replace(/\{\{cms\}\}/g, 'https://assets.raggiesoft.com');
-  if (/^https?:\/\//i.test(expanded) || expanded.startsWith('data:')) {
-    return expanded;
+  if (!/^https?:\/\//i.test(expanded)) {
+    expanded = `https://assets.raggiesoft.com/${expanded.replace(/^\/+/, '')}`;
   }
-  return `https://assets.raggiesoft.com/${expanded.replace(/^\/+/, '')}`;
+
+  // Append `?v=<mtime36>` to `https://assets.raggiesoft.com/...` image URLs that do not
+  // already carry an explicit `?v=` parameter.
+  const cdnPrefix = 'https://assets.raggiesoft.com/';
+  if (
+    expanded.toLowerCase().startsWith(cdnPrefix) &&
+    !/[?&]v=/i.test(expanded) &&
+    /\.(?:jpe?g|png|webp|gif|svg|avif)(?:\?|$)/i.test(expanded)
+  ) {
+    const relPath = expanded.slice(cdnPrefix.length);
+    const ver = lookupLocalAssetVersion(relPath);
+    if (ver) {
+      const sep = expanded.includes('?') ? '&' : '?';
+      expanded = `${expanded}${sep}v=${ver}`;
+    }
+  }
+
+  return `${expanded}${hashSuffix}`;
 }
 
 /**
