@@ -162,6 +162,7 @@ const PRECACHE_URLS = [
   "/books/rebecca/maiden-name-restoration-and-aps-sunroom-fortress",
   "/books/rebecca/dougan-llc-lease-termination-and-dshs-paternity-cascade",
   "/locations/eldridge-county-emta-and-sterling-plaza",
+  "/locations/eldridge-county-highways-ghost-ramps-and-omnimaps",
   "/locations/mount-horeb-to-milepost-124",
   "/books/rachel/code-susquehanna-and-the-bear-and-bug-vault",
   "/universal/the-great-beyond-and-grand-concourse-zero",
